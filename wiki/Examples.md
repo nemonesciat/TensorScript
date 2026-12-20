@@ -59,6 +59,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [representation.exterior.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/representation.exterior.tsr) | `run` | pass |
 | [representation.symmetric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/representation.symmetric.tsr) | `run` | pass |
 | [ribbon.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ribbon.tsr) | `geometry` | 9 numerical nodes |
+| [ricci-flow.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci-flow.tsr) | `geometry` | 20 numerical nodes |
 | [ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci.tsr) | `run` | pass |
 | [sculpt.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/sculpt.tsr) | `geometry` | 8 numerical nodes |
 | [shared.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/shared.tsr) | `geometry` | 15 numerical nodes |

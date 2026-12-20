@@ -59,3 +59,31 @@ On z = b(x²+y²), substitution gives dz = 2bx dx + 2by dy. The coefficient of t
 A coordinate derivative of vector components alone does not transform tensorially under nonlinear coordinate changes. The connection corrects for the variation of the basis. For example, on the plane in polar coordinates, the function r² has ordinary angular second derivative zero, but its covariant angular Hessian entry is 2r². The inverse metric weights that entry by 1/r². Adding the radial contribution yields 4 away from the coordinate singularity.
 
 Compare [metric-overlap.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-overlap.tsr) and the [frame operators](Frames.md). A nonzero connection need not mean nonzero curvature.
+
+## Ricci flow with surgery
+
+Run the [round model example](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci-flow.tsr) from the repository root.
+
+```sh
+node --experimental-strip-types src/cli.mjs geometry examples/ricci-flow.tsr
+```
+
+Ricci flow evolves the metric by $\partial_t g=-2\operatorname{Ric}(g)$. Compare two three-dimensional spaces with initial squared radius 6.
+
+| Space | Squared radius | Initial eigenvalues of the Ricci endomorphism |
+| --- | --- | --- |
+| Round cylinder $S^2\times\mathbb R$ | $6-2t$ | $1/6,1/6,0$ |
+| Round $S^3$ | $6-4t$ | $1/3,1/3,1/3$ |
+
+For a unit round $m$-sphere with metric $h$, the covariant Ricci tensor of $a h$ is $(m-1)h$ for any positive constant $a$. Thus $a'=-2(m-1)$. The cylinder has a flat axial factor that stays fixed. These formulas hold while the squared radius is positive.
+
+The script computes curvature from each initial metric at one regular chart point. Since both metrics are affine in time, subtracting the snapshots at times 1 and 0 gives the exact time derivative in these coordinates. Inspect `neckResidual` and `sphereResidual` for the floating-point error in the flow equation. Change the first diagonal coefficient of `next` from 2 to 3 and the first residual entry becomes 1. For a general time-dependent metric this subtraction would only give an average velocity.
+
+### Proof outline for the Poincaré case
+
+1. Begin with a closed simply connected three-manifold and a smooth metric. Evolve until continuation requires singularity analysis. The round cylinder models a rescaled neck. A sampled cross-section cannot establish noncollapsing or the canonical neighborhood estimates.
+2. Use [Perelman's surgery construction](https://arxiv.org/abs/math/0303109) to control where to cut along two-spheres, attach caps and continue. Record the topology of every split and discarded component. The cylinder example itself has no surgery.
+3. Invoke [finite extinction](https://arxiv.org/abs/math/0307245) under its hypotheses, which include this case. Extinction does not hold for every closed three-manifold.
+4. Read the surgery history backwards. The resulting connected sum has spherical space forms and sphere-times-circle factors in the oriented case. The fundamental group is a free product, so simple connectivity excludes every nontrivial factor group. This leaves the three-sphere.
+
+The script checks local models numerically. The global analysis and topology in this outline require separate proofs. A formal version would need checked declarations for these steps and a verified correspondence with the definitions used here.
