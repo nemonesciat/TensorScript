@@ -1,5 +1,7 @@
 # TensorScript
 
+[Mathematical IR and symbolic algebra · 0.38](wiki/Algebra.md)
+
 [Parameter discovery](wiki/Discovery.md) · [Rank and symmetry scan](examples/rank-symmetry.json)
 
 [Research notebook](wiki/Notebook.md) · [Metric comparison file](examples/metric-notebook.json)

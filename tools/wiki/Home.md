@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Mathematical IR and symbolic algebra](Algebra.md)
+
 TensorScript describes a mathematical calculation as named steps. A step records its type, inputs and result. Start with a question you can check by hand. Then change one assumption and inspect what changes.
 
 **[Look up a name](Index.md) · [Browse the library](Library.md) · [Find a worked example](Examples.md) · [Read the design history](Provenance.md)**

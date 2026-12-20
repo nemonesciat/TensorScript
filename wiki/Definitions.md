@@ -4,7 +4,7 @@ Definitions expand into a directed acyclic graph. Distinguish a calculation on c
 
 ## In this chapter
 
-[import](#import) · [def](#def) · [return](#return) · [end](#end) · [structure](#structure) · [generic](#generic) · [assert](#assert) · [forall](#forall) · [exists](#exists) · [symbol](#symbol) · [End](#end-type) · [expand](#expand) · [simplify](#simplify) · [prove](#prove) · [zero](#zero)
+[import](#import) · [def](#def) · [return](#return) · [end](#end) · [structure](#structure) · [generic](#generic) · [assert](#assert) · [forall](#forall) · [exists](#exists) · [assume](#assume) · [symbol](#symbol) · [End](#end-type) · [expand](#expand) · [simplify](#simplify) · [prove](#prove) · [zero](#zero)
 
 ## import
 
@@ -60,11 +60,17 @@ Check every assignment of the signed free indices to basis coordinates. This exa
 
 Require a matching coordinate assignment. A single diagonal match can suffice even when the full arrays differ.
 
+## assume
+
+`assume antisymmetric(F,1,2)`
+
+Declare symmetric or antisymmetric swaps before calculations. Slots are numbered from one and must agree in space and variance.
+
 ## symbol
 
 `symbol A, B : End(V)`
 
-Declare formal maps with no numerical values. Use U -> V for a rectangular map. Formal expressions support ordered composition, sums, differences, identity and forwarding.
+Declare formal values including Int, V, V*, maps and ordered slot lists. See the Algebra page for component polynomials.
 
 ## End type
 
@@ -123,4 +129,4 @@ prove J = zero
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.37.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.38.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

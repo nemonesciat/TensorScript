@@ -7,6 +7,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [add](Exact.md#add) · Exact
 - [add](Frames.md#add) · Frames
 - [advanceAt](Frames.md#advanceat) · Frames
+- [algebra](Commands.md#algebra) · Commands
 - [algebra.commutator](Library-algebra-commutator.md) · Library
 - [along](Frames.md#along) · Frames
 - [apply](Exact.md#apply) · Exact
@@ -18,6 +19,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [asRow](Exact.md#asrow) · Exact
 - [assert](Definitions.md#assert) · Definitions
 - [assert](Charts.md#assert) · Charts
+- [assume](Definitions.md#assume) · Definitions
 - [bounds](Commands.md#bounds) · Commands
 - [bounds-lean](Commands.md#bounds-lean) · Commands
 - [category.square](Library-category-square.md) · Library
@@ -98,6 +100,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [import-lean](Commands.md#import-lean) · Commands
 - [inner](Frames.md#inner) · Frames
 - [inverse](Frames.md#inverse) · Frames
+- [ir](Commands.md#ir) · Commands
 - [jacobian](Charts.md#jacobian) · Charts
 - [jacobian](Frames.md#jacobian) · Frames
 - [json](Commands.md#json) · Commands
@@ -208,4 +211,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.37.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.38.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

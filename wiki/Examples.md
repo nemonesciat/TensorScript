@@ -4,6 +4,9 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 | Source | Command | What to expect |
 | --- | --- | --- |
+| [algebra-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-1.tsr) | `algebra` | 1 polynomial checks |
+| [algebra-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-2.tsr) | `algebra` | 1 polynomial checks |
+| [algebra-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-3.tsr) | `algebra` | 1 polynomial checks |
 | [arithmetic.localPart.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.localPart.tsr) | `run` | pass |
 | [arithmetic.replication.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.replication.tsr) | `run` | pass |
 | [arithmetic.valuation.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.valuation.tsr) | `run` | pass |
@@ -87,4 +90,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.37.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.38.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

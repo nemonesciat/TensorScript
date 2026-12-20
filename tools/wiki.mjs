@@ -11,6 +11,7 @@ import { live } from '../src/live.ts'
 import { flow } from '../src/fields/flow.ts'
 import { geometry } from '../src/fields/geometry.ts'
 import { analyze } from '../src/proofs/bounds.ts'
+import { algebra, usesAlgebra } from '../src/algebra.ts'
 import { derive, symbolic } from '../src/symbolic.ts'
 const read = (f) => fs.readFileSync(f, 'utf8').replaceAll('\r\n', '\n')
 const version = JSON.parse(read('package.json')).version
@@ -113,7 +114,7 @@ requireNames(
   [...read('src/fields/jets.ts').matchAll(/token === '(\w+)'/g)].map((m) => m[1]),
 )
 for (const [name, page] of pages) {
-  for (const block of page.matchAll(/```live\n([\s\S]*?)\n```/g)) live(block[1],0)
+  for (const block of page.matchAll(/```live\n([\s\S]*?)\n```/g)) live(block[1], 0)
   if (writers.has(name)) continue // Example files are checked by domain below.
   for (const block of page.matchAll(/```text\n([\s\S]*?)\n```/g)) {
     if (block[1].startsWith('flow =')) {
@@ -171,8 +172,10 @@ pages.set(
     list.sort().join('\n') +
     '\n\nThe library works on exact integer components. For instance, forms.exterior takes supplied derivative data. In [polynomial charts](Charts.md), d differentiates expressions. In [frames](Frames.md), the metric and connection can be derived from formulas.',
 )
-for (const name of ['checkScan','parameterSource','discover','observe','refineScan','scanCsv']) add(name,'Discovery')
-for (const name of ['newNotebook','readNotebook','compareMetrics','metricCsv']) add(name,'Notebook')
+for (const name of ['checkScan', 'parameterSource', 'discover', 'observe', 'refineScan', 'scanCsv'])
+  add(name, 'Discovery')
+for (const name of ['newNotebook', 'readNotebook', 'compareMetrics', 'metricCsv'])
+  add(name, 'Notebook')
 for (const name of labs.keys()) add(name, 'Live-Labs')
 add('neckpinch', 'Ricci-Flow')
 add('surgery', 'Ricci-Flow')
@@ -211,7 +214,10 @@ for (const f of fs
       (p.integral || p.film ? ' and numerical integration' : '')
   } else {
     const p = compile(src)
-    if (symbolic(p)) {
+    if (usesAlgebra(p)) {
+      mode = 'algebra'
+      caption = algebra(p).checks.length + ' polynomial checks'
+    } else if (symbolic(p)) {
       mode = 'derive'
       caption = derive(p).length + ' formal requests'
     } else {

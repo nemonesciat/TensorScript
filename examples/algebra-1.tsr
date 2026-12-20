@@ -1,0 +1,7 @@
+space V = 3
+symbol S : [V V]
+symbol F : [V* V*]
+assume symmetric(S,1,2)
+assume antisymmetric(F,1,2)
+Q = F[_i,_j] S[^i,^j] -> Int
+prove Q = zero

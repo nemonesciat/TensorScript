@@ -3,6 +3,7 @@ import { plan } from './wire.ts'
 import { resolveImport } from './imports.ts'
 import {
   fail,
+  axesOf,
   kindOf,
   same,
   shape,
@@ -97,12 +98,35 @@ export function compile(source: string): Program {
       if (current || !spaces.length) fail(line, 'Declare map symbols at top level after spaces.')
       const tag = symbols[2].trim().replace(/^End\((\w+)\)$/, '$1 -> $1')
       const slots = annotation(tag, line, spaces)
-      if (kindOf(slots) !== 'map') fail(line, 'Symbolic calculations require map types.')
+      const [m, n] = shape(spaces, slots)
+      if (m * n > 16384) fail(line, 'Symbol exceeds 16384 components.')
       for (const key of symbols[1].split(',').map((x) => x.trim())) {
         fresh(key)
         if (names.size >= 40) fail(line, 'Use at most 40 definitions.')
-        names.set(key, { name: key, slots, kind: 'map', op: 'symbol', args: [], line })
+        names.set(key, { name: key, slots, kind: kindOf(slots), op: 'symbol', args: [], line })
       }
+      return
+    }
+    const swap = /^assume\s+(symmetric|antisymmetric)\(\s*(\w+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(
+      text,
+    )
+    if (swap) {
+      const node = global.get(swap[2])
+      if (
+        current ||
+        node?.op !== 'symbol' ||
+        checks.length ||
+        [...global.values()].some((n) => n.op !== 'symbol')
+      )
+        fail(line, 'Declare swaps on symbols before calculations.')
+      const axes = axesOf(slotsOf(node)),
+        i = Number(swap[3]) - 1,
+        j = Number(swap[4]) - 1
+      if (i === j || !axes[i] || axes[i] !== axes[j])
+        fail(line, 'Choose distinct slots with the same space and variance.')
+      const swaps = (node.swaps ??= [])
+      if (swaps.length >= 12) fail(line, 'Use at most twelve swaps per symbol.')
+      swaps.push({ i, j, sign: swap[1] === 'symmetric' ? 1 : -1, line })
       return
     }
     const request = /^(expand|simplify)\s+(\w+)$/.exec(text)
@@ -114,7 +138,7 @@ export function compile(source: string): Program {
       const left = request?.[2] ?? proof![1]
       const right = proof?.[2] ?? left
       const lhs = lookup(left)
-      if (lhs.kind !== 'map') fail(line, 'Choose a linear map.')
+
       if (right !== 'zero' || names.has(right))
         same(slotsOf(lhs), slotsOf(lookup(right)), line, 'Symbolic equality')
       checks.push({

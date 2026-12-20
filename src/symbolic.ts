@@ -35,6 +35,8 @@ function collect(terms: Term[]) {
 
 export function derive(input: Program): Derivation[] {
   const p = readProgram(input)
+  if (p.nodes.some((n) => n.swaps || (n.op === 'symbol' && n.kind !== 'map')))
+    fail(0, 'Use algebra for tensor symbols and assumptions.')
   if (!symbolic(p)) fail(0, 'Declare a symbolic map first.')
   const values = new Map<string, Term[]>()
   let budget = 32768

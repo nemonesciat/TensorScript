@@ -1,0 +1,15 @@
+space V = 4
+symbol h : [V V]
+symbol F : [V* V*]
+assume symmetric(h,1,2)
+assume antisymmetric(F,1,2)
+U = h[^i,^k] h[^j,^l] F[_k,_l] -> ^i,^j
+P = U[^i,^k] F[_j,_k] -> ^i,_j
+s = trace(P)
+I = identity(V)
+D = s[] I[^i,_j] -> ^i,_j
+Twice = add(P,P)
+Four = add(Twice,Twice)
+T = sub(Four,D)
+residual = trace(T)
+prove residual = zero
