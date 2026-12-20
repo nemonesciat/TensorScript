@@ -1,0 +1,6 @@
+frame Cosmos(x,y,z,t) +
+g = metric(Cosmos; 0,0,0,0; exp(2*t),0,0,0,0,exp(2*t),0,0,0,0,exp(2*t),0,0,0,0,-1)
+Gamma = connection(g)
+R = riemann(Gamma)
+Ric = contract(R,1,3)
+W = weyl(R)

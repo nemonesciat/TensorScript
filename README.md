@@ -107,3 +107,5 @@ The GitHub project is public. The package manifest disables accidental npm publi
 Original software is available under the [MIT License](LICENSE), copyright © 2026 nemonesciat. Third-party works and ATG publications retain their own terms.
 
 [Recurrent systems and Paper XIV](RECURRENCE.md)
+
+[Geodesic deviation along a metric field](TIDES.md)
