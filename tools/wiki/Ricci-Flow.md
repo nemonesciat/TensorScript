@@ -1,8 +1,8 @@
 # Ricci flow and surgery
 
-[Open the laboratory](https://nemonesciat.github.io/Tensor-Space/flow-074.html#ricciFlow) · [Source](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts) · [Proof outline](Theory.md#ricci-flow-with-surgery)
+[Open the laboratory](https://nemonesciat.github.io/Tensor-Space/surgery-075.html#surgeryProof) · [Source](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts) · [Proof outline](Theory.md#ricci-flow-with-surgery)
 
-Run `node src/cli.mjs flow examples/neck.tsr` with Node 24. This dedicated numerical mode accepts a single evolution and an optional final cut.
+Run `node src/cli.mjs flow examples/neck.tsr` with Node 24. This dedicated numerical mode accepts a single evolution and an optional cut and continuation.
 
 ```text
 flow = neckpinch(0.8, 128)
@@ -19,7 +19,7 @@ Playback samples decreasing central radii until the center falls to 24% of its o
 
 ## surgery
 
-Cut the final frame at its positive central minimum and attach two illustrative hemispherical caps with radius profile $b\cos(s/b)$ from the join, where $b$ is the neck radius. Output caps contains two ordered lists of arclength and radius pairs. The round control rejects this operation. The joins match first derivatives in the symmetric model. They lack the curvature control and smoothing required by [Perelman's surgery](https://arxiv.org/abs/math/0303109). Evolution stops at the cut.
+Cut the final frame at its positive central minimum and attach two caps with radius profile $b(c+(1-K_0b^2)\sin^2(s/b)c^3/2)$ with $c=\cos(s/b)$ from the join, where $b$ is the neck radius. Output caps contains two ordered lists of arclength and radius pairs. The round control rejects this operation. The joins match radius, zero slope and the estimated second derivative $-K_0 b$ in the symmetric model. The added term vanishes cubically at the new pole. They lack the curvature control and smoothing required by [Perelman's surgery](https://arxiv.org/abs/math/0303109). Without a continuation statement the calculation stops at the cut.
 
 ## import-lean
 
@@ -33,3 +33,27 @@ lean Cylinder.lean
 ```
 
 Supply one declaration per line, for example `def A : List (List Int) := [[1,0],[0,1]]`. All matrices must have the same square shape, size 2–8 with safe integer literals. An optional `example : A = B := by decide` becomes an assertion between previously declared matrices. Unsupported syntax is rejected. The importer reads text as data and never invokes Lean. Check original trusted sources separately. A successful Lean run on the export verifies the generated integer equality only. Neither the translation nor the flow calculation inherits that proof. Never execute untrusted Lean files.
+
+## continueFlow
+
+Run [surgery.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/surgery.tsr) with `node src/cli.mjs flow examples/surgery.tsr`.
+
+```text
+flow = neckpinch(0.8, 128)
+caps = surgery(flow)
+branches = continueFlow(caps)
+```
+
+Each component starts its own clock at surgery. Resample each capped profile by linear interpolation on a uniform arclength mesh with at least 128 intervals. Both poles now evolve independently. Follow the two frame arrays in branches for 0.012 additional time units. Samples at the same frame number may differ slightly in elapsed time. The mirror comparison uses the common final time. This short continuation makes no claim about extinction. Changing resolution affects the results, especially the pole estimates.
+
+## Proof workspace
+
+Choose a node in the workshop schematic to revisit its metric or inspect an obligation. Compare the left and right traces, then follow the gluing argument back to the parent. Symmetry alone does not establish the topology.
+
+```sh
+node src/cli.mjs flow-proof examples/surgery.tsr
+node src/cli.mjs flow-lean examples/surgery.tsr > Surgery.lean
+lean Surgery.lean
+```
+
+The trace lists each node and its direct dependencies. The Lean export checks reflection of 17 final samples rounded to millionths and two inequalities on the rounded midpoint radii. It assumes the gluing implication and both sphere hypotheses for reconstruction. Lean sees integer literals and propositions. It has no proof that these numbers arose from a Ricci flow or that the surgery is geometrically admissible.

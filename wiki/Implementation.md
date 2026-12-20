@@ -101,7 +101,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`Profile`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L3) · type
 - [`flow(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L10) · function
-- [`surgery(f)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L85) · function
+- [`surgery(f)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L104) · function
+- [`capRadius(b, k, angle)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L117) · function
 
 ## fields/geometry.ts
 
@@ -343,6 +344,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`leanInput(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/lean-input.ts#L3) · function
 
+## proofs/surgery.ts
+
+- [`surgeryTrace(run)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/surgery.ts#L20) · function
+- [`surgeryLean(run)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/surgery.ts#L77) · function
+
 ## recurrent.ts
 
 - [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function
@@ -364,4 +370,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.31.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.32.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

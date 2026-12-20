@@ -25,3 +25,5 @@ jobs:
           lean /tmp/Distribute.lean
           lean lean/alternation.lean
           lean lean/jacobi.lean
+          node src/cli.mjs flow-lean examples/surgery.tsr > /tmp/Surgery.lean
+          lean /tmp/Surgery.lean

@@ -1,3 +1,4 @@
+import { surgeryTrace, surgeryLean } from './proofs/surgery.ts'
 import { flow } from './fields/flow.ts'
 import { leanInput } from './proofs/lean-input.ts'
 import { geometry } from './fields/geometry.ts'
@@ -13,7 +14,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -49,6 +50,8 @@ function main([command, path, focus, ...rest]) {
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   let raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'flow-proof') return console.log(JSON.stringify(surgeryTrace(flow(raw)), null, 2))
+  if (command === 'flow-lean') return process.stdout.write(surgeryLean(flow(raw)))
   if (command === 'flow') return console.log(JSON.stringify(flow(raw)))
   if (command === 'import-lean') return process.stdout.write(leanInput(raw))
   if (command === 'geometry') return console.log(JSON.stringify(geometry(raw), null, 2))

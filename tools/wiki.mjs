@@ -169,6 +169,7 @@ pages.set(
 )
 add('neckpinch', 'Ricci-Flow')
 add('surgery', 'Ricci-Flow')
+add('continueFlow', 'Ricci-Flow')
 
 const examples = []
 for (const f of fs

@@ -27,6 +27,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [compose](Exact.md#compose) · Exact
 - [compose2](Frames.md#compose2) · Frames
 - [connection](Frames.md#connection) · Frames
+- [continueFlow](Ricci-Flow.md) · Ricci-Flow
 - [contract](Frames.md#contract) · Frames
 - [copy](Exact.md#copy) · Exact
 - [cos](Frames.md#cos) · Frames
@@ -51,6 +52,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [expand](Definitions.md#expand) · Definitions
 - [flat](Charts.md#flat) · Charts
 - [flow](Commands.md#flow) · Commands
+- [flow-lean](Commands.md#flow-lean) · Commands
+- [flow-proof](Commands.md#flow-proof) · Commands
 - [forall](Definitions.md#forall) · Definitions
 - [form1](Charts.md#form1) · Charts
 - [form2](Charts.md#form2) · Charts
@@ -179,4 +182,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.31.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.32.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
