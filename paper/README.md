@@ -1,10 +1,10 @@
 # TensorScript · From indexed expressions to inspectable evidence
 
-[Read the seven-page white paper](TensorScript.pdf). The first edition describes TensorScript 0.7 and Tensor Space 0.38.
+[Read the twelve-page white paper](TensorScript.pdf). Edition two adds five design pages and a release plan to the baseline of TensorScript 0.7 and Tensor Space 0.38.
 
 ## Rebuild
 
-Use Python 3 with ReportLab 4.4.10. Run `python paper/whitepaper.py` from the repository root. The program reads three examples from the checkout and writes TensorScript.pdf in the same folder as the generator. For the exact example inputs from this edition, use the [0.7 source revision](https://github.com/nemonesciat/TensorScript/tree/d7a73612a876dfd7b55203191cd49cb47379ab93).
+Use Python 3 with ReportLab 4.4.10. Run `python paper/whitepaper.py` from the repository root. The program reads ROADMAP.md and three examples from the checkout and writes TensorScript.pdf in the same folder as the generator. For the exact example inputs from this edition, use the [0.7 source revision](https://github.com/nemonesciat/TensorScript/tree/d7a73612a876dfd7b55203191cd49cb47379ab93).
 
 ## Experiments
 

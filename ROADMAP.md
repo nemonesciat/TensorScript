@@ -1,3 +1,31 @@
+# TensorScript development contract
+
+The reference baseline is 0.7. Each stage below needs a runnable example, a failing case, a guide, regression tests, a Tensor Space counterpart and a review of evidence boundaries. Keep old projects readable. Versions designate goals, not dates.
+
+## Ordered milestones
+
+| Version | Goal | Acceptance experiment |
+| --- | --- | --- |
+| 0.8 | Calculus of definitions | Expand nested typed calls, inspect local bindings and trace their source. Run Jacobi, supplied Einstein data and lattice costs. Reject capture and recursion. |
+| 0.9 | Generic spaces and types | Instantiate one construction in two dimensions and reject a substitution of unrelated equal-sized spaces. Inspect dual ports and units. |
+| 0.10 | Symbolic algebra | Normalize the twelve Jacobi terms with ordered products. Replay cancellation steps and refuse division without a nonzero premise. |
+| 0.11 | Differentiation and fields | Compare exact polynomial derivatives with sampled slopes. Track the domain, chart and error. Check exterior differentiation twice gives zero on smooth examples. |
+| 0.12 | Manifolds and connections | Change charts on an overlap. Compare metric, connection and curvature laws, then transport a frame around a loop and inspect geodesic deviation. |
+| 0.13 | Categories and morphisms | Type objects, arrows, identities and tensor products. Compare both paths of a naturality square and retain an obligation when equality is unknown. |
+| 0.14 | Observables and costs | Attach measurements to wires and paths. Replay prime costs under composition and exhibit a failure of additivity for rank defect. |
+| 0.15 | Proof construction | Export quantified statements, assumptions and source links to Lean. Check the exact declaration independently and invalidate evidence after edits. |
+| 0.16 | Mathematical packages | Rebuild an offline catalog from pinned modules. Resolve imports deterministically, detect cycles and reject altered dependencies. |
+| 1.0 | Stable specification | Publish grammar, semantics, graph schema, compatibility policy and conformance corpus. Round-trip supported diagrams and replay prior projects. |
+
+## Design commitments
+
+- Build from types, numeric domains, variables, equality and expressions through sets, fields, modules, spaces and duals. Add tensor products, contractions, permutations, symmetries, linear and multilinear maps, differentials and pullbacks. Define metrics, algebras, manifolds, bundles, gauge connections and curvature above those foundations.
+- Keep one typed graph for script, Einstein indices, Penrose wires, execution, sheets, geometry, LaTeX and Lean. Record losses during translation. Make charts, bases, units, exact integers and rationals, prime fields, real approximations and complex domains explicit.
+- Allow reusable structures with named fields. Include source stepping, watches, breakpoints, execution history, dependency invalidation, editable visual expansion and reverse translation wherever semantics survive. Compare optimized and parallel evaluators with the reference under an explicit error contract.
+- Build the geometry workshop from metric and inverse through Levi-Civita, Riemann, Ricci, scalar curvature and Einstein. Show light cones, bases, local coefficients, Weyl and Ricci contributions. Distinguish supplied data from derived geometry.
+- Keep functor laws and naturality as obligations. Give each observable its hypotheses, equivalence relation and composition law. Explore distortion, valuation, rank defect, volume, execution cost, information loss, memory and proof cost. Include ATG observation fixtures and test path dependence.
+- Preserve separate records for definitions, computations, experiments, symbolic steps and kernel checks. Record inputs, dependencies, conventions, witnesses and proof provenance per panel. Continue the review process in the white paper.
+
 # Development plan
 
 **Long-term goal.** A mathematician can express a construction once, inspect its dependencies, run it, share the inputs and attach independently checked evidence.
