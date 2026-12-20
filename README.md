@@ -4,6 +4,10 @@
 
 An experimental language for exact, inspectable tensor calculations. Version 0.11 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
+## 0.18 · [Exterior calculus](EXTERIOR.md)
+
+Run [Stokes on a curved patch](examples/stokes.tsr). Compute the Hodge dual of a two-form, verify the curl formula symbolically, then compare circulation and flux numerically.
+
 ## 0.17 · [Metric calculus](OPERATORS.md)
 
 Run [the sphere height experiment](examples/metric-calculus.tsr) in the geometry evaluator. Compare the metric dual of the gradient with the differential, then trace the covariant derivative.

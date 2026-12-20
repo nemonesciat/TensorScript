@@ -1,3 +1,5 @@
+import { exterior } from './exterior.ts'
+import { integrate, patch, pulled, type Point } from './stokes.ts'
 import { type Poly, parsePoly, plus, minus, partial, isZero, formatPoly, at } from './polynomial.ts'
 
 type Term = { second?: number; component: number; axis: number; sign: number }
@@ -11,6 +13,11 @@ type Node = {
   input?: string
 }
 export type FieldProgram = {
+  integral?: ReturnType<typeof integrate> & {
+    alpha: string
+    beta: string
+    patch: ReturnType<typeof patch>
+  }
   chart: string
   vars: string[]
   nodes: Node[]
@@ -91,6 +98,31 @@ export function compileFields(source: string): FieldProgram {
   if (lines.length > 128) throw Error('Use at most 128 field statements.')
   for (const { text, line } of lines) {
     try {
+      const trial = text.match(/^stokes\s+(\w+)\s+(\w+)\s*\((.*)\)$/)
+      if (trial) {
+        const [, alpha, beta, body] = trial,
+          a = fields.get(alpha),
+          b = fields.get(beta)
+        if (
+          program.integral ||
+          n !== 3 ||
+          a?.kind !== 'form1' ||
+          b?.kind !== 'form2' ||
+          b.op !== 'd' ||
+          b.input !== alpha
+        )
+          throw Error(
+            'Use one Stokes comparison with a one-form and its exterior derivative in three dimensions.',
+          )
+        const region = patch(body)
+        program.integral = {
+          alpha,
+          beta,
+          patch: region,
+          ...integrate(data.get(a)!.values, data.get(b)!.values, region),
+        }
+        continue
+      }
       const check = text.match(/^assert\s+(\w+)\s*=\s*(\w+)$/)
       if (check) {
         const [, left, right] = check,
@@ -117,6 +149,17 @@ export function compileFields(source: string): FieldProgram {
         if (args.length !== labels.get(op)!.length)
           throw Error(op + ' needs ' + labels.get(op)!.length + ' components.')
         entry = { values: args.map((s) => parsePoly(s, vars)) }
+      } else if (['wedge', 'star', 'flat', 'sharp'].includes(op)) {
+        if (args.length !== (op === 'wedge' ? 2 : 1)) throw Error('Wrong number of form arguments.')
+        const [a, b] = args.map((key) => {
+          const f = fields.get(key)
+          if (!f) throw Error('Use a previously defined field.')
+          return { kind: f.kind, values: data.get(f)!.values }
+        })
+        const form = exterior(op, vars, a, b)
+        kind = form.kind
+        entry = { values: form.values }
+        input = args.join(', ')
       } else {
         const parent = fields.get(args[0])
         if (!parent || args.length !== (op === 'partial' ? 2 : 1))
@@ -218,4 +261,13 @@ export function fieldSource(report: { source?: unknown; format?: unknown }) {
     throw Error('Expected a field report.')
   // Rebuild rather than trusting component formulas or assertion results from disk.
   return fieldReport(report.source).source
+}
+
+export function patchSampler(program: FieldProgram) {
+  const test = program.integral
+  if (!test) throw Error('Add a Stokes comparison.')
+  const values = (name: string) => data.get(program.nodes.find((n) => n.name === name)!)!.values
+  const a = values(test.alpha),
+    b = values(test.beta)
+  return (p: Point) => pulled(a, b, test.patch.bend, p)
 }

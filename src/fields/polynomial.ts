@@ -90,13 +90,7 @@ export function parsePoly(text: string, vars: string[]): Poly {
   function multiply(a: Poly, b: Poly): Poly {
     budget -= a.terms.size * b.terms.size
     if (budget < 0) throw Error('Polynomial expansion exceeds 65536 products.')
-    const terms: Terms = new Map()
-    for (const [i, x] of a.terms)
-      for (const [j, y] of b.terms) {
-        if (degree(i) + degree(j) > degreeLimit) throw Error('Polynomial degree exceeds 32.')
-        collect(terms, i + j, x * y)
-      }
-    return { dimension, terms }
+    return multiplyPoly(a, b)
   }
   function atom(): Poly {
     if (take('(')) {
@@ -200,4 +194,16 @@ export function exactAt(p: Poly, point: bigint[]) {
     result += term
   }
   return result
+}
+
+export function multiplyPoly(a: Poly, b: Poly): Poly {
+  checkSize(a, b.dimension)
+  const dimension = a.dimension
+  const terms: Terms = new Map()
+  for (const [i, x] of a.terms)
+    for (const [j, y] of b.terms) {
+      if (degree(i) + degree(j) > degreeLimit) throw Error('Polynomial degree exceeds 32.')
+      collect(terms, i + j, x * y)
+    }
+  return { dimension, terms }
 }

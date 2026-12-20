@@ -96,6 +96,12 @@ function main([command, path, focus, ...rest]) {
     if (command === 'run')
       for (const n of fields.nodes)
         console.log(n.name + ' · ' + n.kind + ' (' + n.components.join(', ') + ')')
+    if (command === 'run' && fields.integral) {
+      const { circulation, surface, gap } = fields.integral
+      console.log(
+        'NUMERICAL · circulation ' + circulation + ' · surface ' + surface + ' · gap ' + gap,
+      )
+    }
     for (const c of fields.checks) {
       console.log((c.pass ? 'EXACT' : 'FAILED') + ' · ' + c.left + ' = ' + c.right)
       if (!c.pass) process.exitCode = 1

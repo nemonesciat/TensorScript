@@ -1,0 +1,14 @@
+chart Cartesian(x,y,z)
+F = vector(-y,x,x*y)
+alpha = flat(F)
+beta = d(alpha)
+dual = star(beta)
+spin = sharp(dual)
+rotation = curl(F)
+assert spin = rotation
+dx = form1(1,0,0)
+dy = form1(0,1,0)
+area = wedge(dx,dy)
+closed = d(beta)
+assert closed = zero
+stokes alpha beta (0.4,12; -1,-1; 1,-1; 1,1; -1,1)
