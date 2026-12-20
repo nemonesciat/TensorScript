@@ -50,3 +50,7 @@ The evaluator uses bounded exact integers. [Lean](docs/LEAN.md) separately check
 - [Development plan](ROADMAP.md) · [Review questions](REVIEW.md) · [Contributing](CONTRIBUTING.md)
 
 The GitHub project is public. The package manifest disables accidental npm publication. The language is experimental and its interfaces may evolve.
+
+## License
+
+Original software is available under the [MIT License](LICENSE), copyright © 2026 nemonesciat. Third-party works and ATG publications retain their own terms.

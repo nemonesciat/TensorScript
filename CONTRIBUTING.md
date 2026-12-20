@@ -4,4 +4,4 @@ Use Node 24. Run `npm ci` and `npm run verify` for strict type checks and tests.
 
 Keep the core dependency-free. For a new operation document the domain and assumptions, declare the typing rule, add a meaningful invalid input, compare evaluation to an independent result and update supported translations. Reject unsupported translations explicitly. Include a test for machine round trips. Never run imported expressions as host-language code.
 
-Review staged changes and keep releases small. Publish the language revision first, then update the Tensor Space pin and verify the offline bundle. Keep any pending mathematical or licensing decisions visible. No npm publication or standalone software license is implied by this prototype.
+Review staged changes and keep releases small. Publish the language revision first, then update the Tensor Space pin and verify the offline bundle. Keep any pending mathematical or licensing decisions visible. See [LICENSE](LICENSE) for software licensing.
