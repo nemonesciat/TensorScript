@@ -4,6 +4,10 @@
 
 An experimental language for exact, inspectable tensor calculations. Version 0.11 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
+## 0.11.1 · Dissect a tensor slot
+
+Run `npm run tsr -- run examples/dissect.tsr` to see the two pieces of an order-three tensor. [How the integer checks work](LANGUAGE.md#slot-dissection).
+
 ## New in 0.11 · Polynomial fields
 
 [Explore a Jacobian, differentiate a matrix field and check d² = 0](docs/FIELDS.md). Each chart has two or three real coordinates. The separate field dialect supports exact integer polynomial formulas and approximate probes. Try `npm run tsr -- sample examples/field-flow.tsr D 2,3,4 0.1`.

@@ -1,0 +1,23 @@
+# Euclidean slot 2 along (1,2,-1). Each slot uses a separate Cartesian space.
+# Along and Across are numerators. Divide each by d to obtain the projections.
+space V1 = 2
+space V2 = 3
+space V3 = 2
+T : [V1* V2* V3*] = tensor(-5,-4,-3,-2,-1,0,1,2,3,4,5,6)
+d = scalar(6)
+L : V2 -> V2 = matrix(1,2,-1,2,4,-2,-1,-2,1)
+C : V2 -> V2 = matrix(5,-2,1,-2,2,2,1,2,5)
+Along = L[^k,_i2] T[_i1,_k,_i3] -> _i1,_i2,_i3
+Across = C[^k,_i2] T[_i1,_k,_i3] -> _i1,_i2,_i3
+Total = add(Along,Across)
+Scaled = d[] T[_i1,_i2,_i3] -> _i1,_i2,_i3
+assert Total = Scaled
+Repeat = L[^k,_i2] Along[_i1,_k,_i3] -> _i1,_i2,_i3
+Target = d[] Along[_i1,_i2,_i3] -> _i1,_i2,_i3
+assert Repeat = Target
+Mixed = L[^k,_i2] Across[_i1,_k,_i3] -> _i1,_i2,_i3
+Zero = sub(T,T)
+assert Mixed = Zero
+Overlap = compose(L,C)
+Null = sub(L,L)
+assert Overlap = Null
