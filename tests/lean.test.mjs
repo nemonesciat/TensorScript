@@ -52,6 +52,7 @@ test(
       'metric',
       'curvature',
       'triangle',
+      'ricci',
     ]) {
       const source = readFileSync('examples/' + name + '.tsr', 'utf8')
       const checked = check(source)

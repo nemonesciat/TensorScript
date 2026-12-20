@@ -1,3 +1,4 @@
+import { plan } from './wire.ts'
 import { resolveImport } from './imports.ts'
 import {
   fail,
@@ -129,6 +130,24 @@ export function compile(source: string): Program {
       : tag
         ? annotation(tag.trim(), line, spaces)
         : undefined
+
+    if (expr.includes('->')) {
+      const { slots, args, wire } = plan(expr, line, spaces, lookup)
+      if (expected) same(expected, slots, line, 'Output')
+      const [rows, cols] = shape(spaces, slots)
+      if (rows * cols > 16384) fail(line, 'Tensor exceeds 16384 components.')
+      names.set(name, {
+        name,
+        kind: kindOf(slots),
+        line,
+        slots,
+        op: 'wire',
+        wire,
+        args,
+        ...(origin ? { origin } : {}),
+      })
+      return
+    }
     const call = /^(\w+)\s*\(([^()]*)\)$/.exec(expr)
     let op: Op, args: string[]
     if (call) {
@@ -158,9 +177,10 @@ export function compile(source: string): Program {
         (op === 'scalar'
           ? { upper: null, lower: null }
           : { upper: 'Z3', lower: op === 'matrix' ? 'Z3' : null })
-      if (kindOf(slots) !== (op === 'matrix' ? 'map' : op))
+      if (op !== 'tensor' && kindOf(slots) !== (op === 'matrix' ? 'map' : op))
         fail(line, op + ' cannot construct ' + typeName(slots) + '.')
       const [m, n] = shape(spaces, slots)
+      if (m * n > 16384) fail(line, 'Tensor exceeds 16384 components.')
       if (args.length !== m * n)
         fail(
           line,
@@ -191,7 +211,8 @@ export function compile(source: string): Program {
     fail(0, 'Use at most 32768 characters of legacy source.')
   if (!global.size) fail(0, 'Define at least one value.')
   const nodes = [...global.values()]
-  if (functions.size) return { format: 'tensorscript/3', source, spaces, nodes, checks }
+  if (functions.size || nodes.some((n) => n.wire || n.op === 'tensor'))
+    return { format: 'tensorscript/3', source, spaces, nodes, checks }
   return spaces.length
     ? { format: 'tensorscript/2', spaces, nodes, checks }
     : { format: 'tensorscript/1', nodes, checks }

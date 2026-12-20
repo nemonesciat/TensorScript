@@ -15,6 +15,7 @@ export function indexed(text: string, line: number, lookup: (name: string) => Ki
   const factors = terms.map(([, name, raw]) => {
     const indices = raw.split(',').map((s) => s.trim())
     const kind = lookup(name)
+    if (kind === 'tensor') fail(line, 'Specify output indices after ->.')
     const signs = { map: '^_', vector: '^', covector: '_', scalar: '' }[kind]
     if (
       indices.some((i) => !/^[_^][A-Za-z]$/.test(i)) ||

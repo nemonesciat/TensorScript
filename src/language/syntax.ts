@@ -1,6 +1,7 @@
-import { fail, type Op, type Slots, type Space } from './types.ts'
+import { ordered, fail, type Op, type Slots, type Space } from './types.ts'
 export const legacyOps = ['matrix', 'vector', 'apply', 'add', 'sub', 'compose']
 export const operations: Op[] = [
+  'tensor',
   'matrix',
   'vector',
   'apply',
@@ -31,6 +32,11 @@ export function annotation(text: string, line: number, spaces: Space[]): Slots {
     if (!spaces.some((p) => p.name === s))
       fail(line, 'Unknown space ' + s + '. Declare it above the calculations.')
     return s
+  }
+  if (text.startsWith('[') && text.endsWith(']')) {
+    const axes = text.slice(1, -1).trim().split(/\s+/)
+    for (const a of axes) space(a.endsWith('*') ? a.slice(0, -1) : a)
+    return ordered(axes)
   }
   if (parts.length === 2) return { lower: space(parts[0]), upper: space(parts[1]) }
   if (text === 'Int') return { upper: null, lower: null }

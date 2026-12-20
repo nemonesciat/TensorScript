@@ -17,7 +17,10 @@ export function header(text: string, line: number, spaces: Space[]): Template {
   if (!match || !spaces.length) fail(line, 'Declare spaces first, then use def F(x : V) : W.')
   const [, name, params, tag] = match
   checkName(name, line)
-  if (operations.some((op) => op === name) && !['mul', 'asRow', 'asColumn'].includes(name))
+  if (
+    operations.some((op) => op === name) &&
+    !['mul', 'asRow', 'asColumn', 'tensor'].includes(name)
+  )
     fail(line, 'Cannot redefine ' + name + '.')
   const inputs: Map<string, Binding> = new Map()
   for (const param of params.split(',')) {

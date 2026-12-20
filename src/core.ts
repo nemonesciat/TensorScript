@@ -1,3 +1,6 @@
+import { offsets } from './language/wire.ts'
+export { axesOf, sizesOf } from './language/types.ts'
+export { coordinates } from './language/wire.ts'
 /** Public API. Source and JSON must pass the same parser and type rules. */
 import { compile } from './language/parser.ts'
 import { executeValidated, factors } from './language/runtime.ts'
@@ -161,8 +164,15 @@ export function explain(program: Program, name: string, index: number) {
   if (!Number.isInteger(index) || index < 0 || index >= rows * cols)
     throw Error('Component outside ' + name)
   const [a, b] = n.args
-  const terms: { left: number; right?: number; value: string }[] = []
-  if (!literal(n.op)) {
+  const terms: { left: number; right?: number; factors?: number[]; value: string }[] = []
+  if (n.wire) {
+    for (const indices of offsets(n.wire, index))
+      terms.push({
+        left: indices[0],
+        factors: indices,
+        value: String(indices.reduce((v, j, k) => v * BigInt(values[n.args[k]][j]), 1n)),
+      })
+  } else if (!literal(n.op)) {
     if (n.op === 'copy' || n.op === 'asRow' || n.op === 'asColumn')
       terms.push({ left: index, value: values[a][index] })
     else if (n.op === 'trace') {

@@ -1,9 +1,11 @@
 /** A vector has an upper slot, a covector a lower slot, a map both.
  * No metric or implicit identification of a module with its dual. */
 export type Space = { name: string; dimension: number; line: number }
-export type Slots = { upper: string | null; lower: string | null }
-export type Kind = 'map' | 'vector' | 'covector' | 'scalar'
+export type Slots = { axes?: string[]; upper: string | null; lower: string | null }
+export type Kind = 'tensor' | 'map' | 'vector' | 'covector' | 'scalar'
 export type Op =
+  | 'tensor'
+  | 'wire'
   | 'matrix'
   | 'vector'
   | 'covector'
@@ -20,7 +22,9 @@ export type Op =
   | 'asRow'
   | 'asColumn'
   | 'copy'
+export type Wire = { order: string[]; sizes: number[]; free: number; inputs: number[][] }
 export type Node = {
+  wire?: Wire
   name: string
   kind: Kind
   op: Op
@@ -41,12 +45,37 @@ export function fail(line: number, reason: string): never {
   throw Error((line ? 'Line ' + line + ' · ' : '') + reason)
 }
 export function literal(op: Op) {
-  return op === 'matrix' || op === 'vector' || op === 'scalar' || op === 'covector'
+  return (
+    op === 'tensor' || op === 'matrix' || op === 'vector' || op === 'scalar' || op === 'covector'
+  )
 }
-export function kindOf({ upper, lower }: Slots): Kind {
+
+export function axesOf(s: Slots): string[] {
+  return s.axes ?? [...(s.upper ? [s.upper] : []), ...(s.lower ? [s.lower + '*'] : [])]
+}
+export function ordered(axes: string[]): Slots {
+  if (axes.length === 0) return { upper: null, lower: null }
+  if (axes.length === 1)
+    return axes[0].endsWith('*')
+      ? { lower: axes[0].slice(0, -1), upper: null }
+      : { upper: axes[0], lower: null }
+  if (axes.length === 2 && !axes[0].endsWith('*') && axes[1].endsWith('*'))
+    return { upper: axes[0], lower: axes[1].slice(0, -1) }
+  return { upper: null, lower: null, axes }
+}
+export function sizesOf(p: Program, n: Node) {
+  return axesOf(slotsOf(n)).map((a) =>
+    p.format === 'tensorscript/1'
+      ? 3
+      : p.spaces.find((s) => s.name === a.replace('*', ''))!.dimension,
+  )
+}
+export function kindOf({ upper, lower, axes }: Slots): Kind {
+  if (axes) return 'tensor'
   return upper ? (lower ? 'map' : 'vector') : lower ? 'covector' : 'scalar'
 }
-export function typeName({ upper, lower }: Slots) {
+export function typeName({ upper, lower, axes }: Slots) {
+  if (axes) return '[' + axes.join(' ') + ']'
   return upper ? (lower ? lower + ' -> ' + upper : upper) : lower ? lower + '*' : 'Int'
 }
 export function slotsOf(node: Pick<Node, 'kind' | 'slots'>): Slots {
@@ -60,19 +89,24 @@ export function shape(spaces: Space[], slots: Slots): [number, number] {
     if (!space) throw Error('Undeclared space ' + name)
     return space.dimension
   }
+  if (slots.axes) {
+    const d = slots.axes.map((a) => size(a.replace('*', '')))
+    return [d.slice(0, -1).reduce((x, y) => x * y, 1), d.at(-1)!]
+  }
   return [size(slots.upper), size(slots.lower)]
 }
 export function dimensions(p: Program, node: Node) {
   return shape(p.format !== 'tensorscript/1' ? p.spaces : [], slotsOf(node))
 }
 export function describe(p: Program, node: Node) {
+  if (node.slots?.axes) return typeName(node.slots) + ' · ' + sizesOf(p, node).join('×')
   if (!node.slots) return node.kind
   const [m, n] = dimensions(p, node)
   return typeName(node.slots) + ' · ' + m + '×' + n
 }
 
 export function same(a: Slots, b: Slots, line: number, operation: string) {
-  if (a.upper !== b.upper || a.lower !== b.lower)
+  if (typeName(a) !== typeName(b))
     fail(
       line,
       operation + ' needs matching types. Found ' + typeName(a) + ' and ' + typeName(b) + '.',

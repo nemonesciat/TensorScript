@@ -1,8 +1,12 @@
 # TensorScript
 
-An experimental language for exact, inspectable tensor calculations. Version 0.5 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
+An experimental language for exact, inspectable tensor calculations. Version 0.6 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
-## New in 0.5 · Proof maps
+## New in 0.6 · Ordered tensors
+
+[Run Ricci contraction](examples/ricci.tsr). Declare any finite list of slots subject to resource limits, reorder free indices and sum over repeated dual pairs. Inspect the [component equations](lean/ricci.lean).
+
+## 0.5 · Proof maps
 
 [Explore conditional implications](docs/BOUNDS.md) with abstract order relations, countermodels and Lean export. Run independently of your tensor programs.
 

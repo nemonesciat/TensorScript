@@ -1,3 +1,4 @@
+import { offsets } from './wire.ts'
 import { dimensions, fail, literal, type Program, type Result } from './types.ts'
 const bound = 10n ** 256n
 
@@ -23,7 +24,17 @@ export function executeValidated(p: Program): Result {
     const { name, line, op, args } = node
     let out: bigint[]
     if (literal(op)) out = args.map((s) => BigInt(s))
-    else {
+    else if (node.wire) {
+      const wire = node.wire,
+        inputs = args.map((k) => memory.get(k)!),
+        [r, c] = dimensions(p, node)
+      out = Array.from({ length: r * c }, (_, i) => {
+        let sum = 0n
+        for (const indices of offsets(wire, i))
+          sum += indices.reduce((v, j, k) => v * inputs[k][j], 1n)
+        return sum
+      })
+    } else {
       const [a, b] = args.map((s) => memory.get(s)!)
       if (op === 'copy' || op === 'asRow' || op === 'asColumn') out = a.slice()
       else if (op === 'add' || op === 'sub')
