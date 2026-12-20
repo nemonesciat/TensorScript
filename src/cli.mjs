@@ -1,5 +1,6 @@
 import { compareMetrics, readNotebook } from './notebook.ts'
 import { algebra, usesAlgebra } from './algebra.ts'
+import { abstractLean } from './abstract-lean.ts'
 import { abstractReason } from './abstract.ts'
 import { isAbstract } from './language/abstract.ts'
 import { mathIR } from './ir.ts'
@@ -22,7 +23,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -62,6 +63,7 @@ function main([command, path, focus, ...rest]) {
     return console.log(
       JSON.stringify(mathIR(raw, path.endsWith('.live') ? 'live' : undefined), null, 2),
     )
+  if (command === 'abstract-lean') return process.stdout.write(abstractLean(raw))
   if (command === 'abstract' || (isAbstract(raw) && ['run', 'check', 'derive'].includes(command))) {
     const r = abstractReason(raw)
     if (!r.closed) process.exitCode = 1

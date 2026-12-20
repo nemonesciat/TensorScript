@@ -1,5 +1,7 @@
 # TensorScript
 
+[Automatic covariant differentiation and conditional Lean export · 0.40](wiki/Connections.md)
+
 [Dimension-independent reasoning · 0.39](wiki/Bianchi.md)
 
 [Mathematical IR and symbolic algebra · 0.38](wiki/Algebra.md)

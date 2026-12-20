@@ -2,6 +2,8 @@
 
 [Launch the workshop](https://nemonesciat.github.io/Tensor-Space/bianchi-082.html#bianchi) · [Fixed component algebra](Algebra.md)
 
+The examples here use explicit slots. [Automatic covariant differentiation](Connections.md) generates the expansions directly from a connection.
+
 ## A dimension-free calculation
 
 ```abstract
@@ -32,4 +34,4 @@ Begin with one or more `abstract` spaces. Declare symbols with typed slots, foll
 
 Dummy names are replaced by numbered labels and scalar entries sorted. Enumerating the allowed permutations yields linear relations on these products. Exact elimination keeps rational coefficients. Inspect the input, reduced contribution, running total and final residual. Reduced representatives may change when the rule order changes. Zero is invariant. A remaining term indicates an open goal under these rules. A diagram projects the coefficients for illustration. Only the full residual decides closure.
 
-This is a bounded characteristic-zero reasoning system. It uses no dimension, component sampling, automatic metric identities or Lean certificate. A product can have six factors and four contracted pairs. The orbit limit is 256 products. Split a calculation when a resource limit is reached.
+This is a bounded characteristic-zero reasoning system. It uses no dimension, component sampling, automatic metric identities or built-in Lean checker. The separate abstract-lean exporter can emit a conditional integer implication. A product can have six factors and four contracted pairs. The orbit limit is 256 products. Split a calculation when a resource limit is reached.

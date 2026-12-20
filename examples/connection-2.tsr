@@ -1,0 +1,8 @@
+abstract V
+abstract W
+connection A : W over V
+assume commuting(A)
+Dijk = exterior(A,_i,curvature(A,^p,_q,_j,_k))
+Djki = exterior(A,_j,curvature(A,^p,_q,_k,_i))
+Dkij = exterior(A,_k,curvature(A,^p,_q,_i,_j))
+prove Dijk + Djki + Dkij = zero

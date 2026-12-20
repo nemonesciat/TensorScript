@@ -5,6 +5,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [End](Definitions.md#end-type) · Definitions
 - [Int](Exact.md#int) · Exact
 - [abstract](Commands.md#abstract) · Commands
+- [abstract-lean](Commands.md#abstract-lean) · Commands
 - [add](Exact.md#add) · Exact
 - [add](Frames.md#add) · Frames
 - [advanceAt](Frames.md#advanceat) · Frames
@@ -29,19 +30,23 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [check](Commands.md#check) · Commands
 - [checkScan](Discovery.md) · Discovery
 - [cloudLab](Live-Labs.md) · Live-Labs
+- [commuting](Definitions.md#commuting) · Definitions
 - [compare](Commands.md#compare) · Commands
 - [compareMetrics](Notebook.md) · Notebook
 - [compose](Exact.md#compose) · Exact
 - [compose2](Frames.md#compose2) · Frames
+- [connection](Definitions.md#connection) · Definitions
 - [connection](Frames.md#connection) · Frames
 - [continueFlow](Ricci-Flow.md) · Ricci-Flow
 - [contract](Frames.md#contract) · Frames
 - [copy](Exact.md#copy) · Exact
 - [cos](Frames.md#cos) · Frames
+- [covariant](Definitions.md#covariant) · Definitions
 - [covariant](Frames.md#covariant) · Frames
 - [covector](Exact.md#covector) · Exact
 - [crossEdge](Frames.md#crossedge) · Frames
 - [curl](Charts.md#curl) · Charts
+- [curvature](Definitions.md#curvature) · Definitions
 - [cyclic](Definitions.md#cyclic) · Definitions
 - [d](Charts.md#d) · Charts
 - [d](Frames.md#d) · Frames
@@ -63,6 +68,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [exists](Definitions.md#exists) · Definitions
 - [exp](Frames.md#exp) · Frames
 - [expand](Definitions.md#expand) · Definitions
+- [exterior](Definitions.md#exterior) · Definitions
 - [feedbackLab](Live-Labs.md) · Live-Labs
 - [flat](Charts.md#flat) · Charts
 - [flow](Commands.md#flow) · Commands
@@ -192,6 +198,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [tangentArea](Frames.md#tangentarea) · Frames
 - [tensor](Exact.md#tensor) · Exact
 - [tensor](Frames.md#tensor) · Frames
+- [torsionFree](Definitions.md#torsionfree) · Definitions
 - [trace](Exact.md#trace) · Exact
 - [transformConnection](Frames.md#transformconnection) · Frames
 - [transformRiemann](Frames.md#transformriemann) · Frames
@@ -213,4 +220,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.39.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.40.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

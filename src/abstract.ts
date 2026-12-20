@@ -89,7 +89,7 @@ export function abstractReason(source: string) {
       }
     })
   }
-  const basis = new Map<string, { row: Row; line: number }>()
+  const basis = new Map<string, { row: Row; index: number; parents: string[] }>()
   function reduce(input: Row) {
     const row: Row = new Map(input)
     let den = 1n
@@ -112,9 +112,9 @@ export function abstractReason(source: string) {
     }
     return { row, den, steps }
   }
-  for (const { line, row } of relations) {
-    const reduced = reduce(row).row
-    if (reduced.size) basis.set([...reduced.keys()].sort()[0], { line, row: reduced })
+  for (const [index, { row }] of relations.entries()) {
+    const { row: reduced, steps: parents } = reduce(row)
+    if (reduced.size) basis.set([...reduced.keys()].sort()[0], { index, parents, row: reduced })
   }
   const sum: Row = new Map()
   const contributions = initial.map(({ name, weight, row }) => {
@@ -130,11 +130,20 @@ export function abstractReason(source: string) {
       partial: describe(partial.row, partial.den),
     }
   })
+  const used = new Set<number>()
+  function visit(pivot: string) {
+    const b = basis.get(pivot)!
+    if (used.has(b.index)) return
+    used.add(b.index)
+    b.parents.forEach(visit)
+  }
+  reduce(sum).steps.forEach(visit)
   const residual = contributions.at(-1)!.partial
   return {
     graph,
     products: orbit.size,
     rank: basis.size,
+    usedRelations: [...used].sort((a, b) => a - b),
     relations: relations.map((r) => ({ line: r.line, terms: describe(r.row, 1n) })),
     contributions,
     residual,

@@ -1,0 +1,8 @@
+abstract V
+connection A : V over V
+assume commuting(A)
+assume torsionFree(A)
+Dijk = covariant(A,_i,curvature(A,^p,_q,_j,_k))
+Djki = covariant(A,_j,curvature(A,^p,_q,_k,_i))
+Dkij = covariant(A,_k,curvature(A,^p,_q,_i,_j))
+prove Dijk + Djki + Dkij = zero

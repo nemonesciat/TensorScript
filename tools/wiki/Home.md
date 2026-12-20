@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Automatic covariant differentiation](Connections.md)
+
 [Abstract indices and the Bianchi identities](Bianchi.md)
 
 [Mathematical IR and symbolic algebra](Algebra.md)

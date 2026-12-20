@@ -34,6 +34,12 @@ generic|act<V>(A,x)|Choose a concrete space for a generic parameter or let typed
 assert|assert left = right|Compare named values of matching type. In exact mode all coordinates must agree. In symbolic mode this requests an identity. In a chart it checks coefficients.
 forall|assert forall _i,_j : T[_i,_j] = T[_j,_i]|Check every assignment of the signed free indices to basis coordinates. This example checks symmetry of the supplied two-covariant tensor.
 exists|assert exists _i,_j : T[_i,_j] = S[_i,_j]|Require a matching coordinate assignment. A single diagonal match can suffice even when the full arrays differ.
+connection|connection A : W over V|Declare a coordinate connection acting on fibre W along base V. See Connections.
+curvature|curvature(A,^p,_q,_j,_k)|Generate the four coordinate terms of the curvature.
+covariant|covariant(A,_i,T[^a,_b])|Apply the product rule and the signed correction in each slot.
+exterior|exterior(A,_i,curvature(A,^p,_q,_j,_k))|Generate one summand of the cyclic exterior covariant derivative.
+torsionFree|assume torsionFree(A)|Require symmetry in the two lower slots of the tangent connection and its partials.
+commuting|assume commuting(A)|Permit commuting second partial derivatives of connection coefficients.
 cyclic|assume cyclic(R,2,3,4)|In abstract mode, require the sum of three cyclic rotations to vanish. See Bianchi.
 assume|assume antisymmetric(F,1,2)|Declare symmetric or antisymmetric swaps before calculations. Slots are numbered from one and must agree in space and variance.
 symbol|symbol A, B : End(V)|Declare formal values including Int, V, V*, maps and ordered slot lists. See the Algebra page for component polynomials.
@@ -139,6 +145,7 @@ run|run examples/stokes.tsr|Print computed fields and the numerical comparison. 
 check|check examples/pullback.tsr|Test assertions without printing all intermediate arrays. A successful run with no assertions only establishes successful processing.
 debug|debug examples/nested-jacobi.tsr J|Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
 ir|ir examples/ricci.tsr|Emit a replayable mathematical graph. Use .live for live networks.
+abstract-lean|abstract-lean examples/connection-2.tsr|Export the conditional integer cancellation for Lean checking.
 abstract|abstract V|Declare a space without fixing its dimension. Run abstract examples/bianchi-1.tsr for an exact reduction.
 algebra|algebra examples/algebra-1.tsr|Normalize integer component polynomials under signed swaps. Inspect every residual.
 derive|derive examples/symbolic-jacobi.tsr|Emit ordered terms, cancellations and residuals as JSON. A nonempty residual for a requested proof leaves the goal open.

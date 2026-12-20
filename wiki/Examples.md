@@ -20,6 +20,10 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [category.tensorSquare.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.tensorSquare.tsr) | `run` | pass |
 | [change-order.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/change-order.tsr) | `run` | pass |
 | [composition.proof](https://github.com/nemonesciat/TensorScript/blob/main/examples/composition.proof) | `proof` | conditional · 0 open inputs |
+| [connection-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/connection-1.tsr) | `abstract` | Closed under assumptions |
+| [connection-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/connection-2.tsr) | `abstract` | Closed under assumptions |
+| [connection-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/connection-3.tsr) | `abstract` | Closed under assumptions |
+| [connection-4.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/connection-4.tsr) | `abstract` | Closed under assumptions |
 | [curvature.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/curvature.tsr) | `run` | pass |
 | [diagram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/diagram.tsr) | `geometry` | 6 numerical nodes |
 | [dimension.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dimension.tsr) | `run` | pass, pass |
@@ -94,4 +98,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.39.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.40.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

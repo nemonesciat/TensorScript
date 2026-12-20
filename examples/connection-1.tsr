@@ -1,0 +1,7 @@
+abstract V
+connection A : V over V
+assume torsionFree(A)
+Rbcd = curvature(A,^a,_b,_c,_d)
+Rcdb = curvature(A,^a,_c,_d,_b)
+Rdbc = curvature(A,^a,_d,_b,_c)
+prove Rbcd + Rcdb + Rdbc = zero

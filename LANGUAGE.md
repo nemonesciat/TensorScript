@@ -1,5 +1,7 @@
 # TensorScript exact and symbolic language
 
+[Connection syntax and derivative rules](wiki/Connections.md)
+
 [Abstract indices, signed permutations and cyclic relations](wiki/Bianchi.md)
 
 [Component algebra, signed assumptions and graph replay](wiki/Algebra.md)

@@ -33,3 +33,7 @@ jobs:
           lean /tmp/Swap.lean
           node src/cli.mjs proof-lean examples/composition.proof > /tmp/Composition.lean
           lean /tmp/Composition.lean
+          for i in 1 2 3 4; do
+            node src/cli.mjs abstract-lean "examples/connection-$i.tsr" > "/tmp/Connection$i.lean"
+            lean "/tmp/Connection$i.lean"
+          done

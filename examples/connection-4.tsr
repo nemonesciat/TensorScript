@@ -1,0 +1,7 @@
+abstract V
+connection A : V over V
+symbol w : V*
+symbol v : V
+Pair = covariant(A,_i,w[_a] v[^a])
+Parts = dw[_a,_i] v[^a] + w[_a] dv[^a,_i]
+prove Pair - Parts = zero

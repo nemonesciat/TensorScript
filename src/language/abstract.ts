@@ -1,3 +1,4 @@
+import { expandConnection } from './connection.ts'
 import { annotation, checkName } from './syntax.ts'
 import { axesOf, fail } from './types.ts'
 
@@ -7,6 +8,10 @@ type Product = { factors: Factor[]; sign: number }
 export const isAbstract = (s: string) => /^\s*abstract\s+/m.test(s)
 
 export function parseAbstract(source: string) {
+  const expansion = /^\s*connection\s+/m.test(source) ? expandConnection(source) : undefined
+  return { ...parseIndexed(expansion?.expanded ?? source), ...(expansion ? { expansion } : {}) }
+}
+function parseIndexed(source: string) {
   if (source.length > 32768) fail(0, 'Limit abstract source to 32768 characters.')
   const spaces: string[] = [],
     rules: Rule[] = []
