@@ -1,5 +1,7 @@
 # TensorScript exact and symbolic language
 
+[Abstract indices, signed permutations and cyclic relations](wiki/Bianchi.md)
+
 [Component algebra, signed assumptions and graph replay](wiki/Algebra.md)
 
 See the [wiki](wiki/Home.md) for the other evaluators, [notation](wiki/Notation.md), [operations](wiki/Index.md) and [evidence conventions](wiki/Provenance.md).

@@ -2,6 +2,10 @@
 
 These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the [language index](Index.md). Follow a symbol to its declaration. The [execution guide](Execution.md) explains the public workflow.
 
+## abstract.ts
+
+- [`abstractReason(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/abstract.ts#L53) · function
+
 ## algebra-examples.ts
 
 - [`algebraExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra-examples.ts#L1) · value
@@ -10,6 +14,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`usesAlgebra(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L7) · function
 - [`algebra(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L71) · function
+
+## bianchi.ts
+
+- [`bianchiExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/bianchi.ts#L1) · value
 
 ## bridge.ts
 
@@ -262,9 +270,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L10) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L28) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L73) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L11) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L29) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L76) · function
+
+## language/abstract.ts
+
+- [`Factor`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L4) · type
+- [`Rule`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L5) · type
+- [`isAbstract(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L7) · function
+- [`parseAbstract(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L9) · function
 
 ## language/catalog.ts
 
@@ -447,4 +462,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.38.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.39.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

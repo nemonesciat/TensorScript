@@ -1,0 +1,8 @@
+abstract V
+symbol R : [V* V* V* V*]
+assume antisymmetric(R,1,2)
+assume antisymmetric(R,3,4)
+assume cyclic(R,2,3,4)
+Left = R[_a,_b,_c,_d]
+Right = R[_c,_d,_a,_b]
+prove Left - Right = zero

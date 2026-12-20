@@ -4,7 +4,7 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## run
 
@@ -29,6 +29,12 @@ Follow an exact object through its dependency graph. Omit the last argument to l
 `ir examples/ricci.tsr`
 
 Emit a replayable mathematical graph. Use .live for live networks.
+
+## abstract
+
+`abstract V`
+
+Declare a space without fixing its dimension. Run abstract examples/bianchi-1.tsr for an exact reduction.
 
 ## algebra
 
@@ -193,4 +199,4 @@ assert baseline = two
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.38.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.39.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

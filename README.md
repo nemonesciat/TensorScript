@@ -1,5 +1,7 @@
 # TensorScript
 
+[Dimension-independent reasoning · 0.39](wiki/Bianchi.md)
+
 [Mathematical IR and symbolic algebra · 0.38](wiki/Algebra.md)
 
 [Parameter discovery](wiki/Discovery.md) · [Rank and symmetry scan](examples/rank-symmetry.json)

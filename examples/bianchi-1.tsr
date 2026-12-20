@@ -1,0 +1,10 @@
+abstract V
+# B^a_bcd = partial_b A^a_cd
+symbol A : [V V* V*]
+symbol B : [V V* V* V*]
+assume symmetric(A,2,3)
+assume symmetric(B,3,4)
+Rbcd = B[^a,_c,_d,_b] - B[^a,_d,_c,_b] + A[^a,_c,_m] A[^m,_d,_b] - A[^a,_d,_m] A[^m,_c,_b]
+Rcdb = B[^a,_d,_b,_c] - B[^a,_b,_d,_c] + A[^a,_d,_m] A[^m,_b,_c] - A[^a,_b,_m] A[^m,_d,_c]
+Rdbc = B[^a,_b,_c,_d] - B[^a,_c,_b,_d] + A[^a,_b,_m] A[^m,_c,_d] - A[^a,_c,_m] A[^m,_b,_d]
+prove Rbcd + Rcdb + Rdbc = zero

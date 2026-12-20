@@ -4,7 +4,7 @@ Definitions expand into a directed acyclic graph. Distinguish a calculation on c
 
 ## In this chapter
 
-[import](#import) · [def](#def) · [return](#return) · [end](#end) · [structure](#structure) · [generic](#generic) · [assert](#assert) · [forall](#forall) · [exists](#exists) · [assume](#assume) · [symbol](#symbol) · [End](#end-type) · [expand](#expand) · [simplify](#simplify) · [prove](#prove) · [zero](#zero)
+[import](#import) · [def](#def) · [return](#return) · [end](#end) · [structure](#structure) · [generic](#generic) · [assert](#assert) · [forall](#forall) · [exists](#exists) · [cyclic](#cyclic) · [assume](#assume) · [symbol](#symbol) · [End](#end-type) · [expand](#expand) · [simplify](#simplify) · [prove](#prove) · [zero](#zero)
 
 ## import
 
@@ -59,6 +59,12 @@ Check every assignment of the signed free indices to basis coordinates. This exa
 `assert exists _i,_j : T[_i,_j] = S[_i,_j]`
 
 Require a matching coordinate assignment. A single diagonal match can suffice even when the full arrays differ.
+
+## cyclic
+
+`assume cyclic(R,2,3,4)`
+
+In abstract mode, require the sum of three cyclic rotations to vanish. See Bianchi.
 
 ## assume
 
@@ -129,4 +135,4 @@ prove J = zero
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.38.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.39.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

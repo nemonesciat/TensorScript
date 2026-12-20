@@ -1,0 +1,11 @@
+abstract V
+# D[e,a,b,c,d] represents the covariant derivative of R
+symbol D : [V* V* V* V* V*]
+symbol h : [V V]
+assume symmetric(h,1,2)
+assume antisymmetric(D,2,3)
+assume antisymmetric(D,4,5)
+assume cyclic(D,1,2,3)
+Gradient = D[_e,_a,_b,_c,_d] h[^a,^c] h[^b,^d]
+Divergence = D[_a,_b,_e,_d,_c] h[^a,^c] h[^b,^d]
+prove Gradient - 2 Divergence = zero

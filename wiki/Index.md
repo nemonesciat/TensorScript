@@ -4,6 +4,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 - [End](Definitions.md#end-type) · Definitions
 - [Int](Exact.md#int) · Exact
+- [abstract](Commands.md#abstract) · Commands
 - [add](Exact.md#add) · Exact
 - [add](Frames.md#add) · Frames
 - [advanceAt](Frames.md#advanceat) · Frames
@@ -41,6 +42,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [covector](Exact.md#covector) · Exact
 - [crossEdge](Frames.md#crossedge) · Frames
 - [curl](Charts.md#curl) · Charts
+- [cyclic](Definitions.md#cyclic) · Definitions
 - [d](Charts.md#d) · Charts
 - [d](Frames.md#d) · Frames
 - [debug](Commands.md#debug) · Commands
@@ -211,4 +213,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.38.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.39.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

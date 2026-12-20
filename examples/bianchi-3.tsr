@@ -1,0 +1,12 @@
+abstract V
+abstract W
+# A^p_qi is the connection matrix along i on the fibre W.
+# B^p_qij = partial_i A^p_qj, C^p_qijk = partial_i B^p_qjk
+symbol A : [W W* V*]
+symbol B : [W W* V* V*]
+symbol C : [W W* V* V* V*]
+assume symmetric(C,3,4)
+Dijk = C[^p,_q,_i,_j,_k] - C[^p,_q,_i,_k,_j] + B[^p,_m,_i,_j] A[^m,_q,_k] + A[^p,_m,_j] B[^m,_q,_i,_k] - B[^p,_m,_i,_k] A[^m,_q,_j] - A[^p,_m,_k] B[^m,_q,_i,_j] + A[^p,_m,_i] B[^m,_q,_j,_k] - A[^p,_m,_i] B[^m,_q,_k,_j] - B[^p,_m,_j,_k] A[^m,_q,_i] + B[^p,_m,_k,_j] A[^m,_q,_i] + A[^p,_m,_i] A[^m,_n,_j] A[^n,_q,_k] - A[^p,_m,_i] A[^m,_n,_k] A[^n,_q,_j] - A[^p,_m,_j] A[^m,_n,_k] A[^n,_q,_i] + A[^p,_m,_k] A[^m,_n,_j] A[^n,_q,_i]
+Djki = C[^p,_q,_j,_k,_i] - C[^p,_q,_j,_i,_k] + B[^p,_m,_j,_k] A[^m,_q,_i] + A[^p,_m,_k] B[^m,_q,_j,_i] - B[^p,_m,_j,_i] A[^m,_q,_k] - A[^p,_m,_i] B[^m,_q,_j,_k] + A[^p,_m,_j] B[^m,_q,_k,_i] - A[^p,_m,_j] B[^m,_q,_i,_k] - B[^p,_m,_k,_i] A[^m,_q,_j] + B[^p,_m,_i,_k] A[^m,_q,_j] + A[^p,_m,_j] A[^m,_n,_k] A[^n,_q,_i] - A[^p,_m,_j] A[^m,_n,_i] A[^n,_q,_k] - A[^p,_m,_k] A[^m,_n,_i] A[^n,_q,_j] + A[^p,_m,_i] A[^m,_n,_k] A[^n,_q,_j]
+Dkij = C[^p,_q,_k,_i,_j] - C[^p,_q,_k,_j,_i] + B[^p,_m,_k,_i] A[^m,_q,_j] + A[^p,_m,_i] B[^m,_q,_k,_j] - B[^p,_m,_k,_j] A[^m,_q,_i] - A[^p,_m,_j] B[^m,_q,_k,_i] + A[^p,_m,_k] B[^m,_q,_i,_j] - A[^p,_m,_k] B[^m,_q,_j,_i] - B[^p,_m,_i,_j] A[^m,_q,_k] + B[^p,_m,_j,_i] A[^m,_q,_k] + A[^p,_m,_k] A[^m,_n,_i] A[^n,_q,_j] - A[^p,_m,_k] A[^m,_n,_j] A[^n,_q,_i] - A[^p,_m,_i] A[^m,_n,_j] A[^n,_q,_k] + A[^p,_m,_j] A[^m,_n,_i] A[^n,_q,_k]
+prove Dijk + Djki + Dkij = zero

@@ -4,6 +4,8 @@ import { compile, evaluate } from '../src/core.ts'
 import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
+import { abstractReason } from '../src/abstract.ts'
+import { isAbstract } from '../src/language/abstract.ts'
 import { compileFields, isFieldSource } from '../src/fields/calculus.ts'
 import { readCanvas, traceCanvas } from '../src/proofs/canvas.ts'
 import { labs } from '../src/fields/live.ts'
@@ -205,6 +207,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isAbstract(src)) {
+    mode = 'abstract'
+    caption = abstractReason(src).closed ? 'Closed under assumptions' : 'Open'
   } else if (isFieldSource(src)) {
     mode = 'run'
     const p = compileFields(src)

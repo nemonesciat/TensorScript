@@ -1,5 +1,7 @@
 # TensorScript development contract
 
+0.39 implements bounded abstract index reductions and cyclic relations. Next connect covariant derivative expansion to checked definitions and export elimination steps for independent verification.
+
 ## Standalone mathematical language · delivery order
 
 1. Unified types and versioned mathematical IR. Start with exact tensors, polynomial charts and live networks. Extend to manifolds and evidence graphs.
