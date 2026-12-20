@@ -1,0 +1,7 @@
+Clock = scalar(t)
+Left = leftLab(0.8,Clock,0.75)
+Right = rightLab(0.8,Clock,0.25)
+Heading = vector(0,1,0)
+Cloud = cloudLab(Left,Heading,0.08)
+Mirror = cloudLab(Right,Heading,0.08)
+Volume = det(Cloud)

@@ -24,6 +24,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [category.tensorSquare](Library-category-tensorSquare.md) · Library
 - [chart](Charts.md#chart) · Charts
 - [check](Commands.md#check) · Commands
+- [cloudLab](Live-Labs.md) · Live-Labs
 - [compose](Exact.md#compose) · Exact
 - [compose2](Frames.md#compose2) · Frames
 - [connection](Frames.md#connection) · Frames
@@ -50,10 +51,12 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [exists](Definitions.md#exists) · Definitions
 - [exp](Frames.md#exp) · Frames
 - [expand](Definitions.md#expand) · Definitions
+- [feedbackLab](Live-Labs.md) · Live-Labs
 - [flat](Charts.md#flat) · Charts
 - [flow](Commands.md#flow) · Commands
 - [flow-lean](Commands.md#flow-lean) · Commands
 - [flow-proof](Commands.md#flow-proof) · Commands
+- [flowLab](Live-Labs.md) · Live-Labs
 - [forall](Definitions.md#forall) · Definitions
 - [form1](Charts.md#form1) · Charts
 - [form2](Charts.md#form2) · Charts
@@ -93,7 +96,9 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [laplaceBeltrami](Frames.md#laplacebeltrami) · Frames
 - [laplacian](Charts.md#laplacian) · Charts
 - [lean](Commands.md#lean) · Commands
+- [leftLab](Live-Labs.md) · Live-Labs
 - [library](Commands.md#library) · Commands
+- [live](Commands.md#live) · Commands
 - [logic.swap](Library-logic-swap.md) · Library
 - [loopAngle](Frames.md#loopangle) · Frames
 - [loopK](Frames.md#loopk) · Frames
@@ -128,12 +133,14 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [pullback](Frames.md#pullback) · Frames
 - [raise](Frames.md#raise) · Frames
 - [reframe](Frames.md#reframe) · Frames
+- [reliefLab](Live-Labs.md) · Live-Labs
 - [representation.action](Library-representation-action.md) · Library
 - [representation.exterior](Library-representation-exterior.md) · Library
 - [representation.symmetric](Library-representation-symmetric.md) · Library
 - [resumeAt](Frames.md#resumeat) · Frames
 - [return](Definitions.md#return) · Definitions
 - [riemann](Frames.md#riemann) · Frames
+- [rightLab](Live-Labs.md) · Live-Labs
 - [run](Commands.md#run) · Commands
 - [sample](Commands.md#sample) · Commands
 - [scalar](Exact.md#scalar) · Exact
@@ -184,4 +191,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.33.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.34.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

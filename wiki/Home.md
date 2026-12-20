@@ -63,8 +63,10 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Mathematical proof canvas and Lean export](Proof-Canvas.md)
 
+[Live laboratory nodes and connected simulations](Live-Labs.md)
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.33.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.34.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

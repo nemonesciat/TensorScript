@@ -62,3 +62,5 @@ This reference follows the source revision in the same checkout. The displayed d
 [Rotational Ricci flow, cap surgery and Lean matrix import](Ricci-Flow.md)
 
 [Mathematical proof canvas and Lean export](Proof-Canvas.md)
+
+[Live laboratory nodes and connected simulations](Live-Labs.md)

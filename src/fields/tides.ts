@@ -130,3 +130,39 @@ export function tidalHistory(field: MetricField, velocity: number[], duration: n
   }
   return frames
 }
+
+// A frozen, symmetric Jacobi operator in a Euclidean three-frame.
+export function frozenCloud(ric: number[], direction: number[], duration: number) {
+  const norm = Math.hypot(...direction)
+  if (
+    ric.length !== 9 ||
+    direction.length !== 3 ||
+    !Number.isFinite(norm) ||
+    norm < 1e-10 ||
+    !ric.every(Number.isFinite) ||
+    !Number.isFinite(duration) ||
+    duration < 0 ||
+    duration > 1
+  )
+    throw Error('Use a finite 3×3 Ricci map, nonzero direction and duration from 0 to 1.')
+  const u = direction.map((x) => x / norm)
+  const P = map(identity(), (x, i, j) => x - u[i] * u[j])
+  const R = P.map((_, i) => ric.slice(i * 3, i * 3 + 3))
+  const inner = (a: number[], b: number[]) => a.reduce((s, v, i) => s + v * b[i], 0)
+  const mul = (v: number[]) => R.map((row) => inner(row, v))
+  const shift = inner(mul(u), u) - (ric[0] + ric[4] + ric[8]) / 2
+  // In dimension three, T = P Ric P + (Ric(u,u) − S/2) P.
+  const T = map(P, (x, i, j) => {
+    if (Math.abs(R[i][j] - R[j][i]) > 1e-10)
+      throw Error('Cloud input must be symmetric in an orthonormal frame.')
+    return inner(P[i], mul(P[j])) + shift * x
+  })
+  const stiffness =
+    duration * Math.sqrt(Math.max(...T.map((row) => row.reduce((a, x) => a + Math.abs(x), 0))))
+  if (!Number.isFinite(stiffness) || stiffness > 16)
+    throw Error('Shorten the cloud duration for this curvature.')
+  const steps = Math.max(1, Math.ceil(24 * stiffness))
+  let state = [identity(), map(identity(), () => 0)]
+  for (let i = 0; i < steps; i++) state = advance(state, T, T, T, duration / steps)
+  return state[0].flat()
+}

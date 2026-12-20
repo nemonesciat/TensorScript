@@ -1,3 +1,4 @@
+import { live } from './live.ts'
 import { readCanvas, traceCanvas, canvasLean } from './proofs/canvas.ts'
 import { surgeryTrace, surgeryLean } from './proofs/surgery.ts'
 import { flow } from './fields/flow.ts'
@@ -15,7 +16,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -45,12 +46,13 @@ function main([command, path, focus, ...rest]) {
       ? !focus || rest.length < 1 || rest.length > 2
       : command === 'sweep'
         ? !focus || rest.length !== 1
-        : rest.length || (focus && !['debug', 'bounds', 'bounds-lean'].includes(command)))
+        : rest.length || (focus && !['debug', 'bounds', 'bounds-lean', 'live'].includes(command)))
   )
     throw Error(usage)
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   let raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'live') return console.log(JSON.stringify(live(raw, Number(focus ?? 0)), null, 2))
   if (command === 'proof-lean') return process.stdout.write(canvasLean(raw))
   if (command === 'proof') {
     const graph = readCanvas(raw),

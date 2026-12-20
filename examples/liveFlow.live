@@ -1,0 +1,6 @@
+Clock = scalar(t)
+Ricci = flowLab(0.8,Clock,0.5)
+Seed = vector(Clock,0.3,0.1)
+Heading = feedbackLab(Seed,16,1)
+Cloud = cloudLab(Ricci,Heading,0.08)
+Volume = det(Cloud)

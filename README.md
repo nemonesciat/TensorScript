@@ -1,5 +1,7 @@
 # TensorScript
 
+[Live laboratory nodes](wiki/Live-Labs.md) · [Run a coupled graph](examples/liveFlow.live)
+
 [Proof canvas language and Lean export](wiki/Proof-Canvas.md) · [Composition example](examples/composition.proof)
 
 [Rotational Ricci flow, illustrative surgery and Lean matrix import](wiki/Ricci-Flow.md)

@@ -121,6 +121,12 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`Jet`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/jets.ts#L2) · type
 - [`jet(formula, vars, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/jets.ts#L3) · function
 
+## fields/live.ts
+
+- [`LiveKind`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L6) · type
+- [`labs`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L60) · value
+- [`liveExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L113) · value
+
 ## fields/manifold.ts
 
 - [`manifold(frame, formulas, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L5) · function
@@ -217,6 +223,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 ## fields/tides.ts
 
 - [`tidalHistory(field, velocity, duration, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L54) · function
+- [`frozenCloud(ric, direction, duration)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L135) · function
 
 ## language/catalog.ts
 
@@ -329,6 +336,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`emitLean(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lean.ts#L42) · function
 
+## live.ts
+
+- [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L31) · function
+
 ## proofs/bounds.ts
 
 - [`ProofMap`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L6) · type
@@ -385,4 +396,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.33.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.34.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

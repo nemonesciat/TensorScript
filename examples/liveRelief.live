@@ -1,0 +1,5 @@
+Clock = scalar(t)
+Hill = reliefLab(0.36,0.9,Clock)
+Heading = vector(1,0,0)
+Cloud = cloudLab(Hill,Heading,0.8)
+Volume = det(Cloud)

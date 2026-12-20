@@ -6,6 +6,8 @@ import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { compileFields, isFieldSource } from '../src/fields/calculus.ts'
 import { readCanvas, traceCanvas } from '../src/proofs/canvas.ts'
+import { labs } from '../src/fields/live.ts'
+import { live } from '../src/live.ts'
 import { flow } from '../src/fields/flow.ts'
 import { geometry } from '../src/fields/geometry.ts'
 import { analyze } from '../src/proofs/bounds.ts'
@@ -168,6 +170,7 @@ pages.set(
     list.sort().join('\n') +
     '\n\nThe library works on exact integer components. For instance, forms.exterior takes supplied derivative data. In [polynomial charts](Charts.md), d differentiates expressions. In [frames](Frames.md), the metric and connection can be derived from formulas.',
 )
+for (const name of labs.keys()) add(name, 'Live-Labs')
 add('neckpinch', 'Ricci-Flow')
 add('surgery', 'Ricci-Flow')
 add('continueFlow', 'Ricci-Flow')
@@ -175,12 +178,15 @@ add('continueFlow', 'Ricci-Flow')
 const examples = []
 for (const f of fs
   .readdirSync('examples')
-  .filter((f) => /\.(tsr|bounds|proof)$/.test(f))
+  .filter((f) => /\.(tsr|bounds|proof|live)$/.test(f))
   .sort()) {
   const src = example(f),
     first = src.replace(/#[^\n]*/g, '').trim()
   let mode, caption
-  if (f.endsWith('.proof')) {
+  if (f.endsWith('.live')) {
+    mode = 'live'
+    caption = live(src, 0).nodes.length + ' live nodes'
+  } else if (f.endsWith('.proof')) {
     mode = 'proof'
     const t = traceCanvas(readCanvas(src))
     caption = t.status + ' · ' + t.open.length + ' open inputs'
