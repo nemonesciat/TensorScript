@@ -1,4 +1,6 @@
 chart Cartesian(x,y,z)
 alpha = form1(-y,x+x*z,0)
 beta = d(alpha)
+expected = form2(2+z,0,-x)
+assert beta = expected
 surface alpha beta (disk,16,1; u; v; 1-u^2-v^2; 0)

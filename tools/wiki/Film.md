@@ -6,8 +6,12 @@ A circular wire bounds a flat disk. Push the middle upward, then downward. Which
 chart Cartesian(x,y,z)
 alpha = form1(-y,x+x*z,0)
 beta = d(alpha)
+expected = form2(2+z,0,-x)
+assert beta = expected
 surface alpha beta (disk,16,1; u; v; 1-u^2-v^2; 0)
 ```
+
+The assertion checks the exterior derivative coefficient by coefficient. The two integrations use numerical samples.
 
 Run `node src/cli.mjs run examples/film.tsr`. The [program](https://github.com/nemonesciat/TensorScript/blob/main/examples/film.tsr) uses an imposed shape. A physical soap film would relax toward a minimal surface under appropriate conditions.
 
