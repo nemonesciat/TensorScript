@@ -7,6 +7,7 @@
 #let app = "https://nemonesciat.github.io/Tensor-Space/"
 #let tag(body) = text(font:"DejaVu Sans Mono",size:8.4pt,fill:teal,weight:"bold",tracking:.35pt,body)
 #let mast(body) = {
+  set table(stroke: .7pt + ink)
   set document(title:"TensorScript — From indexed expressions to inspectable evidence",author:"nemonesciat")
   set page(paper:"us-letter",margin:(x:58pt,top:65pt,bottom:60pt),
     header:context [#tag[TENSOR#text(fill:ink)[SCRIPT]  /  RESEARCH NOTE] #h(1fr) #tag[EDITION 04] #line(length:100%,stroke:.55pt+teal)],

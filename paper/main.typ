@@ -32,7 +32,7 @@ The free index $i$ labels the result. The repeated index $j$ pairs a slot of $V^
 #align(center)[#tag[INPUT] #h(28pt) #tag[LINEAR MAP] #h(28pt) #tag[SCALAR READOUT]]
 ]
 == Reading the language
-#table(columns:(1fr,1.2fr,2fr),stroke:(bottom:.4pt+rgb("#ccdadd")),inset:7pt,
+#table(columns:(1fr,1.2fr,2fr),inset:7pt,
  [*Mathematics*],[*Source*],[*Meaning*],
  [$V^*$],[#raw("V*")],[Integer-valued linear forms on $V$],
  [$A^i_j$],[#raw("A[^i,_j]")],[Ordered upper and lower slots],
@@ -96,7 +96,7 @@ $ D F = mat(3 x^2,-1,0;1,2 y,0;z,0,x), quad nabla times F = mat(0;-z;2). $
 For the first component at $x=2$, the derivative with respect to $x$ is 12. Holding $y,z$ fixed and taking a nonzero step $h$ gives
 $ (F_1 (2+h,y,z)-F_1 (2-h,y,z))/(2h) = 12+h^2. $
 == A prediction to test
-#table(columns:(1fr,1.3fr,1.1fr),stroke:(bottom:.45pt+rgb("#bccdd4")),inset:7pt,
+#table(columns:(1fr,1.3fr,1.1fr),inset:7pt,
  [*Step* $h$],[*Centered slope*],[*Absolute error*],
  [$0.1$],[$12.01$],[$0.01$],
  [$0.05$],[$12.0025$],[$0.0025$],
@@ -200,7 +200,7 @@ The remaining constraints hold but the goal fails. This countermodel concerns th
 #note("Reproduce")[Run #raw("npm run tsr -- bounds examples/replication.bounds") and repeat with #raw("backward") appended. The second run deliberately returns a failing exit status. #link(repo+"docs/BOUNDS.md")[Proof map guide ↗]]
 
 #chapter("Reproduction","How far does the evidence extend?")
-#table(columns:(1.05fr,2.2fr),stroke:(bottom:.4pt+rgb("#bdced5")),inset:7pt,
+#table(columns:(1.05fr,2.2fr),inset:7pt,
  [*Procedure*],[*What it establishes*],
  [Probe or heatmap],[A numerical observation for the current input and frame.],
  [Integer assertion],[Equality of every component on the supplied data.],
@@ -224,7 +224,7 @@ A formula may be entered as source, displayed as a network or read by a program.
 Here $S in V ⊗ V$ and $F in V^* ⊗ V^*$. The node for $Q$ records two inputs, two summed indices and no free indices. The result is an integer. No metric is needed. The arrows on the slots already specify the pairing.
 
 == Three ways to read a graph
-#table(columns:(1fr,2.6fr),stroke:(bottom:.4pt+rgb("#bdced5")),inset:7pt,
+#table(columns:(1fr,2.6fr),inset:7pt,
  [*Program*],[*Information retained*],
  [Exact tensor],[Named spaces, ordered slots, shape, literal values, contraction plan, assumptions and requests.],
  [Polynomial chart],[Coordinates, component formulas, labels and differential operations.],
@@ -238,7 +238,7 @@ $ F_(2 1) = -F_(1 2), quad S^(2 1) = S^(1 2). $
 If a swap returns the same tuple with a minus sign, its component equals its own negative. Over the integers that component vanishes. In characteristic two this reasoning would need a different rule.
 
 == Read the pairs
-#table(columns:(1fr,1.5fr,1.5fr,1fr),stroke:(bottom:.4pt+rgb("#bdced5")),inset:9pt,
+#table(columns:(1fr,1.5fr,1.5fr,1fr),inset:9pt,
  [*Pair*],[*Forward*],[*Reverse*],[*Sum*],
  [$1,2$],[$F_(1 2) S^(1 2)$],[$-F_(1 2) S^(1 2)$],[$0$],
  [$1,3$],[$F_(1 3) S^(1 3)$],[$-F_(1 3) S^(1 3)$],[$0$],
@@ -261,7 +261,7 @@ At $n=4$, the first diagonal entry of $T$ contains 306 monomials, yet the trace 
 
 #chapter("Research programme","From formulas to checked rules")
 The first two stages have executable implementations and the third begins with signed transpositions. Each later stage needs a reference computation, a failing control and an example that readers can modify.
-#table(columns:(.38fr,1.3fr,2.6fr),stroke:(bottom:.4pt+rgb("#bdced5")),inset:7pt,
+#table(columns:(.38fr,1.3fr,2.6fr),inset:7pt,
  [*I*],[Representation],[Preserve types, operands, provenance and checks across source, graphs and execution.],
  [*II*],[Algebra],[Extend component polynomials and ordered map words to dimension-independent index reductions.],
  [*III*],[Assumptions],[Record hypotheses for cyclic identities and multi-term rewrites. Show which rule justified each step.],
