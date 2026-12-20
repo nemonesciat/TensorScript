@@ -1,0 +1,12 @@
+space V = 3
+space W = 3
+space F = 1
+import forms.coboundary(V,W)
+import forms.coboundary(W,F) as boundary
+D : V -> W = matrix(-1,1,0,0,-1,1,1,0,-1)
+E : W -> F = matrix(1,1,1)
+x : V = vector(2,5,9)
+edges = coboundary(D,x)
+face = boundary(E,edges)
+zero : F = vector(0)
+assert face = zero

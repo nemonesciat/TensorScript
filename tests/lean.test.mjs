@@ -44,7 +44,15 @@ test(
       if (proc.error) throw proc.error
       return { code: proc.status, message: proc.stdout + proc.stderr }
     }
-    for (const name of ['pullback', 'trace', 'functions']) {
+    for (const name of [
+      'pullback',
+      'trace',
+      'functions',
+      'volume',
+      'metric',
+      'curvature',
+      'triangle',
+    ]) {
       const source = readFileSync('examples/' + name + '.tsr', 'utf8')
       const checked = check(source)
       assert.equal(checked.code, 0, checked.message)

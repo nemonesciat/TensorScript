@@ -16,6 +16,9 @@ export type Op =
   | 'pull'
   | 'outer'
   | 'trace'
+  | 'mul'
+  | 'asRow'
+  | 'asColumn'
   | 'copy'
 export type Node = {
   name: string
@@ -24,6 +27,7 @@ export type Node = {
   args: string[]
   line: number
   slots?: Slots
+  origin?: { id: string; step: number }
   stack?: { fn: string; line: number }[]
 }
 export type Check = { left: string; right: string; line: number }
@@ -88,12 +92,18 @@ export function infer(
       fail(line, 'Trace requires an endomorphism. Found ' + typeName(a) + '.')
     return { upper: null, lower: null }
   }
+  if (op === 'asRow' || op === 'asColumn') {
+    if (x.kind !== (op === 'asRow' ? 'vector' : 'covector'))
+      fail(line, op + ' requires ' + (op === 'asRow' ? 'a vector' : 'a covector'))
+    return { upper: a.lower, lower: a.upper }
+  }
   const b = slotsOf(y)
   if (op === 'add' || op === 'sub') {
     same(a, b, line, op)
     return a
   }
   const signature: Partial<Record<Op, [Kind, Kind]>> = {
+    mul: ['scalar', 'scalar'],
     apply: ['map', 'vector'],
     compose: ['map', 'map'],
     pair: ['covector', 'vector'],

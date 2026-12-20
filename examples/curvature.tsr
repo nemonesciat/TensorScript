@@ -1,0 +1,8 @@
+space V = 2
+import gauge.curvature(V)
+A : V -> V = matrix(0,1,0,0)
+B : V -> V = matrix(0,0,1,0)
+Z : V -> V = matrix(0,0,0,0)
+F = curvature(A,B,Z,Z)
+expected : V -> V = matrix(1,0,0,-1)
+assert F = expected

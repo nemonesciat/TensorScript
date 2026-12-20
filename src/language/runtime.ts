@@ -25,7 +25,7 @@ export function executeValidated(p: Program): Result {
     if (literal(op)) out = args.map((s) => BigInt(s))
     else {
       const [a, b] = args.map((s) => memory.get(s)!)
-      if (op === 'copy') out = a.slice()
+      if (op === 'copy' || op === 'asRow' || op === 'asColumn') out = a.slice()
       else if (op === 'add' || op === 'sub')
         out = a.map((v, i) => (op === 'add' ? v + b[i] : v - b[i]))
       else if (op === 'trace') {

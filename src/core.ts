@@ -46,7 +46,10 @@ function matches(expected: unknown, actual: unknown): boolean {
 }
 
 export function location(n: Program['nodes'][number]) {
-  return [...(n.stack ?? []).map((f) => f.fn + ' @ ' + f.line), String(n.line)].join(' → ')
+  return [
+    ...(n.stack ?? []).map((f) => f.fn + ' @ ' + f.line),
+    n.origin ? n.origin.id + ' line ' + n.origin.step : String(n.line),
+  ].join(' → ')
 }
 
 // Decode to canonical source. Check supplied types and argument spelling
@@ -160,7 +163,8 @@ export function explain(program: Program, name: string, index: number) {
   const [a, b] = n.args
   const terms: { left: number; right?: number; value: string }[] = []
   if (!literal(n.op)) {
-    if (n.op === 'copy') terms.push({ left: index, value: values[a][index] })
+    if (n.op === 'copy' || n.op === 'asRow' || n.op === 'asColumn')
+      terms.push({ left: index, value: values[a][index] })
     else if (n.op === 'trace') {
       const size = Math.sqrt(values[a].length)
       for (let i = 0; i < size; i++)

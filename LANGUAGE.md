@@ -1,4 +1,4 @@
-# TensorScript 0.3 specification
+# TensorScript 0.4 specification
 
 A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments are names except in literal constructors, which take signed decimal integers with at most 12 digits.
 
@@ -28,6 +28,12 @@ The coefficient ring is ℤ. A **space** is a named finite free module with a ch
 | assert a = b | | Matching types | Componentwise equality |
 
 A caret denotes an upper slot and an underscore a lower slot. Each index is one ASCII letter. Supported products have exactly the displayed slot order up to renaming indices. A contracted letter occurs once up and once down in the same space. Two distinct free letters form the displayed outer product. Split longer products into named steps. There is no unrestricted Einstein parser. Read the [pullback walkthrough](docs/SPACES.md).
+
+## Library imports
+
+After the space declarations, use import module.function(V) as alias. The alias is optional. Two-space entries take (V,W) in source-to-target order. Omitting parentheses selects declared spaces in order only when their count matches. The closed [library](docs/LIBRARY.md) resolves offline. Each import counts as a function. Imported nodes add origin with id and one-based definition step to tensorscript/3. The source line points to the import. Runtime values never enter the definition.
+
+mul multiplies two Int scalars. asRow converts a vector to a covector with identical coordinates in the chosen basis. asColumn reverses the operation. Both depend on that basis. Use metric.flat and metric.sharp for explicit metric tables. Earlier user functions named mul, asRow or asColumn take precedence in user code. Library bodies always refer to the primitives.
 
 ## Reusable functions
 

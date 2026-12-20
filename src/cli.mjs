@@ -1,11 +1,31 @@
+import { library } from './language/catalog.ts'
+import { exampleFor, definition } from './language/imports.ts'
 import { readFileSync, statSync } from 'node:fs'
 import { compile, location, describe, literal, evaluate, print, readProgram } from './core.ts'
 import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr library [module.name]\ntsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
+  if (command === 'library') {
+    if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
+    const e = library.find((e) => e.id === path)
+    if (!e) throw Error('Unknown library entry ' + path)
+    return console.log(
+      '# ' +
+        e.formula +
+        '\n# ' +
+        e.assumptions +
+        '\n' +
+        definition(e)
+          .split('\n')
+          .map((s) => '# ' + s)
+          .join('\n') +
+        '\n' +
+        exampleFor(e),
+    )
+  }
   if (command === '--help' || command === '-h') {
     console.log(usage)
     return

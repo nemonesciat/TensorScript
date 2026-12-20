@@ -8,6 +8,7 @@ A reader writes `left = apply(sum,x)`. The parser looks up sum and x, verifies t
 | --- | --- | --- |
 | Public API and wire formats | src/core.ts | Source and JSON share the same type checker |
 | Language frontend | src/language/parser.ts | Line parsing, declarations, arity and scope |
+| Offline library | src/language/catalog.ts and imports.ts | Specialize declared spaces and parse ordinary source with module and step provenance |
 | Typed functions | src/language/functions.ts | Check signatures and instantiate local templates with fresh names |
 | Shared syntax | src/language/syntax.ts | Operation names and type annotations |
 | Index notation | src/language/indices.ts | Lower checked index patterns into standard calls |

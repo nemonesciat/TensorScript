@@ -1,3 +1,4 @@
+import { resolveImport } from './imports.ts'
 import {
   fail,
   infer,
@@ -29,7 +30,7 @@ export function compile(source: string): Program {
     spaces: Space[] = [],
     checks: Check[] = []
   let current: Template | undefined
-  rows.forEach((raw, i) => {
+  function parseLine(raw: string, i: number, origin?: { id: string; step: number }) {
     const line = i + 1,
       text = raw.split('#', 1)[0].trim()
     if (!text) return
@@ -43,12 +44,17 @@ export function compile(source: string): Program {
       if (
         names.has(key) ||
         current?.inputs.has(key) ||
-        functions.has(key) ||
-        spaces.some((s) => s.name === key)
+        (!(origin && current) && (functions.has(key) || spaces.some((s) => s.name === key)))
       )
         fail(line, key + ' is already defined.')
     }
 
+    if (!origin && /^import\s+/.test(text) && !/^import\s*[:=]/.test(text)) {
+      if (current || global.size) fail(line, 'Import after spaces and before calculations.')
+      const { id, source: body } = resolveImport(text, spaces, line)
+      body.split('\n').forEach((row, k) => parseLine(row, i, { id, step: k + 1 }))
+      return
+    }
     if (/^def\s+/.test(text) && !/^def\s*[:=]/.test(text)) {
       if (current || global.size || functions.size >= 16)
         fail(line, 'Put up to 16 functions between spaces and calculations.')
@@ -126,7 +132,7 @@ export function compile(source: string): Program {
     const call = /^(\w+)\s*\(([^()]*)\)$/.exec(expr)
     let op: Op, args: string[]
     if (call) {
-      const fn = functions.get(call[1])
+      const fn = origin ? undefined : functions.get(call[1])
       if (fn) {
         const keys = call[2].trim() ? call[2].split(',').map((s) => s.trim()) : []
         instantiate(fn, keys.map(lookup), names, name, line, expected)
@@ -169,15 +175,17 @@ export function compile(source: string): Program {
         return BigInt(s).toString()
       })
     } else {
-      if (args.length !== (op === 'trace' ? 1 : 2))
+      if (args.length !== (['trace', 'asRow', 'asColumn'].includes(op) ? 1 : 2))
         fail(line, 'Wrong argument count for ' + op + '.')
       slots = infer(op, args.map(lookup), line)
       if (expected) same(expected, slots, line, 'Annotation')
     }
     const node: Node = { name, kind: kindOf(slots), op, args, line }
     if (spaces.length) node.slots = slots
+    if (origin) node.origin = origin
     names.set(name, node)
-  })
+  }
+  rows.forEach((raw, i) => parseLine(raw, i))
   if (current) fail(rows.length, 'Missing end for ' + current.name + '.')
   if (!spaces.length && source.length > 32768)
     fail(0, 'Use at most 32768 characters of legacy source.')

@@ -11,6 +11,9 @@ export const operations: Op[] = [
   'covector',
   'pair',
   'trace',
+  'mul',
+  'asRow',
+  'asColumn',
   'pull',
   'outer',
 ]

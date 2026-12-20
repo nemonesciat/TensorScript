@@ -82,13 +82,20 @@ export function emitNamed(p: Program & { format: 'tensorscript/2' | 'tensorscrip
   ]
   for (const s of p.spaces) out.push('  | ' + tag(s.name) + ' => ' + s.dimension)
   out.push('', blocks, '')
+  if (p.nodes.some((n) => n.op === 'asRow' || n.op === 'asColumn'))
+    out.push(
+      'def flipBlock {r c : Axis} (A : Block r c) : Block c r :=',
+      '  tabulate c r fun i j => entry A j i',
+      '',
+    )
   const refs = new Map<string, string>()
   const ref = (s: string) => refs.get(s)!
   for (const [i, n] of p.nodes.entries()) {
     const { upper, lower } = n.slots!
     const name = 'n' + i
     let term: string
-    if (n.op === 'copy') term = ref(n.args[0])
+    if (n.op === 'asRow' || n.op === 'asColumn') term = 'flipBlock ' + ref(n.args[0])
+    else if (n.op === 'copy') term = ref(n.args[0])
     else if (literal(n.op)) term = '⟨#v[' + n.args.join(', ') + ']⟩'
     else {
       const op =
@@ -105,6 +112,7 @@ export function emitNamed(p: Program & { format: 'tensorscript/2' | 'tensorscrip
     out.push(
       '-- Source line ' +
         n.line +
+        (n.origin ? ' · ' + n.origin.id + ' line ' + n.origin.step : '') +
         (n.stack?.map((f) => ' via ' + f.fn + ' at ' + f.line).join('') ?? ''),
       'def ' + name + ' : Block ' + tag(upper) + ' ' + tag(lower) + ' := ' + term,
     )

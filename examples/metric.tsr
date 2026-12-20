@@ -1,0 +1,8 @@
+space V = 2
+import metric.sharp(V)
+import metric.flat(V)
+G : V -> V = matrix(-1,0,0,1)
+x : V = vector(5,3)
+dual = flat(G,x)
+back = sharp(G,dual)
+assert back = x

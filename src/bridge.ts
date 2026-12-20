@@ -86,6 +86,7 @@ export function workbench(input: Program): string {
     if (op === 'pull') args.reverse()
     if (op === 'add' || op === 'sub') {
       if (n.kind === 'map') op = op === 'add' ? 'plus' : 'minus'
+      else if (n.kind === 'scalar') op = op === 'add' ? 'scalarPlus' : 'scalarMinus'
       else if (n.kind === 'vector') {
         if (op === 'sub') {
           const neg = 'Neg' + (i + 1)
