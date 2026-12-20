@@ -1,0 +1,9 @@
+frame A(u,v) +
+g = sculpt(A; 0,0; 0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25)
+z = height(g)
+B = secondForm(g)
+S = shapeOperator(g)
+H = meanCurvature(g)
+K = gaussian(g)
+C = connection(g)
+R = riemann(C)

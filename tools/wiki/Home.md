@@ -10,6 +10,8 @@ TensorScript describes a mathematical calculation as named steps. A step records
 
 [Carry a tensor around a Möbius band](Holonomy.md) · Separate transport along a path from its closing identification.
 
+[Sculpt a surface in 3D](Sculptor.md) · Compare intrinsic and extrinsic curvature.
+
 [Build a manifold and paint a metric](Atlas.md) · Carry tensors across square edges.
 
 [Draw a path and measure curvature](Paths.md) · Compare transported tensors and shrink a loop to its first point.

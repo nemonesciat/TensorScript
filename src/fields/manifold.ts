@@ -1,12 +1,23 @@
+import { graphJets } from './sculpt.ts'
 import { type Frame, tensor, inverseMetric, contract, changeIndex } from './slots.ts'
 import { jet } from './jets.ts'
 
 export function manifold(frame: Frame, formulas: string[], point: number[]) {
+  return modelAt({ frame, formulas, point })
+}
+export function metricJets(field: MetricField, point: number[]) {
+  const { frame, formulas, heights } = field
   const n = frame.coordinates.length
   if (point.length !== n || !point.every(Number.isFinite))
     throw Error('Supply one finite value per coordinate.')
+  if (heights) return graphJets(heights, point)
   if (formulas.length !== n * n) throw Error('Supply a square metric in row-major order.')
-  const fields = formulas.map((s) => jet(s, frame.coordinates, point))
+  return formulas.map((s) => jet(s, frame.coordinates, point))
+}
+export function modelAt(field: MetricField, point = field.point) {
+  const { frame } = field,
+    n = frame.coordinates.length,
+    fields = metricJets(field, point)
   const lo = { frame, dual: true },
     up = { frame, dual: false }
   const g = tensor(
@@ -84,7 +95,7 @@ export function manifold(frame: Frame, formulas: string[], point: number[]) {
   return { g, inverse, connection, curvature }
 }
 
-export type MetricField = { frame: Frame; formulas: string[]; point: number[] }
+export type MetricField = { frame: Frame; formulas: string[]; point: number[]; heights?: number[] }
 
 // Coupled RK4 integration of a geodesic and a vector parallel along it.
 function integrate(
@@ -109,7 +120,7 @@ function integrate(
   const h = duration / steps
   let state = [...point, ...velocity, ...vector]
   const offset = (x: number[], dx: number[], scale: number) => x.map((v, i) => v + dx[i] * scale)
-  const sample = (y: number[]) => manifold(frame, formulas, y.slice(0, n))
+  const sample = (y: number[]) => modelAt(field, y.slice(0, n))
   function impose(y: number[], s: number) {
     if (radius === undefined) return y
     const z = y.slice()

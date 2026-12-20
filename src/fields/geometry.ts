@@ -1,10 +1,11 @@
+import { surfaceSample } from './sculpt.ts'
 import { painted, seam, compose2, square, type Edge } from './atlas.ts'
 import { along, loopReading, gaussian, type UV } from './paths.ts'
 import { parallelPath, loopTransport } from './holonomy.ts'
 import { fieldSample, divergence } from './differential.ts'
 import { gram, determinant } from './measure.ts'
 import { transition, pullback, reframe, pairing } from './charts.ts'
-import { manifold, type MetricField } from './manifold.ts'
+import { modelAt, manifold, type MetricField } from './manifold.ts'
 import {
   type Frame,
   type Tensor,
@@ -37,6 +38,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
     nodes = new Map<string, Result>()
   const scalars = new Map<string, ReturnType<typeof fieldSample>>()
   const derivatives = new Map<string, Tensor>()
+  const tileMetric = (op?: string) => op === 'painted' || op === 'sculpt'
   const paths = new Map<string, ReturnType<typeof along>>()
   let pathBudget = 4096
   const charts = new Map<string, ReturnType<typeof transition>>()
@@ -109,6 +111,46 @@ export function geometry(source: string, probe?: { metric: string; point: number
           if (!derivative) throw Error('Expected a vectorfield or grad with derivatives.')
           return op === 'div' ? divergence(derivative) : derivative
         }
+        if (op === 'sculpt') {
+          const parts = body.split(';').map((x) => x.trim())
+          if (parts.length !== 3) throw Error('Use sculpt(A; u,v; 25 coefficients).')
+          const f = frame(parts[0])
+          if (f.coordinates.length !== 2) throw Error('A graph requires a 2D frame.')
+          field = {
+            frame: f,
+            point: probe?.metric === name ? probe.point : numbers(parts[1]),
+            formulas: [],
+            heights: numbers(parts[2]),
+          }
+          const model = modelAt(field)
+          origins.set(name, model)
+          return model.g
+        }
+        if (
+          (op === 'secondForm' ||
+            op === 'meanCurvature' ||
+            op === 'shapeOperator' ||
+            op === 'height') &&
+          args.length === 1
+        ) {
+          const g = input(0),
+            f = g.field
+          if (!f?.heights) throw Error('Use a sculpt metric.')
+          const { z, H, a, b, c, w, E, F, G } = surfaceSample(f.heights, f.point)
+          if (op === 'height') return tensor([], [z])
+          if (op === 'meanCurvature') return tensor([], [H])
+          if (op === 'secondForm')
+            return tensor(
+              g.slots,
+              [a, b, b, c].map((x) => x / w),
+            )
+          return tensor(
+            [{ frame: f.frame, dual: false }, g.slots[1]],
+            [G * a - F * b, G * b - F * c, E * b - F * a, E * c - F * b].map(
+              (x) => x / (w * w * w),
+            ),
+          )
+        }
         if (op === 'painted') {
           const [id, p, ...brushes] = body.split(';').map((x) => x.trim())
           if (!p) throw Error('Supply a frame and starting point.')
@@ -130,11 +172,12 @@ export function geometry(source: string, probe?: { metric: string; point: number
             parts.length !== 2 ||
             list(parts[0]).length !== 2 ||
             !run ||
-            nodes.get(nodes.get(id)!.inputs[0])?.op !== 'painted' ||
-            to?.op !== 'painted' ||
+            !tileMetric(nodes.get(nodes.get(id)!.inputs[0])?.op) ||
+            !to ||
+            !tileMetric(to.op) ||
             !to.field
           )
-            throw Error('Join an along path on a painted square to another painted metric.')
+            throw Error('Join an along path on a painted or sculpted square to a compatible tile.')
           const [exit, entry, sign] = list(parts[1])
           if (list(parts[1]).length !== 3 || !['1', '-1'].includes(sign))
             throw Error('Specify exit, entry and sign.')
@@ -157,7 +200,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
           if ((pathBudget -= (+step * (coords.length - 1)) / 3) < 0)
             throw Error('Use up to 4096 path steps per program.')
           const points = coords.map(numbers) as UV[]
-          if (metric.op === 'painted') points.forEach(square)
+          if (tileMetric(metric.op)) points.forEach(square)
           const run = along(metric.field, points, +step)
           inputs.push(id)
           paths.set(name, run)
@@ -249,7 +292,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
           const expected =
             op === 'connection' ? 'metric' : op === 'riemann' ? 'connection' : 'riemann'
           const model = origins.get(x.name)
-          if (!model || (x.op !== expected && !(expected === 'metric' && x.op === 'painted')))
+          if (!model || (x.op !== expected && !(expected === 'metric' && tileMetric(x.op))))
             throw Error('Expected the output of ' + expected + '.')
           origins.set(name, model)
           if (op === 'connection') return model.connection
@@ -261,7 +304,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
             g = input(1),
             s = input(2)
           compatible(r, g)
-          if ((g.op !== 'metric' && g.op !== 'painted') || s.slots.length || s.unit !== '1')
+          if ((g.op !== 'metric' && !tileMetric(g.op)) || s.slots.length || s.unit !== '1')
             throw Error('Give Ricci, metric and dimensionless scalar.')
           return tensor(
             g.slots,

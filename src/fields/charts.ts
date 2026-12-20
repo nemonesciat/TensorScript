@@ -1,6 +1,6 @@
 import { jet } from './jets.ts'
 import { tensor, type Frame, type Tensor, sameFrame, inverseMatrix } from './slots.ts'
-import { manifold, type MetricField } from './manifold.ts'
+import { modelAt, type MetricField } from './manifold.ts'
 
 // y(x) evaluated in the source chart. A chart change needs a local inverse.
 export function transition(source: MetricField, target: Frame, expressions: string[]) {
@@ -29,7 +29,7 @@ export function pullback(target: MetricField, chart: ReturnType<typeof transitio
   const { jacobian, point, inverse, hessian } = chart
   const [to, from] = jacobian.slots
   if (!sameFrame(to.frame, target.frame)) throw Error('Expected a metric in the target chart.')
-  const { g, connection, curvature } = manifold(target.frame, target.formulas, point)
+  const { g, connection, curvature } = modelAt(target, point)
   const n = point.length,
     J = jacobian.data
   const axes = point.map((_, i) => i)

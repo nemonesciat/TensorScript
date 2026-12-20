@@ -85,8 +85,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/geometry.ts
 
-- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L19) · type
-- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L34) · function
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L20) · type
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L35) · function
 
 ## fields/holonomy.ts
 
@@ -102,10 +102,12 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/manifold.ts
 
-- [`manifold(frame, formulas, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L4) · function
-- [`MetricField`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L87) · type
-- [`geodesic(field, velocity, vector, duration, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L161) · function
-- [`parallelLoop(field, vector, radius, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L170) · function
+- [`manifold(frame, formulas, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L5) · function
+- [`metricJets(field, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L8) · function
+- [`modelAt(field, point?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L17) · function
+- [`MetricField`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L98) · type
+- [`geodesic(field, velocity, vector, duration, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L172) · function
+- [`parallelLoop(field, vector, radius, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L181) · function
 
 ## fields/measure.ts
 
@@ -139,6 +141,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`travel`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L11) · value
 - [`launchX`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L12) · value
 - [`relief(pins)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L14) · function
+
+## fields/sculpt.ts
+
+- [`basis(x)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L6) · function
+- [`validateShape(h)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L24) · function
+- [`surfaceSample(h, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L28) · function
+- [`evaluateShape(h, u, v)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L33) · function
+- [`graphJets(heights, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L75) · function
 
 ## fields/slots.ts
 
@@ -319,4 +329,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.23.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.24.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

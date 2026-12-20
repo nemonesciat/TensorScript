@@ -1,5 +1,5 @@
 import { integratePath } from './holonomy.ts'
-import { manifold, type MetricField } from './manifold.ts'
+import { modelAt, type MetricField } from './manifold.ts'
 export type UV = [number, number]
 export function cubic(points: UV[], i: number, t: number) {
   const [a, b, c, d] = points.slice(3 * i, 3 * i + 4),
@@ -66,7 +66,7 @@ export function loopReading(run: ReturnType<typeof along>) {
 }
 export function gaussian(field: MetricField) {
   if (field.frame.coordinates.length !== 2) throw Error('Gaussian curvature requires a surface.')
-  const m = manifold(field.frame, field.formulas, field.point)
+  const m = modelAt(field)
   const [E, F, , G] = m.g.data
   if (!(E > 0 && E * G > F * F)) throw Error('Expected a positive definite surface metric.')
   return m.curvature().scalar.data[0] / 2

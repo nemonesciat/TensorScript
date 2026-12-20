@@ -4,6 +4,8 @@ The reference baseline is 0.7. Each stage below needs a runnable example, a fail
 
 ## Mathematical studio roadmap
 
+**Embedded surfaces.** [Sculpted graphs](wiki/Sculptor.md) now supply analytic induced metrics and extrinsic curvature. Next generalize to regular parametric immersions and track normal orientation on overlaps.
+
 **Square atlases.** [Painted patches](wiki/Atlas.md) now support rigid edge identifications and path transport. Next add vertex angle diagnostics, more general overlap maps and adaptive integration.
 
 **Paths and curvature.** The Path Laboratory uses editable cubic curves, vector, covector, frame and tensor transport, comparisons at shared endpoints and shrinking-loop estimates. Extend to multiple charts, path-dependent connections, arbitrary loops through seams and full curvature operators in higher dimensions.

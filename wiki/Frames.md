@@ -4,7 +4,7 @@ A frame gives coordinates and orientation. Its metric supplies lengths and the L
 
 ## In this chapter
 
-[frame](#frame) · [tensor](#tensor) · [unit](#unit) · [metric](#metric) · [inverse](#inverse) · [raise](#raise) · [lower](#lower) · [contract](#contract) · [add](#add) · [sub](#sub) · [project](#project) · [inner](#inner) · [norm2](#norm2) · [gram](#gram) · [gramdet](#gramdet) · [det](#det) · [scalarfield](#scalarfield) · [vectorfield](#vectorfield) · [d](#d) · [grad](#grad) · [hessian](#hessian) · [laplaceBeltrami](#laplacebeltrami) · [covariant](#covariant) · [div](#div) · [connection](#connection) · [riemann](#riemann) · [weyl](#weyl) · [einstein](#einstein) · [painted](#painted) · [stitch](#stitch) · [compose2](#compose2) · [along](#along) · [loopAngle](#loopangle) · [tangentArea](#tangentarea) · [loopK](#loopk) · [gaussian](#gaussian) · [transport](#transport) · [holonomy](#holonomy) · [reframe](#reframe) · [unframe](#unframe) · [pair](#pair) · [jacobian](#jacobian) · [pullback](#pullback) · [transformConnection](#transformconnection) · [transformRiemann](#transformriemann) · [pi](#pi) · [sin](#sin) · [cos](#cos) · [exp](#exp)
+[frame](#frame) · [tensor](#tensor) · [unit](#unit) · [metric](#metric) · [inverse](#inverse) · [raise](#raise) · [lower](#lower) · [contract](#contract) · [add](#add) · [sub](#sub) · [project](#project) · [inner](#inner) · [norm2](#norm2) · [gram](#gram) · [gramdet](#gramdet) · [det](#det) · [scalarfield](#scalarfield) · [vectorfield](#vectorfield) · [d](#d) · [grad](#grad) · [hessian](#hessian) · [laplaceBeltrami](#laplacebeltrami) · [covariant](#covariant) · [div](#div) · [connection](#connection) · [riemann](#riemann) · [weyl](#weyl) · [einstein](#einstein) · [sculpt](#sculpt) · [height](#height) · [secondForm](#secondform) · [shapeOperator](#shapeoperator) · [meanCurvature](#meancurvature) · [painted](#painted) · [stitch](#stitch) · [compose2](#compose2) · [along](#along) · [loopAngle](#loopangle) · [tangentArea](#tangentarea) · [loopK](#loopk) · [gaussian](#gaussian) · [transport](#transport) · [holonomy](#holonomy) · [reframe](#reframe) · [unframe](#unframe) · [pair](#pair) · [jacobian](#jacobian) · [pullback](#pullback) · [transformConnection](#transformconnection) · [transformRiemann](#transformriemann) · [pi](#pi) · [sin](#sin) · [cos](#cos) · [exp](#exp)
 
 ## frame
 
@@ -174,6 +174,36 @@ Remove the Ricci and scalar parts from the lowered curvature. Requires at least 
 
 Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
 
+## sculpt
+
+`g = sculpt(A; 0,0; 0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25)`
+
+Induced metric of a square height graph with 25 coefficients in [−3,3]. See [Sculptor](Sculptor.md).
+
+## height
+
+`z = height(g)`
+
+Height at the sculpt sample.
+
+## secondForm
+
+`b = secondForm(g)`
+
+Second fundamental form of a sculpted graph using the upward normal.
+
+## shapeOperator
+
+`S = shapeOperator(g)`
+
+Raise the first index of the second fundamental form of a sculpted graph.
+
+## meanCurvature
+
+`H = meanCurvature(g)`
+
+Half the trace of the shape operator with upward normal.
+
 ## painted
 
 `g = painted(A; 0,0; 0,0.25,0.55,0.45)`
@@ -184,7 +214,7 @@ A conformal square metric with up to five x,y,radius,strength stamps. Radius 0.2
 
 `J = stitch(P,gB; E,S,-1)`
 
-Check a painted path endpoint against the next sample and construct the signed edge identification. Use E,N,W,S and sign ±1. See [atlas](Atlas.md).
+Check a painted or sculpted path endpoint against the next sample and construct the signed edge identification. Use E,N,W,S and sign ±1. See [atlas](Atlas.md).
 
 ## compose2
 
@@ -325,4 +355,4 @@ source = div(X)
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.23.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.24.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

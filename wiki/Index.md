@@ -72,6 +72,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [grad](Frames.md#grad) · Frames
 - [gram](Frames.md#gram) · Frames
 - [gramdet](Frames.md#gramdet) · Frames
+- [height](Frames.md#height) · Frames
 - [hessian](Charts.md#hessian) · Charts
 - [hessian](Frames.md#hessian) · Frames
 - [holonomy](Frames.md#holonomy) · Frames
@@ -93,6 +94,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [map](Exact.md#map) · Exact
 - [matrix](Exact.md#matrix) · Exact
 - [matrix](Charts.md#matrix) · Charts
+- [meanCurvature](Frames.md#meancurvature) · Frames
 - [measure](Bounds.md#measure) · Bounds
 - [metric](Frames.md#metric) · Frames
 - [metric.flat](Library-metric-flat.md) · Library
@@ -125,6 +127,9 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [scalar](Exact.md#scalar) · Exact
 - [scalar](Charts.md#scalar) · Charts
 - [scalarfield](Frames.md#scalarfield) · Frames
+- [sculpt](Frames.md#sculpt) · Frames
+- [secondForm](Frames.md#secondform) · Frames
+- [shapeOperator](Frames.md#shapeoperator) · Frames
 - [sharp](Charts.md#sharp) · Charts
 - [simplify](Definitions.md#simplify) · Definitions
 - [sin](Frames.md#sin) · Frames
@@ -161,4 +166,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.23.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.24.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

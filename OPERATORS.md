@@ -1,4 +1,6 @@
-# TensorScript operator inventory · 0.23-dev
+# TensorScript operator inventory · 0.24-dev
+
+[Graph geometry](wiki/Sculptor.md) · sculpt, height, secondForm, shapeOperator, meanCurvature.
 
 [Square atlases](wiki/Atlas.md) · painted, stitch, compose2.
 

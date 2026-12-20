@@ -17,6 +17,8 @@ $$
 
 Positive paint increases lengths and negative paint decreases them. This intrinsic metric does not prescribe an embedding. The cubic envelope makes $f$ and its derivatives through order two vanish along each edge. The metric is therefore compatible up to second order across the rigid joins. Try [gaussian](Frames.md#gaussian) or [connection](Frames.md#connection) at the sample.
 
+Alternatively, use a [sculpted graph](Sculptor.md) on any patch. It has the same edge compatibility.
+
 ## Carry a tensor across an edge
 
 1. Start [along](Frames.md#along) at the painted metric sample. Keep every control pair within the square.

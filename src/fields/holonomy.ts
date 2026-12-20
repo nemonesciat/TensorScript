@@ -1,5 +1,5 @@
-import { manifold, type MetricField } from './manifold.ts'
-import { jet } from './jets.ts'
+import { modelAt, metricJets, type MetricField } from './manifold.ts'
+
 import { tensor } from './slots.ts'
 
 export function product2([a, b, c, d]: number[], [e, f, g, h]: number[]) {
@@ -54,7 +54,7 @@ export function integratePath(
       point,
       velocity: [u, v],
     } = curve(i, t)
-    const m = manifold(frame, formulas, point)
+    const m = modelAt(field, point)
     const [a, b, , d] = m.g.data
     if (!(a > 0 && a * d > b * b)) throw Error('Parallel paths require a positive definite metric.')
     const g = m.connection.data
@@ -120,9 +120,9 @@ export function loopTransport(
   )
     throw Error('Use a positive period, sign ±1, 1–32 whole laps and v=0 for a reflected seam.')
   const parity = [1, sign]
-  formulas.forEach((formula, k) => {
-    const a = jet(formula, frame.coordinates, point),
-      b = jet(formula, frame.coordinates, [point[0] + period, point[1]])
+  const endJets = metricJets(field, [point[0] + period, point[1]])
+  metricJets(field, point).forEach((a, k) => {
+    const b = endJets[k]
     const factor = parity[Math.floor(k / 2)] * parity[k % 2]
     const check = (x: number, y: number, p: number) => {
       if (Math.abs(x - factor * p * y) > 1e-8 * Math.max(1, Math.abs(x), Math.abs(y)))
