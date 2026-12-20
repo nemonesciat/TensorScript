@@ -1,4 +1,6 @@
-# TensorScript operator inventory · 0.24-dev
+# TensorScript operator inventory · 0.25-dev
+
+[Located vertices](wiki/Diagrams.md) · vertex3 and its local operations.
 
 [Graph geometry](wiki/Sculptor.md) · sculpt, height, secondForm, shapeOperator, meanCurvature.
 

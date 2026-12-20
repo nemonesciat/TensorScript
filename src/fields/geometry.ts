@@ -1,3 +1,4 @@
+import { vertex, type Site, type Arrival } from './diagram.ts'
 import { surfaceSample } from './sculpt.ts'
 import { painted, seam, compose2, square, type Edge } from './atlas.ts'
 import { along, loopReading, gaussian, type UV } from './paths.ts'
@@ -18,6 +19,8 @@ import {
 } from './slots.ts'
 
 export type Result = Tensor & {
+  site?: Site
+  arrivals?: Arrival[]
   field?: MetricField
   name: string
   op: string
@@ -75,6 +78,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
       const [, , op, body] = call!
       const args = list(body),
         inputs: string[] = []
+      let site: Site | undefined, arrivals: Arrival[] | undefined
       let field: MetricField | undefined
       function input(i: number) {
         const x = nodes.get(args[i])
@@ -85,6 +89,29 @@ export function geometry(source: string, probe?: { metric: string; point: number
         return x
       }
       function evaluate(): Tensor {
+        if (op === 'vertex3') {
+          const parts = body.split(';').map((x) => x.trim()),
+            [id, xy, operation, ports, resolution = '24'] = parts
+          const metric = nodes.get(id)
+          if (!metric?.field || parts.length < 4 || parts.length > 5 || !/^\d+$/.test(resolution))
+            throw Error('Use vertex3(metric; u,v; operation; ports; steps).')
+          inputs.push(id)
+          site = { metric: id, point: numbers(xy) as UV }
+          if (tileMetric(metric.op)) square(site.point)
+          const values = list(ports).map((k) => {
+            const value = nodes.get(k)
+            if (!value) return numbers(k)[0]
+            if (!value.site) throw Error('Expected a vertex3 input or a scalar literal.')
+            inputs.push(k)
+            return { ...value, site: value.site }
+          })
+          const result = vertex(metric.field, site, operation, values, +resolution, (n) => {
+            if ((pathBudget -= n) < 0) throw Error('Use up to 4096 path steps per program.')
+          })
+          arrivals = result.arrivals
+          return result.value
+        }
+
         if (op === 'scalarfield' || op === 'vectorfield') {
           const parts = body.split(';').map((x) => x.trim())
           const metric = nodes.get(parts[0]),
@@ -356,7 +383,15 @@ export function geometry(source: string, probe?: { metric: string; point: number
         throw Error('Unknown operation or wrong input count for ' + op + '.')
       }
       const result = evaluate()
-      nodes.set(name, { ...result, field, name, op, inputs, line: index + 1 })
+      nodes.set(name, {
+        ...result,
+        ...(site ? { site, arrivals } : {}),
+        field,
+        name,
+        op,
+        inputs,
+        line: index + 1,
+      })
     } catch (error) {
       throw Error('Line ' + (index + 1) + ' · ' + (error as Error).message)
     }

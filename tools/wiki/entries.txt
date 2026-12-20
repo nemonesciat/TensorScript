@@ -93,6 +93,7 @@ connection|Gamma = connection(g)|Compute Levi-Civita connection coefficients fro
 riemann|R = riemann(Gamma)|Compute mixed curvature from the metric behind the connection. For a unit two-sphere the scalar curvature obtained by tracing twice is +2.
 weyl|weyl(R)|Remove the Ricci and scalar parts from the lowered curvature. Requires at least three dimensions. In dimension three the Weyl tensor vanishes identically up to numerical error.
 einstein|einstein(Ric,g,S)|Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
+vertex3|y = vertex3(g; 0.3,0.1; apply; A,x; 24)|Transport inputs in the orthonormal tangent plane plus a flat line, then evaluate locally. See [ports and diagrams](Diagrams.md).
 sculpt|g = sculpt(A; 0,0; 0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25)|Induced metric of a square height graph with 25 coefficients in [−3,3]. See [Sculptor](Sculptor.md).
 height|z = height(g)|Height at the sculpt sample.
 secondForm|b = secondForm(g)|Second fundamental form of a sculpted graph using the upward normal.

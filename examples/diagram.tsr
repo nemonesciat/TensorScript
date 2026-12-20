@@ -1,0 +1,7 @@
+frame Base(u,v) +
+g = metric(Base; 0,0; cos(v)^2,0,0,1)
+seed = vertex3(g; -0.65,0; vector; 1,0,0)
+north = vertex3(g; 0,0.55; scale; 1,seed)
+south = vertex3(g; 0,-0.55; scale; -1,seed)
+gap = vertex3(g; 0.65,0; add; north,south)
+size = vertex3(g; 0.65,-0.5; norm; gap)

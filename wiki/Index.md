@@ -156,6 +156,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [vector](Exact.md#vector) · Exact
 - [vector](Charts.md#vector) · Charts
 - [vectorfield](Frames.md#vectorfield) · Frames
+- [vertex3](Frames.md#vertex3) · Frames
 - [wedge](Charts.md#wedge) · Charts
 - [weyl](Frames.md#weyl) · Frames
 - [wire](Exact.md#wire) · Exact
@@ -166,4 +167,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.24.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.25.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

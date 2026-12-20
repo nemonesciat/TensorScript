@@ -10,6 +10,8 @@ TensorScript describes a mathematical calculation as named steps. A step records
 
 [Carry a tensor around a Möbius band](Holonomy.md) · Separate transport along a path from its closing identification.
 
+[Run a diagram across geometries](Diagrams.md) · Transport each port before evaluating its node.
+
 [Sculpt a surface in 3D](Sculptor.md) · Compare intrinsic and extrinsic curvature.
 
 [Build a manifold and paint a metric](Atlas.md) · Carry tensors across square edges.
@@ -61,4 +63,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.24.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.25.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

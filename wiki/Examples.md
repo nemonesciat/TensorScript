@@ -12,6 +12,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [category.tensorSquare.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.tensorSquare.tsr) | `run` | pass |
 | [change-order.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/change-order.tsr) | `run` | pass |
 | [curvature.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/curvature.tsr) | `run` | pass |
+| [diagram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/diagram.tsr) | `geometry` | 6 numerical nodes |
 | [dimension.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dimension.tsr) | `run` | pass, pass |
 | [dissect.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dissect.tsr) | `run` | pass, pass, pass, pass |
 | [distribute.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/distribute.tsr) | `run` | pass |
@@ -70,4 +71,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.24.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.25.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

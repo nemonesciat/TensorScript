@@ -53,6 +53,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`reframe(value, map, reverse?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L71) · function
 - [`pairing(a, v)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L106) · function
 
+## fields/diagram.ts
+
+- [`Site`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L7) · type
+- [`Arrival`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L8) · type
+- [`Located`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L9) · type
+- [`wireTransport(field, from, to, steps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L29) · function
+- [`vertex(field, site, op, args, steps, spend)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L158) · function
+
 ## fields/differential.ts
 
 - [`scalarDerivatives(f, inverse, gamma)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/differential.ts#L6) · function
@@ -84,8 +92,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/geometry.ts
 
-- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L20) · type
-- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L35) · function
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L21) · type
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L38) · function
 
 ## fields/holonomy.ts
 
@@ -332,4 +340,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.24.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.25.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
