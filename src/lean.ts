@@ -41,7 +41,7 @@ function tuple(entries: string[]) {
 export function emitLean(program: Program): string {
   const validated = readProgram(program)
   evaluate(validated) // Enforce the integer growth limit. Never use results as proof.
-  if (validated.format === 'tensorscript/2') return emitNamed(validated)
+  if (validated.format !== 'tensorscript/1') return emitNamed(validated)
   const { nodes, checks } = validated
   const out = [prelude]
   const names = new Map<string, string>()

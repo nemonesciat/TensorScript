@@ -1,4 +1,4 @@
-# TensorScript 0.2 specification
+# TensorScript 0.3 specification
 
 A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments are names except in literal constructors, which take signed decimal integers with at most 12 digits.
 
@@ -28,6 +28,14 @@ The coefficient ring is ℤ. A **space** is a named finite free module with a ch
 | assert a = b | | Matching types | Componentwise equality |
 
 A caret denotes an upper slot and an underscore a lower slot. Each index is one ASCII letter. Supported products have exactly the displayed slot order up to renaming indices. A contracted letter occurs once up and once down in the same space. Two distinct free letters form the displayed outer product. Split longer products into named steps. There is no unrestricted Einstein parser. Read the [pullback walkthrough](docs/SPACES.md).
+
+## Reusable functions
+
+See [one bracket, six calls](docs/FUNCTIONS.md). After declaring spaces and before top-level values, write def F(x : V, y : W*) : Int, local calculations, a final return and end on separate lines. Every parameter and the result need a type. A return accepts an operation, indexed expression, parameter or local value. Arguments are names. Bind intermediate calls on their own lines. Each function can use its parameters, earlier locals, literals and previously defined functions. No recursion, implicit captures, nested declarations or local assertions. Signatures refer to the declared spaces, even when dimensions coincide.
+
+Up to 16 functions, 1–8 distinct parameters per function and 8 call frames are supported. The 40-node limit applies after expansion to each body and the program. A returned reference may use a copy node. The Workbench shares that reference. Dotted local names are private debugger paths and cannot be used in source.
+
+Programs containing functions use tensorscript/3. This adds the complete source (including comments) to the named graph. Expanded nodes carry an optional stack of function names (fn) and one-based call sites (line), outermost first. Node lines identify body statements and may repeat. The reader recompiles the supplied source and compares the entire tree before use. Printing returns the source unchanged. The following canonical printing and unique line conventions apply to versions 1 and 2.
 
 ## Bounds
 

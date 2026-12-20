@@ -2,12 +2,14 @@
 
 ## One worked example through the system
 
-A reader writes `left = apply(sum,x)`. The parser looks up sum and x, verifies the map and vector kinds, and records their names as dependencies. The integer evaluator computes three dot products. The debugger follows those same dependencies backwards. The Workbench exporter generates an apply node, while Lean receives a definition using act. None of these destinations has to parse the user's equation again.
+A reader writes `left = apply(sum,x)`. The parser looks up sum and x, verifies the map and vector kinds, and records their names as dependencies. The integer evaluator computes three dot products. The debugger follows those same dependencies backwards. The Workbench exporter generates an apply node, while Lean receives a definition using act. Public entry points revalidate incoming graphs.
 
 | Boundary | Owner | Contract |
 | --- | --- | --- |
 | Public API and wire formats | src/core.ts | Source and JSON share the same type checker |
 | Language frontend | src/language/parser.ts | Line parsing, declarations, arity and scope |
+| Typed functions | src/language/functions.ts | Check signatures and instantiate local templates with fresh names |
+| Shared syntax | src/language/syntax.ts | Operation names and type annotations |
 | Index notation | src/language/indices.ts | Lower checked index patterns into standard calls |
 | Mathematical types | src/language/types.ts | Slots, dimensions and contraction rules |
 | Exact runtime | src/language/runtime.ts | Row-major products and component dependencies |

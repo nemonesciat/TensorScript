@@ -24,9 +24,40 @@ function id(value: unknown) {
   return value
 }
 
+/** Compare against a bounded, freshly compiled tree, independent of key order. */
+function matches(expected: unknown, actual: unknown): boolean {
+  if (expected === actual) return true
+  if (
+    !expected ||
+    !actual ||
+    typeof expected !== 'object' ||
+    typeof actual !== 'object' ||
+    Array.isArray(expected) !== Array.isArray(actual)
+  )
+    return false
+  if (Array.isArray(expected) && expected.length !== (actual as unknown[]).length) return false
+  const keys = Object.keys(expected)
+  return (
+    keys.length === Object.keys(actual).length &&
+    keys.every(
+      (k) => Object.hasOwn(actual, k) && matches(Reflect.get(expected, k), Reflect.get(actual, k)),
+    )
+  )
+}
+
+export function location(n: Program['nodes'][number]) {
+  return [...(n.stack ?? []).map((f) => f.fn + ' @ ' + f.line), String(n.line)].join(' → ')
+}
+
 // Decode to canonical source. Check supplied types and argument spelling
 // against the inferred graph before exposing any node to an evaluator.
 export function readProgram(value: unknown): Program {
+  if ((value as { format?: unknown } | null)?.format === 'tensorscript/3') {
+    const raw = record(value, ['format', 'source', 'spaces', 'nodes', 'checks'])
+    const p = compile(raw.source as string)
+    if (!matches(p, raw)) fail(0, 'The function graph differs from its source.')
+    return p
+  }
   const named = (value as { format?: unknown } | null)?.format === 'tensorscript/2'
   const keys = ['format', 'nodes', 'checks']
   if (named) keys.push('spaces')
@@ -98,6 +129,7 @@ export function readProgram(value: unknown): Program {
 export function print(program: Program): string {
   const p = readProgram(program),
     lines: string[] = []
+  if (p.format === 'tensorscript/3') return p.source
   if (p.format === 'tensorscript/2')
     for (const s of p.spaces) lines[s.line - 1] = 'space ' + s.name + ' = ' + s.dimension
   for (const n of p.nodes)
@@ -128,7 +160,8 @@ export function explain(program: Program, name: string, index: number) {
   const [a, b] = n.args
   const terms: { left: number; right?: number; value: string }[] = []
   if (!literal(n.op)) {
-    if (n.op === 'trace') {
+    if (n.op === 'copy') terms.push({ left: index, value: values[a][index] })
+    else if (n.op === 'trace') {
       const size = Math.sqrt(values[a].length)
       for (let i = 0; i < size; i++)
         terms.push({ left: i * (size + 1), value: values[a][i * (size + 1)] })

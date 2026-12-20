@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from 'node:fs'
-import { compile, describe, literal, evaluate, print, readProgram } from './core.ts'
+import { compile, location, describe, literal, evaluate, print, readProgram } from './core.ts'
 import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
@@ -45,7 +45,7 @@ function main([command, path, focus, ...rest]) {
     for (const n of p.nodes)
       if (!focus || keep.has(n.name)) {
         console.log(
-          n.line +
+          location(n) +
             ' · ' +
             n.name +
             ' : ' +

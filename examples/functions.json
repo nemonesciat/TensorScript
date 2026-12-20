@@ -1,0 +1,544 @@
+{
+  "format": "tensorscript/3",
+  "source": "space V = 2\ndef bracket(A : V -> V, B : V -> V) : V -> V\n  AB = compose(A,B)\n  BA = compose(B,A)\n  return sub(AB,BA)\nend\n\ndef cycle(X : V -> V, Y : V -> V, Z : V -> V) : V -> V\n  inner = bracket(Y,Z)\n  outerBracket = bracket(X,inner)\n  return outerBracket\nend\n\nA : V -> V = matrix(1,2,0,1)\nB : V -> V = matrix(0,-1,1,0)\nC : V -> V = matrix(2,0,1,3)\nfirst = cycle(A,B,C)\nsecond = cycle(B,C,A)\nthird = cycle(C,A,B)\nboth = add(first,second)\nJ = add(both,third)\nzero : V -> V = matrix(0,0,0,0)\nassert J = zero\r\n",
+  "spaces": [
+    {
+      "name": "V",
+      "dimension": 2,
+      "line": 1
+    }
+  ],
+  "nodes": [
+    {
+      "name": "A",
+      "kind": "map",
+      "op": "matrix",
+      "args": [
+        "1",
+        "2",
+        "0",
+        "1"
+      ],
+      "line": 14,
+      "slots": {
+        "lower": "V",
+        "upper": "V"
+      }
+    },
+    {
+      "name": "B",
+      "kind": "map",
+      "op": "matrix",
+      "args": [
+        "0",
+        "-1",
+        "1",
+        "0"
+      ],
+      "line": 15,
+      "slots": {
+        "lower": "V",
+        "upper": "V"
+      }
+    },
+    {
+      "name": "C",
+      "kind": "map",
+      "op": "matrix",
+      "args": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "line": 16,
+      "slots": {
+        "lower": "V",
+        "upper": "V"
+      }
+    },
+    {
+      "name": "first.inner.AB",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "B",
+        "C"
+      ],
+      "line": 3,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 17
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "first.inner.BA",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "C",
+        "B"
+      ],
+      "line": 4,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 17
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "first.inner",
+      "kind": "map",
+      "op": "sub",
+      "args": [
+        "first.inner.AB",
+        "first.inner.BA"
+      ],
+      "line": 5,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 17
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "first.outerBracket.AB",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "A",
+        "first.inner"
+      ],
+      "line": 3,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 17
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "first.outerBracket.BA",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "first.inner",
+        "A"
+      ],
+      "line": 4,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 17
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "first",
+      "kind": "map",
+      "op": "sub",
+      "args": [
+        "first.outerBracket.AB",
+        "first.outerBracket.BA"
+      ],
+      "line": 5,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 17
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "second.inner.AB",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "C",
+        "A"
+      ],
+      "line": 3,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 18
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "second.inner.BA",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "A",
+        "C"
+      ],
+      "line": 4,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 18
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "second.inner",
+      "kind": "map",
+      "op": "sub",
+      "args": [
+        "second.inner.AB",
+        "second.inner.BA"
+      ],
+      "line": 5,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 18
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "second.outerBracket.AB",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "B",
+        "second.inner"
+      ],
+      "line": 3,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 18
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "second.outerBracket.BA",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "second.inner",
+        "B"
+      ],
+      "line": 4,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 18
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "second",
+      "kind": "map",
+      "op": "sub",
+      "args": [
+        "second.outerBracket.AB",
+        "second.outerBracket.BA"
+      ],
+      "line": 5,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 18
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "third.inner.AB",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "A",
+        "B"
+      ],
+      "line": 3,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 19
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "third.inner.BA",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "B",
+        "A"
+      ],
+      "line": 4,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 19
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "third.inner",
+      "kind": "map",
+      "op": "sub",
+      "args": [
+        "third.inner.AB",
+        "third.inner.BA"
+      ],
+      "line": 5,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 19
+        },
+        {
+          "fn": "bracket",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "third.outerBracket.AB",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "C",
+        "third.inner"
+      ],
+      "line": 3,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 19
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "third.outerBracket.BA",
+      "kind": "map",
+      "op": "compose",
+      "args": [
+        "third.inner",
+        "C"
+      ],
+      "line": 4,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 19
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "third",
+      "kind": "map",
+      "op": "sub",
+      "args": [
+        "third.outerBracket.AB",
+        "third.outerBracket.BA"
+      ],
+      "line": 5,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      },
+      "stack": [
+        {
+          "fn": "cycle",
+          "line": 19
+        },
+        {
+          "fn": "bracket",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "both",
+      "kind": "map",
+      "op": "add",
+      "args": [
+        "first",
+        "second"
+      ],
+      "line": 20,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      }
+    },
+    {
+      "name": "J",
+      "kind": "map",
+      "op": "add",
+      "args": [
+        "both",
+        "third"
+      ],
+      "line": 21,
+      "slots": {
+        "upper": "V",
+        "lower": "V"
+      }
+    },
+    {
+      "name": "zero",
+      "kind": "map",
+      "op": "matrix",
+      "args": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "line": 22,
+      "slots": {
+        "lower": "V",
+        "upper": "V"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "left": "J",
+      "right": "zero",
+      "line": 23
+    }
+  ]
+}

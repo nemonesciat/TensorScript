@@ -44,7 +44,11 @@ export function workbench(input: Program): string {
     names = new Map<string, string>()
   const lines: string[] = []
   for (const [i, n] of p.nodes.entries()) {
-    const name = 'T' + (i + 1) + '_' + n.name.slice(0, 20)
+    if (n.op === 'copy') {
+      names.set(n.name, names.get(n.args[0])!)
+      continue
+    }
+    const name = 'T' + (i + 1) + '_' + n.name.slice(0, 20).replace(/[^A-Za-z0-9_]/g, '_')
     function safe(x: bigint) {
       if (x > BigInt(Number.MAX_SAFE_INTEGER) || x < -BigInt(Number.MAX_SAFE_INTEGER))
         throw Error(
@@ -100,3 +104,27 @@ export function workbench(input: Program): string {
   if (lines.length > 48) throw Error('The Workbench accepts at most 48 nodes after translation.')
   return lines.join('\n')
 }
+
+export const functionExample = `space V = 2
+def bracket(A : V -> V, B : V -> V) : V -> V
+  AB = compose(A,B)
+  BA = compose(B,A)
+  return sub(AB,BA)
+end
+
+def cycle(X : V -> V, Y : V -> V, Z : V -> V) : V -> V
+  inner = bracket(Y,Z)
+  outerBracket = bracket(X,inner)
+  return outerBracket
+end
+
+A : V -> V = matrix(1,2,0,1)
+B : V -> V = matrix(0,-1,1,0)
+C : V -> V = matrix(2,0,1,3)
+first = cycle(A,B,C)
+second = cycle(B,C,A)
+third = cycle(C,A,B)
+both = add(first,second)
+J = add(both,third)
+zero : V -> V = matrix(0,0,0,0)
+assert J = zero`

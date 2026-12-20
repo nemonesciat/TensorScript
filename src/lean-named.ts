@@ -71,7 +71,7 @@ def combine {r c : Axis} (op : Int → Int → Int) (A B : Block r c) : Block r 
 def tr {s : Axis} (A : Block s s) : Block .unit .unit :=
   tabulate .unit .unit fun _ _ => total (List.range (dim s)) fun i => entry A i i`
 
-export function emitNamed(p: Program & { format: 'tensorscript/2' }): string {
+export function emitNamed(p: Program & { format: 'tensorscript/2' | 'tensorscript/3' }): string {
   const axes = new Map(p.spaces.map((s, i) => [s.name, 'v' + i]))
   const tag = (slot: string | null) => (slot === null ? '.unit' : '.' + axes.get(slot)!)
   const out = [
@@ -88,7 +88,8 @@ export function emitNamed(p: Program & { format: 'tensorscript/2' }): string {
     const { upper, lower } = n.slots!
     const name = 'n' + i
     let term: string
-    if (literal(n.op)) term = '⟨#v[' + n.args.join(', ') + ']⟩'
+    if (n.op === 'copy') term = ref(n.args[0])
+    else if (literal(n.op)) term = '⟨#v[' + n.args.join(', ') + ']⟩'
     else {
       const op =
         n.op === 'trace'
@@ -102,7 +103,9 @@ export function emitNamed(p: Program & { format: 'tensorscript/2' }): string {
     }
     refs.set(n.name, name)
     out.push(
-      '-- Source line ' + n.line,
+      '-- Source line ' +
+        n.line +
+        (n.stack?.map((f) => ' via ' + f.fn + ' at ' + f.line).join('') ?? ''),
       'def ' + name + ' : Block ' + tag(upper) + ' ' + tag(lower) + ' := ' + term,
     )
   }

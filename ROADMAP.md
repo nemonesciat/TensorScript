@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | 0.1 foundation | Integer maps, vectors, typed JSON and Lean export | Editor, trace, insertion | Exact round trips, negative tests and an independent proof |
 | 0.2 | Named spaces, dimensions, duals and variance | Inspect ports and show type mismatches | Reject an invalid contraction of equal-sized but unrelated spaces |
-| Next · Functions | Typed parameters, composition and local scope | Reusable nodes and step into | No variable capture, reproducible inlining |
+| 0.3 · Functions | Typed parameters, composition and local scope | Inspect expanded calls and source lines | No variable capture, reproducible inlining |
 | Interchange | Supported reverse schematic translation and versioning | Synchronized edits | Same typed graph after supported round trips |
 | Debugging | Breakpoints, watches and execution history | Linked component traces | A dependency change invalidates stale evidence |
 | Tensor algebra | Indexed tensors, contraction, permutations, symmetries | Penrose diagrams and sheets | Compare against direct enumeration |

@@ -16,10 +16,21 @@ export type Op =
   | 'pull'
   | 'outer'
   | 'trace'
-export type Node = { name: string; kind: Kind; op: Op; args: string[]; line: number; slots?: Slots }
+  | 'copy'
+export type Node = {
+  name: string
+  kind: Kind
+  op: Op
+  args: string[]
+  line: number
+  slots?: Slots
+  stack?: { fn: string; line: number }[]
+}
 export type Check = { left: string; right: string; line: number }
 export type Program = { nodes: Node[]; checks: Check[] } & (
-  { format: 'tensorscript/1' } | { format: 'tensorscript/2'; spaces: Space[] }
+  | { format: 'tensorscript/1' }
+  | { format: 'tensorscript/2'; spaces: Space[] }
+  | { format: 'tensorscript/3'; spaces: Space[]; source: string }
 )
 export type Result = { values: Record<string, string[]>; checks: boolean[] }
 export function fail(line: number, reason: string): never {
@@ -34,7 +45,7 @@ export function kindOf({ upper, lower }: Slots): Kind {
 export function typeName({ upper, lower }: Slots) {
   return upper ? (lower ? lower + ' -> ' + upper : upper) : lower ? lower + '*' : 'Int'
 }
-export function slotsOf(node: Node): Slots {
+export function slotsOf(node: Pick<Node, 'kind' | 'slots'>): Slots {
   return node.slots ?? { upper: 'Z3', lower: node.kind === 'map' ? 'Z3' : null }
 }
 export function shape(spaces: Space[], slots: Slots): [number, number] {
@@ -48,7 +59,7 @@ export function shape(spaces: Space[], slots: Slots): [number, number] {
   return [size(slots.upper), size(slots.lower)]
 }
 export function dimensions(p: Program, node: Node) {
-  return shape(p.format === 'tensorscript/2' ? p.spaces : [], slotsOf(node))
+  return shape(p.format !== 'tensorscript/1' ? p.spaces : [], slotsOf(node))
 }
 export function describe(p: Program, node: Node) {
   if (!node.slots) return node.kind
@@ -65,7 +76,11 @@ export function same(a: Slots, b: Slots, line: number, operation: string) {
 }
 
 // Contraction is permitted exactly when the disappearing slots are dual.
-export function infer(op: Op, inputs: Node[], line: number): Slots {
+export function infer(
+  op: Op,
+  inputs: Pick<Node, 'kind' | 'slots' | 'name'>[],
+  line: number,
+): Slots {
   const [x, y] = inputs,
     a = slotsOf(x)
   if (op === 'trace') {

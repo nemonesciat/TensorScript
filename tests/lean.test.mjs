@@ -44,7 +44,7 @@ test(
       if (proc.error) throw proc.error
       return { code: proc.status, message: proc.stdout + proc.stderr }
     }
-    for (const name of ['pullback', 'trace']) {
+    for (const name of ['pullback', 'trace', 'functions']) {
       const source = readFileSync('examples/' + name + '.tsr', 'utf8')
       const checked = check(source)
       assert.equal(checked.code, 0, checked.message)
@@ -68,7 +68,7 @@ test(
 test('distribute export matches the example', () => {
   const read = (path) =>
     readFileSync(new URL('../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
-  for (const file of ['distribute', 'pullback'])
+  for (const file of ['distribute', 'pullback', 'functions'])
     assert.equal(
       emitLean(compile(read('examples/' + file + '.tsr'))),
       read('lean/' + file + '.lean'),
