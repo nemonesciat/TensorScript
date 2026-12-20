@@ -6,6 +6,8 @@ TensorScript describes a mathematical calculation as named steps. A step records
 
 [Explore the soap film](Film.md) · Hold a wire fixed while changing the induced metric, area and local flux.
 
+[Cross a seam](Seams.md) · Follow a vector, a covector and a mixed tensor between coordinate grids.
+
 ## First calculation
 
 A vector carries a displacement. A covector measures it. Can we move the measurement back through a linear transformation and obtain the same reading?
@@ -51,4 +53,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.19.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.20.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

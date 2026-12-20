@@ -39,6 +39,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`transition(source, target, expressions)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L6) · function
 - [`pullback(target, chart)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L28) · function
+- [`reframe(value, map, reverse?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L71) · function
+- [`pairing(a, v)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L106) · function
 
 ## fields/differential.ts
 
@@ -290,4 +292,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.19.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.20.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

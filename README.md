@@ -6,6 +6,10 @@
 
 TensorScript is an experimental language for inspectable tensor calculations. Use named integer modules and ordered indices for exact calculations, symbolic maps for algebraic identities, polynomial charts for differential forms, and real frames for numerical geometry. [Choose an evaluator](wiki/Notation.md) or [follow a calculation through the implementation](wiki/Execution.md).
 
+## 0.20 · [Stitched charts](wiki/Seams.md)
+
+[Change tensor components](examples/stitched.tsr) across an oriented seam and test the metric, pairing and inverse change.
+
 ## 0.19 · [Geometric integration](wiki/Film.md)
 
 Run the [fixed-rim film](examples/film.tsr) to compare surface area, circulation and integrated flux. [GitHub wiki](https://github.com/nemonesciat/TensorScript/wiki)

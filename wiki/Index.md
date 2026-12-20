@@ -97,6 +97,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [ord](Exact.md#ord) · Exact
 - [outer](Exact.md#outer) · Exact
 - [pair](Exact.md#pair) · Exact
+- [pair](Frames.md#pair) · Frames
 - [partial](Charts.md#partial) · Charts
 - [pi](Frames.md#pi) · Frames
 - [polynomial](Charts.md#polynomial) · Charts
@@ -106,6 +107,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [pull](Exact.md#pull) · Exact
 - [pullback](Frames.md#pullback) · Frames
 - [raise](Frames.md#raise) · Frames
+- [reframe](Frames.md#reframe) · Frames
 - [representation.action](Library-representation-action.md) · Library
 - [representation.exterior](Library-representation-exterior.md) · Library
 - [representation.symmetric](Library-representation-symmetric.md) · Library
@@ -134,6 +136,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [trace](Exact.md#trace) · Exact
 - [transformConnection](Frames.md#transformconnection) · Frames
 - [transformRiemann](Frames.md#transformriemann) · Frames
+- [unframe](Frames.md#unframe) · Frames
 - [unit](Frames.md#unit) · Frames
 - [vector](Exact.md#vector) · Exact
 - [vector](Charts.md#vector) · Charts
@@ -148,4 +151,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.19.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.20.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

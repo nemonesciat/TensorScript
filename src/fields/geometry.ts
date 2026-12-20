@@ -1,6 +1,6 @@
 import { fieldSample, divergence } from './differential.ts'
 import { gram, determinant } from './measure.ts'
-import { transition, pullback } from './charts.ts'
+import { transition, pullback, reframe, pairing } from './charts.ts'
 import { manifold, type MetricField } from './manifold.ts'
 import {
   type Frame,
@@ -104,6 +104,9 @@ export function geometry(source: string, probe?: { metric: string; point: number
           if (!derivative) throw Error('Expected a vectorfield or grad with derivatives.')
           return op === 'div' ? divergence(derivative) : derivative
         }
+        if ((op === 'reframe' || op === 'unframe') && args.length === 2)
+          return reframe(input(0), input(1), op === 'unframe')
+        if (op === 'pair' && args.length === 2) return pairing(input(0), input(1))
         if (op === 'jacobian') {
           const terms = body.split(';').map((x) => x.trim())
           if (terms.length !== 2 || list(terms[0]).length !== 2)

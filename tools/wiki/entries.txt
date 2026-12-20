@@ -93,6 +93,9 @@ connection|Gamma = connection(g)|Compute Levi-Civita connection coefficients fro
 riemann|R = riemann(Gamma)|Compute mixed curvature from the metric behind the connection. For a unit two-sphere the scalar curvature obtained by tracing twice is +2.
 weyl|weyl(R)|Remove the Ricci and scalar parts from the lowered curvature. Requires at least three dimensions. In dimension three the Weyl tensor vanishes identically up to numerical error.
 einstein|einstein(Ric,g,S)|Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
+reframe|U = reframe(T,J)|Apply an invertible dimensionless square map J to every primal slot and its inverse transpose to every dual slot. All slots must start in the source frame. Units are preserved. See [the seam calculation](Seams.md).
+unframe|T = unframe(U,J)|Reverse the component change at the same point. All slots start in the target frame. An ill-conditioned inverse can be rejected.
+pair|reading = pair(a,x)|Evaluate a dimensionless covector on a dimensionless vector in one frame. Produces a numerical scalar.
 jacobian|J = jacobian(g,Cartesian; r*cos(phi),r*sin(phi))|Differentiate target coordinates with respect to the source coordinates of g. The frames must have equal dimension and the Jacobian must be invertible at the point.
 pullback|pullback(flat,J)|Evaluate the target metric at the mapped point and form JᵀgJ. For the polar-to-Cartesian transition the Euclidean result is diag(1,r²).
 transformConnection|transformConnection(flat,J)|Transform the target connection to the source coordinates, including the inhomogeneous second derivative term. These coefficients have an inhomogeneous transformation law.

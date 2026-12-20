@@ -65,3 +65,54 @@ export function pullback(target: MetricField, chart: ReturnType<typeof transitio
   }
   return { metric, gamma, riemann: tensor([{ ...from, dual: false }, from, from, from], data) }
 }
+
+// Change every slot of a tensor at one point. Columns of J are the images
+// of source basis vectors in target coordinates. Lower slots use J^{-T}.
+export function reframe(value: Tensor, map: Tensor, reverse = false) {
+  const [out, input] = map.slots
+  if (
+    map.slots.length !== 2 ||
+    out.dual ||
+    !input.dual ||
+    map.unit !== '1' ||
+    out.frame.coordinates.length !== input.frame.coordinates.length
+  )
+    throw Error('Use a dimensionless square map with target and source-dual slots.')
+  const from = reverse ? out.frame : input.frame,
+    to = reverse ? input.frame : out.frame
+  if (!value.slots.length || value.slots.some((slot) => !sameFrame(slot.frame, from)))
+    throw Error('All tensor slots must belong to ' + from.name + '.')
+  const n = from.coordinates.length,
+    inv = inverseMatrix(map.data, n)
+  const push = reverse ? inv : map.data,
+    back = reverse ? map.data : inv
+  let data = value.data
+  for (const [slot, { dual }] of value.slots.entries()) {
+    const stride = n ** (value.slots.length - slot - 1)
+    data = data.map((_, k) => {
+      const i = Math.floor(k / stride) % n
+      let sum = 0
+      for (let j = 0; j < n; j++)
+        sum += data[k + (j - i) * stride] * (dual ? back[j * n + i] : push[i * n + j])
+      return sum
+    })
+  }
+  return tensor(
+    value.slots.map(({ dual }) => ({ frame: to, dual })),
+    data,
+    value.unit,
+  )
+}
+export function pairing(a: Tensor, v: Tensor) {
+  if (
+    a.slots.length !== 1 ||
+    v.slots.length !== 1 ||
+    !a.slots[0].dual ||
+    v.slots[0].dual ||
+    !sameFrame(a.slots[0].frame, v.slots[0].frame) ||
+    a.unit !== '1' ||
+    v.unit !== '1'
+  )
+    throw Error('Use a dimensionless covector and vector in the same frame.')
+  return tensor([], [a.data.reduce((sum, x, i) => sum + x * v.data[i], 0)])
+}
