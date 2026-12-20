@@ -4,6 +4,8 @@ TensorScript describes a mathematical calculation as named steps. A step records
 
 **[Look up a name](Index.md) · [Browse the library](Library.md) · [Find a worked example](Examples.md) · [Read the design history](Provenance.md)**
 
+[Explore the soap film](Film.md) · Hold a wire fixed while changing the induced metric, area and local flux.
+
 ## First calculation
 
 A vector carries a displacement. A covector measures it. Can we move the measurement back through a linear transformation and obtain the same reading?

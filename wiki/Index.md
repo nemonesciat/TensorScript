@@ -126,6 +126,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [structure](Definitions.md#structure) · Definitions
 - [sub](Exact.md#sub) · Exact
 - [sub](Frames.md#sub) · Frames
+- [surface](Charts.md#surface) · Charts
 - [sweep](Commands.md#sweep) · Commands
 - [symbol](Definitions.md#symbol) · Definitions
 - [tensor](Exact.md#tensor) · Exact
@@ -147,4 +148,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.19.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

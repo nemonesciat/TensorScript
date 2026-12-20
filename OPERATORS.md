@@ -1,15 +1,15 @@
-# TensorScript operator inventory · 0.18-dev
+# TensorScript operator inventory · 0.19-dev
 
 Choose the appropriate source dialect. They currently have separate evaluators.
 
 | Source | Executable now | Boundary |
 | --- | --- | --- |
-| [Polynomial chart](examples/field-hessian.tsr) | partial, grad, jacobian, div, curl, d, hessian, laplacian, flat, sharp, wedge, star, stokes | Integer polynomials in two or three Cartesian coordinates. Curl is 3D. Hessian and Laplacian take scalars. Component comparisons are exact within polynomial limits. [Stokes](EXTERIOR.md) compares numerical quadratures on graph patches. |
+| [Polynomial chart](examples/field-hessian.tsr) | partial, grad, jacobian, div, curl, d, hessian, laplacian, flat, sharp, wedge, star, stokes, surface | Integer polynomials in two or three Cartesian coordinates. Curl is 3D. Hessian and Laplacian take scalars. Component comparisons are exact within polynomial limits. [Stokes](EXTERIOR.md) compares numerical quadratures on graph patches. |
 | [Geometry](examples/gram.tsr) | scalarfield, vectorfield, d, grad, hessian, laplaceBeltrami, covariant, div, tensor, metric, inverse, raise, lower, contract, inner, norm2, gram, gramdet, det, project, connection, riemann, weyl, einstein, chart transitions and pullbacks | Numerical components in named 2–4 dimensional frames. Geometry uses real samples. Metric expressions carry first and second derivatives. |
 | Exact definitions | Named integer tensor spaces, duals, composition, application, contraction, Einstein wiring, reusable definitions and symbolic identities in supported fragments | Lean export covers selected constructions. There is no universal proof translation. |
 | Host API | Recurrent state updates, geodesics, parallel transport, tidal histories, metric sculpting | The exported metric is executable source. UI controls and trajectories are separate. |
 
-A scalar Laplacian is the trace of the Cartesian Hessian. The Laplace transform is an integral over a domain. The transform, general field integrals, Fourier transforms and general covariant field calculus are pending. The chart Hodge star uses an oriented Euclidean metric. Variable-metric Hodge duality remains open.
+A scalar Laplacian is the trace of the Cartesian Hessian. The Laplace transform is an integral over a domain. The transform, general field integrals, Fourier transforms and general covariant field calculus are pending. The chart Hodge star uses an oriented Euclidean metric. The [surface sampler](wiki/Film.md) supports the one-form star for the induced metric. General ambient metric stars remain open.
 
 ## Gram measurements
 

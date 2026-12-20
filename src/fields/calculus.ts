@@ -1,3 +1,4 @@
+import { surfaceSpec, surfaceProbe, integrateSurface } from './surface.ts'
 import { exterior } from './exterior.ts'
 import { integrate, patch, pulled, type Point } from './stokes.ts'
 import { type Poly, parsePoly, plus, minus, partial, isZero, formatPoly, at } from './polynomial.ts'
@@ -13,6 +14,11 @@ type Node = {
   input?: string
 }
 export type FieldProgram = {
+  film?: ReturnType<typeof integrateSurface> & {
+    spec: ReturnType<typeof surfaceSpec>
+    alpha: string
+    beta: string
+  }
   integral?: ReturnType<typeof integrate> & {
     alpha: string
     beta: string
@@ -98,12 +104,13 @@ export function compileFields(source: string): FieldProgram {
   if (lines.length > 128) throw Error('Use at most 128 field statements.')
   for (const { text, line } of lines) {
     try {
-      const trial = text.match(/^stokes\s+(\w+)\s+(\w+)\s*\((.*)\)$/)
+      const trial = text.match(/^(stokes|surface)\s+(\w+)\s+(\w+)\s*\((.*)\)$/)
       if (trial) {
-        const [, alpha, beta, body] = trial,
+        const [, method, alpha, beta, body] = trial,
           a = fields.get(alpha),
           b = fields.get(beta)
         if (
+          program.film ||
           program.integral ||
           n !== 3 ||
           a?.kind !== 'form1' ||
@@ -114,6 +121,13 @@ export function compileFields(source: string): FieldProgram {
           throw Error(
             'Use one Stokes comparison with a one-form and its exterior derivative in three dimensions.',
           )
+        if (method === 'surface') {
+          const spec = surfaceSpec(body)
+          const probe = surfaceProbe(spec, vars, data.get(a)!.values, data.get(b)!.values)
+          probe(0, 0)
+          program.film = { spec, alpha, beta, ...integrateSurface(spec, probe) }
+          continue
+        }
         const region = patch(body)
         program.integral = {
           alpha,
@@ -270,4 +284,11 @@ export function patchSampler(program: FieldProgram) {
   const a = values(test.alpha),
     b = values(test.beta)
   return (p: Point) => pulled(a, b, test.patch.bend, p)
+}
+
+export function filmSampler(program: FieldProgram) {
+  if (!program.film) throw Error('Add a surface comparison.')
+  const { spec, alpha, beta } = program.film
+  const values = (name: string) => data.get(program.nodes.find((n) => n.name === name)!)!.values
+  return surfaceProbe(spec, program.vars, values(alpha), values(beta))
 }

@@ -96,6 +96,19 @@ function main([command, path, focus, ...rest]) {
     if (command === 'run')
       for (const n of fields.nodes)
         console.log(n.name + ' · ' + n.kind + ' (' + n.components.join(', ') + ')')
+    if (command === 'run' && fields.film) {
+      const { area, circulation, surface, gap } = fields.film
+      console.log(
+        'NUMERICAL · area ' +
+          area +
+          ' · circulation ' +
+          circulation +
+          ' · surface ' +
+          surface +
+          ' · gap ' +
+          gap,
+      )
+    }
     if (command === 'run' && fields.integral) {
       const { circulation, surface, gap } = fields.integral
       console.log(

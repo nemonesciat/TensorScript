@@ -26,13 +26,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/calculus.ts
 
-- [`FieldProgram`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L15) · type
-- [`isFieldSource(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L67) · function
-- [`compileFields(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L70) · function
-- [`sampleField(program, name, point, h)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L213) · function
-- [`fieldReport(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L256) · function
-- [`fieldSource(report)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L259) · function
-- [`patchSampler(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L266) · function
+- [`FieldProgram`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L16) · type
+- [`isFieldSource(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L73) · function
+- [`compileFields(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L76) · function
+- [`sampleField(program, name, point, h)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L227) · function
+- [`fieldReport(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L270) · function
+- [`fieldSource(report)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L273) · function
+- [`patchSampler(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L280) · function
+- [`filmSampler(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L289) · function
 
 ## fields/charts.ts
 
@@ -133,6 +134,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`lift([x, y], b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L29) · function
 - [`pulled(alpha, beta, bend, p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L32) · function
 - [`integrate(alpha, beta, { vertices, bend, steps: n })`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L42) · function
+
+## fields/surface.ts
+
+- [`surfaceSpec(body)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L4) · function
+- [`immersion(spec, u, v)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L21) · function
+- [`surfaceProbe(spec, vars, alpha, beta)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L26) · function
+- [`SurfaceSample`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L59) · type
+- [`integrateSurface(spec, probe)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L60) · function
 
 ## fields/tides.ts
 
@@ -281,4 +290,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.19.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

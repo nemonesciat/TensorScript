@@ -4,7 +4,7 @@ The first chart declaration selects exact sparse integer polynomials. Differenti
 
 ## In this chapter
 
-[chart](#chart) · [polynomial](#polynomial) · [scalar](#scalar) · [vector](#vector) · [matrix](#matrix) · [form1](#form1) · [form2](#form2) · [form3](#form3) · [partial](#partial) · [grad](#grad) · [jacobian](#jacobian) · [div](#div) · [curl](#curl) · [hessian](#hessian) · [laplacian](#laplacian) · [flat](#flat) · [sharp](#sharp) · [wedge](#wedge) · [star](#star) · [d](#d) · [assert](#assert) · [stokes](#stokes)
+[chart](#chart) · [polynomial](#polynomial) · [scalar](#scalar) · [vector](#vector) · [matrix](#matrix) · [form1](#form1) · [form2](#form2) · [form3](#form3) · [partial](#partial) · [grad](#grad) · [jacobian](#jacobian) · [div](#div) · [curl](#curl) · [hessian](#hessian) · [laplacian](#laplacian) · [flat](#flat) · [sharp](#sharp) · [wedge](#wedge) · [star](#star) · [d](#d) · [assert](#assert) · [surface](#surface) · [stokes](#stokes)
 
 ## chart
 
@@ -132,6 +132,12 @@ Exterior derivative. Differentiate each coefficient and wedge its differential o
 
 Check that every coefficient vanishes, or compare two named fields of the same kind. Sampling particular points cannot replace this check.
 
+## surface
+
+`surface alpha beta (disk,16,1; u; v; 1-u^2-v^2; 0)`
+
+Compare circulation and flux on a parametrized disk or square. Measure area with a conformally scaled ambient metric. See [the soap film](Film.md) for the parameter domains, orientation, pullback and surface Hodge star.
+
 ## stokes
 
 `stokes alpha beta (0.4,12; -1,-1; 1,-1; 1,1; -1,1)`
@@ -163,4 +169,4 @@ stokes alpha beta (0.4,12; -1,-1; 1,-1; 1,1; -1,1)
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.19.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

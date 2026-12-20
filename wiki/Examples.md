@@ -20,6 +20,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [field-forms.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-forms.tsr) | `run` | 3 polynomial fields |
 | [field-hessian.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-hessian.tsr) | `run` | 7 polynomial fields |
 | [field-metric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-metric.tsr) | `run` | 7 polynomial fields |
+| [film.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/film.tsr) | `run` | 2 polynomial fields and numerical integration |
 | [functions.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/functions.tsr) | `run` | pass |
 | [geometry.pullMetric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.pullMetric.tsr) | `run` | pass, pass |
 | [geometry.ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.ricci.tsr) | `run` | pass |
@@ -64,4 +65,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.19.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

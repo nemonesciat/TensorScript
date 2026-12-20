@@ -87,6 +87,8 @@ function dispatched(file) {
 }
 requireNames('Frames', dispatched('src/fields/geometry.ts'))
 requireNames('Charts', [
+  'surface',
+  'stokes',
   ...dispatched('src/fields/calculus.ts'),
   ...dispatched('src/fields/exterior.ts'),
 ])
@@ -178,7 +180,9 @@ for (const f of fs
     mode = 'run'
     const p = compileFields(src)
     caption =
-      p.nodes.length + ' polynomial fields' + (p.integral ? ' and numerical integration' : '')
+      p.nodes.length +
+      ' polynomial fields' +
+      (p.integral || p.film ? ' and numerical integration' : '')
   } else {
     const p = compile(src)
     if (symbolic(p)) {
