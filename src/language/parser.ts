@@ -92,6 +92,40 @@ export function compile(source: string): Program {
       return
     }
 
+    const symbols = /^symbol\s+([^:]+)\s*:\s*(.+)$/.exec(text)
+    if (symbols) {
+      if (current || !spaces.length) fail(line, 'Declare map symbols at top level after spaces.')
+      const tag = symbols[2].trim().replace(/^End\((\w+)\)$/, '$1 -> $1')
+      const slots = annotation(tag, line, spaces)
+      if (kindOf(slots) !== 'map') fail(line, 'Symbolic calculations require map types.')
+      for (const key of symbols[1].split(',').map((x) => x.trim())) {
+        fresh(key)
+        if (names.size >= 40) fail(line, 'Use at most 40 definitions.')
+        names.set(key, { name: key, slots, kind: 'map', op: 'symbol', args: [], line })
+      }
+      return
+    }
+    const request = /^(expand|simplify)\s+(\w+)$/.exec(text)
+    const proof = /^prove\s+(\w+)\s*=\s*(\w+)$/.exec(text)
+    if (request || proof) {
+      if (current || ![...global.values()].some((n) => n.op === 'symbol'))
+        fail(line, 'Declare symbolic maps first.')
+      if (checks.length >= 20) fail(line, 'Use at most 20 requests.')
+      const left = request?.[2] ?? proof![1]
+      const right = proof?.[2] ?? left
+      const lhs = lookup(left)
+      if (lhs.kind !== 'map') fail(line, 'Choose a linear map.')
+      if (right !== 'zero' || names.has(right))
+        same(slotsOf(lhs), slotsOf(lookup(right)), line, 'Symbolic equality')
+      checks.push({
+        action: proof ? 'prove' : request![1] === 'expand' ? 'expand' : 'simplify',
+        left,
+        right,
+        line,
+      })
+      return
+    }
+
     const quantified = /^assert\s+(forall|exists)\s+([^:]+):\s*([^=]+)=\s*(.+)$/.exec(text)
     if (quantified) {
       if (current || !spaces.length || checks.length >= 20 || names.size > 38)
@@ -197,11 +231,13 @@ export function compile(source: string): Program {
     fail(0, 'Use at most 32768 characters of legacy source.')
   if (!global.size) fail(0, 'Define at least one value.')
   const nodes = [...global.values()]
+  if (global.has('zero') && nodes.some((n) => n.op === 'symbol'))
+    fail(global.get('zero')!.line, 'The name zero is reserved in formal programs.')
   if (
     products.schemas.size ||
     nested ||
     functions.size ||
-    nodes.some((n) => n.generator || n.wire || n.op === 'tensor')
+    nodes.some((n) => n.op === 'symbol' || n.generator || n.wire || n.op === 'tensor')
   )
     return { format: 'tensorscript/3', source, spaces, nodes, checks }
   return spaces.length

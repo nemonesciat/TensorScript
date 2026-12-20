@@ -1,0 +1,7 @@
+# Does the commutator act as a derivation of composition?
+space V = 3
+import algebra.commutator(V) as bracket
+symbol A, B, C : V -> V
+left = bracket(A,compose(B,C))
+right = add(compose(bracket(A,B),C),compose(B,bracket(A,C)))
+prove left = right

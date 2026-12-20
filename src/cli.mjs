@@ -1,3 +1,4 @@
+import { derive, symbolic, normalText } from './symbolic.ts'
 import { sweep } from './sweep.ts'
 import { analyze, conditionalLean } from './proofs/bounds.ts'
 import { library } from './language/catalog.ts'
@@ -8,7 +9,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -66,12 +67,41 @@ function main([command, path, focus, ...rest]) {
       return process.stdout.write(emitLean(p))
     case 'workbench':
       return console.log(workbench(p))
+    case 'derive': {
+      const results = derive(p)
+      console.log(JSON.stringify(results, null, 2))
+      if (results.some((d) => d.action === 'prove' && d.normal.length)) process.exitCode = 1
+      return
+    }
     case 'run':
     case 'debug':
     case 'check':
       break
     default:
       throw Error(usage)
+  }
+  if (symbolic(p)) {
+    if (focus) throw Error('Use derive for symbolic term paths.')
+    for (const d of derive(p)) {
+      const proof = d.action === 'prove'
+      console.log(
+        'Line ' + d.line + ' · ' + d.action + ' ' + d.left + (proof ? ' = ' + d.right : ''),
+      )
+      if (d.action === 'expand')
+        for (const t of d.terms)
+          console.log((t.sign < 0 ? '- ' : '+ ') + (t.word.join(' ∘ ') || '𝟙'))
+      else
+        console.log(
+          d.pairs.length + ' cancellations · ' + (proof ? 'residual ' : '') + normalText(d),
+        )
+      if (proof) {
+        console.log(
+          d.normal.length ? 'OPEN · ordered terms remain' : 'DERIVED · associative linear maps',
+        )
+        if (d.normal.length) process.exitCode = 1
+      }
+    }
+    return
   }
   const result = evaluate(p)
   if (command === 'run') console.log(JSON.stringify(result, null, 2))

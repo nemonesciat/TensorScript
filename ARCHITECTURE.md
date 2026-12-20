@@ -21,6 +21,7 @@ A reader writes `left = apply(sum,x)`. The parser looks up sum and x, verifies t
 | Concrete obligations | src/lean-components.ts | Integer expressions and checked divisibility witnesses |
 | Index notation | src/language/indices.ts | Lower checked index patterns into standard calls |
 | Mathematical types | src/language/types.ts | Slots, dimensions and contraction rules |
+| Ordered symbolic algebra | src/symbolic.ts | Expand typed map paths, retain term origins and pair only identical words with opposite signs |
 | Exact runtime | src/language/runtime.ts | Row-major products and component dependencies |
 | Command line | src/cli.mjs | Files or stdin, diagnostics on stderr |
 | Workbench projection | src/bridge.ts | Editable node expressions, guarded integer precision |

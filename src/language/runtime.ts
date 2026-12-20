@@ -23,6 +23,11 @@ export function executeValidated(p: Program): Result {
   const memory = new Map<string, bigint[]>()
   for (const node of p.nodes) {
     const { name, line, op, args } = node
+    if (op === 'symbol')
+      fail(
+        line,
+        'Formal maps need symbolic analysis. Supply concrete matrices before numerical execution or Lean export.',
+      )
     let out: bigint[]
     if (literal(op)) out = args.map((s) => BigInt(s))
     else if (node.wire) {

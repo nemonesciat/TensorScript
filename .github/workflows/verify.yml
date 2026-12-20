@@ -24,3 +24,4 @@ jobs:
           node src/cli.mjs lean examples/distribute.tsr > /tmp/Distribute.lean
           lean /tmp/Distribute.lean
           lean lean/alternation.lean
+          lean lean/jacobi.lean

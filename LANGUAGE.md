@@ -1,4 +1,4 @@
-# TensorScript 0.9 specification
+# TensorScript 0.10 specification
 
 A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments can be names, projected fields or nested calls except in literal constructors, which take signed decimal integers with at most 12 digits.
 
@@ -121,3 +121,19 @@ assert a = b
 Functions accept inferred or explicit positional space arguments. Inference matches the signed axes of the inputs simultaneously by name. Distinct parameters may specialize to the same space. Repeated parameters must agree throughout. Outputs never determine missing space arguments. Pass all spaces explicitly for output-only parameters and nested literals needing a generic expected type. Structure constructors infer from their named values. Every structure parameter must occur in a field.
 
 The body must type-check with all formal spaces distinct, including unused definitions. A fixed literal cannot depend on a formal dimension. The constructors `dim(X)` and `identity(X)` produce an integer and an endomorphism respectively. Existing user functions with those names retain precedence. The specialization step regenerates these values and each contraction range before enforcing the ordinary limits. Graph version 3 records a generator on generated literals and the ordered list of concrete space names in generic call frames. Revalidation recomputes both from source.
+
+## Formal maps
+
+```
+space V = 3
+symbol A, B : End(V)
+L = compose(A,add(A,B))
+R = add(compose(A,A),compose(A,B))
+expand L
+simplify R
+prove L = R
+```
+
+Declare symbols at top level after spaces and any functions. Use End(V) in a symbol declaration for V -> V. Rectangular symbols use U -> V. This mode accepts composition, addition, subtraction, identity, and copies, including functions lowering to these operations. The right side of prove may be the reserved name zero. Ordinary named equalities also become formal goals. With no requests the final map is simplified. A nonzero residual leaves a goal open. Unsupported operations including division are rejected.
+
+The graph retains source and requests in version 3. Formal graphs require a 0.10 reader. The symbolic evaluator allows up to 512 terms per node, 64 factors per word, 161 graph visits per term and 32,768 combined visits and factors per compilation. The input program still observes the usual type and size rules. See [the derivation guide](docs/SYMBOLIC.md).

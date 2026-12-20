@@ -1,0 +1,16 @@
+# No component assignments. Products act from right to left.
+space V = 3
+def bracket<X>(A : X -> X, B : X -> X) : X -> X
+  return sub(compose(A,B),compose(B,A))
+end
+def Jacobi<X>(A : X -> X, B : X -> X, C : X -> X) : X -> X
+  first = bracket(A,bracket(B,C))
+  second = bracket(B,bracket(C,A))
+  third = bracket(C,bracket(A,B))
+  return add(add(first,second),third)
+end
+symbol A, B, C : End(V)
+J = Jacobi(A,B,C)
+expand J
+simplify J
+prove J = zero

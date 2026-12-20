@@ -4,6 +4,7 @@ export type Space = { name: string; dimension: number; line: number }
 export type Slots = { axes?: string[]; upper: string | null; lower: string | null }
 export type Kind = 'tensor' | 'map' | 'vector' | 'covector' | 'scalar'
 export type Op =
+  | 'symbol'
   | 'tensor'
   | 'wire'
   | 'ord'
@@ -37,7 +38,13 @@ export type Node = {
   generator?: { kind: 'identity' | 'dim'; space: string }
   stack?: { fn: string; line: number; types?: string[] }[]
 }
-export type Check = { quantifier?: 'forall' | 'exists'; left: string; right: string; line: number }
+export type Check = {
+  action?: 'expand' | 'simplify' | 'prove'
+  quantifier?: 'forall' | 'exists'
+  left: string
+  right: string
+  line: number
+}
 export type Program = { nodes: Node[]; checks: Check[] } & (
   | { format: 'tensorscript/1' }
   | { format: 'tensorscript/2'; spaces: Space[] }
