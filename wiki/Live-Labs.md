@@ -41,7 +41,7 @@ Check det G = 1 + gain ‖v‖²/(1 + ‖v‖²). The square root gives the volu
 
 ## Operations
 
-Inputs are ordered as shown below. Wire a named result of the required type or supply a literal scalar. Map outputs have nine components in row-major order. The standalone live evaluator also accepts scalar, vector, apply, norm, trace and det. It accepts up to 64 single-line assignments, forward references and full-line # comments. Every cycle must cross a Next port. Nonfinite results are rejected. General Workbench expressions outside this subset require Tensor Space.
+Inputs are ordered as shown below. Wire a named result of the required type or supply a literal scalar. Map outputs have nine components in row-major order. The standalone live evaluator also accepts scalar, vector, matrix (nine entries in row order), apply, norm, trace and det. It accepts up to 64 single-line assignments, forward references and # comments. Every cycle must cross a Next port. Nonfinite results are rejected. General Workbench expressions outside this subset require Tensor Space.
 
 | Call | Returns | Parameters |
 | --- | --- | --- |
@@ -69,4 +69,4 @@ The cloud normalizes the input to u and uses P = I − uuᵀ. In three dimension
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.36.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.37.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

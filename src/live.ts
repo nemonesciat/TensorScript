@@ -13,6 +13,7 @@ operations.set('vector', {
   out: vector,
   run: (...args) => args.flat(),
 })
+operations.set('matrix', { inputs: Array(9).fill(scalar), out: map, run: (...args) => args.flat() })
 operations.set('trace', { inputs: [map], out: scalar, run: (a) => [a[0] + a[4] + a[8]] })
 operations.set('det', {
   inputs: [map],
@@ -35,7 +36,7 @@ export function live(source: string, t: number) {
   const defs = new Map<string, { op: string; args: string[]; line: number }>()
   for (const [i, line] of source.split(/\r?\n/).entries()) {
     if (!line.trim() || line.trim().startsWith('#')) continue
-    const m = /^([A-Za-z]\w*)\s*=\s*(\w+)\(([^()]*)\)$/.exec(line.trim())
+    const m = /^([A-Za-z]\w*)\s*=\s*(\w+)\(([^()]*)\)$/.exec(line.split('#')[0].trim())
     if (!m || m[1] === 't' || defs.has(m[1]) || !operations.has(m[2]))
       throw Error('Line ' + (i + 1) + ' · expected a fresh name and a supported live operation.')
     defs.set(m[1], { op: m[2], args: m[3].split(',').map((x) => x.trim()), line: i + 1 })

@@ -1,0 +1,10 @@
+{
+  "source": "p = scalar(0)\nA = matrix(p,1,0,p,2,0,0,0,1)",
+  "target": "A",
+  "parameter": "p.1",
+  "clock": 0,
+  "start": -2,
+  "end": 2,
+  "count": 161,
+  "tolerance": 1e-10
+}

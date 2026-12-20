@@ -1,5 +1,7 @@
 # TensorScript
 
+[Parameter discovery](wiki/Discovery.md) · [Rank and symmetry scan](examples/rank-symmetry.json)
+
 [Research notebook](wiki/Notebook.md) · [Metric comparison file](examples/metric-notebook.json)
 
 [Recurrent metric feedback](examples/liveLoop.live) · [One-step metric lag](examples/liveLag.live) · [Replay semantics](wiki/Live-Labs.md)

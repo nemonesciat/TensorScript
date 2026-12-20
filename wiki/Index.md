@@ -24,6 +24,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [category.tensorSquare](Library-category-tensorSquare.md) · Library
 - [chart](Charts.md#chart) · Charts
 - [check](Commands.md#check) · Commands
+- [checkScan](Discovery.md) · Discovery
 - [cloudLab](Live-Labs.md) · Live-Labs
 - [compare](Commands.md#compare) · Commands
 - [compareMetrics](Notebook.md) · Notebook
@@ -48,6 +49,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [derive](Commands.md#derive) · Commands
 - [det](Frames.md#det) · Frames
 - [dim](Exact.md#dim) · Exact
+- [discover](Commands.md#discover) · Commands
+- [discover](Discovery.md) · Discovery
 - [div](Charts.md#div) · Charts
 - [div](Frames.md#div) · Frames
 - [dual.pullback](Library-dual-pullback.md) · Library
@@ -124,11 +127,13 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [neckpinch](Ricci-Flow.md) · Ricci-Flow
 - [newNotebook](Notebook.md) · Notebook
 - [norm2](Frames.md#norm2) · Frames
+- [observe](Discovery.md) · Discovery
 - [ord](Exact.md#ord) · Exact
 - [outer](Exact.md#outer) · Exact
 - [painted](Frames.md#painted) · Frames
 - [pair](Exact.md#pair) · Exact
 - [pair](Frames.md#pair) · Frames
+- [parameterSource](Discovery.md) · Discovery
 - [partial](Charts.md#partial) · Charts
 - [pi](Frames.md#pi) · Frames
 - [polynomial](Charts.md#polynomial) · Charts
@@ -142,6 +147,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [raise](Frames.md#raise) · Frames
 - [raiseLab](Live-Labs.md) · Live-Labs
 - [readNotebook](Notebook.md) · Notebook
+- [refineScan](Discovery.md) · Discovery
 - [reframe](Frames.md#reframe) · Frames
 - [reliefLab](Live-Labs.md) · Live-Labs
 - [representation.action](Library-representation-action.md) · Library
@@ -156,6 +162,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [scalar](Exact.md#scalar) · Exact
 - [scalar](Charts.md#scalar) · Charts
 - [scalarfield](Frames.md#scalarfield) · Frames
+- [scanCsv](Discovery.md) · Discovery
 - [sculpt](Frames.md#sculpt) · Frames
 - [seamAt](Frames.md#seamat) · Frames
 - [secondForm](Frames.md#secondform) · Frames
@@ -201,4 +208,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.36.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.37.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

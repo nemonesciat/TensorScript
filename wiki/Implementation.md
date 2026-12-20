@@ -18,6 +18,20 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`evaluate(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L157) · function
 - [`explain(program, name, index)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L162) · function
 
+## discovery.ts
+
+- [`Scan`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L3) · type
+- [`rankExample`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L13) · value
+- [`Reading`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L23) · type
+- [`Observation`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L25) · type
+- [`Sample`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L35) · type
+- [`checkScan(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L36) · function
+- [`parameterSource(s, x)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L64) · function
+- [`observe({ value: a, shape }, tol)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L99) · function
+- [`refineScan(input, index, between?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L180) · function
+- [`discover(input, evaluate?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L194) · function
+- [`scanCsv(rows)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L232) · function
+
 ## dissection.ts
 
 - [`dissectionSource(sizes, components, slot, direction)`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L41) · function
@@ -349,7 +363,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## live.ts
 
-- [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L32) · function
+- [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L33) · function
 
 ## notebook.ts
 
@@ -417,4 +431,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.36.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.37.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

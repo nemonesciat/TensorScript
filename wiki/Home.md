@@ -4,6 +4,8 @@ TensorScript describes a mathematical calculation as named steps. A step records
 
 **[Look up a name](Index.md) · [Browse the library](Library.md) · [Find a worked example](Examples.md) · [Read the design history](Provenance.md)**
 
+[Discover rank and symmetry changes](Discovery.md) · Scan a parameter and refine a transition.
+
 [Compare metric strengths](Notebook.md) · Replay an experiment and preserve observations.
 
 [Build a recurrent laboratory network](Live-Labs.md) · Compare immediate and delayed metric response.
@@ -73,4 +75,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.36.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.37.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

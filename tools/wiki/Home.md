@@ -4,6 +4,8 @@ TensorScript describes a mathematical calculation as named steps. A step records
 
 **[Look up a name](Index.md) · [Browse the library](Library.md) · [Find a worked example](Examples.md) · [Read the design history](Provenance.md)**
 
+[Discover rank and symmetry changes](Discovery.md) · Scan a parameter and refine a transition.
+
 [Compare metric strengths](Notebook.md) · Replay an experiment and preserve observations.
 
 [Build a recurrent laboratory network](Live-Labs.md) · Compare immediate and delayed metric response.

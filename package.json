@@ -1,6 +1,6 @@
 {
   "name": "tensorscript",
-  "version": "0.36.0-dev.0",
+  "version": "0.37.0-dev.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test": "node --experimental-strip-types --test \"tests/*.test.mjs\"",
-    "check": "tsc --noEmit --strict --target es2022 --lib es2022 --module nodenext --allowImportingTsExtensions src/proofs/bounds.ts src/proofs/examples.ts src/core.ts src/sweep.ts src/dissection.ts src/fields/calculus.ts src/live.ts src/notebook.ts src/fields/flow.ts src/proofs/canvas.ts src/proofs/canvas-examples.ts src/proofs/surgery.ts src/proofs/lean-input.ts src/fields/geometry.ts src/recurrent.ts src/fields/feedback.ts src/fields/tides.ts src/fields/relief.ts src/symbolic.ts src/bridge.ts src/lean.ts",
+    "check": "tsc --noEmit --strict --target es2022 --lib es2022 --module nodenext --allowImportingTsExtensions src/proofs/bounds.ts src/proofs/examples.ts src/core.ts src/sweep.ts src/dissection.ts src/fields/calculus.ts src/live.ts src/discovery.ts src/notebook.ts src/fields/flow.ts src/proofs/canvas.ts src/proofs/canvas-examples.ts src/proofs/surgery.ts src/proofs/lean-input.ts src/fields/geometry.ts src/recurrent.ts src/fields/feedback.ts src/fields/tides.ts src/fields/relief.ts src/symbolic.ts src/bridge.ts src/lean.ts",
     "format": "prettier --write src tests",
     "wiki": "node --experimental-strip-types tools/wiki.mjs",
     "wiki:check": "node --experimental-strip-types tools/wiki.mjs --check",
