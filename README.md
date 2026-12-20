@@ -6,6 +6,10 @@
 
 TensorScript is an experimental language for inspectable tensor calculations. Use named integer modules and ordered indices for exact calculations, symbolic maps for algebraic identities, polynomial charts for differential forms, and real frames for numerical geometry. [Choose an evaluator](wiki/Notation.md) or [follow a calculation through the implementation](wiki/Execution.md).
 
+## 0.28 · [Living atlas](wiki/Atlas.md#living-atlas)
+
+Sample a tensor along a transported wire using [wireAt](examples/living-atlas.tsr).
+
 ## 0.27 · [Networks across painted charts](wiki/Atlas.md#networks-across-painted-charts)
 
 [Transport two branches](examples/atlas-network.tsr) through a shared seam and inspect their reunion.

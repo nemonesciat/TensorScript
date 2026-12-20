@@ -56,3 +56,11 @@ Run [the two-chart ribbon](https://github.com/nemonesciat/TensorScript/blob/main
 Both metrics must be painted or sculpted squares with Euclidean rims. Each metric name identifies a patch. Repeated uses of an edge must agree on its partner and sign, including reverse crossings. Self-gluing uses distinct edges. Use a parameter strictly between −1 and 1. Steps default to 24 and range from 4 to 128 within the 4096-step program budget. The checks cover used edge pairs. They do not certify regularity at corners.
 
 To isolate the effect of paint, keep all joins and paths fixed and remove the brush parameters from painted. Compare the final norm. In Tensor Space, Flat atlas also removes sculpted heights. Diagram exports record the patch metrics and the actual crossings. Save the project to preserve the editable topology and placement.
+
+## Living atlas
+
+[Explore in 3D](https://nemonesciat.github.io/Tensor-Space/living-069.html#livingAtlas) or [run the sample](https://github.com/nemonesciat/TensorScript/blob/main/examples/living-atlas.tsr).
+
+`mid = wireAt(seed; 1,0.4; 24,48)` returns a located tensor halfway along the straight chart segment from seed to (1,0.4). The index runs from zero to the stated step count inclusive. Use 4–128 steps. The integrator checks the full segment and charges its full step count. This gives the same RK4 grid as an ordinary wire. Each sample uses the local orthonormal frame, with upper and lower slots transported separately. You can feed it into subsequent vertices.
+
+Use crossEdge to change charts. To inspect the approach, sample from the original input to the exit. To inspect the departure, sample from the crossEdge result to the next waypoint. The 3D folding and paint relief are display choices. Transport uses the metric in the program. Playback follows computational stages with equal time per segment within a wire. It represents neither elapsed physical time nor arc length.

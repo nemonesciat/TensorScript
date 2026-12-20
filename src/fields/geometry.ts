@@ -1,5 +1,5 @@
 import { seamAt, sheetAt } from './routed.ts'
-import { vertex, type Site, type Arrival } from './diagram.ts'
+import { wireSeries, vertex, type Site, type Arrival } from './diagram.ts'
 import { surfaceSample } from './sculpt.ts'
 import { boundary, painted, seam, compose2, square, type Edge } from './atlas.ts'
 import { along, loopReading, gaussian, type UV } from './paths.ts'
@@ -106,6 +106,22 @@ export function geometry(source: string, probe?: { metric: string; point: number
         return x
       }
       function evaluate(): Tensor {
+        if (op === 'wireAt') {
+          const parts = body.split(';').map((x) => x.trim())
+          const [name, xy = '', grid = ''] = parts
+          const t = nodes.get(name),
+            g = t?.site && nodes.get(t.site.metric)
+          if (parts.length !== 3 || !t?.site || !g?.field || list(grid).length !== 2)
+            throw Error('Use wireAt(T; u,v; index,steps) with a located tensor.')
+          const point = numbers(xy) as UV
+          if (tileMetric(g.op)) square(point)
+          const [index, steps] = numbers(grid)
+          spend(steps)
+          const sample = wireSeries(g.field, { ...t, site: t.site }, point, steps)(index)
+          site = sample.site
+          inputs.push(name)
+          return sample.value
+        }
         if (op === 'crossEdge') {
           const parts = body.split(';').map((x) => x.trim())
           const [key, target, route = '', resolution = '24'] = parts

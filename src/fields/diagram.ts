@@ -26,15 +26,52 @@ function coframe([E, F, , G]: number[]) {
   if (!(x > 0 && z > 0)) throw Error('Use a positive definite surface metric.')
   return [x, y, 0, z]
 }
-export function wireTransport(field: MetricField, from: UV, to: UV, steps: number) {
+// Keep the same integration grid for a probe and for its downstream vertex.
+function segment(field: MetricField, from: UV, to: UV, steps: number) {
   const run = integratePath(field, 1, steps, (_, t) => ({
     point: t === 1 ? to : from.map((x, i) => x + t * (to[i] - x)),
     velocity: to.map((x, i) => x - from[i]),
   }))
-  const start = coframe(run.base),
-    end = coframe(modelAt(field, to).g.data)
-  const [a, b, c, d] = product2(end, product2(run.transport.data, inverseMatrix(start, 2)))
-  return { data: [a, b, 0, c, d, 0, 0, 0, 1], angle: Math.atan2(c, a), drift: run.drift }
+  const inverseStart = inverseMatrix(coframe(run.base), 2)
+  function sample(index: number) {
+    if (!Number.isInteger(index) || index < 0 || index > steps)
+      throw Error('Choose a wire sample from 0 through steps.')
+    const point: UV =
+      index === steps
+        ? to
+        : [
+            from[0] + (index / steps) * (to[0] - from[0]),
+            from[1] + (index / steps) * (to[1] - from[1]),
+          ]
+    const end = coframe(modelAt(field, point).g.data)
+    const matrix =
+      index === 0 ? [1, 0, 0, 1] : product2(end, product2(run.path[index], inverseStart))
+    return { point, matrix, drift: run.drift }
+  }
+  return sample
+}
+export function wireSeries(field: MetricField, source: Located, to: UV, steps: number) {
+  if (
+    to.length !== 2 ||
+    !to.every(Number.isFinite) ||
+    !Number.isInteger(steps) ||
+    steps < 4 ||
+    steps > 128
+  )
+    throw Error('Use two finite endpoint coordinates and 4–128 steps.')
+  const sample = segment(field, source.site.point, to, steps)
+  return (index: number) => {
+    const { point, matrix, drift } = sample(index)
+    const site = { metric: source.site.metric, point }
+    return { site, value: carry(source, site, matrix), drift }
+  }
+}
+export function wireTransport(field: MetricField, from: UV, to: UV, steps: number) {
+  const {
+    matrix: [a, b, c, d],
+    drift,
+  } = segment(field, from, to, steps)(steps)
+  return { data: [a, b, 0, c, d, 0, 0, 0, 1], angle: Math.atan2(c, a), drift }
 }
 const signatures: Record<string, string> = {
   scalar: 's:s',

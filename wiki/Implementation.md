@@ -58,8 +58,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`Site`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L7) · type
 - [`Arrival`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L8) · type
 - [`Located`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L9) · type
-- [`wireTransport(field, from, to, steps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L29) · function
-- [`vertex(field, site, op, args, steps, spend)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L158) · function
+- [`wireSeries(field, source, to, steps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L53) · function
+- [`wireTransport(field, from, to, steps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L69) · function
+- [`vertex(field, site, op, args, steps, spend)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L195) · function
 
 ## fields/differential.ts
 
@@ -347,4 +348,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.27.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.28.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
