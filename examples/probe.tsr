@@ -1,0 +1,16 @@
+# Package a vector with a dual probe in the same space.
+space V = 2
+structure Probe(point : V, form : V*)
+def Measure(x : V, f : V*) : Int
+  local = Probe(x,f)
+  p = local.point
+  a = local.form
+  return pair(a,p)
+end
+x : V = vector(2,3)
+f : V* = covector(4,-1)
+sample = Probe(x,f)
+y = sample.point
+value = Measure(y,f)
+expected = scalar(5)
+assert value = expected

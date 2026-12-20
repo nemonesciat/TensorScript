@@ -37,11 +37,23 @@ mul multiplies two Int scalars. asRow converts a vector to a covector with ident
 
 ## Reusable functions
 
-See [one bracket, six calls](docs/FUNCTIONS.md). After declaring spaces and before top-level values, write def F(x : V, y : W*) : Int, local calculations, a final return and end on separate lines. Every parameter and the result need a type. A return accepts an operation, indexed expression, parameter or local value. Arguments are names. Bind intermediate calls on their own lines. Each function can use its parameters, earlier locals, literals and previously defined functions. No recursion, implicit captures, nested declarations or local assertions. Signatures refer to the declared spaces, even when dimensions coincide.
+See [one bracket, six calls](docs/FUNCTIONS.md). After declaring spaces and before top-level values, write def F(x : V, y : W*) : Int, local calculations, a final return and end on separate lines. Every parameter and the result need a type. A return accepts an operation, indexed expression, parameter or local value. Arguments can be names or nested calls. Each function can use its parameters, earlier locals, literals and previously defined functions. No recursion, implicit captures, nested declarations or local assertions. Signatures refer to the declared spaces, even when dimensions coincide.
+
+In a named-space program, a right-hand side or return may nest calls up to eight levels deep, including the outer call. Arguments evaluate left to right before the enclosing operation. An inline literal passed directly to a user function inherits its parameter type. Give nonscalar literals passed to primitives a separate typed binding. Bind indexed expressions before passing them as arguments. Assertions still compare named values or use explicit quantified indices.
+
+For example, in a program declaring space V = 2, the following definition computes a commutator.
+
+```text
+def bracket(A : V -> V, B : V -> V) : V -> V
+  return sub(compose(A,B),compose(B,A))
+end
+```
+
+Given endomorphisms A, B and C, write `T = bracket(A,bracket(B,C))`. Inspect `T.2a` for the second argument and `T.$return.1a` for the first product in the outer return. Numeric argument positions are one-based. Intermediate operations share their expression's source line and count toward the expansion limit. A typed user call retains its own definition lines in the expanded graph.
 
 Up to 16 functions, 1–8 distinct parameters per function and 8 call frames are supported. The 40-node limit applies after expansion to each body and the program. A returned reference may use a copy node. The Workbench shares that reference. Dotted local names are private debugger paths and cannot be used in source.
 
-Programs containing functions use tensorscript/3. This adds the complete source (including comments) to the named graph. Expanded nodes carry an optional stack of function names (fn) and one-based call sites (line), outermost first. Node lines identify body statements and may repeat. The reader recompiles the supplied source and compares the entire tree before use. Printing returns the source unchanged. The following canonical printing and unique line conventions apply to versions 1 and 2.
+Programs containing functions or nested calls use tensorscript/3. This adds the complete source (including comments) to the named graph. Expanded nodes carry an optional stack of function names (fn) and one-based call sites (line), outermost first. Node lines identify body statements and may repeat. The reader recompiles the supplied source and compares the entire tree before use. Printing returns the source unchanged. The following canonical printing and unique line conventions apply to versions 1 and 2.
 
 ## Bounds
 
@@ -72,3 +84,18 @@ This dense implementation caps each node at 16,384 components, each contraction 
 Use assert forall _i,_j : T[_i,_j] = T[_j,_i] or substitute exists. Both sides must be indexed products with exactly the declared free indices. Each side consumes one node. Tests range over basis coordinates only. Comparison follows the declared output order. See [scope and examples](docs/DOMAINS.md).
 
 ord(x,p) gives the valuation of a nonzero signed integer. primePart(x,p) gives the positive power p raised to that valuation. Both arguments are named scalars. Supported primes are 2, 3, 5 and 7. Zero and unsupported primes are errors.
+
+## Named products
+
+Declare up to 16 structures after spaces and before calculations. Each has one to eight ordered, typed tensor fields. A constructor accepts named values in declaration order. Its fields may appear in a binding, a return or as arguments. Each field counts toward the graph budget.
+
+```
+space V = 2
+structure Probe(point : V, form : V*)
+x : V = vector(2,3)
+f : V* = covector(4,-1)
+sample = Probe(x,f)
+answer = pair(sample.form,sample.point)
+```
+
+Products are immutable local groupings. Pass individual fields to functions. A whole product cannot yet be a parameter, result or nested field. Only declared fields are accessible with dot syntax. Dotted expansion paths in the debugger remain private. Graph version 3 retains the original source and represents field projections as typed copies.

@@ -22,6 +22,15 @@ export function header(text: string, line: number, spaces: Space[]): Template {
     !['mul', 'asRow', 'asColumn', 'tensor', 'ord', 'primePart'].includes(name)
   )
     fail(line, 'Cannot redefine ' + name + '.')
+  return {
+    name,
+    inputs: parameters(params, line, spaces),
+    output: annotation(tag, line, spaces),
+    body: new Map(),
+  }
+}
+
+export function parameters(params: string, line: number, spaces: Space[]) {
   const inputs: Map<string, Binding> = new Map()
   for (const param of params.split(',')) {
     const part = /^\s*(\w+)\s*:\s*(.+)$/.exec(param.trim())
@@ -33,7 +42,7 @@ export function header(text: string, line: number, spaces: Space[]): Template {
     const slots = annotation(part[2], line, spaces)
     inputs.set(key, { name: key, kind: kindOf(slots), slots })
   }
-  return { name, inputs, output: annotation(tag, line, spaces), body: new Map() }
+  return inputs
 }
 
 // Only previous declarations can be called. Expand checked primitives with

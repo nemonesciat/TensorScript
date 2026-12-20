@@ -7,7 +7,9 @@ A reader writes `left = apply(sum,x)`. The parser looks up sum and x, verifies t
 | Boundary | Owner | Contract |
 | --- | --- | --- |
 | Public API and wire formats | src/core.ts | Source and JSON share the same type checker |
-| Language frontend | src/language/parser.ts | Line parsing, declarations, arity and scope |
+| Language frontend | src/language/parser.ts | Line parsing, declarations and scope |
+| Call expressions | src/language/expressions.ts | Split arguments, check literals and arity, emit dependencies before consumers |
+| Named products | src/language/products.ts | Check field types and resolve only explicitly declared projections |
 | Proof maps | src/proofs/bounds.ts | Separate partial order checker, countermodels and explicit conditional Lean theorems |
 | Offline library | src/language/catalog.ts and imports.ts | Specialize declared spaces and parse ordinary source with module and step provenance |
 | Typed functions | src/language/functions.ts | Check signatures and instantiate local templates with fresh names |
@@ -37,3 +39,11 @@ A bridge prefixes names by node number, checks stored components and bounds the 
 ## Repository boundary
 
 TensorScript versioning is independent of the Tensor Space interface. ATG examples should use public fixtures and identify which statement they illustrate. Private notes and local paths do not belong in portable programs.
+
+## Reviewing a language change
+
+Start with the grammar in LANGUAGE.md. Trace a good input and a nearby invalid one through the module table above. Keep static imports inside src/language local and its runtime dependency graph acyclic. The architecture test checks these rules during verification. Put presentation, file access and proof export outside the language directory.
+
+A new operation needs a typing rule, an exact interpretation, an explanation of its domain and an explicit export policy. Compare a small numerical example with a hand calculation. Test malformed graphs as well as bad source. For a new proof translation, record what is quantified, how witnesses are obtained and which assumptions enter the generated declaration. Run the pinned Lean checker before publishing.
+
+For 0.8, follow examples/nested-jacobi.tsr through expressions.ts and functions.ts, then compare tests/nested.test.mjs with the independently checkable instances in tests/calculus.test.mjs. See tests/products.test.mjs for field privacy and variance checks. The four scripts in the Tensor Space Definitions menu are generated from the pinned checkout.

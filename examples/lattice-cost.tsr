@@ -1,0 +1,30 @@
+# Signed area of the two image columns. Valuation ignores the sign.
+space V = 2
+import arithmetic.valuation(V)
+def determinant(M : V -> V) : Int
+  area : [V* V*] = tensor(0,1,-1,0)
+  e : V = vector(1,0)
+  f : V = vector(0,1)
+  x = apply(M,e)
+  y = apply(M,f)
+  return area[_i,_j] x[^i] y[^j] -> Int
+end
+A : V -> V = matrix(2,0,0,3)
+B : V -> V = matrix(5,0,0,2)
+a = determinant(A)
+b = determinant(B)
+ab = determinant(compose(B,A))
+product = mul(a,b)
+assert ab = product
+p = scalar(2)
+q = scalar(3)
+r = scalar(5)
+sum2 = add(valuation(a,p),valuation(b,p))
+sum3 = add(valuation(a,q),valuation(b,q))
+sum5 = add(valuation(a,r),valuation(b,r))
+cost2 = valuation(ab,p)
+cost3 = valuation(ab,q)
+cost5 = valuation(ab,r)
+assert cost2 = sum2
+assert cost3 = sum3
+assert cost5 = sum5

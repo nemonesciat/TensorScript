@@ -1,0 +1,20 @@
+# Open J and compare the three cyclic terms.
+space V = 2
+def bracket(A : V -> V, B : V -> V) : V -> V
+  return sub(compose(A,B),compose(B,A))
+end
+def cycle(X : V -> V, Y : V -> V, Z : V -> V) : V -> V
+  return bracket(X,bracket(Y,Z))
+end
+def jacobi(X : V -> V, Y : V -> V, Z : V -> V) : V -> V
+  first = cycle(X,Y,Z)
+  second = cycle(Y,Z,X)
+  third = cycle(Z,X,Y)
+  return add(add(first,second),third)
+end
+A : V -> V = matrix(1,2,0,1)
+B : V -> V = matrix(0,-1,1,0)
+C : V -> V = matrix(2,0,1,3)
+zero : V -> V = matrix(0,0,0,0)
+J = jacobi(A,B,C)
+assert J = zero

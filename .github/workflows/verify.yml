@@ -20,6 +20,6 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install leanprover/lean4:v4.24.0
           elan default leanprover/lean4:v4.24.0
-          LEAN_BIN=lean node --test tests/lean.test.mjs tests/bounds.test.mjs
+          LEAN_BIN=lean node --test tests/lean.test.mjs tests/bounds.test.mjs tests/calculus.test.mjs
           node src/cli.mjs lean examples/distribute.tsr > /tmp/Distribute.lean
           lean /tmp/Distribute.lean

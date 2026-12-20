@@ -1,24 +1,20 @@
+import { Products } from './products.ts'
 import { plan } from './wire.ts'
 import { resolveImport } from './imports.ts'
 import {
   fail,
-  infer,
   kindOf,
-  literal,
   same,
   shape,
   slotsOf,
-  typeName,
   type Check,
   type Node,
-  type Op,
   type Program,
-  type Slots,
   type Space,
 } from './types.ts'
-import { indexed } from './indices.ts'
-import { annotation, checkName, operations, legacyOps } from './syntax.ts'
-import { header, instantiate, type Template } from './functions.ts'
+import { lowerExpression } from './expressions.ts'
+import { annotation, checkName } from './syntax.ts'
+import { header, type Template } from './functions.ts'
 
 export function compile(source: string): Program {
   if (typeof source !== 'string' || source.length > 65536)
@@ -30,6 +26,8 @@ export function compile(source: string): Program {
     functions = new Map<string, Template>(),
     spaces: Space[] = [],
     checks: Check[] = []
+  const products = new Products()
+  let nested = false
   let current: Template | undefined
   function parseLine(raw: string, i: number, origin?: { id: string; step: number }) {
     const line = i + 1,
@@ -38,18 +36,25 @@ export function compile(source: string): Program {
     const names = current?.body ?? global
     const lookup = (key: string) =>
       (/^[A-Za-z]\w*$/.test(key) ? names.get(key) : undefined) ??
+      products.field(names, key) ??
       current?.inputs.get(key) ??
       fail(line, 'Define ' + key + ' on an earlier line.')
     function fresh(key: string) {
       checkName(key, line)
       if (
         names.has(key) ||
+        products.has(names, key) ||
         current?.inputs.has(key) ||
         (!(origin && current) && (functions.has(key) || spaces.some((s) => s.name === key)))
       )
         fail(line, key + ' is already defined.')
     }
 
+    if (!origin && /^structure\s+\w+\s*\(/.test(text)) {
+      if (current || global.size) fail(line, 'Declare structures before calculations.')
+      products.declare(text, line, spaces, fresh)
+      return
+    }
     if (!origin && /^import\s+/.test(text) && !/^import\s*[:=]/.test(text)) {
       if (current || global.size) fail(line, 'Import after spaces and before calculations.')
       const { id, source: body } = resolveImport(text, spaces, line)
@@ -73,7 +78,8 @@ export function compile(source: string): Program {
     if (current?.result) fail(line, 'Close the function with end after return.')
     const declaration = /^space\s+(\w+)\s*=\s*(\d+)$/.exec(text)
     if (declaration) {
-      if (current || functions.size) fail(line, 'Declare spaces before functions.')
+      if (current || functions.size || products.schemas.size)
+        fail(line, 'Declare spaces before functions.')
       const [, key, size] = declaration
       fresh(key)
       if (key === 'Int' || names.size || spaces.length >= 12)
@@ -152,6 +158,7 @@ export function compile(source: string): Program {
         ? annotation(tag.trim(), line, spaces)
         : undefined
 
+    if (!origin && products.bind(names, name, expr, line, lookup, expected)) return
     if (expr.includes('->')) {
       const { slots, args, wire } = plan(expr, line, spaces, lookup)
       if (expected) same(expected, slots, line, 'Output')
@@ -169,62 +176,15 @@ export function compile(source: string): Program {
       })
       return
     }
-    const call = /^(\w+)\s*\(([^()]*)\)$/.exec(expr)
-    let op: Op, args: string[]
-    if (call) {
-      const fn = origin ? undefined : functions.get(call[1])
-      if (fn) {
-        const keys = call[2].trim() ? call[2].split(',').map((s) => s.trim()) : []
-        instantiate(fn, keys.map(lookup), names, name, line, expected)
-        return
-      }
-      const found = operations.find((s) => s === call[1])
-      if (!found) fail(line, 'Unknown operation ' + call[1] + '.')
-      if (!spaces.length && !legacyOps.includes(found))
-        fail(line, found + ' requires a named space declaration.')
-      op = found
-      args = call[2].split(',').map((s) => s.trim())
-    } else {
-      const lowered = indexed(expr, line, (s) => lookup(s).kind)
-      op = lowered.op
-      args = lowered.args
-    }
-    let slots: Slots
-    if (literal(op)) {
-      if (spaces.length && !expected && op !== 'scalar')
-        fail(line, 'Give ' + name + ' a type, for example x : V, f : V* or A : V -> W.')
-      slots =
-        expected ??
-        (op === 'scalar'
-          ? { upper: null, lower: null }
-          : { upper: 'Z3', lower: op === 'matrix' ? 'Z3' : null })
-      if (op !== 'tensor' && kindOf(slots) !== (op === 'matrix' ? 'map' : op))
-        fail(line, op + ' cannot construct ' + typeName(slots) + '.')
-      const [m, n] = shape(spaces, slots)
-      if (m * n > 16384) fail(line, 'Tensor exceeds 16384 components.')
-      if (args.length !== m * n)
-        fail(
-          line,
-          typeName(slots) + ' needs ' + m * n + ' entries (' + m + ' rows × ' + n + ' columns).',
-        )
-      args = args.map((s, j) => {
-        if (!/^[+-]?\d{1,12}$/.test(s))
-          fail(
-            line,
-            'Argument ' + (j + 1) + ' needs a signed decimal integer of at most 12 digits.',
-          )
-        return BigInt(s).toString()
-      })
-    } else {
-      if (args.length !== (['trace', 'asRow', 'asColumn'].includes(op) ? 1 : 2))
-        fail(line, 'Wrong argument count for ' + op + '.')
-      slots = infer(op, args.map(lookup), line)
-      if (expected) same(expected, slots, line, 'Annotation')
-    }
-    const node: Node = { name, kind: kindOf(slots), op, args, line }
-    if (spaces.length) node.slots = slots
-    if (origin) node.origin = origin
-    names.set(name, node)
+    const expanded = lowerExpression(expr, name, expected, {
+      names,
+      functions,
+      spaces,
+      line,
+      origin,
+      lookup,
+    })
+    nested ||= expanded
   }
   rows.forEach((raw, i) => parseLine(raw, i))
   if (current) fail(rows.length, 'Missing end for ' + current.name + '.')
@@ -232,7 +192,12 @@ export function compile(source: string): Program {
     fail(0, 'Use at most 32768 characters of legacy source.')
   if (!global.size) fail(0, 'Define at least one value.')
   const nodes = [...global.values()]
-  if (functions.size || nodes.some((n) => n.wire || n.op === 'tensor'))
+  if (
+    products.schemas.size ||
+    nested ||
+    functions.size ||
+    nodes.some((n) => n.wire || n.op === 'tensor')
+  )
     return { format: 'tensorscript/3', source, spaces, nodes, checks }
   return spaces.length
     ? { format: 'tensorscript/2', spaces, nodes, checks }

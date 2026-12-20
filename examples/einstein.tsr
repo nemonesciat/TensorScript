@@ -1,0 +1,18 @@
+# Three-dimensional orthonormal frame at one point.
+space V = 3
+def curvatureScalar(r : [V* V*], inv : [V V]) : Int
+  return inv[^i,^j] r[_i,_j] -> Int
+end
+def twiceEinstein(r : [V* V*], metric : [V* V*], s : Int) : [V* V*]
+  correction = s[] metric[_i,_j] -> _i,_j
+  return sub(add(r,r),correction)
+end
+g : [V* V*] = tensor(1,0,0,0,1,0,0,0,1)
+inverse : [V V] = tensor(1,0,0,0,1,0,0,0,1)
+Ric : [V* V*] = tensor(1,0,0,0,1,0,0,0,0)
+I : V -> V = matrix(1,0,0,0,1,0,0,0,1)
+checkInverse = inverse[^i,^j] g[_j,_k] -> ^i,_k
+assert checkInverse = I
+expected : [V* V*] = tensor(0,0,0,0,0,0,0,0,-2)
+twoG = twiceEinstein(Ric,g,curvatureScalar(Ric,inverse))
+assert twoG = expected
