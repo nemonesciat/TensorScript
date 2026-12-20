@@ -28,7 +28,7 @@ function id(value: unknown) {
 }
 
 /** Compare against a bounded, freshly compiled tree, independent of key order. */
-function matches(expected: unknown, actual: unknown): boolean {
+export function matches(expected: unknown, actual: unknown): boolean {
   if (expected === actual) return true
   if (
     !expected ||

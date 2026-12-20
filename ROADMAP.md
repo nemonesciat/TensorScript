@@ -1,5 +1,20 @@
 # TensorScript development contract
 
+## Standalone mathematical language · delivery order
+
+1. Unified types and versioned mathematical IR. Start with exact tensors, polynomial charts and live networks. Extend to manifolds and evidence graphs.
+2. General symbolic expressions, typed contractions and canonical forms. Start with bounded component polynomials alongside ordered map words. Add dimension-independent index rules.
+3. Explicit assumptions and audited rewrites. Begin with signed slot swaps, then cyclic identities, multi-term relations and conditional simplification.
+4. Rational, real, complex, polynomial and modular domains with checked conversions and characteristic restrictions.
+5. Symbolic differentiation, geometric differential operators, connections and curvature. A long-term test is a derivation of the contracted Bianchi identity with metric and connection hypotheses.
+6. Plan contractions and report work, peak memory and intermediate dimensions. Distinguish information loss, lattice index, prime valuations, distortion and conditioning. Each needs its own domain and composition law. Require permission for floating-point reassociation.
+7. Modules, namespaces, reusable packages and versioned interfaces.
+8. Native compilation, Python interoperability, CPU and GPU backends with reference comparisons.
+9. Proof-producing transformations and independent Lean checking with explicit hypotheses.
+10. Complete language specification, conformance suite and portable reference implementation.
+
+At each stage run a small exact case, a deliberately broken identity and a larger laboratory in Tensor Space. Preserve readable source and separate observations from certificates.
+
 The reference baseline is 0.7. Each stage below needs a runnable example, a failing case, a guide, regression tests, a Tensor Space counterpart and a review of evidence boundaries. Keep old projects readable. Versions designate goals, not dates.
 
 ## Mathematical studio roadmap
