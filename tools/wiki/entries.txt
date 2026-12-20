@@ -93,6 +93,8 @@ connection|Gamma = connection(g)|Compute Levi-Civita connection coefficients fro
 riemann|R = riemann(Gamma)|Compute mixed curvature from the metric behind the connection. For a unit two-sphere the scalar curvature obtained by tracing twice is +2.
 weyl|weyl(R)|Remove the Ricci and scalar parts from the lowered curvature. Requires at least three dimensions. In dimension three the Weyl tensor vanishes identically up to numerical error.
 einstein|einstein(Ric,g,S)|Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
+transport|P = transport(g; 3.141592653589793,128)|Integrate the Levi-Civita transport matrix along the first coordinate of a positive definite two-dimensional metric g. Supply a signed interval and 4–512 steps. P uses the two local coordinate bases, before applying any closing seam.
+holonomy|H = holonomy(g; 6.283185307179586,-1,128,2)|Supply a positive period, transverse sign ±1, 4–512 steps per circuit and 1–32 whole circuits. The seam identifies the two ends. Use v = 0 for reflection. See [the Möbius example](Holonomy.md).
 reframe|U = reframe(T,J)|Apply an invertible dimensionless square map J to every primal slot and its inverse transpose to every dual slot. All slots must start in the source frame. Units are preserved. See [the seam calculation](Seams.md).
 unframe|T = unframe(U,J)|Reverse the component change at the same point. All slots start in the target frame. An ill-conditioned inverse can be rejected.
 pair|reading = pair(a,x)|Evaluate a dimensionless covector on a dimensionless vector in one frame. Produces a numerical scalar.

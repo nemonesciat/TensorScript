@@ -1,3 +1,4 @@
+import { parallelPath, loopTransport } from './holonomy.ts'
 import { fieldSample, divergence } from './differential.ts'
 import { gram, determinant } from './measure.ts'
 import { transition, pullback, reframe, pairing } from './charts.ts'
@@ -34,6 +35,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
     nodes = new Map<string, Result>()
   const scalars = new Map<string, ReturnType<typeof fieldSample>>()
   const derivatives = new Map<string, Tensor>()
+  let pathBudget = 4096
   const charts = new Map<string, ReturnType<typeof transition>>()
   const origins = new Map<string, ReturnType<typeof manifold>>()
   function frame(name: string) {
@@ -103,6 +105,21 @@ export function geometry(source: string, probe?: { metric: string; point: number
           const derivative = derivatives.get(input(0).name)
           if (!derivative) throw Error('Expected a vectorfield or grad with derivatives.')
           return op === 'div' ? divergence(derivative) : derivative
+        }
+        if (op === 'transport' || op === 'holonomy') {
+          const parts = body.split(';').map((x) => x.trim()),
+            metric = nodes.get(parts[0])
+          if (!metric?.field || parts.length !== 2)
+            throw Error('Expected a metric and path parameters separated by a semicolon.')
+          const params = numbers(parts[1])
+          if (params.length !== (op === 'transport' ? 2 : 4))
+            throw Error('Use transport(g; distance,steps) or holonomy(g; period,sign,steps,laps).')
+          if ((pathBudget -= params[op === 'transport' ? 1 : 2]) < 0)
+            throw Error('Use up to 4096 path steps per program.')
+          inputs.push(metric.name)
+          return op === 'transport'
+            ? parallelPath(metric.field, params[0], params[1]).transport
+            : loopTransport(metric.field, params[0], params[1], params[2], params[3]).holonomy
         }
         if ((op === 'reframe' || op === 'unframe') && args.length === 2)
           return reframe(input(0), input(1), op === 'unframe')

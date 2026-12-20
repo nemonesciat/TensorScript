@@ -1,11 +1,11 @@
-# TensorScript operator inventory · 0.20-dev
+# TensorScript operator inventory · 0.21-dev
 
 Choose the appropriate source dialect. They currently have separate evaluators.
 
 | Source | Executable now | Boundary |
 | --- | --- | --- |
 | [Polynomial chart](examples/field-hessian.tsr) | partial, grad, jacobian, div, curl, d, hessian, laplacian, flat, sharp, wedge, star, stokes, surface | Integer polynomials in two or three Cartesian coordinates. Curl is 3D. Hessian and Laplacian take scalars. Component comparisons are exact within polynomial limits. [Stokes](EXTERIOR.md) compares numerical quadratures on graph patches. |
-| [Geometry](examples/gram.tsr) | scalarfield, vectorfield, d, grad, hessian, laplaceBeltrami, covariant, div, tensor, metric, inverse, raise, lower, contract, inner, norm2, gram, gramdet, det, project, connection, riemann, weyl, einstein, chart transitions, reframe, unframe, pair and pullbacks | Numerical components in named 2–4 dimensional frames. Geometry uses real samples. Metric expressions carry first and second derivatives. |
+| [Geometry](examples/gram.tsr) | scalarfield, vectorfield, d, grad, hessian, laplaceBeltrami, covariant, div, tensor, metric, inverse, raise, lower, contract, inner, norm2, gram, gramdet, det, project, connection, riemann, weyl, einstein, transport, holonomy, chart transitions, reframe, unframe, pair and pullbacks | Numerical components in named 2–4 dimensional frames. Geometry uses real samples. Metric expressions carry first and second derivatives. |
 | Exact definitions | Named integer tensor spaces, duals, composition, application, contraction, Einstein wiring, reusable definitions and symbolic identities in supported fragments | Lean export covers selected constructions. There is no universal proof translation. |
 | Host API | Recurrent state updates, geodesics, parallel transport, tidal histories, metric sculpting | The exported metric is executable source. UI controls and trajectories are separate. |
 

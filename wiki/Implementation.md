@@ -73,8 +73,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/geometry.ts
 
-- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L16) · type
-- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L31) · function
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L17) · type
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L32) · function
+
+## fields/holonomy.ts
+
+- [`product2([a, b, c, d], [e, f, g, h])`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L5) · function
+- [`parallelPath(field, length, steps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L20) · function
+- [`loopTransport(field, period, sign, steps, laps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L75) · function
 
 ## fields/jets.ts
 
@@ -292,4 +298,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.20.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.21.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

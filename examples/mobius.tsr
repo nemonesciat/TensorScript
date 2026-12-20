@@ -1,0 +1,12 @@
+frame Band(u,v) +
+g = metric(Band; 0,0; (1+v*cos(u/2))^2+v^2/4,0,0,1)
+x = tensor(Band; 1; 0,1)
+T = tensor(Band Band*; 1; 1,0.5,0.25,2)
+P = transport(g; 6.283185307179586,128)
+H = holonomy(g; 6.283185307179586,-1,128,1)
+Htwo = holonomy(g; 6.283185307179586,-1,128,2)
+once = reframe(x,H)
+twice = reframe(x,Htwo)
+after = reframe(T,H)
+back = reframe(T,Htwo)
+orientation = det(H)
