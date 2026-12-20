@@ -35,6 +35,8 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [lattice-cost.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/lattice-cost.tsr) | `run` | pass, pass, pass, pass |
 | [liveCaps.live](https://github.com/nemonesciat/TensorScript/blob/main/examples/liveCaps.live) | `live` | 7 live nodes |
 | [liveFlow.live](https://github.com/nemonesciat/TensorScript/blob/main/examples/liveFlow.live) | `live` | 6 live nodes |
+| [liveLag.live](https://github.com/nemonesciat/TensorScript/blob/main/examples/liveLag.live) | `live` | 9 live nodes |
+| [liveLoop.live](https://github.com/nemonesciat/TensorScript/blob/main/examples/liveLoop.live) | `live` | 7 live nodes |
 | [liveRelief.live](https://github.com/nemonesciat/TensorScript/blob/main/examples/liveRelief.live) | `live` | 5 live nodes |
 | [living-atlas.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/living-atlas.tsr) | `geometry` | 10 numerical nodes |
 | [logic.swap.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/logic.swap.tsr) | `run` | pass |
@@ -85,4 +87,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.34.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.35.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

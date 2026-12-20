@@ -1,3 +1,4 @@
+import { delayed, replay, tickAt, clockAt } from './fields/delay.ts'
 import { labs, type LiveKind } from './fields/live.ts'
 
 type Value = { kind: LiveKind; data: number[] }
@@ -27,7 +28,7 @@ operations.set('apply', {
 })
 operations.set('norm', { inputs: [vector], out: scalar, run: (v) => [Math.hypot(...v)] })
 
-// Named results can be declared in any order. Every statement runs once per evaluation.
+// Named results can be declared in any order. Each statement runs once per tick.
 export function live(source: string, t: number) {
   if (!Number.isFinite(t) || Math.abs(t) > 2 || source.length > 16000)
     throw Error('Use −2 ≤ t ≤ 2 and at most 16000 characters.')
@@ -40,32 +41,46 @@ export function live(source: string, t: number) {
     defs.set(m[1], { op: m[2], args: m[3].split(',').map((x) => x.trim()), line: i + 1 })
   }
   if (!defs.size || defs.size > 64) throw Error('Use 1–64 statements.')
-  const values = new Map<string, Value>(),
-    pending = new Set<string>()
-  function visit(name: string): Value {
-    if (name === 't') return { kind: scalar, data: [t] }
-    if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(name) && Number.isFinite(+name))
-      return { kind: scalar, data: [+name] }
-    if (values.has(name)) return values.get(name)!
-    const d = defs.get(name)
-    if (!d || pending.has(name)) throw Error((d ? 'Cycle through ' : 'Unknown input ') + name)
-    pending.add(name)
-    const spec = operations.get(d.op)!
-    if (spec.inputs.length !== d.args.length)
-      throw Error(name + ' expects ' + spec.inputs.length + ' inputs.')
-    const args = d.args.map((key, i) => {
-      const v = visit(key)
-      if (v.kind !== spec.inputs[i])
-        throw Error(
-          'Line ' + d.line + ' · ' + name + ' input ' + (i + 1) + ' needs ' + spec.inputs[i],
-        )
-      return v.data
+  const frames = replay(source, t, (t, read) => {
+    const values = new Map<string, Value>(),
+      pending = new Set<string>()
+    function visit(name: string): Value {
+      if (name === 't') return { kind: scalar, data: [t] }
+      if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(name) && Number.isFinite(+name))
+        return { kind: scalar, data: [+name] }
+      if (values.has(name)) return values.get(name)!
+      const d = defs.get(name)
+      if (!d || pending.has(name)) throw Error((d ? 'Cycle through ' : 'Unknown input ') + name)
+      pending.add(name)
+      const spec = operations.get(d.op)!
+      if (spec.inputs.length !== d.args.length)
+        throw Error(name + ' expects ' + spec.inputs.length + ' inputs.')
+      const args = (delayed(d.op) ? d.args.slice(0, 1) : d.args).map((key, i) => {
+        const v = visit(key)
+        if (v.kind !== spec.inputs[i])
+          throw Error(
+            'Line ' + d.line + ' · ' + name + ' input ' + (i + 1) + ' needs ' + spec.inputs[i],
+          )
+        return v.data
+      })
+      const result = {
+        kind: spec.out,
+        data: delayed(d.op) ? read(name, args[0], d.args[1], spec.out) : spec.run(...args),
+      }
+      if (!result.data.every(Number.isFinite)) throw Error('Nonfinite value at ' + name)
+      values.set(name, result)
+      pending.delete(name)
+      return result
+    }
+    return Array.from(defs, ([name, d]) => {
+      const v = visit(name)
+      return { name, ...d, kind: v.kind, value: v.data }
     })
-    const result = { kind: spec.out, data: spec.run(...args) }
-    if (!result.data.every(Number.isFinite)) throw Error('Nonfinite value at ' + name)
-    values.set(name, result)
-    pending.delete(name)
-    return result
+  })
+  const recurrent = frames.some((n) => delayed(n.op))
+  return {
+    t,
+    ...(recurrent ? { tick: tickAt(t), clock: clockAt(tickAt(t)) } : {}),
+    nodes: frames.map(({ value, ...d }) => ({ ...d, data: value })),
   }
-  return { t, nodes: Array.from(defs, ([name, d]) => ({ name, ...d, ...visit(name) })) }
 }

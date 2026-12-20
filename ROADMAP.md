@@ -4,6 +4,8 @@ The reference baseline is 0.7. Each stage below needs a runnable example, a fail
 
 ## Mathematical studio roadmap
 
+0.35 adds deterministic synchronous delays in live graphs. Next priorities are coordinate-aware metric types, configurable physical time, convergence and error reports, reproducible experiment manifests, and independent proof checking with explicit assumptions.
+
 **Located diagrams.** [Vertex transport](wiki/Diagrams.md) supports surface charts times a flat line. Extend to typed arbitrary-dimensional ports, cross-chart routes and explicit connections.
 
 **Embedded surfaces.** [Sculpted graphs](wiki/Sculptor.md) now supply analytic induced metrics and extrinsic curvature. Next generalize to regular parametric immersions and track normal orientation on overlaps.

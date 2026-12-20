@@ -53,6 +53,17 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`reframe(value, map, reverse?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L71) · function
 - [`pairing(a, v)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L106) · function
 
+## fields/delay.ts
+
+- [`ticks`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L2) · value
+- [`tickAt(t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L3) · function
+- [`clockAt(k)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L4) · function
+- [`delayed(op)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L5) · function
+- [`ReadDelay`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L6) · type
+- [`replay(source, t, frame)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L9) · function
+- [`inducedMetric(v, gain)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L41) · function
+- [`raiseMetric(g, a)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L48) · function
+
 ## fields/diagram.ts
 
 - [`Site`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L7) · type
@@ -123,9 +134,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/live.ts
 
-- [`LiveKind`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L6) · type
-- [`labs`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L60) · value
-- [`liveExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L113) · value
+- [`LiveKind`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L7) · type
+- [`labs`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L61) · value
+- [`liveExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L146) · value
 
 ## fields/manifold.ts
 
@@ -338,7 +349,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## live.ts
 
-- [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L31) · function
+- [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L32) · function
 
 ## proofs/bounds.ts
 
@@ -396,4 +407,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.34.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.35.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

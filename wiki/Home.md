@@ -4,6 +4,8 @@ TensorScript describes a mathematical calculation as named steps. A step records
 
 **[Look up a name](Index.md) · [Browse the library](Library.md) · [Find a worked example](Examples.md) · [Read the design history](Provenance.md)**
 
+[Build a recurrent laboratory network](Live-Labs.md) · Compare immediate and delayed metric response.
+
 [Explore the soap film](Film.md) · Hold a wire fixed while changing the induced metric, area and local flux.
 
 [Cross a seam](Seams.md) · Follow a vector, a covector and a mixed tensor between coordinate grids.
@@ -69,4 +71,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.34.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.35.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

@@ -1,5 +1,7 @@
 # TensorScript
 
+[Recurrent metric feedback](examples/liveLoop.live) · [One-step metric lag](examples/liveLag.live) · [Replay semantics](wiki/Live-Labs.md)
+
 [Live laboratory nodes](wiki/Live-Labs.md) · [Run a coupled graph](examples/liveFlow.live)
 
 [Proof canvas language and Lean export](wiki/Proof-Canvas.md) · [Composition example](examples/composition.proof)

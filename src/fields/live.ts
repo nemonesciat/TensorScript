@@ -1,3 +1,4 @@
+import { inducedMetric, raiseMetric } from './delay.ts'
 import { flow } from './flow.ts'
 import { relief } from './relief.ts'
 import { step } from './feedback.ts'
@@ -110,7 +111,43 @@ export const labs = new Map<string, Lab>([
     },
   ],
 ])
+for (const [name, kind] of [
+  ['delayScalar', 'scalar'],
+  ['delayVector', 'vector'],
+  ['delayMap', 'map'],
+] as const) {
+  labs.set(name, {
+    title: 'Delay · ' + kind,
+    inputs: [kind, kind],
+    ports: ['Initial', 'Next'],
+    out: kind,
+    help: 'Read Initial at tick 0. Afterwards read the previous tick of the named Next wire. All delays update together.',
+    run: () => {
+      throw Error('Delay requires a replay clock.')
+    },
+  })
+}
+labs.set('metricLab', {
+  title: 'Induced metric',
+  inputs: ['vector', 'scalar'],
+  ports: ['State', 'Gain'],
+  out: 'map',
+  help: 'G = I + gain vvᵀ/(1 + ‖v‖²). Gain 0–4. Zero removes the geometric feedback.',
+  run: (v, [gain]) => inducedMetric(v, gain),
+})
+labs.set('raiseLab', {
+  title: 'Metric response',
+  inputs: ['map', 'vector'],
+  ports: ['Metric', 'Covector'],
+  out: 'vector',
+  help: 'Solve Gv = α for a positive definite symmetric metric. The vector input supplies covector coefficients in the chosen frame.',
+  run: raiseMetric,
+})
 export const liveExamples = {
+  liveLag:
+    'Seed = vector(0.2,0.7,0.1)\nStart = metricLab(Seed,0)\nState = delayVector(Seed,Response)\nMetric = metricLab(State,2)\nLag = delayMap(Start,Metric)\nMemory = feedbackLab(State,16,1)\nResponse = raiseLab(Lag,Memory)\nSize = det(Metric)\nSpeed = norm(Response)',
+  liveLoop:
+    'Seed = vector(0.2,0.7,0.1)\nState = delayVector(Seed,Response)\nMetric = metricLab(State,2)\nMemory = feedbackLab(State,16,1)\nResponse = raiseLab(Metric,Memory)\nSize = det(Metric)\nSpeed = norm(Response)',
   liveFlow: `Clock = scalar(t)
 Ricci = flowLab(0.8,Clock,0.5)
 Seed = vector(Clock,0.3,0.1)

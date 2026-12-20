@@ -53,3 +53,38 @@ test('invalid links and domains fail before use', () => {
   assert.throws(() => labs.get('cloudLab').run([1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 0, 0], [1]))
   assert.throws(() => frozenCloud(Array(9).fill(0), [0, 0, 0], 1))
 })
+
+test('two synchronous registers swap independently of declaration order and seeks', () => {
+  const s = 'A = delayScalar(1,B)\nB = delayScalar(2,A)'
+  for (const t of [2, -2, -2 + 1 / 6, 0, -2 + 1 / 6]) {
+    for (const code of [s, s.split('\n').reverse().join('\n')]) {
+      const r = live(code, t)
+      assert.equal(r.nodes.find((n) => n.name === 'A').data[0], r.tick % 2 ? 2 : 1)
+    }
+  }
+  for (const bad of [
+    'X = delayScalar(X,X)',
+    'X = delayScalar(0,missing)',
+    'X = delayScalar(0,Y)\nY = vector(1,2,3)',
+  ])
+    assert.throws(() => live(bad, -2))
+})
+test('metric feedback, determinant lemma, inverse residual and one-tick lag', () => {
+  const values = (s, k) => Object.fromEntries(live(s, k / 6 - 2).nodes.map((n) => [n.name, n.data]))
+  let previous
+  for (let k = 0; k <= 24; k++) {
+    const { State, Metric, Memory, Response, Size } = values(liveExamples.liveLoop, k)
+    if (previous) near(State, previous)
+    previous = Response
+    const q = Math.hypot(...State) ** 2
+    near(Size, [1 + (2 * q) / (1 + q)])
+    near(
+      [0, 3, 6].map((i) => Response.reduce((sum, x, j) => sum + x * Metric[i + j], 0)),
+      Memory,
+    )
+  }
+  const off = values(liveExamples.liveLoop.replace('State,2', 'State,0'), 1)
+  near(off.Memory, off.Response)
+  near(values(liveExamples.liveLag, 1).Lag, values(liveExamples.liveLag, 0).Metric)
+  assert.throws(() => labs.get('raiseLab').run([1, 0, 0, 0, -1, 0, 0, 0, 1], [1, 2, 3]))
+})

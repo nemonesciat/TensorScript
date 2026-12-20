@@ -1,0 +1,7 @@
+Seed = vector(0.2,0.7,0.1)
+State = delayVector(Seed,Response)
+Metric = metricLab(State,2)
+Memory = feedbackLab(State,16,1)
+Response = raiseLab(Metric,Memory)
+Size = det(Metric)
+Speed = norm(Response)

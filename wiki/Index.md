@@ -40,6 +40,9 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [d](Frames.md#d) · Frames
 - [debug](Commands.md#debug) · Commands
 - [def](Definitions.md#def) · Definitions
+- [delayMap](Live-Labs.md) · Live-Labs
+- [delayScalar](Live-Labs.md) · Live-Labs
+- [delayVector](Live-Labs.md) · Live-Labs
 - [derive](Commands.md#derive) · Commands
 - [det](Frames.md#det) · Frames
 - [dim](Exact.md#dim) · Exact
@@ -112,6 +115,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [metric.flat](Library-metric-flat.md) · Library
 - [metric.inner](Library-metric-inner.md) · Library
 - [metric.sharp](Library-metric-sharp.md) · Library
+- [metricLab](Live-Labs.md) · Live-Labs
 - [metricStep](Frames.md#metricstep) · Frames
 - [mul](Exact.md#mul) · Exact
 - [neckpinch](Ricci-Flow.md) · Ricci-Flow
@@ -132,6 +136,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [pull](Exact.md#pull) · Exact
 - [pullback](Frames.md#pullback) · Frames
 - [raise](Frames.md#raise) · Frames
+- [raiseLab](Live-Labs.md) · Live-Labs
 - [reframe](Frames.md#reframe) · Frames
 - [reliefLab](Live-Labs.md) · Live-Labs
 - [representation.action](Library-representation-action.md) · Library
@@ -191,4 +196,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.34.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.35.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
