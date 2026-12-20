@@ -1,8 +1,8 @@
 # TensorScript · From indexed expressions to inspectable evidence
 
-[Read edition three](TensorScript.pdf) · [Previous edition](https://github.com/nemonesciat/TensorScript/blob/bc7c92560a1deb41dec74b29dd87549f5a9b14d7/paper/TensorScript.pdf)
+[Read edition four](TensorScript.pdf) · [Previous edition](https://github.com/nemonesciat/TensorScript/blob/972f783/paper/TensorScript.pdf)
 
-This twelve-page edition covers TensorScript 0.11.2 and Tensor Space 0.44. The worked examples link to the [source baseline](https://github.com/nemonesciat/TensorScript/tree/bc7c92560a1deb41dec74b29dd87549f5a9b14d7). Page 10 derives the arithmetic index law and gives a counterexample for rank defect.
+This sixteen-page edition covers TensorScript 0.38 and Tensor Space 0.81. Pages 13–16 introduce replayable mathematical IR, symbolic slot symmetries, coupled fields and the ten-stage roadmap. The worked examples link to the [source baseline](https://github.com/nemonesciat/TensorScript/tree/121e386cae1b06ad43cfc851b1ca6e2c4c4c78ad). Page 10 derives the arithmetic index law and gives a counterexample for rank defect.
 
 ## Rebuild
 

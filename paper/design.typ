@@ -3,15 +3,15 @@
 #let muted = rgb("#486375")
 #let mist = rgb("#e8f5f2")
 #let gold = rgb("#a04422")
-#let repo = "https://github.com/nemonesciat/TensorScript/blob/bc7c92560a1deb41dec74b29dd87549f5a9b14d7/"
+#let repo = "https://github.com/nemonesciat/TensorScript/blob/121e386cae1b06ad43cfc851b1ca6e2c4c4c78ad/"
 #let app = "https://nemonesciat.github.io/Tensor-Space/"
 #let tag(body) = text(font:"DejaVu Sans Mono",size:8.4pt,fill:teal,weight:"bold",tracking:.35pt,body)
 #let mast(body) = {
   set document(title:"TensorScript — From indexed expressions to inspectable evidence",author:"nemonesciat")
   set page(paper:"us-letter",margin:(x:58pt,top:65pt,bottom:60pt),
-    header:context [#tag[TENSOR#text(fill:ink)[SCRIPT]  /  RESEARCH NOTE] #h(1fr) #tag[EDITION 03] #line(length:100%,stroke:.55pt+teal)],
+    header:context [#tag[TENSOR#text(fill:ink)[SCRIPT]  /  RESEARCH NOTE] #h(1fr) #tag[EDITION 04] #line(length:100%,stroke:.55pt+teal)],
     footer:context [#line(length:100%,stroke:.4pt+muted)
-       #text(size:9pt,fill:muted)[nemonesciat   /   TensorScript 0.11.2    ·    Tensor Space 0.44] #h(1fr) #tag[#counter(page).display("1")   /   #counter(page).final().first()] ])
+       #text(size:9pt,fill:muted)[nemonesciat   /   TensorScript 0.38    ·    Tensor Space 0.81] #h(1fr) #tag[#counter(page).display("1")   /   #counter(page).final().first()] ])
   set text(font:"Libertinus Serif",size:12.2pt,fill:ink,lang:"en")
   set par(leading:.62em,spacing:1em)
   set math.equation(numbering:"(1)")

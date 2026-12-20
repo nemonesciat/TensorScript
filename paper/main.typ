@@ -6,7 +6,7 @@
 #v(5pt)
 #text(size:21pt)[From indexed expressions to inspectable evidence]
 
-#tag[THIRD EDITION    /    NEMONESCIAT]
+#tag[FOURTH EDITION    /    NEMONESCIAT]
 #v(16pt)
 #plates((
  [#tile((1,0,1,0),side:44pt) #v(7pt) $Q P$],
@@ -18,9 +18,9 @@
 == Abstract
 What can we conclude when two tensor calculations give the same result? A single component, a complete array and a formal identity answer different questions. TensorScript makes those distinctions explicit through typed indices, executable examples and a small collection of checking procedures. Tensor Space lets the reader vary the data and follow each calculation visually.
 
-This edition develops one method throughout. State the domain, write the operation, inspect a component and identify the evidence for the claim. We apply it to curvature, the Jacobi identity, differential forms and the arithmetic cost of composition. A pair of projection experiments shows how to turn a visual discrepancy into an exact counterexample.
+This edition develops one method throughout. State the domain, write the operation, inspect a component and identify the evidence for the claim. We apply it to curvature, the Jacobi identity, differential forms and the arithmetic cost of composition. We then use a shared mathematical graph to explore why a coupled field expression has zero trace in four dimensions.
 
-#note("Reading paths")[For the language, start on page 2. For an interactive experiment, turn to pages 8–9. For arithmetic applications, see pages 10–11. #link(app)[Open Tensor Space ↗]]
+#note("Reading paths")[For the language, start on page 2. For an interactive experiment, turn to pages 8–9. For symbolic tensors, see pages 13–16. #link(app)[Open Tensor Space ↗]]
 
 #chapter("Semantics","What does an index commit us to?")
 Let $V$ and $W$ be finite free integer modules with chosen bases. A map $A:V arrow.r W$ sends each basis vector of $V$ to a vector in $W$. Rows index outputs and columns index inputs. For $x in V$,
@@ -214,4 +214,62 @@ Use Node.js 24 and the #link(repo+"README.md")[pinned TensorScript checkout]. Th
 == Research direction
 A natural next test is to keep only the dominant directions of one tensor unfolding and predict reconstruction error from the discarded singular values. Beyond Euclidean frames, chart transitions and metric-dependent operations require explicit domains and variance. Longer-term goals include typed morphisms, arithmetic observables and replayable proof packages.
 #note("Sources and further reading")[#link(repo+"LANGUAGE.md")[Language specification]  ·  #link(repo+"docs/FIELDS.md")[Field dialect]  ·  #link(repo+"docs/SYMBOLIC.md")[Symbolic rules]  ·  #link(repo+"MATHEMATICAL_INTEGRITY.md")[Evidence policy] \
-#link("https://github.com/nemonesciat/Tensor-Space/tree/f1de638e4235863af4bfff9bf5bd2e5490084f99")[Tensor Space 0.44 source]  ·  #link(repo+"ROADMAP.md")[TensorScript research plan]  ·  #link(repo+"lean/jacobi.lean")[Jacobi in Lean]]
+#link("https://github.com/nemonesciat/Tensor-Space/tree/f1de638e4235863af4bfff9bf5bd2e5490084f99")[Earlier Tensor Space 0.44 baseline]  ·  #link(repo+"ROADMAP.md")[TensorScript research plan]  ·  #link(repo+"lean/jacobi.lean")[Jacobi in Lean]]
+
+#chapter("Mathematical IR","What survives translation?")
+A formula may be entered as source, displayed as a network or read by a program. A translation must preserve which slots pair, when values are available and what kind of equality is being tested. The mathematical intermediate representation (IR) gives these views a common record.
+
+== A wire has a type
+#code("algebra-1.tsr")
+Here $S in V ⊗ V$ and $F in V^* ⊗ V^*$. The node for $Q$ records two inputs, two summed indices and no free indices. The result is an integer. No metric is needed. The arrows on the slots already specify the pairing.
+
+== Three ways to read a graph
+#table(columns:(1fr,2.6fr),stroke:(bottom:.4pt+rgb("#bdced5")),inset:7pt,
+ [*Program*],[*Information retained*],
+ [Exact tensor],[Named spaces, ordered slots, shape, literal values, contraction plan, assumptions and requests.],
+ [Polynomial chart],[Coordinates, component formulas, labels and differential operations.],
+ [Live network],[Numerical sample, clock and dependencies. A delayed edge reads the preceding state.])
+The versioned record includes the original source. Reading it rebuilds the graph and compares the fields. This catches a stale edit to the wiring. A consistent record can still come from an untrusted author.
+#note("Reproduce")[Run `node src/cli.mjs ir examples/algebra-1.tsr`. Try `examples/field-flow.tsr` and `examples/liveLoop.live` beside it. Only the exact tensor branch currently feeds the component algebra.]
+
+#chapter("Symbolic reduction","Why do six terms disappear?")
+The symbols on the preceding page stand for all integer arrays satisfying the declared transpositions. Choose a basis. For each component, follow the allowed swaps and keep the sign of every path to the lexicographically first tuple.
+$ F_(2 1) = -F_(1 2), quad S^(2 1) = S^(1 2). $
+If a swap returns the same tuple with a minus sign, its component equals its own negative. Over the integers that component vanishes. In characteristic two this reasoning would need a different rule.
+
+== Read the pairs
+#table(columns:(1fr,1.5fr,1.5fr,1fr),stroke:(bottom:.4pt+rgb("#bdced5")),inset:9pt,
+ [*Pair*],[*Forward*],[*Reverse*],[*Sum*],
+ [$1,2$],[$F_(1 2) S^(1 2)$],[$-F_(1 2) S^(1 2)$],[$0$],
+ [$1,3$],[$F_(1 3) S^(1 3)$],[$-F_(1 3) S^(1 3)$],[$0$],
+ [$2,3$],[$F_(2 3) S^(2 3)$],[$-F_(2 3) S^(2 3)$],[$0$])
+Remove the symmetry of $S$ and run again. The diagonal still vanishes. The three pairs now give six distinct monomials.
+$ Q = sum_(i<j) F_(i j) (S^(i j) - S^(j i)). $
+For a concrete counterexample take $F_(1 2)=1$, $F_(2 1)=-1$ and $S^(1 2)=1$ with all other entries zero. Then $Q=1$.
+
+== Two meanings of normal form
+The ordered expansion on page 5 keeps products of maps in sequence. Component reduction first assigns indices and only then sorts commuting scalar factors. This permits collection of coefficients while preserving matrix order.
+#note("Evidence")[Vanishing residuals certify a polynomial identity in the chosen dimensions and under the recorded assumptions. Work and output limits produce diagnostics. Independent proof checking remains a separate step.]
+
+#chapter("Coupled fields","A trace that knows the dimension")
+Consider three two-forms at a point, indexed by an internal space $W$. A rank-four response $C$ acts on the form slots. The symmetric coupling $K$ pairs internal coordinates. The response $H$ feeds a second contraction with $F$ to give an endomorphism $P$.
+#code("algebra-3.tsr")
+The trace calculation needs only $n = dim V$ and $op("tr")(I) = n$.
+$ op("tr")(T) = 4 op("tr")(P) - op("tr")(P) op("tr")(I) = (4-n) op("tr")(P). $
+At $n=4$, the first diagonal entry of $T$ contains 306 monomials, yet the trace cancels. At $n=3$, the trace retains 72 monomials. This calculation tests a pointwise construction. It imposes no field equations.
+#note("Experiment")[#link(app+"algebra-081.html#algebra")[Open the component explorer ↗] · Choose Coupled fields. Inspect $H$, then $T$, then the residual. Try dimension three. The middle workshop uses a symmetric tensor to raise both indices of a single two-form.]
+
+#chapter("Research programme","From formulas to checked rules")
+The first two stages have executable implementations and the third begins with signed transpositions. Each later stage needs a reference computation, a failing control and an example that readers can modify.
+#table(columns:(.38fr,1.3fr,2.6fr),stroke:(bottom:.4pt+rgb("#bdced5")),inset:7pt,
+ [*I*],[Representation],[Preserve types, operands, provenance and checks across source, graphs and execution.],
+ [*II*],[Algebra],[Extend component polynomials and ordered map words to dimension-independent index reductions.],
+ [*III*],[Assumptions],[Record hypotheses for cyclic identities and multi-term rewrites. Show which rule justified each step.],
+ [*IV*],[Coefficients],[Specify rational, real, complex, polynomial and modular domains and their conversions.],
+ [*V*],[Calculus],[Differentiate symbolically with explicit metric and connection hypotheses. Test contracted Bianchi.],
+ [*VI*],[Planning],[Compare contraction orders by arithmetic work, memory and intermediate shapes. Control floating-point reassociation.],
+ [*VII*],[Reuse],[Add namespaces, packages and versioned interfaces.],
+ [*VIII*],[Execution],[Compare Python, native CPU and GPU backends with reference results.],
+ [*IX*],[Proof],[Export derivations with hypotheses for independent checking in Lean.],
+ [*X*],[Specification],[Publish language semantics, conformance tests and a portable reference implementation.])
+#note("Costs have domains")[An execution plan can reduce temporary memory without changing a map. Information loss, lattice index, prime valuations, distortion and conditioning each require their own definition and law of composition. See page 10.]

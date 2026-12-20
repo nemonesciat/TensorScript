@@ -1,4 +1,4 @@
-"""Build edition three with the embedded fonts in typst==0.15.2."""
+"""Build edition four with the embedded fonts in typst==0.15.2."""
 from pathlib import Path
 
 import typst

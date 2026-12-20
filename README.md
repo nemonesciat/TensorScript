@@ -14,7 +14,7 @@
 
 [Rotational Ricci flow, illustrative surgery and Lean matrix import](wiki/Ricci-Flow.md)
 
-**[White paper · Edition 3 · From indexed expressions to inspectable evidence](paper/TensorScript.pdf)** · [Rebuild and reproduce](paper/README.md) · [Launch Tensor Space](https://nemonesciat.github.io/Tensor-Space/)
+**[White paper · Edition 4 · From indexed expressions to inspectable evidence](paper/TensorScript.pdf)** · [Rebuild and reproduce](paper/README.md) · [Launch Tensor Space](https://nemonesciat.github.io/Tensor-Space/)
 
 **[TensorScript wiki](wiki/Home.md) · [Language index](wiki/Index.md) · [Library](wiki/Library.md) · [Worked examples](wiki/Examples.md) · [Theory](wiki/Theory.md)**
 
