@@ -61,3 +61,40 @@ export function metricStep(t: Located, marks: Stamp[], state: State, controls: n
     evolution: { source: t.name, state, next, turn, signal, strength },
   }
 }
+
+export function sharedStep(
+  arrivals: (Located & { name: string })[],
+  marks: Stamp[],
+  state: State,
+  controls: number[],
+  weights: number[],
+) {
+  const n = arrivals.length
+  if (
+    n < 2 ||
+    n > 5 ||
+    new Set(arrivals.map((t) => t.name)).size !== n ||
+    new Set(arrivals.map((t) => t.site.metric)).size !== 1
+  )
+    throw Error('Choose 2–5 distinct arrivals on one metric.')
+  if (
+    controls.length !== 4 ||
+    weights.length !== n ||
+    weights.some((w) => !Number.isFinite(w) || Math.abs(w) > 1)
+  )
+    throw Error('Give four controls and one weight within ±1 per arrival.')
+  // All read the same old field and driver. Keep zero contributors in their own slots.
+  const events = arrivals
+    .map((t, i) => {
+      const { evolution: e } = metricStep(t, [], state, controls)
+      return { ...e, strength: e.strength * weights[i], point: t.site.point }
+    })
+    .sort((a, b) => (a.source < b.source ? -1 : 1))
+  const deposits: Stamp[] = events.map((e) => [...e.point, controls[3], e.strength])
+  const previous = marks
+    .slice()
+    .sort((a, b) => Math.abs(b[3]) - Math.abs(a[3]))
+    .slice(0, 5 - n)
+    .map(([u, v, r, h]): Stamp => [u, v, r, h * controls[2]])
+  return { events, stamps: [...previous, ...deposits] }
+}

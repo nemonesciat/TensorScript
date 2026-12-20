@@ -61,6 +61,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [ribbon.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ribbon.tsr) | `geometry` | 9 numerical nodes |
 | [ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci.tsr) | `run` | pass |
 | [sculpt.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/sculpt.tsr) | `geometry` | 8 numerical nodes |
+| [shared.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/shared.tsr) | `geometry` | 15 numerical nodes |
 | [stitched.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/stitched.tsr) | `geometry` | 15 numerical nodes |
 | [stokes.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/stokes.tsr) | `run` | 10 polynomial fields and numerical integration |
 | [symbolic-jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/symbolic-jacobi.tsr) | `derive` | 3 formal requests |
@@ -75,4 +76,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.29.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.30.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

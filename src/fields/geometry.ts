@@ -1,4 +1,4 @@
-import { metricStep, type Evolution } from './dynamics.ts'
+import { sharedStep, metricStep, type Evolution } from './dynamics.ts'
 import { seamAt, sheetAt } from './routed.ts'
 import { wireSeries, vertex, type Site, type Arrival } from './diagram.ts'
 import { surfaceSample } from './sculpt.ts'
@@ -21,6 +21,7 @@ import {
 } from './slots.ts'
 
 export type Result = Tensor & {
+  events?: ReturnType<typeof sharedStep>['events']
   evolution?: Evolution
   stamps?: Stamp[]
   site?: Site
@@ -45,7 +46,8 @@ export function geometry(source: string, probe?: { metric: string; point: number
     nodes = new Map<string, Result>()
   const scalars = new Map<string, ReturnType<typeof fieldSample>>()
   const derivatives = new Map<string, Tensor>()
-  const tileMetric = (op?: string) => op === 'metricStep' || op === 'painted' || op === 'sculpt'
+  const tileMetric = (op?: string) =>
+    op === 'sharedStep' || op === 'metricStep' || op === 'painted' || op === 'sculpt'
   const paths = new Map<string, ReturnType<typeof along>>()
   let pathBudget = 4096
   const identifications = new Map<string, string>()
@@ -99,6 +101,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
       const args = list(body),
         inputs: string[] = []
       let site: Site | undefined, arrivals: Arrival[] | undefined
+      let events: Result['events']
       let evolution: Evolution | undefined, stamps: Stamp[] | undefined
       let field: MetricField | undefined
       function input(i: number) {
@@ -176,6 +179,34 @@ export function geometry(source: string, probe?: { metric: string; point: number
           if (!source?.site) throw Error('Expected a located input at the seam exit.')
           inputs.push(spec)
           return seamAt(source, site, numbers(extra))
+        }
+        if (op === 'advanceAt') {
+          const parts = body.split(';').map((x) => x.trim())
+          const t = nodes.get(parts[0]),
+            g = t?.site && nodes.get(t.site.metric)
+          if (
+            parts.length !== 2 ||
+            !t?.site ||
+            !g?.field ||
+            !g.stamps ||
+            !t.slots.length ||
+            t.slots.at(-1)!.frame.coordinates.length < 2
+          )
+            throw Error('Supply a located tensor on a painted square and stride,steps.')
+          const params = numbers(parts[1]),
+            [stride, steps] = params
+          const norm = Math.hypot(...t.data)
+          if (params.length !== 2 || !(stride >= 0 && stride <= 0.5) || !Number.isFinite(norm))
+            throw Error('Use stride 0–0.5 and a finite norm.')
+          const point = t.site.point.map(
+            (x, i) => x + stride * (1 - x * x) * (norm ? t.data[i] / norm : 0),
+          ) as UV
+          square(point)
+          site = { metric: g.name, point }
+          inputs.push(t.name, g.name)
+          const result = vertex(g.field, site, 'pass', [{ ...t, site: t.site }], steps, spend)
+          arrivals = result.arrivals
+          return result.value
         }
         if (op === 'vertex3') {
           const parts = body.split(';').map((x) => x.trim()),
@@ -267,17 +298,54 @@ export function geometry(source: string, probe?: { metric: string; point: number
         if (op === 'resumeAt' && args.length === 2) {
           const t = input(0),
             g = input(1)
-          if (!t.site || g.evolution?.source !== t.name)
+          if (
+            !t.site ||
+            (g.evolution?.source !== t.name && !g.events?.some((e) => e.source === t.name))
+          )
             throw Error('Resume the same tensor that updated this metric.')
           site = { metric: g.name, point: t.site.point }
           return seamAt(t, site, [1, 0, 0, 1])
+        }
+        if (op === 'sharedStep') {
+          const parts = body.split(';').map((x) => x.trim())
+          const hits = list(parts[0]).map((key) => {
+            const t = nodes.get(key)
+            if (!t?.site) throw Error('Expected a located arrival.')
+            return { ...t, site: t.site }
+          })
+          const g = nodes.get(hits[0].site.metric)
+          if (!g?.field || !g.stamps || parts.length !== (g.events ? 3 : 4) || g.evolution)
+            throw Error(
+              'Start sharedStep on a painted tile with angle,x,y. Subsequent steps inherit the driver.',
+            )
+          const seed = g.events ? undefined : numbers(parts[3])
+          if (seed && seed.length !== 3) throw Error('Give angle,x,y.')
+          const state = g.events?.[0].next ?? { t: seed![0], x: seed![1], y: seed![2] }
+          const update = sharedStep(hits, g.stamps, state, numbers(parts[1]), numbers(parts[2]))
+          events = update.events
+          stamps = update.stamps
+          inputs.push(...events.map((e) => e.source), g.name)
+          field = painted(
+            g.field.frame,
+            probe?.metric === name ? probe.point : g.field.point,
+            stamps,
+          )
+          const model = modelAt(field)
+          origins.set(name, model)
+          return model.g
         }
         if (op === 'metricStep') {
           const parts = body.split(';').map((x) => x.trim())
           const [key, controls, initial] = parts
           const t = nodes.get(key),
             g = t?.site && nodes.get(t.site.metric)
-          if (!t?.site || !g?.field || !g.stamps || parts.length !== (g.evolution ? 2 : 3))
+          if (
+            !t?.site ||
+            !g?.field ||
+            !g.stamps ||
+            g.events ||
+            parts.length !== (g.evolution ? 2 : 3)
+          )
             throw Error(
               'Start metricStep on a painted tile with angle,x,y. Subsequent steps inherit the memory.',
             )
@@ -498,7 +566,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
       const result = evaluate()
       nodes.set(name, {
         ...result,
-        ...(stamps ? { stamps, evolution } : {}),
+        ...(stamps ? { stamps, evolution, events } : {}),
         ...(site ? { site, arrivals } : {}),
         field,
         name,

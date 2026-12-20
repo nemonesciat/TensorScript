@@ -59,8 +59,20 @@ The autonomous driver uses $u=e^{it}$ and $w=x+iy$. Each tick computes $t'=3t+2\
 
 For a frozen control use zero gain and unit retention. The demonstration uses prescribed chart paths with discrete metric changes at arrivals. It does not solve a gravitational field equation.
 
+## Shared metric feedback
+
+[Run the two-traveller workshop](https://nemonesciat.github.io/Tensor-Space/shared-071.html#sharedGeometry) · [Executable example](https://github.com/nemonesciat/TensorScript/blob/main/examples/shared.tsr)
+
+`g1 = sharedStep(ha,hb; 16,0.54,0.78,0.52; 1,1; 0.4,0.6,-0.2)` reads two to five distinct located tensors on the same painted metric. Supply denominator, gain, retention and radius, then one signed weight in [−1,1] per tensor in input order. Give the initial phase and memory only on the first round. The common Paper XIV driver advances once per round. Each tensor uses the first row of its final slot as in metricStep. Contributions add in log length, so equal and opposite contributions at the same point cancel.
+
+All arrivals see the old geometry. The new field includes every current stamp, including zero weights, then fills any remaining capacity up to five with the strongest previous stamps by absolute strength, faded by retention. Ties follow stored order. New stamps are ordered by source name so permuting arrivals with their weights gives the same field. With five arrivals no old stamps survive. Use `a1 = resumeAt(ha,g1)` and `b1 = resumeAt(hb,g1)` to continue on the same new metric. Inspect the metric's events for individual signals.
+
+Set the second weight to zero throughout to test how B influences A. B still travels. The frame-dependent coupling and finite history are experimental choices outside Paper XIV. Use vertex3 for prescribed routes.
+
+For a path that evolves too, use `ha = advanceAt(a0; 0.2,48)`. Each coordinate x moves by stride × (1 − x²) × the corresponding first-row component divided by the full norm. Zero tensors stay still. A stride in [0, 0.5] keeps the endpoint in the chart. The tensor travels by parallel transport along this straight segment. Its new components steer the following leg. This is a discrete steering rule in chart coordinates, distinct from geodesic motion.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.29.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.30.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

@@ -78,6 +78,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`Evolution`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L5) · type
 - [`metricStep(t, marks, state, controls)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L15) · function
+- [`sharedStep(arrivals, marks, state, controls, weights)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L65) · function
 
 ## fields/exterior.ts
 
@@ -99,7 +100,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 ## fields/geometry.ts
 
 - [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L23) · type
-- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L42) · function
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L43) · function
 
 ## fields/holonomy.ts
 
@@ -353,4 +354,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.29.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.30.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

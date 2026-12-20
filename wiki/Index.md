@@ -6,6 +6,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [Int](Exact.md#int) · Exact
 - [add](Exact.md#add) · Exact
 - [add](Frames.md#add) · Frames
+- [advanceAt](Frames.md#advanceat) · Frames
 - [algebra.commutator](Library-algebra-commutator.md) · Library
 - [along](Frames.md#along) · Frames
 - [apply](Exact.md#apply) · Exact
@@ -134,6 +135,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [seamAt](Frames.md#seamat) · Frames
 - [secondForm](Frames.md#secondform) · Frames
 - [shapeOperator](Frames.md#shapeoperator) · Frames
+- [sharedStep](Frames.md#sharedstep) · Frames
 - [sharp](Charts.md#sharp) · Charts
 - [sheetAt](Frames.md#sheetat) · Frames
 - [simplify](Definitions.md#simplify) · Definitions
@@ -173,4 +175,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.29.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.30.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
