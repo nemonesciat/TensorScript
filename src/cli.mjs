@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from 'node:fs'
-import { compile, evaluate, print, readProgram } from './core.ts'
+import { compile, describe, literal, evaluate, print, readProgram } from './core.ts'
 import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
@@ -39,8 +39,7 @@ function main([command, path, focus, ...rest]) {
       if (!Object.hasOwn(result.values, focus)) throw Error('Unknown object ' + focus)
       keep.add(focus)
       for (const node of p.nodes.slice().reverse()) {
-        if (keep.has(node.name) && node.op !== 'matrix' && node.op !== 'vector')
-          node.args.forEach((a) => keep.add(a))
+        if (keep.has(node.name) && !literal(node.op)) node.args.forEach((a) => keep.add(a))
       }
     }
     for (const n of p.nodes)
@@ -50,7 +49,7 @@ function main([command, path, focus, ...rest]) {
             ' · ' +
             n.name +
             ' : ' +
-            n.kind +
+            describe(p, n) +
             ' = ' +
             n.op +
             '(' +

@@ -31,3 +31,9 @@ node --test tests/lean.test.mjs
 ```
 
 The suite checks that a successful file passes and that changing one integer causes Lean to reject it. Without `LEAN_BIN`, the integration test skips. The source synchronization and emitter tests still run.
+
+## Named modules in 0.2
+
+[Pullback](../lean/pullback.lean) gives each declared space a distinct axis constructor. A block has row and column axes and a vector of exactly their product length. A separate unit axis marks absent slots. Products sum over the common axis. The exported concrete obligations use `decide +kernel`.
+
+The separate proof `TensorScript.pull_pair` interchanges two finite sums of integer products for arbitrary finite lists of row and column indices. It establishes the coordinate identity independently of the example. It does not verify the interpreter, the lowering of index syntax, or the correspondence between that proof and the generated block operations.

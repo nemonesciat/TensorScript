@@ -1,10 +1,14 @@
 # TensorScript
 
-An experimental language for exact, inspectable tensor calculations. Version 0.1 starts with integer three-vectors and maps between them. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
+An experimental language for exact, inspectable tensor calculations. Version 0.2 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
+
+## New in 0.2 · Follow a covector backwards
+
+[Try the pullback](docs/SPACES.md). Send a two-component vector through a rectangular map, then pull a measurement back along the same map. Both routes give 11. The checker rejects a vector from the wrong space even if its dimension matches.
 
 ## Your first experiment
 
-Open **Workbench → Labs → TensorScript** in Tensor Space 0.32 or later. The opening program evaluates (A + B)x in two ways.
+Open **Workbench → Labs → TensorScript** in Tensor Space 0.32 or later. Choose **Distribution**. The program evaluates (A + B)x in two ways.
 
 ```text
 # Does (A + B)x equal Ax + Bx?
@@ -28,6 +32,7 @@ Change it back and insert the calculations into the Workbench. Save the .tsr sou
 From this directory with Node 24, no runtime packages are required.
 
 ```sh
+node src/cli.mjs check examples/pullback.tsr
 node src/cli.mjs check examples/distribute.tsr
 node src/cli.mjs debug examples/distribute.tsr left
 node src/cli.mjs run examples/jacobi.tsr

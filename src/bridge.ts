@@ -1,4 +1,5 @@
-import { evaluate, readProgram, type Program } from './core.ts'
+import { factors } from './language/runtime.ts'
+import { dimensions, literal, type Node, evaluate, readProgram, type Program } from './core.ts'
 
 export const example = `# Does (A + B)x equal Ax + Bx?
 A = matrix(1,2,0, 0,1,0, 0,0,1)
@@ -11,18 +12,41 @@ Bx = apply(B,x)
 right = add(Ax,Bx)
 assert left = right`
 
-// Preserve numeric meaning when crossing from BigInt to a binary64 Workbench.
-// A small final result alone cannot rule out cancellation after rounding.
+export const pullbackExample = `# The same scalar, computed along two routes
+space V = 2
+space W = 3
+A : V -> W = matrix(1,2, 0,1, -1,3)
+x : V = vector(2,1)
+f : W* = covector(3,-2,1)
+y = A[^i,_j] x[^j]
+g = f[_i] A[^i,_j]
+left = pair(f,y)
+right = pair(g,x)
+assert left = right`
+
+// Embed smaller matrices into the top-left corner. Unused coordinates vanish.
+function embed(p: Program, n: Node) {
+  const [rows, cols] = dimensions(p, n)
+  if (rows > 3 || cols > 3)
+    throw Error('Line ' + n.line + ' needs more than three coordinates. Use the exact trace.')
+  const height = n.kind === 'map' || n.kind === 'vector' ? 3 : 1
+  const width = n.kind === 'map' || n.kind === 'covector' ? 3 : 1
+  return Array.from({ length: height * width }, (_, i) => {
+    const r = Math.floor(i / width),
+      c = i % width
+    return r < rows && c < cols ? n.args[r * cols + c] : '0'
+  })
+}
+
 export function workbench(input: Program): string {
-  const program = readProgram(input)
-  const { values } = evaluate(program)
-  const names = new Map<string, string>()
+  const p = readProgram(input),
+    { values } = evaluate(p),
+    names = new Map<string, string>()
   const lines: string[] = []
-  const max = BigInt(Number.MAX_SAFE_INTEGER)
-  for (const [i, n] of program.nodes.entries()) {
+  for (const [i, n] of p.nodes.entries()) {
     const name = 'T' + (i + 1) + '_' + n.name.slice(0, 20)
     function safe(x: bigint) {
-      if (x > max || x < -max)
+      if (x > BigInt(Number.MAX_SAFE_INTEGER) || x < -BigInt(Number.MAX_SAFE_INTEGER))
         throw Error(
           'Line ' +
             n.line +
@@ -31,30 +55,44 @@ export function workbench(input: Program): string {
     }
     for (const value of values[n.name]) safe(BigInt(value))
     let op: string = n.op
-    const literal = op === 'matrix' || op === 'vector'
-    const args = literal ? n.args.slice() : n.args.map((a) => names.get(a)!)
-    if (op === 'apply' || op === 'compose') {
+    const args = literal(n.op) ? embed(p, n) : n.args.map((a) => names.get(a)!)
+    // A safe final sum can conceal rounding in an intermediate product.
+    if (['apply', 'compose', 'pair', 'pull', 'outer'].includes(op)) {
       const [a, b] = n.args.map((k) => values[k].map((v) => BigInt(v)))
-      const cols = op === 'compose' ? 3 : 1
-      for (let r = 0; r < 3; r++)
-        for (let c = 0; c < cols; c++) {
-          let bound = 0n
-          for (let k = 0; k < 3; k++) {
-            const term = a[3 * r + k] * b[cols * k + c]
-            bound += term < 0n ? -term : term
-          }
-          safe(bound)
+      const [rows, cols] = dimensions(p, n)
+      const inner = a.length / rows
+      for (let j = 0; j < rows * cols; j++) {
+        let bound = 0n
+        for (const [u, v] of factors(j, cols, inner)) {
+          const term = a[u] * b[v]
+          bound += term < 0n ? -term : term
         }
-    }
-    if (op === 'add' && n.kind === 'map') op = 'plus'
-    if (op === 'sub') {
-      op = 'minus'
-      if (n.kind === 'vector') {
-        op = 'add'
-        const neg = 'Neg' + (i + 1)
-        lines.push(neg + ' = scale(-1,' + args[1] + ')')
-        args[1] = neg
+        safe(bound)
       }
+    }
+    if (op === 'trace') {
+      const a = values[n.args[0]],
+        size = Math.sqrt(a.length)
+      let sum = 0n
+      for (let j = 0; j < size; j++) {
+        sum += BigInt(a[j * size + j])
+        safe(sum)
+      }
+    }
+    if (op === 'pull') args.reverse()
+    if (op === 'add' || op === 'sub') {
+      if (n.kind === 'map') op = op === 'add' ? 'plus' : 'minus'
+      else if (n.kind === 'vector') {
+        if (op === 'sub') {
+          const neg = 'Neg' + (i + 1)
+          lines.push(neg + ' = scale(-1,' + args[1] + ')')
+          args[1] = neg
+          op = 'add'
+        }
+      } else
+        throw Error(
+          'Workbench sums require maps or vectors. Keep this calculation in TensorScript.',
+        )
     }
     lines.push(name + ' = ' + op + '(' + args.join(',') + ')')
     names.set(n.name, name)

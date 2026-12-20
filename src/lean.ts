@@ -1,3 +1,4 @@
+import { emitNamed } from './lean-named.ts'
 import { evaluate, readProgram, type Program } from './core.ts'
 
 // Keep a closed prelude so a generated file can be checked outside TensorScript.
@@ -40,6 +41,7 @@ function tuple(entries: string[]) {
 export function emitLean(program: Program): string {
   const validated = readProgram(program)
   evaluate(validated) // Enforce the integer growth limit. Never use results as proof.
+  if (validated.format === 'tensorscript/2') return emitNamed(validated)
   const { nodes, checks } = validated
   const out = [prelude]
   const names = new Map<string, string>()

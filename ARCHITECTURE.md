@@ -6,13 +6,17 @@ A reader writes `left = apply(sum,x)`. The parser looks up sum and x, verifies t
 
 | Boundary | Owner | Contract |
 | --- | --- | --- |
-| Parsing, types, canonical printing, exact execution | src/core.ts | Source or JSON to validated graph, graph to exact values |
+| Public API and wire formats | src/core.ts | Source and JSON share the same type checker |
+| Language frontend | src/language/parser.ts | Line parsing, declarations, arity and scope |
+| Index notation | src/language/indices.ts | Lower checked index patterns into standard calls |
+| Mathematical types | src/language/types.ts | Slots, dimensions and contraction rules |
+| Exact runtime | src/language/runtime.ts | Row-major products and component dependencies |
 | Command line | src/cli.mjs | Files or stdin, diagnostics on stderr |
 | Workbench projection | src/bridge.ts | Editable node expressions, guarded integer precision |
-| Lean generation | src/lean.ts | Standalone definitions and obligations |
+| Lean generation | src/lean.ts, src/lean-named.ts | Standalone definitions and obligations |
 | Editor, file controls, inspector | Tensor Space src/views/tsr-ui.ts | Calls the pinned core, keeps drafts separate from results |
 
-The runtime has no graphical dependencies. Node runs TypeScript with type stripping. The editor bundles the same three pure modules for offline use. Tensor Space records the upstream commit and file hashes. Upgrade them together and run both test suites.
+The runtime has no graphical dependencies. Node runs TypeScript with type stripping. The editor bundles the same portable modules for offline use. Tensor Space records the upstream commit and file hashes. Upgrade them together and run both test suites.
 
 ## Audit of existing Tensor Space 0.31
 
@@ -21,7 +25,7 @@ The runtime has no graphical dependencies. Node runs TypeScript with type stripp
 - The Model expression parser samples real functions on charts. The arithmetic labs use exact finite experiments. Future adapters must identify the coefficient domain and evaluation policy.
 - The proof studio supports symbolic transformations and replay. Existing Lean imports and the new exporter have different trust boundaries. A generated file alone carries no verification status.
 
-A bridge prefixes names by node number, checks stored components and bounds the sum of absolute terms of each dot product against the safe integer range. It can conservatively reject an otherwise small result. Assertions stay in TensorScript. Translation can expand a subtraction into two nodes, so the 48-node Workbench limit also applies to generated programs.
+A bridge prefixes names by node number, checks stored components and bounds the sum of absolute terms of each dot product against the safe integer range. It embeds smaller maps in the upper left with zero padding. Named-space distinctions are lost in the numerical copy. Dimensions above three and sums of covectors or scalars stay in the exact trace. It can conservatively reject an otherwise small result. Assertions stay in TensorScript. Translation can expand a subtraction into two nodes, so the 48-node Workbench limit also applies to generated programs.
 
 ## Repository boundary
 

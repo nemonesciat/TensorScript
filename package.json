@@ -1,6 +1,6 @@
 {
   "name": "tensorscript",
-  "version": "0.1.0-dev.0",
+  "version": "0.2.0-dev.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -10,10 +10,12 @@
   "scripts": {
     "test": "node --experimental-strip-types --test \"tests/*.test.mjs\"",
     "check": "tsc --noEmit --strict --target es2022 --lib es2022 --module nodenext --allowImportingTsExtensions src/core.ts src/bridge.ts src/lean.ts",
-    "verify": "npm run check && npm test",
+    "format": "prettier --write src tests",
+    "verify": "prettier --check src tests && npm run check && npm test",
     "tsr": "node --experimental-strip-types src/cli.mjs"
   },
   "devDependencies": {
+    "prettier": "3.10.3",
     "typescript": "5.9.3"
   }
 }

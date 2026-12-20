@@ -1,0 +1,45 @@
+import { dimensions, fail, literal, type Program, type Result } from './types.ts'
+const bound = 10n ** 256n
+
+// Contractions and outer products share a row-major product. A covector has
+// one row and a vector has one column. Shape alone never determines kind.
+export function* factors(index: number, cols: number, inner: number) {
+  const row = Math.floor(index / cols),
+    col = index % cols
+  for (let k = 0; k < inner; k++) yield [row * inner + k, k * cols + col] as const
+}
+
+function multiply(a: bigint[], b: bigint[], rows: number, cols: number) {
+  const inner = a.length / rows
+  return Array.from({ length: rows * cols }, (_, i) => {
+    let value = 0n
+    for (const [j, k] of factors(i, cols, inner)) value += a[j] * b[k]
+    return value
+  })
+}
+export function executeValidated(p: Program): Result {
+  const memory = new Map<string, bigint[]>()
+  for (const node of p.nodes) {
+    const { name, line, op, args } = node
+    let out: bigint[]
+    if (literal(op)) out = args.map((s) => BigInt(s))
+    else {
+      const [a, b] = args.map((s) => memory.get(s)!)
+      if (op === 'add' || op === 'sub') out = a.map((v, i) => (op === 'add' ? v + b[i] : v - b[i]))
+      else if (op === 'trace') {
+        const n = Math.sqrt(a.length)
+        let sum = 0n
+        for (let i = 0; i < n; i++) sum += a[i * n + i]
+        out = [sum]
+      } else out = multiply(a, b, ...dimensions(p, node))
+    }
+    if (out.some((n) => n >= bound || n <= -bound))
+      fail(line, name + ' exceeds 256 digits per component.')
+    memory.set(name, out)
+  }
+  const values = Object.fromEntries([...memory].map(([key, v]) => [key, v.map(String)]))
+  return {
+    values,
+    checks: p.checks.map(({ left, right }) => values[left].every((x, i) => x === values[right][i])),
+  }
+}

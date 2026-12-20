@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -43,6 +44,19 @@ test(
       if (proc.error) throw proc.error
       return { code: proc.status, message: proc.stdout + proc.stderr }
     }
+    for (const name of ['pullback', 'trace']) {
+      const source = readFileSync('examples/' + name + '.tsr', 'utf8')
+      const checked = check(source)
+      assert.equal(checked.code, 0, checked.message)
+    }
+    const changed = check(
+      readFileSync('examples/pullback.tsr', 'utf8').replace(
+        'assert left = right',
+        'wrong = scalar(10)\nassert left = wrong',
+      ),
+    )
+    assert.equal(changed.code, 1)
+    assert.match(changed.message, /decide/)
     const ok = check(sample)
     assert.equal(ok.code, 0, ok.message)
     const bad = check(sample.replace('12,5,1', '11,5,1'))
@@ -50,10 +64,13 @@ test(
     assert.match(bad.message, /decide/)
   },
 )
-import { readFileSync } from 'node:fs'
 
 test('distribute export matches the example', () => {
   const read = (path) =>
     readFileSync(new URL('../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
-  assert.equal(emitLean(compile(read('examples/distribute.tsr'))), read('lean/distribute.lean'))
+  for (const file of ['distribute', 'pullback'])
+    assert.equal(
+      emitLean(compile(read('examples/' + file + '.tsr'))),
+      read('lean/' + file + '.lean'),
+    )
 })

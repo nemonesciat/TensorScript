@@ -1,0 +1,127 @@
+{
+  "format": "tensorscript/2",
+  "spaces": [
+    {
+      "name": "V",
+      "dimension": 2,
+      "line": 2
+    },
+    {
+      "name": "W",
+      "dimension": 3,
+      "line": 3
+    }
+  ],
+  "nodes": [
+    {
+      "name": "A",
+      "kind": "map",
+      "op": "matrix",
+      "args": [
+        "1",
+        "2",
+        "0",
+        "1",
+        "-1",
+        "3"
+      ],
+      "line": 4,
+      "slots": {
+        "lower": "V",
+        "upper": "W"
+      }
+    },
+    {
+      "name": "x",
+      "kind": "vector",
+      "op": "vector",
+      "args": [
+        "2",
+        "1"
+      ],
+      "line": 5,
+      "slots": {
+        "upper": "V",
+        "lower": null
+      }
+    },
+    {
+      "name": "f",
+      "kind": "covector",
+      "op": "covector",
+      "args": [
+        "3",
+        "-2",
+        "1"
+      ],
+      "line": 6,
+      "slots": {
+        "upper": null,
+        "lower": "W"
+      }
+    },
+    {
+      "name": "y",
+      "kind": "vector",
+      "op": "apply",
+      "args": [
+        "A",
+        "x"
+      ],
+      "line": 7,
+      "slots": {
+        "upper": "W",
+        "lower": null
+      }
+    },
+    {
+      "name": "g",
+      "kind": "covector",
+      "op": "pull",
+      "args": [
+        "f",
+        "A"
+      ],
+      "line": 8,
+      "slots": {
+        "upper": null,
+        "lower": "V"
+      }
+    },
+    {
+      "name": "left",
+      "kind": "scalar",
+      "op": "pair",
+      "args": [
+        "f",
+        "y"
+      ],
+      "line": 9,
+      "slots": {
+        "upper": null,
+        "lower": null
+      }
+    },
+    {
+      "name": "right",
+      "kind": "scalar",
+      "op": "pair",
+      "args": [
+        "g",
+        "x"
+      ],
+      "line": 10,
+      "slots": {
+        "upper": null,
+        "lower": null
+      }
+    }
+  ],
+  "checks": [
+    {
+      "left": "left",
+      "right": "right",
+      "line": 11
+    }
+  ]
+}

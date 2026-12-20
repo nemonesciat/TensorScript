@@ -1,31 +1,44 @@
-# TensorScript 0.1 language and interchange
+# TensorScript 0.2 specification
 
-A source file uses UTF-8, one statement per line. Whitespace around syntax is optional where unambiguous. A # starts a comment through the end of its line. A name begins with an ASCII letter and contains up to 32 ASCII letters, digits or underscores in total. Names are case sensitive. The word assert is reserved.
+A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments are names except in literal constructors, which take signed decimal integers with at most 12 digits.
 
 ```text
-definition  ::= name "=" operation "(" argument ("," argument)* ")"
-assertion   ::= "assert" name "=" name
-argument    ::= name | integer
-integer     ::= ("+" | "-")? digit{1,12}
+space V = 2
+space W = 3
+A : V -> W = matrix(1,2, 0,1, -1,3)
+x : V = vector(2,1)
+y = apply(A,x)
+expected : W = vector(4,1,1)
+assert y = expected
 ```
 
-Definitions bind once. Each reference must name a preceding definition. There are no implicit broadcasts or coercions. Split nested operations into separate definitions. All vectors are columns in the standard basis of ℤ³. Maps are endomorphisms represented in that basis.
+## Types
 
-| Expression | Arguments | Result |
-| --- | --- | --- |
-| vector | Three integers | Vector |
-| matrix | Nine integers in row order | Map |
-| add, sub | Two maps or two vectors | Same kind, componentwise |
-| compose(A,B) | Two maps | AB, with B acting first |
-| apply(A,x) | Map and vector | Vector with component i equal to Σⱼ Aᵢⱼ xⱼ |
-| assert x = y | Two values of identical kind | Componentwise equality |
+The coefficient ring is ℤ. A **space** is a named finite free module with a chosen ordered basis. Its declared dimension is the rank of that module. Different names denote distinct types even at identical rank. A dual V* is Hom(V,ℤ). Int designates the scalar type and cannot name a space. In named programs give each vector, covector and matrix literal a type. The scalar literal `scalar(11)` has type Int. Inferred results may also carry a type annotation, which must agree. A matrix from V to W has shape dim W × dim V in row order. No implicit coercions, broadcasts, metrics or basis changes occur.
 
-Limits are 32,768 UTF-16 code units of source, 2,048 lines, 1–40 definitions, 0–20 assertions, 12 digits per input and at most 256 digits per stored component. Evaluation rejects overflow of the declared bound. The CLI accepts at most 128 KiB of input.
+| Expression | Index spelling | Inputs | Result |
+| --- | --- | --- | --- |
+| apply(A,x) | A[^i,_j] x[^j] | A from V to W, x in V | W |
+| compose(A,B) | A[^i,_j] B[^j,_k] | A from V to W, B from U to V | U → W |
+| pair(f,y) | f[_i] y[^i] | f in W*, y in W | Int |
+| pull(f,A) | f[_i] A[^i,_j] | f in W*, A from V to W | V* |
+| outer(y,g) | y[^i] g[_j] | y in W, g in V* | V → W |
+| trace(T) | T[^i,_i] | T from V to V | Int |
+| add(a,b), sub(a,b) | | Matching types | Same type, componentwise |
+| assert a = b | | Matching types | Componentwise equality |
 
-## Interchange contract
+A caret denotes an upper slot and an underscore a lower slot. Each index is one ASCII letter. Supported products have exactly the displayed slot order up to renaming indices. A contracted letter occurs once up and once down in the same space. Two distinct free letters form the displayed outer product. Split longer products into named steps. There is no unrestricted Einstein parser. Read the [pullback walkthrough](docs/SPACES.md).
 
-`compile` and `readProgram` produce a graph tagged `tensorscript/1`. The only top-level fields are format, nodes and checks. Nodes carry name, kind (map or vector), op, args and line. Literal arguments are canonical signed decimal strings with no plus, leading zeros or negative zero. Other arguments are names. Checks carry left, right and line. Positions are unique, one-based, increasing within each list. The reader rebuilds types and validates references, sizes and field names. Computed values and verification status cannot be supplied as program fields.
+## Bounds
 
-`print` reconstructs canonical source with original statement positions. The required invariant is compile(print(readProgram(p))) = readProgram(p). Comments, trailing whitespace and original number spelling are outside this guarantee. `evaluate` returns values by name and checks in assertion order. A false assertion does not erase the trace.
+Use up to 12 named spaces of dimensions 1–8, 40 definitions and 20 assertions. Source is limited to 2,048 lines and 65,536 UTF-16 code units for named programs, 32,768 for legacy programs. The CLI accepts 128 KiB. Each stored component is limited to 256 decimal digits. Violating a bound is an error. A failed assertion leaves results available for inspection.
 
-Breaking graph semantics require a new format tag, a migration note and compatibility fixtures. Unsupported versions must fail explicitly. The command output for Workbench is a one-way projection. Keep the source or JSON for round trips.
+## Compatibility and machine interchange
+
+Without space declarations the original 0.1 syntax, fixed triples and 3×3 maps retain their `tensorscript/1` representation. That representation has format, nodes and checks. Nodes carry name, kind, op, args and line. Checks carry left, right and line. All lines are one-based, unique and ordered within each array.
+
+Named declarations opt into `tensorscript/2`. The spaces list adds name, dimension and line for each declaration. Each node adds slots with upper and lower fields, either a space name or null. A vector has only an upper slot, a covector only a lower one, a map both and a scalar neither. Literal args are canonical decimal strings without plus, leading zeros or negative zero. Other args are names. Matrix order is row-major. See [typed JSON](examples/pullback.json).
+
+readProgram validates fields, ordering, sizes, names and types by reconstructing canonical statements and compiling them. The invariant is compile(print(readProgram(p))) = readProgram(p). Printing preserves line positions and canonicalizes indexed products to calls. Comments and original spelling require saving the source. Unknown versions fail explicitly. Computed results and verification labels are outside the graph.
+
+evaluate returns decimal-string arrays and a list of assertion booleans in assertion order. explain(program,name,index) uses a zero-based row-major offset and reports the contributing operand offsets. The visual inspector uses one-based labels. A Workbench projection is one-way. Keep the source or JSON for round trips.

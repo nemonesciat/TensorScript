@@ -6,7 +6,7 @@ Start with the [opening calculation](examples/distribute.tsr). Compare its [type
 2. Does composition order agree across the integer runtime, numerical projection and Lean?
 3. Can any accepted Workbench projection silently round a product or partial sum?
 4. What evidence would establish that the translator preserves semantics? Distinguish this from checking individual theorems.
-5. For named spaces and duals, which equal-dimension mistakes should the next type checker reject?
+5. Can a mismatch between equally sized spaces bypass the checker through index notation, JSON or a one-dimensional axis?
 6. Can a new reader locate the wrong input in the failed example without learning compiler terminology?
 
 The current release intentionally omits arbitrary rank, general function definitions, automated theorem proving and reverse import of arbitrary Workbench graphs.
