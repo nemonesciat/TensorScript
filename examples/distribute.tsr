@@ -1,0 +1,10 @@
+# Does (A + B)x equal Ax + Bx?
+A = matrix(1,2,0, 0,1,0, 0,0,1)
+B = matrix(0,-1,0, 1,0,0, 0,0,2)
+x = vector(1,2,3)
+sum = add(A,B)
+left = apply(sum,x)
+Ax = apply(A,x)
+Bx = apply(B,x)
+right = add(Ax,Bx)
+assert left = right

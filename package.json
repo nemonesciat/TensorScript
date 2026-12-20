@@ -1,0 +1,18 @@
+{
+  "name": "tensorscript",
+  "version": "0.1.0-dev.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test \"tests/*.test.mjs\"",
+    "check": "tsc --noEmit --strict --target es2022 --lib es2022 --module nodenext --allowImportingTsExtensions src/core.ts src/bridge.ts src/lean.ts",
+    "verify": "npm run check && npm test",
+    "tsr": "node --experimental-strip-types src/cli.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

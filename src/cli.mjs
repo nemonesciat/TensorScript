@@ -1,0 +1,94 @@
+import { readFileSync, statSync } from 'node:fs'
+import { compile, evaluate, print, readProgram } from './core.ts'
+import { workbench } from './bridge.ts'
+import { emitLean } from './lean.ts'
+
+const usage =
+  'tsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+function main([command, path, focus, ...rest]) {
+  if (command === '--help' || command === '-h') {
+    console.log(usage)
+    return
+  }
+  if (!path || rest.length || (focus && command !== 'debug')) throw Error(usage)
+  if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
+  const raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
+  if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  const p = raw.trimStart().startsWith('{') ? readProgram(JSON.parse(raw)) : compile(raw)
+  switch (command) {
+    case 'source':
+      return console.log(print(p))
+    case 'json':
+      return console.log(JSON.stringify(p, null, 2))
+    case 'lean':
+      return process.stdout.write(emitLean(p))
+    case 'workbench':
+      return console.log(workbench(p))
+    case 'run':
+    case 'debug':
+    case 'check':
+      break
+    default:
+      throw Error(usage)
+  }
+  const result = evaluate(p)
+  if (command === 'run') console.log(JSON.stringify(result, null, 2))
+  if (command === 'debug') {
+    const keep = new Set()
+    if (focus) {
+      if (!Object.hasOwn(result.values, focus)) throw Error('Unknown object ' + focus)
+      keep.add(focus)
+      for (const node of p.nodes.slice().reverse()) {
+        if (keep.has(node.name) && node.op !== 'matrix' && node.op !== 'vector')
+          node.args.forEach((a) => keep.add(a))
+      }
+    }
+    for (const n of p.nodes)
+      if (!focus || keep.has(n.name)) {
+        console.log(
+          n.line +
+            ' · ' +
+            n.name +
+            ' : ' +
+            n.kind +
+            ' = ' +
+            n.op +
+            '(' +
+            n.args.join(', ') +
+            ') → [' +
+            result.values[n.name].join(', ') +
+            ']',
+        )
+      }
+  }
+  if (command !== 'run') {
+    if (!p.checks.length) console.log('Well typed · no assertions')
+    for (const [i, a] of p.checks.entries()) {
+      const label = 'line ' + a.line + ' · ' + a.left + ' = ' + a.right
+      if (result.checks[i]) console.log('PASS ' + label)
+      else {
+        const l = result.values[a.left],
+          r = result.values[a.right],
+          k = l.findIndex((v, j) => v !== r[j])
+        console.log(
+          'FAIL ' +
+            label +
+            ' · component ' +
+            (k + 1) +
+            ' differs (' +
+            l[k] +
+            ' versus ' +
+            r[k] +
+            ')',
+        )
+      }
+    }
+  }
+  if (result.checks.includes(false)) process.exitCode = 1
+}
+try {
+  main(process.argv.slice(2))
+} catch (err) {
+  console.error(err.message)
+  process.exitCode = 2
+}

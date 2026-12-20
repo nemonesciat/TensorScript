@@ -1,0 +1,7 @@
+node_modules/
+*.olean
+*.ilean
+.lake/
+coverage/
+*.log
+.DS_Store

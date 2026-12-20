@@ -1,0 +1,52 @@
+# TensorScript
+
+An experimental language for exact, inspectable tensor calculations. Version 0.1 starts with integer three-vectors and maps between them. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
+
+## Your first experiment
+
+Open **Workbench → Labs → TensorScript** in Tensor Space 0.32 or later. The opening program evaluates (A + B)x in two ways.
+
+```text
+# Does (A + B)x equal Ax + Bx?
+A = matrix(1,2,0, 0,1,0, 0,0,1)
+B = matrix(0,-1,0, 1,0,0, 0,0,2)
+x = vector(1,2,3)
+sum = add(A,B)
+left = apply(sum,x)
+Ax = apply(A,x)
+Bx = apply(B,x)
+right = add(Ax,Bx)
+assert left = right
+```
+
+Both sides give (3, 3, 9). Replace `right = add(Ax,Bx)` with `right = sub(Ax,Bx)` and press **Ctrl Enter**. The right side becomes (7, 1, −3). Follow the **Bx** input in the trace. Its first component is −2, so changing addition to subtraction increases the first coordinate by four.
+
+Change it back and insert the calculations into the Workbench. Save the .tsr source to retain assertions. The Workbench receives an editable numerical copy.
+
+## Use without Tensor Space
+
+From this directory with Node 24, no runtime packages are required.
+
+```sh
+node src/cli.mjs check examples/distribute.tsr
+node src/cli.mjs debug examples/distribute.tsr left
+node src/cli.mjs run examples/jacobi.tsr
+node src/cli.mjs json examples/change-order.tsr
+node src/cli.mjs source examples/distribute.json
+node src/cli.mjs workbench examples/distribute.tsr
+node src/cli.mjs lean examples/distribute.tsr
+```
+
+Replace the filename with `-` for standard input. The JSON command emits the program, while run emits computed decimal-string components and assertion booleans. Debug prints all steps or just the dependencies of a named value. Run, debug and check exit 1 on a false assertion. Invalid input exits 2. Translation commands can export unproved obligations.
+
+## What has been checked?
+
+The evaluator uses bounded exact integers. [Lean](docs/LEAN.md) separately checks exported concrete equalities. The supplied general Lean theorem proves distributivity for all integer matrices and vectors of the specified dimensions. The [Jacobi example](examples/jacobi.tsr) checks one triple.
+
+## Project guide
+
+- [Language and typed graph](LANGUAGE.md) · [Example JSON](examples/distribute.json)
+- [Architecture and Tensor Space audit](ARCHITECTURE.md) · [Integrity policy](MATHEMATICAL_INTEGRITY.md)
+- [Development plan](ROADMAP.md) · [Review questions](REVIEW.md) · [Contributing](CONTRIBUTING.md)
+
+The GitHub project is public. The package manifest disables accidental npm publication. The language is experimental and its interfaces may evolve.

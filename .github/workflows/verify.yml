@@ -1,0 +1,25 @@
+name: TensorScript checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run verify
+      - name: Install pinned Lean and check the export
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.24.0
+          elan default leanprover/lean4:v4.24.0
+          LEAN_BIN=lean node --test tests/lean.test.mjs
+          node src/cli.mjs lean examples/distribute.tsr > /tmp/Distribute.lean
+          lean /tmp/Distribute.lean

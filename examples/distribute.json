@@ -1,0 +1,107 @@
+{
+  "format": "tensorscript/1",
+  "nodes": [
+    {
+      "name": "A",
+      "kind": "map",
+      "op": "matrix",
+      "args": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "line": 2
+    },
+    {
+      "name": "B",
+      "kind": "map",
+      "op": "matrix",
+      "args": [
+        "0",
+        "-1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2"
+      ],
+      "line": 3
+    },
+    {
+      "name": "x",
+      "kind": "vector",
+      "op": "vector",
+      "args": [
+        "1",
+        "2",
+        "3"
+      ],
+      "line": 4
+    },
+    {
+      "name": "sum",
+      "kind": "map",
+      "op": "add",
+      "args": [
+        "A",
+        "B"
+      ],
+      "line": 5
+    },
+    {
+      "name": "left",
+      "kind": "vector",
+      "op": "apply",
+      "args": [
+        "sum",
+        "x"
+      ],
+      "line": 6
+    },
+    {
+      "name": "Ax",
+      "kind": "vector",
+      "op": "apply",
+      "args": [
+        "A",
+        "x"
+      ],
+      "line": 7
+    },
+    {
+      "name": "Bx",
+      "kind": "vector",
+      "op": "apply",
+      "args": [
+        "B",
+        "x"
+      ],
+      "line": 8
+    },
+    {
+      "name": "right",
+      "kind": "vector",
+      "op": "add",
+      "args": [
+        "Ax",
+        "Bx"
+      ],
+      "line": 9
+    }
+  ],
+  "checks": [
+    {
+      "left": "left",
+      "right": "right",
+      "line": 10
+    }
+  ]
+}

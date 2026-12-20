@@ -1,0 +1,28 @@
+# Architecture and integration decisions
+
+## One worked example through the system
+
+A reader writes `left = apply(sum,x)`. The parser looks up sum and x, verifies the map and vector kinds, and records their names as dependencies. The integer evaluator computes three dot products. The debugger follows those same dependencies backwards. The Workbench exporter generates an apply node, while Lean receives a definition using act. None of these destinations has to parse the user's equation again.
+
+| Boundary | Owner | Contract |
+| --- | --- | --- |
+| Parsing, types, canonical printing, exact execution | src/core.ts | Source or JSON to validated graph, graph to exact values |
+| Command line | src/cli.mjs | Files or stdin, diagnostics on stderr |
+| Workbench projection | src/bridge.ts | Editable node expressions, guarded integer precision |
+| Lean generation | src/lean.ts | Standalone definitions and obligations |
+| Editor, file controls, inspector | Tensor Space src/views/tsr-ui.ts | Calls the pinned core, keeps drafts separate from results |
+
+The runtime has no graphical dependencies. Node runs TypeScript with type stripping. The editor bundles the same three pure modules for offline use. Tensor Space records the upstream commit and file hashes. Upgrade them together and run both test suites.
+
+## Audit of existing Tensor Space 0.31
+
+- The schematic engine already implements named nodes, functions, sheets, reconnection and numerical evaluation. Preserve it for existing projects. Map addition and subtraction use plus and minus there. Vector subtraction lowers to scale followed by add.
+- The quantum editor supports complex two-qubit states, mutable assignments and tolerance-based checks. Its semantics differ from immutable integer calculations. Keep both editors available while designing a complex domain.
+- The Model expression parser samples real functions on charts. The arithmetic labs use exact finite experiments. Future adapters must identify the coefficient domain and evaluation policy.
+- The proof studio supports symbolic transformations and replay. Existing Lean imports and the new exporter have different trust boundaries. A generated file alone carries no verification status.
+
+A bridge prefixes names by node number, checks stored components and bounds the sum of absolute terms of each dot product against the safe integer range. It can conservatively reject an otherwise small result. Assertions stay in TensorScript. Translation can expand a subtraction into two nodes, so the 48-node Workbench limit also applies to generated programs.
+
+## Repository boundary
+
+TensorScript versioning is independent of the Tensor Space interface. ATG examples should use public fixtures and identify which statement they illustrate. Private notes and local paths do not belong in portable programs.
