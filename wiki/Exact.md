@@ -1,0 +1,181 @@
+# Exact tensor algebra
+
+A declared space is a finite free module over the integers with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with the final index changing fastest.
+
+## In this chapter
+
+[space](#space) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
+
+## space
+
+`space V = 2`
+
+Declare one of up to 12 modules of rank 1 through 8. The rank fixes the number of coordinates of each V slot. Without spaces the original language only supports triples, 3 × 3 matrices, apply, compose, add and sub.
+
+## Int
+
+`n : Int = scalar(3)`
+
+The coefficient ring ℤ. A scalar has no slots. Storage limits still apply to intermediate integers.
+
+## scalar
+
+`scalar(-7)`
+
+Construct one integer from a signed decimal literal. Named programs accept at most 12 digits in a literal.
+
+## vector
+
+`x : V = vector(2,1)`
+
+A vector is a column in V with one upper slot. Supply one integer per basis vector.
+
+## covector
+
+`f : V* = covector(3,-2)`
+
+A linear functional V → ℤ has one lower slot. Evaluation on (2,1) gives 4. A metric is unnecessary for evaluation.
+
+## map
+
+`A : V -> W`
+
+A linear map has an upper W slot and a lower V slot. An endomorphism has the same space at both ends.
+
+## matrix
+
+`A : V -> W = matrix(1,2,0,1,-1,3)`
+
+Construct a map by rows. For ranks 2 and 3, the result has 3 rows and 2 columns. Its second column is (2,1,3).
+
+## tensor
+
+`g : [V* V*] = tensor(1,0,0,1)`
+
+An ordered list of primal and dual slots determines the shape. A two-covariant array takes two vector inputs. The dense representation permits at most 16,384 components per node.
+
+## identity
+
+`I = identity(V)`
+
+Generate the endomorphism sending every basis vector to itself. In symbolic composition its word is empty.
+
+## dim
+
+`n = dim(V)`
+
+Generate the rank as an integer scalar. Generic definitions can use this without fixing the rank in a literal.
+
+## add
+
+`add(A,B)`
+
+Add matching tensors component by component. A change of space, variance or slot order requires an explicit operation.
+
+## sub
+
+`sub(A,B)`
+
+Compute the signed componentwise difference. The zero residual tests equality for these supplied arrays.
+
+## mul
+
+`mul(m,n)`
+
+Multiply two Int scalars. No broadcasting over vectors or matrices is implied.
+
+## apply
+
+`apply(A,x)`
+
+For A from V to W and x in V, sum each row against x. The example below sends (2,1) to (4,1,1).
+
+## compose
+
+`compose(A,B)`
+
+Apply B first and then A. The intermediate module must match by name. Entries are row-column dot products.
+
+## pair
+
+`pair(f,x)`
+
+Evaluate the covector f on the vector x in the same space. The result is an integer.
+
+## pull
+
+`pull(f,A)`
+
+For f in W* and A from V to W, return f ∘ A in V*. Pairing with x gives the same integer as pairing f with Ax.
+
+## outer
+
+`outer(y,f)`
+
+The rank-at-most-one map x ↦ y f(x). Its upper slot comes from y and its lower slot from f.
+
+## trace
+
+`trace(A)`
+
+Contract an endomorphism by summing diagonal entries. Equal row and column counts alone do not identify the two spaces.
+
+## asRow
+
+`asRow(x)`
+
+Copy column coordinates into a functional in the chosen dual basis. This basis-dependent identification does not incorporate an arbitrary metric.
+
+## asColumn
+
+`asColumn(f)`
+
+Reverse asRow using the chosen bases. In a general metric use an explicit inverse metric instead.
+
+## ord
+
+`ord(x,p)`
+
+The exponent of p in the absolute value of a nonzero integer x. Both inputs are scalars. Supported primes are 2, 3, 5 and 7. For x = −12 and p = 2 the result is 2.
+
+## primePart
+
+`primePart(x,p)`
+
+Return p raised to ord(x,p). With −12 and 2 the result is 4. Zero is outside this finite valuation model.
+
+## wire
+
+`Ric = R[^i,_j,_i,_l] -> _j,_l`
+
+Internal name for a general indexed contraction or permutation. Use signed indices in source. Pair one upper and one lower occurrence in the same module. List each free index once in output order, or write Int for a scalar. The shorter A[^i,_j] x[^j] lowers to apply.
+
+## copy
+
+`return x`
+
+An internal graph node can forward the value and type of a returned reference or product field. The compiler creates it. Use a return or field projection in source.
+
+## Worked program
+
+[pullback.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/pullback.tsr) · [Implementation](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts)
+
+```text
+# The same scalar, computed along two routes
+space V = 2
+space W = 3
+A : V -> W = matrix(1,2, 0,1, -1,3)
+x : V = vector(2,1)
+f : W* = covector(3,-2,1)
+y = A[^i,_j] x[^j]
+g = f[_i] A[^i,_j]
+left = pair(f,y)
+right = pair(g,x)
+assert left = right
+```
+
+---
+
+[Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
+
+TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

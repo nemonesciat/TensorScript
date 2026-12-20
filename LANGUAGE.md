@@ -1,4 +1,6 @@
-# TensorScript 0.10 specification
+# TensorScript exact and symbolic language
+
+See the [wiki](wiki/Home.md) for the other evaluators, [notation](wiki/Notation.md), [operations](wiki/Index.md) and [evidence conventions](wiki/Provenance.md).
 
 A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments can be names, projected fields or nested calls except in literal constructors, which take signed decimal integers with at most 12 digits.
 

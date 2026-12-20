@@ -1,0 +1,67 @@
+# Example atlas
+
+Use Node 24 from the repository root. Replace the command and file in `node src/cli.mjs run examples/pullback.tsr`. A failed check can be useful as a counterexample.
+
+| Source | Command | What to expect |
+| --- | --- | --- |
+| [arithmetic.localPart.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.localPart.tsr) | `run` | pass |
+| [arithmetic.replication.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.replication.tsr) | `run` | pass |
+| [arithmetic.valuation.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.valuation.tsr) | `run` | pass |
+| [category.square.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.square.tsr) | `run` | pass |
+| [category.tensorSquare.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.tensorSquare.tsr) | `run` | pass |
+| [change-order.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/change-order.tsr) | `run` | pass |
+| [curvature.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/curvature.tsr) | `run` | pass |
+| [dimension.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dimension.tsr) | `run` | pass, pass |
+| [dissect.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dissect.tsr) | `run` | pass, pass, pass, pass |
+| [distribute.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/distribute.tsr) | `run` | pass |
+| [dual-composition.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dual-composition.tsr) | `run` | pass, pass |
+| [einstein.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/einstein.tsr) | `run` | pass, pass |
+| [field-flow.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-flow.tsr) | `run` | 5 polynomial fields |
+| [field-forms.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-forms.tsr) | `run` | 3 polynomial fields |
+| [field-hessian.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-hessian.tsr) | `run` | 7 polynomial fields |
+| [field-metric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-metric.tsr) | `run` | 7 polynomial fields |
+| [functions.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/functions.tsr) | `run` | pass |
+| [geometry.pullMetric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.pullMetric.tsr) | `run` | pass, pass |
+| [geometry.ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.ricci.tsr) | `run` | pass |
+| [gram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/gram.tsr) | `geometry` | 10 numerical nodes |
+| [jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/jacobi.tsr) | `run` | pass |
+| [lattice-cost.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/lattice-cost.tsr) | `run` | pass, pass, pass, pass |
+| [logic.swap.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/logic.swap.tsr) | `run` | pass |
+| [memory-angle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/memory-angle.tsr) | `run` | pass, pass, pass |
+| [metric-calculus.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-calculus.tsr) | `geometry` | 13 numerical nodes |
+| [metric-direction.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-direction.tsr) | `geometry` | 7 numerical nodes |
+| [metric-hyperbolic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-hyperbolic.tsr) | `geometry` | 8 numerical nodes |
+| [metric-isotropic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-isotropic.tsr) | `geometry` | 5 numerical nodes |
+| [metric-mixed.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-mixed.tsr) | `geometry` | 5 numerical nodes |
+| [metric-overlap.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-overlap.tsr) | `geometry` | 10 numerical nodes |
+| [metric-polar.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-polar.tsr) | `geometry` | 8 numerical nodes |
+| [metric-product.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-product.tsr) | `geometry` | 9 numerical nodes |
+| [metric-relief.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-relief.tsr) | `geometry` | 7 numerical nodes |
+| [metric-round.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-round.tsr) | `geometry` | 8 numerical nodes |
+| [metric-schwarzschild.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-schwarzschild.tsr) | `geometry` | 9 numerical nodes |
+| [metric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric.tsr) | `run` | pass |
+| [nested-jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/nested-jacobi.tsr) | `run` | pass |
+| [probe.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/probe.tsr) | `run` | pass |
+| [projection-order.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/projection-order.tsr) | `run` | pass |
+| [pullback.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/pullback.tsr) | `run` | pass |
+| [rank.bounds](https://github.com/nemonesciat/TensorScript/blob/main/examples/rank.bounds) | `bounds` | Conditional goal follows |
+| [recurrent.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/recurrent.tsr) | `run` | pass, pass |
+| [replication.bounds](https://github.com/nemonesciat/TensorScript/blob/main/examples/replication.bounds) | `bounds` | Conditional goal follows |
+| [representation.action.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/representation.action.tsr) | `run` | pass |
+| [representation.exterior.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/representation.exterior.tsr) | `run` | pass |
+| [representation.symmetric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/representation.symmetric.tsr) | `run` | pass |
+| [ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci.tsr) | `run` | pass |
+| [stokes.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/stokes.tsr) | `run` | 10 polynomial fields and numerical integration |
+| [symbolic-jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/symbolic-jacobi.tsr) | `derive` | 3 formal requests |
+| [symbolic-leibniz.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/symbolic-leibniz.tsr) | `derive` | 1 formal requests |
+| [trace-free.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/trace-free.tsr) | `run` | pass, pass |
+| [trace.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/trace.tsr) | `run` | pass, pass, pass, pass |
+| [triangle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/triangle.tsr) | `run` | pass |
+| [typed-slots.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/typed-slots.tsr) | `geometry` | 10 numerical nodes |
+| [volume.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/volume.tsr) | `run` | pass |
+
+---
+
+[Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
+
+TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

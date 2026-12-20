@@ -1,0 +1,250 @@
+# Real frames and metric geometry
+
+A frame gives coordinates and orientation. Its metric supplies lengths and the Levi-Civita connection. The evaluator propagates first and second derivatives of formulas at a point by the chain rule. Ordinary tensor arithmetic retains sampled values. Near singularities and cancellation require numerical care.
+
+## In this chapter
+
+[frame](#frame) · [tensor](#tensor) · [unit](#unit) · [metric](#metric) · [inverse](#inverse) · [raise](#raise) · [lower](#lower) · [contract](#contract) · [add](#add) · [sub](#sub) · [project](#project) · [inner](#inner) · [norm2](#norm2) · [gram](#gram) · [gramdet](#gramdet) · [det](#det) · [scalarfield](#scalarfield) · [vectorfield](#vectorfield) · [d](#d) · [grad](#grad) · [hessian](#hessian) · [laplaceBeltrami](#laplacebeltrami) · [covariant](#covariant) · [div](#div) · [connection](#connection) · [riemann](#riemann) · [weyl](#weyl) · [einstein](#einstein) · [jacobian](#jacobian) · [pullback](#pullback) · [transformConnection](#transformconnection) · [transformRiemann](#transformriemann) · [pi](#pi) · [sin](#sin) · [cos](#cos) · [exp](#exp)
+
+## frame
+
+`frame Sphere(theta,phi) +`
+
+Declare two to four coordinates. The final + or − sign sets orientation. The metric entries, separately, determine signature. Use the ASCII minus sign in source.
+
+## tensor
+
+`tensor(V V*; Pa; 1,2,3,4)`
+
+List primal and dual slots, a unit label or 1, then row-major finite entries. The example uses a two-axis frame. Up to eight slots and 16,384 entries are supported.
+
+## unit
+
+`tensor(V; m; 3,4)`
+
+A unit is a single label for the whole array. Matching labels are required for addition. There is no automatic scale conversion or general unit algebra.
+
+## metric
+
+`g = metric(Sphere; 1.2,0; 1,0,0,sin(theta)^2)`
+
+Define a symmetric nondegenerate covariant metric at a coordinate point. Without the point section evaluation starts at zero, which may be a singular coordinate choice.
+
+## inverse
+
+`inverse(g)`
+
+Invert the dimensionless symmetric metric to get two upper slots. Degenerate input has no inverse.
+
+## raise
+
+`raise(T,g,1)`
+
+Contract the inverse metric into a lower slot. The one-based slot number and frame must match.
+
+## lower
+
+`lower(T,g,1)`
+
+Contract g into an upper slot. This is the metric dual on a vector. Raising the same slot recovers the original up to roundoff.
+
+## contract
+
+`contract(R,1,3)`
+
+Sum over two distinct opposite-variance slots in the same frame. Contracting slots 1 and 3 of the mixed Riemann tensor yields Ricci.
+
+## add
+
+`add(A,B)`
+
+Sum compatible arrays. Slots, frame orientations and unit labels must agree.
+
+## sub
+
+`sub(A,B)`
+
+Subtract compatible samples. Inspect a residual and compare it with the scale of the operands.
+
+## project
+
+`project(x,u,g)`
+
+Return u times g(x,u)/g(u,u). The line direction must be non-null. In an indefinite metric a nonzero direction can have zero squared length.
+
+## inner
+
+`inner(g,u,v)`
+
+The bilinear pairing g(u,v) for dimensionless vectors in the metric frame.
+
+## norm2
+
+`norm2(g,u)`
+
+Return g(u,u), a signed quadratic value. A negative value is possible in indefinite signature.
+
+## gram
+
+`gram(Pair,g,u,v)`
+
+Build the matrix of all mutual inner products. Pair is a separate frame with one coordinate per listed vector.
+
+## gramdet
+
+`gramdet(g,u,v)`
+
+Return the signed determinant of the Gram matrix. For two vectors in positive signature the square root gives parallelogram area. Indefinite metrics may give zero on an independent family.
+
+## det
+
+`det(A)`
+
+Take the coordinate determinant of a dimensionless square two-slot array. Under a change of basis its transformation depends on slot variance.
+
+## scalarfield
+
+`scalarfield(g; cos(theta))`
+
+Define a scalar function sampled at the point of g. Its coordinate derivatives support differential operations.
+
+## vectorfield
+
+`vectorfield(g; sin(theta),0)`
+
+Declare one formula per contravariant component. A component list alone does not encode the connection correction.
+
+## d
+
+`d(f)`
+
+Return the covector of first partials of a scalar field. Use a polynomial chart for exterior differentiation of higher forms.
+
+## grad
+
+`grad(f)`
+
+Raise the differential with the inverse metric. The gradient retains derivative information for covariant differentiation.
+
+## hessian
+
+`hessian(f)`
+
+Compute the covariant Hessian by subtracting Γᵏᵢⱼ ∂ₖf from the ordinary second derivatives. This matters even on a flat plane in polar coordinates.
+
+## laplaceBeltrami
+
+`laplaceBeltrami(f)`
+
+Trace the covariant Hessian with the inverse metric. For cos(theta) on the unit sphere the value is −2 cos(theta).
+
+## covariant
+
+`covariant(X)`
+
+Return ∇ⱼXⁱ with upper vector slot first and lower derivative slot second. X must be a vector field or a gradient.
+
+## div
+
+`div(X)`
+
+Trace the covariant derivative. For a gradient, this uses the same Hessian data as laplaceBeltrami.
+
+## connection
+
+`Gamma = connection(g)`
+
+Compute Levi-Civita connection coefficients from the metric and its first derivatives. Their coordinate transformation contains second derivatives of the chart change.
+
+## riemann
+
+`R = riemann(Gamma)`
+
+Compute mixed curvature from the metric behind the connection. For a unit two-sphere the scalar curvature obtained by tracing twice is +2.
+
+## weyl
+
+`weyl(R)`
+
+Remove the Ricci and scalar parts from the lowered curvature. Requires at least three dimensions. In dimension three the Weyl tensor vanishes identically up to numerical error.
+
+## einstein
+
+`einstein(Ric,g,S)`
+
+Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
+
+## jacobian
+
+`J = jacobian(g,Cartesian; r*cos(phi),r*sin(phi))`
+
+Differentiate target coordinates with respect to the source coordinates of g. The frames must have equal dimension and the Jacobian must be invertible at the point.
+
+## pullback
+
+`pullback(flat,J)`
+
+Evaluate the target metric at the mapped point and form JᵀgJ. For the polar-to-Cartesian transition the Euclidean result is diag(1,r²).
+
+## transformConnection
+
+`transformConnection(flat,J)`
+
+Transform the target connection to the source coordinates, including the inhomogeneous second derivative term. These coefficients have an inhomogeneous transformation law.
+
+## transformRiemann
+
+`transformRiemann(flat,J)`
+
+Transform target mixed curvature by the appropriate Jacobian and inverse Jacobian factors. Compare with curvature computed from the pulled-back metric.
+
+## pi
+
+`pi`
+
+Numerical circular constant available in field and metric expressions. A formula may also use coordinates, decimals, parentheses and arithmetic with integer powers from −16 through 16.
+
+## sin
+
+`sin(theta)`
+
+Sine in radians. The jet evaluator propagates its first two derivatives. A sphere metric often contains sin(theta)^2.
+
+## cos
+
+`cos(theta)`
+
+Cosine in radians. Used for the unit sphere height and Cartesian projections.
+
+## exp
+
+`exp(2*x)`
+
+Natural exponential with its chain-rule derivatives. Large arguments can overflow floating-point evaluation.
+
+## Worked program
+
+[metric-calculus.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-calculus.tsr) · [Implementation](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts)
+
+```text
+frame Sphere(theta,phi) +
+g = metric(Sphere; 1.2,0; 1,0,0,sin(theta)^2)
+f = scalarfield(g; cos(theta))
+df = d(f)
+V = grad(f)
+dual = lower(V,g,1)
+difference = sub(dual,df)
+H = hessian(f)
+D = covariant(V)
+flux = div(V)
+L = laplaceBeltrami(f)
+check = sub(flux,L)
+X = vectorfield(g; sin(theta),0)
+source = div(X)
+```
+
+---
+
+[Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
+
+TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

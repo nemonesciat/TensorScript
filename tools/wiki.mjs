@@ -1,0 +1,308 @@
+import fs from 'node:fs'
+import ts from 'typescript'
+import { compile, evaluate } from '../src/core.ts'
+import { operations } from '../src/language/syntax.ts'
+import { library } from '../src/language/catalog.ts'
+import { exampleFor, definition } from '../src/language/imports.ts'
+import { compileFields, isFieldSource } from '../src/fields/calculus.ts'
+import { geometry } from '../src/fields/geometry.ts'
+import { analyze } from '../src/proofs/bounds.ts'
+import { derive, symbolic } from '../src/symbolic.ts'
+const read = (f) => fs.readFileSync(f, 'utf8').replaceAll('\r\n', '\n')
+const version = JSON.parse(read('package.json')).version
+const base = 'https://github.com/nemonesciat/TensorScript'
+const link = (label, file) => '[' + label + '](' + base + '/blob/main/' + file + ')'
+const pages = new Map(),
+  index = [],
+  sets = new Map()
+const code = (s) => '\n\n```text\n' + s.trim() + '\n```\n'
+const writers = new Map()
+for (const f of fs.readdirSync('tools/wiki').filter((f) => f.endsWith('.md')))
+  pages.set(f.slice(0, -3), read('tools/wiki/' + f))
+function add(name, page, section = '') {
+  const anchor = section ? '#' + section.toLowerCase() : ''
+  index.push({ name, page, anchor })
+}
+const example = (f) => read('examples/' + f)
+const chapter = (id, title, file, ex, intro) => {
+  const fileName = ex.endsWith('.bounds') ? ex : ex + '.tsr'
+  const src = 'src/' + file + (file.endsWith('mjs') ? '' : '.ts')
+  const entries = new Map()
+  sets.set(id, entries)
+  writers.set(id, () =>
+    [
+      '# ' + title,
+      intro,
+      '## In this chapter',
+      [...entries.keys()].map((n) => '[' + n + '](#' + n.toLowerCase() + ')').join(' · '),
+      ...Array.from(
+        entries,
+        ([name, [syntax, note]]) => '## ' + name + '\n\n`' + syntax + '`\n\n' + note,
+      ),
+      '## Worked program',
+      link(fileName, 'examples/' + fileName) + ' · ' + link('Implementation', src),
+      code(example(fileName)),
+    ].join('\n\n'),
+  )
+  return entries
+}
+let current, id
+for (const line of read('tools/wiki/entries.txt').trim().split('\n')) {
+  const row = line.split('|').map((x) => x.replaceAll('¦', '|'))
+  if (row.length === 5) {
+    id = row[0]
+    current = chapter(...row)
+    continue
+  }
+  if (row.length !== 3 || !row.every(Boolean) || current.has(row[0]))
+    throw Error('Check entry ' + line)
+  current.set(row[0], row.slice(1))
+  add(row[0], id, row[0])
+}
+for (const [key, write] of writers) pages.set(key, write())
+function requireNames(chapter, names) {
+  for (const name of names)
+    if (!sets.get(chapter).has(name)) throw Error('Missing ' + chapter + ' entry for ' + name)
+}
+requireNames('Exact', operations)
+const graph = read('src/language/types.ts')
+  .split('export type Op =')[1]
+  .split('export type Wire')[0]
+requireNames(
+  'Exact',
+  [...graph.matchAll(/'(\w+)'/g)].map((x) => x[1]).filter((x) => x !== 'symbol'),
+)
+// Find dispatch names in both direct comparisons and literal inclusion lists.
+function dispatched(file) {
+  const source = read(file)
+  return [...source.matchAll(/\bop\s*===\s*'(\w+)'/g)]
+    .map((m) => m[1])
+    .concat(
+      [...source.matchAll(/\[([^\[\]]+)\]\.includes\(op\)/g)].flatMap((m) =>
+        [...m[1].matchAll(/'(\w+)'/g)].map((k) => k[1]),
+      ),
+    )
+}
+requireNames('Frames', dispatched('src/fields/geometry.ts'))
+requireNames('Charts', [
+  ...dispatched('src/fields/calculus.ts'),
+  ...dispatched('src/fields/exterior.ts'),
+])
+requireNames(
+  'Commands',
+  [...read('src/cli.mjs').matchAll(/(?:command === |case )'([\w-]+)'/g)]
+    .map((m) => m[1])
+    .filter((n) => !n.startsWith('-')),
+)
+requireNames(
+  'Charts',
+  [...read('src/fields/calculus.ts').matchAll(/(?:^\s*\['|labels\.set\(')(\w+)'/gm)]
+    .map((m) => m[1])
+    .filter((n) => n !== 'wedge'),
+)
+requireNames(
+  'Frames',
+  [...read('src/fields/jets.ts').matchAll(/token === '(\w+)'/g)].map((m) => m[1]),
+)
+for (const [name, page] of pages) {
+  if (writers.has(name)) continue // Example files are checked by domain below.
+  for (const block of page.matchAll(/```text\n([\s\S]*?)\n```/g)) {
+    const r = evaluate(compile(block[1]))
+    if (r.checks.includes(false)) throw Error('Broken walkthrough ' + name)
+  }
+}
+const list = []
+for (const entry of library) {
+  const key = 'Library-' + entry.id.replace('.', '-')
+  const src = exampleFor(entry),
+    program = compile(src),
+    result = evaluate(program)
+  if (result.checks.includes(false)) throw Error('Failed library example ' + entry.id)
+  const origin = read('src/language/domains.ts').includes("id: '" + entry.id + "'")
+    ? 'domains'
+    : 'catalog'
+  const output = program.nodes
+    .filter((n) => /^[A-Za-z]\w*$/.test(n.name))
+    .map((n) => n.name + ' = [' + result.values[n.name].join(', ') + ']')
+  pages.set(
+    key,
+    [
+      '# ' + entry.id + ' · ' + entry.title,
+      entry.formula,
+      '## Assumptions',
+      entry.assumptions,
+      '## Definition',
+      'The following expansion uses V and, where needed, W as space names. Choose the corresponding declarations in your program.' +
+        code(definition(entry)),
+      '## Runnable example',
+      code(src),
+      '## Computed result',
+      'Top-level values in row-major order' + code(output.join('\n')),
+      (result.checks.length
+        ? result.checks.length === 1
+          ? 'One example check passed.'
+          : result.checks.length + ' example checks passed.'
+        : 'The example evaluates without assertions.') +
+        ' This evaluates the displayed inputs only.',
+      '[Library index](Library.md) · ' +
+        link('Offline definition', 'src/language/' + origin + '.ts') +
+        ' · [Import rules](Definitions.md#import)',
+    ].join('\n\n'),
+  )
+  list.push('- [' + entry.id + '](' + key + '.md) · ' + entry.title)
+  add(entry.id, key)
+}
+pages.set(
+  'Library',
+  '# Imported mathematics\n\nDeclare spaces before imports. The optional alias changes the local name. Each entry gives the assumptions, actual function body, example and computed values. Imports resolve offline.\n\n' +
+    list.sort().join('\n') +
+    '\n\nThe library works on exact integer components. For instance, forms.exterior takes supplied derivative data. In [polynomial charts](Charts.md), d differentiates expressions. In [frames](Frames.md), the metric and connection can be derived from formulas.',
+)
+const examples = []
+for (const f of fs
+  .readdirSync('examples')
+  .filter((f) => /\.(tsr|bounds)$/.test(f))
+  .sort()) {
+  const src = example(f),
+    first = src.replace(/#[^\n]*/g, '').trim()
+  let mode, caption
+  if (f.endsWith('.bounds')) {
+    mode = 'bounds'
+    caption = analyze(src).entailed ? 'Conditional goal follows' : 'Open goal'
+  } else if (first.startsWith('frame ')) {
+    mode = 'geometry'
+    caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isFieldSource(src)) {
+    mode = 'run'
+    const p = compileFields(src)
+    caption =
+      p.nodes.length + ' polynomial fields' + (p.integral ? ' and numerical integration' : '')
+  } else {
+    const p = compile(src)
+    if (symbolic(p)) {
+      mode = 'derive'
+      caption = derive(p).length + ' formal requests'
+    } else {
+      mode = 'run'
+      caption =
+        evaluate(p)
+          .checks.map((b) => (b ? 'pass' : 'fail'))
+          .join(', ') || 'Exact calculation'
+    }
+  }
+  examples.push('| ' + link(f, 'examples/' + f) + ' | `' + mode + '` | ' + caption + ' |')
+}
+pages.set(
+  'Examples',
+  '# Example atlas\n\nUse Node 24 from the repository root. Replace the command and file in `node src/cli.mjs run examples/pullback.tsr`. A failed check can be useful as a counterexample.\n\n| Source | Command | What to expect |\n| --- | --- | --- |\n' +
+    examples.join('\n'),
+)
+const api = [
+  '# Implementation directory',
+  'These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the [language index](Index.md). Follow a symbol to its declaration. The [execution guide](Execution.md) explains the public workflow.',
+]
+const files = fs
+  .readdirSync('src', { recursive: true })
+  .map((f) => f.replaceAll('\\', '/'))
+  .filter((f) => f.endsWith('.ts'))
+  .sort()
+for (const name of files) {
+  const file = 'src/' + name,
+    source = read(file)
+  const module = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
+  const rows = []
+  for (const stmt of module.statements) {
+    if (!stmt.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue
+    const items = ts.isVariableStatement(stmt) ? stmt.declarationList.declarations : [stmt]
+    for (const d of items) {
+      if (!d.name) continue
+      const line = module.getLineAndCharacterOfPosition(d.getStart()).line + 1
+      const fn = ts.isFunctionDeclaration(d)
+        ? d
+        : d.initializer && ts.isArrowFunction(d.initializer)
+          ? d.initializer
+          : null
+      const kind = fn ? 'function' : ts.isTypeAliasDeclaration(d) ? 'type' : 'value'
+      const args = fn
+        ? '(' +
+          fn.parameters
+            .map((p) => p.name.getText() + (p.questionToken || p.initializer ? '?' : ''))
+            .join(', ') +
+          ')'
+        : ''
+      rows.push('- ' + link('`' + d.name.getText() + args + '`', file + '#L' + line) + ' · ' + kind)
+    }
+  }
+  if (rows.length) api.push('## ' + name + '\n\n' + rows.join('\n'))
+}
+pages.set('Implementation', api.join('\n\n'))
+pages.set(
+  'Index',
+  '# Language index\n\nChoose the section matching your source. Names are case-sensitive. Some entries describe syntax or internal graph concepts. For imported definitions use the complete dotted name.\n\n' +
+    index
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+      .map(
+        ({ name, page, anchor }) =>
+          '- [' +
+          name +
+          '](' +
+          page +
+          '.md' +
+          anchor +
+          ') · ' +
+          (page.startsWith('Library-') ? 'Library' : page),
+      )
+      .join('\n'),
+)
+const nav =
+  '[Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)'
+const check = process.argv.includes('--check'),
+  stage = process.argv.includes('--stage')
+const out = stage ? 'wiki-export' : 'wiki'
+fs.mkdirSync(out, { recursive: true })
+const clean = (s) =>
+  s
+    .trim()
+    .replace(/[ \t]+$/gm, '')
+    .replace(/\n{3,}/g, '\n\n') + '\n'
+for (const [key, body] of pages) {
+  let page = clean(
+    body +
+      '\n\n---\n\n' +
+      nav +
+      '\n\nTensorScript ' +
+      version +
+      ' · ' +
+      link('Maintain this reference', 'CONTRIBUTING.md'),
+  )
+  page = page.replace(/\]\(([\w-]+)\.md(#[\w-]+)?\)/g, (full, target, hash) => {
+    if (
+      !pages.has(target) ||
+      (hash &&
+        !pages
+          .get(target)
+          .toLowerCase()
+          .includes('## ' + hash.slice(1).toLowerCase() + '\n'))
+    )
+      throw Error(key + ' links to missing ' + target + (hash ?? ''))
+    return stage ? '](' + base + '/wiki/' + target + (hash ?? '') + ')' : full
+  })
+  const path = out + '/' + key + '.md'
+  if (check) {
+    if (!fs.existsSync(path) || read(path) !== page)
+      throw Error('Stale ' + path + '. Run npm run wiki.')
+  } else fs.writeFileSync(path, page)
+}
+if (check)
+  for (const f of fs.readdirSync(out))
+    if (f.endsWith('.md') && !pages.has(f.slice(0, -3))) throw Error('Review obsolete page ' + f)
+console.log(
+  pages.size +
+    ' pages, ' +
+    index.length +
+    ' index entries, ' +
+    library.length +
+    ' library definitions, ' +
+    examples.length +
+    ' examples',
+)

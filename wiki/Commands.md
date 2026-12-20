@@ -1,0 +1,130 @@
+# Command line
+
+Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart declaration selects the polynomial evaluator for run and check.
+
+## In this chapter
+
+[run](#run) · [check](#check) · [debug](#debug) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+
+## run
+
+`run examples/stokes.tsr`
+
+Print computed fields and the numerical comparison. Exact programs produce decimal-string arrays and check results. Formal programs report symbolic requests.
+
+## check
+
+`check examples/pullback.tsr`
+
+Test assertions without printing all intermediate arrays. A successful run with no assertions only establishes successful processing.
+
+## debug
+
+`debug examples/nested-jacobi.tsr J`
+
+Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
+
+## derive
+
+`derive examples/symbolic-jacobi.tsr`
+
+Emit ordered terms, cancellations and residuals as JSON. A nonempty residual for a requested proof leaves the goal open.
+
+## json
+
+`json examples/probe.tsr`
+
+Serialize a checked graph. Version 3 includes source. Chart JSON contains a field report and can replay a numerical Stokes comparison.
+
+## source
+
+`source examples/pullback.json`
+
+Read a compatible interchange file and print source. Older exact formats canonicalize syntax. Preserve the original when comments matter.
+
+## library
+
+`library metric.flat`
+
+Print an importable example with assumptions and a commented definition. Omit the identifier to list the offline library.
+
+## geometry
+
+`geometry examples/metric-calculus.tsr`
+
+Evaluate frame declarations, formulas and typed sampled components. Inspect the entries of the residual named check. Its name does not assert equality.
+
+## sample
+
+`sample examples/field-flow.tsr spin 1,2,3 0.01`
+
+Evaluate a chart field at the given coordinates. The optional positive step controls centered finite differences for derivative nodes. Large or tiny steps may increase error.
+
+## sweep
+
+`sweep examples/dimension.tsr V actual`
+
+Recompile for ranks 1 through 8. A literal with a fixed number of entries may become ill-typed. Successful instances are finite evidence.
+
+## workbench
+
+`workbench examples/distribute.tsr`
+
+Project supported exact operations into a Tensor Space schematic. Keep the source to preserve types and exactness.
+
+## lean
+
+`lean examples/distribute.tsr`
+
+Emit Lean source for supported exact constructions. Check the resulting file with Lean separately. Export alone cannot certify it.
+
+## bounds
+
+`bounds examples/replication.bounds backward`
+
+Check a conditional map with optional comma-separated premise names disabled. This example breaks one route and demonstrates the countermodel.
+
+## bounds-lean
+
+`bounds-lean examples/replication.bounds`
+
+Emit a conditional theorem. Order laws and used premises remain hypotheses. External citations have no computational force.
+
+## Worked program
+
+[dimension.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dimension.tsr) · [Implementation](https://github.com/nemonesciat/TensorScript/blob/main/src/cli.mjs)
+
+```text
+# The antisymmetrizer I - swap on X tensor X.
+space V = 3
+space Plane = 2
+def alternating<X>(I : X -> X) : [X X X* X*]
+  direct = I[^i,_k] I[^j,_l] -> ^i,^j,_k,_l
+  swap = I[^i,_l] I[^j,_k] -> ^i,^j,_k,_l
+  return sub(direct,swap)
+end
+def contract<X>(R : [X X X* X*]) : X -> X
+  return R[^i,^j,_i,_l] -> ^j,_l
+end
+def total<X>(A : X -> X) : Int
+  return trace(contract(alternating(A)))
+end
+I = identity(V)
+R = alternating(I)
+partial = contract(R)
+actual = trace(partial)
+n = dim(V)
+expected = mul(n,sub(n,scalar(1)))
+assert actual = expected
+
+# Reuse the same definition at a second dimension.
+baseline = total<Plane>(identity(Plane))
+two = scalar(2)
+assert baseline = two
+```
+
+---
+
+[Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
+
+TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

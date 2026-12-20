@@ -11,7 +11,10 @@
     "test": "node --experimental-strip-types --test \"tests/*.test.mjs\"",
     "check": "tsc --noEmit --strict --target es2022 --lib es2022 --module nodenext --allowImportingTsExtensions src/proofs/bounds.ts src/proofs/examples.ts src/core.ts src/sweep.ts src/dissection.ts src/fields/calculus.ts src/fields/geometry.ts src/recurrent.ts src/fields/feedback.ts src/fields/tides.ts src/fields/relief.ts src/symbolic.ts src/bridge.ts src/lean.ts",
     "format": "prettier --write src tests",
-    "verify": "prettier --check src tests && npm run check && npm test",
+    "wiki": "node --experimental-strip-types tools/wiki.mjs",
+    "wiki:check": "node --experimental-strip-types tools/wiki.mjs --check",
+    "wiki:stage": "node --experimental-strip-types tools/wiki.mjs --stage",
+    "verify": "npm run wiki:check && prettier --check src tests && npm run check && npm test",
     "tsr": "node --experimental-strip-types src/cli.mjs"
   },
   "devDependencies": {

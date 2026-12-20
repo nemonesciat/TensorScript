@@ -1,0 +1,46 @@
+# TensorScript · A working mathematical reference
+
+TensorScript describes a mathematical calculation as named steps. A step records its type, inputs and result. Start with a question you can check by hand. Then change one assumption and inspect what changes.
+
+**[Look up a name](Index.md) · [Browse the library](Library.md) · [Find a worked example](Examples.md) · [Read the design history](Provenance.md)**
+
+## First calculation
+
+A vector carries a displacement. A covector measures it. Can we move the measurement back through a linear transformation and obtain the same reading?
+
+```text
+space V = 2
+space W = 3
+A : V -> W = matrix(1,2,0,1,-1,3)
+x : V = vector(2,1)
+f : W* = covector(3,-2,1)
+y = apply(A,x)
+g = pull(f,A)
+left = pair(f,y)
+right = pair(g,x)
+assert left = right
+```
+
+In [Tensor Space](https://nemonesciat.github.io/Tensor-Space/), open **Workbench → Labs → TensorScript**, paste the program and run it. Alternatively, use Node 24 in the repository and run `node src/cli.mjs run examples/pullback.tsr`. The file uses the equivalent indexed notation.
+
+The forward route gives y = (4,1,1), then 3·4 − 2·1 + 1·1 = 11. The reverse route gives g = (2,7), then 2·2 + 7·1 = 11. Change the first coordinate of x from 2 to 3. Both readings should become 13. The [theory guide](Theory.md) explains why they always agree.
+
+[Read the notation guide](Notation.md) for Einstein indices, slot order, common diagnostics and differences between evaluators.
+
+## Choose a language section
+
+| What you want to do | Where to start | What the result means |
+| --- | --- | --- |
+| Construct and contract arrays | [Exact algebra](Exact.md) | Integer components in specified bases |
+| Reuse a calculation or prove a map identity | [Definitions and reasoning](Definitions.md) | Typed calls, finite checks or formal cancellation |
+| Differentiate polynomials and integrate forms | [Charts](Charts.md) | Exact coefficient operations and separate numerical quadrature |
+| Compute a connection or curvature | [Frames](Frames.md) | Real-valued samples at a coordinate point |
+| Trace the assumptions of an inequality | [Bounds](Bounds.md) | Conditional consequences in a partial order |
+
+## Work with the implementation
+
+- [Execution and interchange](Execution.md) covers debugging, JSON, Lean, Tensor Space, recurrence and host functions.
+- [Commands](Commands.md) lists each command with an invocation. [Implementation directory](Implementation.md) links exported symbols to source.
+- [Theory](Theory.md) derives four examples. [Provenance](Provenance.md) links the project history, white paper and evidence policy.
+
+This reference follows the source revision in the same checkout. The displayed development version identifies the language package. Tensor Space has its own release numbering.

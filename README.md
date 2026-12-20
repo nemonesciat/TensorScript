@@ -2,7 +2,9 @@
 
 **[White paper · Edition 3 · From indexed expressions to inspectable evidence](paper/TensorScript.pdf)** · [Rebuild and reproduce](paper/README.md) · [Launch Tensor Space](https://nemonesciat.github.io/Tensor-Space/)
 
-An experimental language for exact, inspectable tensor calculations. Version 0.11 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
+**[TensorScript wiki](wiki/Home.md) · [Language index](wiki/Index.md) · [Library](wiki/Library.md) · [Worked examples](wiki/Examples.md) · [Theory](wiki/Theory.md)**
+
+TensorScript is an experimental language for inspectable tensor calculations. Use named integer modules and ordered indices for exact calculations, symbolic maps for algebraic identities, polynomial charts for differential forms, and real frames for numerical geometry. [Choose an evaluator](wiki/Notation.md) or [follow a calculation through the implementation](wiki/Execution.md).
 
 ## 0.18 · [Exterior calculus](EXTERIOR.md)
 

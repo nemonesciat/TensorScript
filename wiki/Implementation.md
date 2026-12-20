@@ -1,0 +1,284 @@
+# Implementation directory
+
+These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the [language index](Index.md). Follow a symbol to its declaration. The [execution guide](Execution.md) explains the public workflow.
+
+## bridge.ts
+
+- [`example`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L4) · value
+- [`pullbackExample`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L15) · value
+- [`workbench(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L41) · function
+- [`functionExample`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L113) · value
+
+## core.ts
+
+- [`callLabel(frame)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L51) · function
+- [`location(n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L55) · function
+- [`readProgram(value)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L64) · function
+- [`print(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L139) · function
+- [`evaluate(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L157) · function
+- [`explain(program, name, index)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L162) · function
+
+## dissection.ts
+
+- [`dissectionSource(sizes, components, slot, direction)`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L41) · function
+- [`ProjectionStep`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L81) · type
+- [`compareRoutes(sizes, components, a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L85) · function
+
+## fields/calculus.ts
+
+- [`FieldProgram`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L15) · type
+- [`isFieldSource(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L67) · function
+- [`compileFields(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L70) · function
+- [`sampleField(program, name, point, h)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L213) · function
+- [`fieldReport(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L256) · function
+- [`fieldSource(report)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L259) · function
+- [`patchSampler(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L266) · function
+
+## fields/charts.ts
+
+- [`transition(source, target, expressions)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L6) · function
+- [`pullback(target, chart)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L28) · function
+
+## fields/differential.ts
+
+- [`scalarDerivatives(f, inverse, gamma)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/differential.ts#L6) · function
+- [`fieldSample(field, m, formulas, scalar)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/differential.ts#L15) · function
+- [`divergence(derivative)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/differential.ts#L51) · function
+
+## fields/direction.ts
+
+- [`Term`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L30) · type
+- [`directional(terms, x, y)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L31) · function
+- [`coefficients(terms)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L73) · function
+
+## fields/exterior.ts
+
+- [`exterior(op, vars, a, b?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/exterior.ts#L22) · function
+
+## fields/feedback.ts
+
+- [`tau`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L1) · value
+- [`delta(t, x, y, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L2) · function
+- [`step({ t, x, y }, b?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L4) · function
+- [`arc(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L11) · function
+- [`fiber(t, word, b?, N?, sweeps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L15) · function
+- [`slice(t, b, depth)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L43) · function
+- [`compare(a, b, k, base)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L49) · function
+- [`State`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L57) · type
+- [`inspectStep(state, b?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L59) · function
+- [`sampledLift(template, { t, x, y }, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L77) · function
+
+## fields/geometry.ts
+
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L16) · type
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L31) · function
+
+## fields/jets.ts
+
+- [`Jet`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/jets.ts#L2) · type
+- [`jet(formula, vars, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/jets.ts#L3) · function
+
+## fields/manifold.ts
+
+- [`manifold(frame, formulas, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L4) · function
+- [`MetricField`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L87) · type
+- [`geodesic(field, velocity, vector, duration, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L161) · function
+- [`parallelLoop(field, vector, radius, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L170) · function
+
+## fields/measure.ts
+
+- [`determinant(entries, n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L5) · function
+- [`gram(g, vectors)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L17) · function
+
+## fields/polynomial.ts
+
+- [`Poly`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L8) · type
+- [`plus(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L50) · function
+- [`minus(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L53) · function
+- [`isZero(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L56) · function
+- [`partial(p, axis)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L60) · function
+- [`parsePoly(text, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L71) · function
+- [`formatPoly(p, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L153) · function
+- [`at(p, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L174) · function
+- [`exactAt(p, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L187) · function
+- [`multiplyPoly(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L199) · function
+
+## fields/relief.ts
+
+- [`Pin`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L3) · type
+- [`travel`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L11) · value
+- [`launchX`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L12) · value
+- [`relief(pins)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L14) · function
+
+## fields/slots.ts
+
+- [`Frame`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L2) · type
+- [`Slot`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L3) · type
+- [`Tensor`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L4) · type
+- [`slotName(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L5) · function
+- [`sameFrame(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L8) · function
+- [`tensor(slots, data, unit?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L15) · function
+- [`compatible(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L22) · function
+- [`inverseMatrix(data, n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L32) · function
+- [`inverseMetric(g)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L59) · function
+- [`changeIndex(t, g, index, raise)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L75) · function
+- [`contract(t, left, right)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L98) · function
+- [`lineProjection(x, u, g)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L120) · function
+
+## fields/stokes.ts
+
+- [`Point`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L2) · type
+- [`Patch`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L3) · type
+- [`patch(body)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L13) · function
+- [`lift([x, y], b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L29) · function
+- [`pulled(alpha, beta, bend, p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L32) · function
+- [`integrate(alpha, beta, { vertices, bend, steps: n })`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L42) · function
+
+## fields/tides.ts
+
+- [`tidalHistory(field, velocity, duration, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L54) · function
+
+## language/catalog.ts
+
+- [`Entry`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts#L3) · type
+- [`library`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts#L14) · value
+
+## language/domains.ts
+
+- [`domains`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/domains.ts#L3) · value
+
+## language/expressions.ts
+
+- [`lowerExpression(expr, name, expected, context)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/expressions.ts#L52) · function
+
+## language/functions.ts
+
+- [`Scope`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L5) · type
+- [`Binding`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L6) · type
+- [`Template`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L7) · type
+- [`header(text, line, spaces)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L18) · function
+- [`parameters(params, line, spaces)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L41) · function
+- [`instantiate(fn, args, dest, name, line, expected?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L58) · function
+
+## language/generics.ts
+
+- [`formals(raw, spaces, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L18) · function
+- [`mentions(slots, params)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L34) · function
+- [`substitute(slots, bindings)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L39) · function
+- [`explicit(fn, raw, spaces, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L48) · function
+- [`matchInputs(fn, args, bindings, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L62) · function
+- [`specialize(fn, args, bindings, spaces, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L99) · function
+- [`generate(kind, space, spaces, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L147) · function
+
+## language/imports.ts
+
+- [`parameters(entry)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L4) · function
+- [`definition(entry, slots?, name?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L8) · function
+- [`exampleFor(entry)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L14) · function
+- [`resolveImport(text, spaces, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L24) · function
+
+## language/indices.ts
+
+- [`indexed(text, line, lookup)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/indices.ts#L4) · function
+
+## language/local.ts
+
+- [`local(x, p, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/local.ts#L3) · function
+
+## language/parser.ts
+
+- [`compile(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/parser.ts#L19) · function
+
+## language/products.ts
+
+- [`Products`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/products.ts#L8) · value
+
+## language/runtime.ts
+
+- [`factors(index, cols, inner)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/runtime.ts#L8) · function
+- [`executeValidated(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/runtime.ts#L22) · function
+
+## language/syntax.ts
+
+- [`legacyOps`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L2) · value
+- [`operations`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L3) · value
+- [`checkName(name, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L23) · function
+- [`annotation(text, line, spaces)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L31) · function
+
+## language/types.ts
+
+- [`Space`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L3) · type
+- [`Slots`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L4) · type
+- [`Kind`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L5) · type
+- [`Op`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L6) · type
+- [`Wire`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L28) · type
+- [`Node`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L29) · type
+- [`Check`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L41) · type
+- [`Program`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L48) · type
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L53) · type
+- [`fail(line, reason)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L54) · function
+- [`literal(op)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L57) · function
+- [`axesOf(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L63) · function
+- [`ordered(axes)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L66) · function
+- [`sizesOf(p, n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L76) · function
+- [`kindOf({ upper, lower, axes })`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L83) · function
+- [`typeName({ upper, lower, axes })`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L87) · function
+- [`slotsOf(node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L91) · function
+- [`shape(spaces, slots)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L94) · function
+- [`dimensions(p, node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L108) · function
+- [`describe(p, node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L111) · function
+- [`same(a, b, line, operation)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L118) · function
+- [`infer(op, inputs, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L127) · function
+
+## language/wire.ts
+
+- [`plan(text, line, spaces, lookup)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L5) · function
+- [`checkWork(sizes, inputs, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L76) · function
+- [`coordinates(sizes, offset)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L80) · function
+- [`offsets(w, index)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L89) · function
+
+## lean-components.ts
+
+- [`emitComponents(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lean-components.ts#L14) · function
+
+## lean-named.ts
+
+- [`emitNamed(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lean-named.ts#L74) · function
+
+## lean.ts
+
+- [`emitLean(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lean.ts#L42) · function
+
+## proofs/bounds.ts
+
+- [`ProofMap`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L6) · type
+- [`parseMap(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L8) · function
+- [`analyze(source, disabled?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L55) · function
+- [`conditionalLean(source, disabled?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L87) · function
+
+## proofs/examples.ts
+
+- [`maps`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/examples.ts#L1) · value
+
+## recurrent.ts
+
+- [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function
+- [`replay(source, links, ticks)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L38) · function
+
+## sweep.ts
+
+- [`sweep(source, space, target)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sweep.ts#L5) · function
+
+## symbolic.ts
+
+- [`Term`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L4) · type
+- [`Derivation`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L5) · type
+- [`symbolic(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L15) · function
+- [`derive(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L36) · function
+- [`normalText(d)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L94) · function
+
+---
+
+[Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
+
+TensorScript 0.18.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
