@@ -1,0 +1,40 @@
+# ATG XIV section 4. a + i b acts by rows (a,-b) and (b,a).
+# Matrix composition multiplies complex numbers. The first column gives their coordinates.
+space V = 2
+Z : V -> V = matrix(1,0,0,1)
+Y : V -> V = matrix(1,0,0,1)
+b = scalar(16)
+four = scalar(4)
+e : V = vector(1,0)
+g : [V* V*] = tensor(1,0,0,1)
+I = identity(V)
+J : V -> V = matrix(0,-1,1,0)
+z = apply(Z,e)
+y = apply(Y,e)
+S = g[_i,_j] z[^i] z[^j] -> Int
+R = g[_i,_j] y[^i] z[^j] -> Int
+B = mul(b,S)
+realQ = B[] I[^i,_j] -> ^i,_j
+imagQ = R[] J[^i,_j] -> ^i,_j
+Q = add(realQ,imagQ)
+q = apply(Q,e)
+E = g[_i,_j] q[^i] q[^j] -> Int
+cube = compose(Z,compose(Z,Z))
+product = compose(cube,compose(Q,Q))
+nextZ = four[] product[^i,_j] -> ^i,_j
+fourZ = four[] Z[^i,_j] -> ^i,_j
+write = add(Y,fourZ)
+SE = mul(S,E)
+nextY = SE[] write[^i,_j] -> ^i,_j
+
+# Check the norm identity at this input.
+a = apply(nextZ,e)
+lhs = g[_i,_j] a[^i] a[^j] -> Int
+rhs = mul(mul(four,four),mul(S,mul(SE,SE)))
+assert lhs = rhs
+
+# These two checks are specifically for z = y = 1, b = 16.
+reference : V -> V = matrix(1020,-128,128,1020)
+memory : V -> V = matrix(1285,0,0,1285)
+assert nextZ = reference
+assert nextY = memory

@@ -1,0 +1,6 @@
+# Each column of the frame advances from the same old state.
+space V = 2
+X : V = vector(1,0)
+Y : V = vector(0,1)
+nextX = add(X,Y)
+nextY = sub(X,Y)
