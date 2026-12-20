@@ -26,15 +26,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/atlas.ts
 
-- [`Stamp`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L5) · type
-- [`edges`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L6) · value
-- [`Edge`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L7) · type
-- [`boundary(edge, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L9) · function
-- [`seam(from, to, end, start, exit, entry, sign)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L16) · function
-- [`compose2(after, before)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L50) · function
-- [`square(point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L64) · function
-- [`paintScale([u, v], stamps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L68) · function
-- [`painted(frame, point, stamps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L78) · function
+- [`Stamp`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L6) · type
+- [`edges`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L7) · value
+- [`Edge`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L8) · type
+- [`boundary(edge, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L10) · function
+- [`seam(from, to, end, start, exit, entry, sign)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L17) · function
+- [`compose2(after, before)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L51) · function
+- [`paintScale([u, v], stamps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L66) · function
+- [`painted(frame, point, stamps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L76) · function
 
 ## fields/calculus.ts
 
@@ -164,6 +163,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`changeIndex(t, g, index, raise)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L75) · function
 - [`contract(t, left, right)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L98) · function
 - [`lineProjection(x, u, g)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L120) · function
+
+## fields/square.ts
+
+- [`square(point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/square.ts#L1) · function
 
 ## fields/stokes.ts
 

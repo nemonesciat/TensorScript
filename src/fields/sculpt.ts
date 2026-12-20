@@ -1,4 +1,4 @@
-import { square } from './atlas.ts'
+import { square } from './square.ts'
 import type { Jet } from './jets.ts'
 
 // Bernstein degree four times (1-x²)^3. Differentiate the two powers

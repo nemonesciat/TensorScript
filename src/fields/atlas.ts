@@ -1,3 +1,4 @@
+import { square } from './square.ts'
 import { type Frame, type Tensor, sameFrame, tensor } from './slots.ts'
 import { product2 } from './holonomy.ts'
 import type { UV } from './paths.ts'
@@ -61,10 +62,7 @@ export function compose2(after: Tensor, before: Tensor) {
     throw Error('Intermediate frames do not match.')
   return tensor([after.slots[0], before.slots[1]], product2(after.data, before.data))
 }
-export function square(point: number[]) {
-  if (point.length !== 2 || point.some((x) => !Number.isFinite(x) || Math.abs(x) > 1))
-    throw Error('Stay inside the square [−1,1]².')
-}
+export { square }
 export function paintScale([u, v]: UV, stamps: Stamp[]) {
   const envelope = ((1 - u * u) * (1 - v * v)) ** 3
   return Math.exp(
