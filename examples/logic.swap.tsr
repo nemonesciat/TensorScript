@@ -1,0 +1,5 @@
+space V = 2
+import logic.swap(V)
+T : [V* V*] = tensor(1,2,3,4)
+S = swap(T)
+assert exists _i,_j : T[_i,_j] = S[_i,_j]

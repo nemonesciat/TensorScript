@@ -1,0 +1,11 @@
+space V = 2
+import arithmetic.valuation(V)
+p = scalar(2)
+x = scalar(-12)
+y = scalar(10)
+xy = mul(x,y)
+left = valuation(xy,p)
+a = valuation(x,p)
+b = valuation(y,p)
+right = add(a,b)
+assert left = right

@@ -1,0 +1,6 @@
+space V = 2
+import representation.symmetric(V)
+x : V = vector(1,2)
+y : V = vector(3,4)
+S = symmetric(x,y)
+assert forall ^i,^j : S[^i,^j] = S[^j,^i]

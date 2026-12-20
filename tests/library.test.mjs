@@ -12,7 +12,7 @@ test('each offline import agrees with its editable definition and survives JSON'
     const graph = compile(source)
     const copy = readProgram(JSON.parse(JSON.stringify(graph)))
     assert.equal(print(copy), source)
-    assert.deepEqual(evaluate(copy).checks, [true], entry.id)
+    assert.ok(copy.checks.length > 0 && evaluate(copy).checks.every(Boolean), entry.id)
     assert.match(emitLean(copy), new RegExp(entry.id))
     const expanded = source.replace(/^import .+$/m, definition(entry))
     assert.deepEqual(evaluate(compile(expanded)), evaluate(graph), entry.id)

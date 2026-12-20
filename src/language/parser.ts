@@ -82,6 +82,27 @@ export function compile(source: string): Program {
       spaces.push({ name: key, dimension: Number(size), line })
       return
     }
+
+    const quantified = /^assert\s+(forall|exists)\s+([^:]+):\s*([^=]+)=\s*(.+)$/.exec(text)
+    if (quantified) {
+      if (current || !spaces.length || checks.length >= 20 || names.size > 38)
+        fail(line, 'A finite check needs named spaces and room for two nodes and an assertion.')
+      const [, quantifier, indices, lhs, rhs] = quantified
+      if (!indices.trim().match(/^[_^]/)) fail(line, 'Specify at least one signed free index.')
+      function side(expr: string, key: string) {
+        const { slots, args, wire } = plan(expr + ' -> ' + indices, line, spaces, lookup)
+        const [m, n] = shape(spaces, slots)
+        if (m * n > 16384) fail(line, 'Finite check exceeds 16384 components.')
+        const name = key + '.' + (checks.length + 1)
+        names.set(name, { name, slots, args, wire, op: 'wire', kind: kindOf(slots), line })
+        return name
+      }
+      const left = side(lhs, 'left'),
+        right = side(rhs, 'right')
+      same(names.get(left)!.slots!, names.get(right)!.slots!, line, 'Quantified equality')
+      checks.push({ line, left, right, quantifier: quantifier === 'forall' ? 'forall' : 'exists' })
+      return
+    }
     const assertion = /^assert\s+(\w+)\s*=\s*(\w+)$/.exec(text)
     if (assertion) {
       if (current) fail(line, 'Place assertions outside functions.')

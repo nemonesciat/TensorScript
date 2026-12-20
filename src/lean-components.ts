@@ -1,3 +1,5 @@
+import { local } from './language/local.ts'
+import { executeValidated } from './language/runtime.ts'
 import { dimensions, literal, type Program, typeName } from './language/types.ts'
 import { offsets } from './language/wire.ts'
 import { factors } from './language/runtime.ts'
@@ -10,6 +12,7 @@ function sum(xs: string[]): string {
   return '(' + sum(xs.slice(0, k)) + ' + ' + sum(xs.slice(k)) + ')'
 }
 export function emitComponents(p: Program) {
+  const values = executeValidated(p).values
   const names = new Map<string, string>()
   const lines = ['namespace TensorScript', '-- Concrete integer components in row-major order.']
   let budget = 12000
@@ -17,6 +20,31 @@ export function emitComponents(p: Program) {
     const [r, c] = dimensions(p, n)
     const parent = (k: number, j: number) => names.get(n.args[k]) + '_' + j
     function expression(j: number) {
+      if (n.op === 'ord' || n.op === 'primePart') {
+        const x = parent(0, 0),
+          prime = parent(1, 0)
+        const e = local(BigInt(values[n.args[0]][0]), BigInt(values[n.args[1]][0]), n.line).ord
+        lines.push(
+          'theorem localCert' +
+            i +
+            ' : (' +
+            [2, 3, 5, 7].map((k) => prime + ' = ' + k).join(' ∨ ') +
+            ') ∧ ' +
+            x +
+            ' % (' +
+            prime +
+            ' ^ (' +
+            e +
+            ' : Nat)) = 0 ∧ ' +
+            x +
+            ' % (' +
+            prime +
+            ' ^ (' +
+            (e + 1n) +
+            ' : Nat)) ≠ 0 := by decide +kernel',
+        )
+        return n.op === 'ord' ? String(e) : prime + ' ^ (' + e + ' : Nat)'
+      }
       if (literal(n.op)) return n.args[j]
       if (n.op === 'add' || n.op === 'sub')
         return parent(0, j) + (n.op === 'add' ? ' + ' : ' - ') + parent(1, j)
@@ -43,7 +71,15 @@ export function emitComponents(p: Program) {
       return sum(terms)
     }
     names.set(n.name, 'n' + i)
-    lines.push('-- ' + n.name + ' · ' + typeName(n.slots!) + ' · source line ' + n.line)
+    lines.push(
+      '-- ' +
+        n.name +
+        ' · ' +
+        typeName(n.slots!) +
+        ' · source line ' +
+        n.line +
+        (n.origin ? ' · ' + n.origin.id + ' line ' + n.origin.step : ''),
+    )
     for (let j = 0; j < r * c; j++) {
       if (--budget < 0) throw Error('Split large calculations before exporting Lean.')
       lines.push('def n' + i + '_' + j + ' : Int := ' + expression(j))
@@ -54,6 +90,26 @@ export function emitComponents(p: Program) {
       p,
       p.nodes.find((n) => n.name === h.left)!,
     )
+
+    if (h.quantifier === 'exists') {
+      const j = values[h.left].findIndex((v, k) => v === values[h.right][k])
+      if (j < 0) throw Error('No witness for line ' + h.line + '.')
+      lines.push(
+        '-- Witness at zero-based offset ' + j,
+        'theorem witness' +
+          (i + 1) +
+          ' : ' +
+          names.get(h.left) +
+          '_' +
+          j +
+          ' = ' +
+          names.get(h.right) +
+          '_' +
+          j +
+          ' := by decide +kernel',
+      )
+      continue
+    }
     for (let j = 0; j < r * c; j++)
       lines.push(
         'theorem claim' +

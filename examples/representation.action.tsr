@@ -1,0 +1,8 @@
+space V = 2
+import representation.action(V)
+s : V -> V = matrix(0,1,1,0)
+I : V -> V = matrix(1,0,0,1)
+S = action(s)
+unit = action(I)
+square = S[^i,^j,_a,_b] S[^a,^b,_k,_l] -> ^i,^j,_k,_l
+assert square = unit

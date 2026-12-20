@@ -1,0 +1,12 @@
+space V = 2
+import arithmetic.localPart(V)
+x = scalar(60)
+p = scalar(2)
+q = scalar(3)
+r = scalar(5)
+a = localPart(x,p)
+b = localPart(x,q)
+c = localPart(x,r)
+ab = mul(a,b)
+rebuilt = mul(ab,c)
+assert rebuilt = x

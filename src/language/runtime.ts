@@ -1,3 +1,4 @@
+import { local } from './local.ts'
 import { offsets } from './wire.ts'
 import { dimensions, fail, literal, type Program, type Result } from './types.ts'
 const bound = 10n ** 256n
@@ -36,7 +37,8 @@ export function executeValidated(p: Program): Result {
       })
     } else {
       const [a, b] = args.map((s) => memory.get(s)!)
-      if (op === 'copy' || op === 'asRow' || op === 'asColumn') out = a.slice()
+      if (op === 'ord' || op === 'primePart') out = [local(a[0], b[0], line)[op]]
+      else if (op === 'copy' || op === 'asRow' || op === 'asColumn') out = a.slice()
       else if (op === 'add' || op === 'sub')
         out = a.map((v, i) => (op === 'add' ? v + b[i] : v - b[i]))
       else if (op === 'trace') {
@@ -53,6 +55,8 @@ export function executeValidated(p: Program): Result {
   const values = Object.fromEntries([...memory].map(([key, v]) => [key, v.map(String)]))
   return {
     values,
-    checks: p.checks.map(({ left, right }) => values[left].every((x, i) => x === values[right][i])),
+    checks: p.checks.map(({ left, right, quantifier }) =>
+      values[left][quantifier === 'exists' ? 'some' : 'every']((x, i) => x === values[right][i]),
+    ),
   }
 }

@@ -1,0 +1,13 @@
+space V = 2
+space W = 3
+import category.tensorSquare(V,W)
+import category.tensorSquare(W,V) as reverse
+import category.tensorSquare(V,V) as endo
+f : V -> W = matrix(1,0,0,1,1,1)
+g : W -> V = matrix(1,0,1,0,1,0)
+gf = compose(g,f)
+left = endo(gf)
+A = tensorSquare(f)
+B = reverse(g)
+right = B[^i,^j,_a,_b] A[^a,^b,_k,_l] -> ^i,^j,_k,_l
+assert left = right

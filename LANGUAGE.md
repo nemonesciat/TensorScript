@@ -1,4 +1,4 @@
-# TensorScript 0.6 specification
+# TensorScript 0.7 specification
 
 A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments are names except in literal constructors, which take signed decimal integers with at most 12 digits.
 
@@ -66,3 +66,9 @@ The separate [.bounds grammar](docs/BOUNDS.md) checks abstract implications. No 
 Bracket an ordered, space-separated list of slots. V is upper and V* lower. Use tensor(...) in row-major order, last slot fastest. Scalars, vectors, covectors and maps retain their usual types. For general products use indexed factors followed by -> and a comma-separated list of signed free indices, or Int. A repeated index must appear twice with opposite signs on the same space. An unpaired index must occur once on the right with the same sign. Output order controls permutation. See [Ricci](examples/ricci.tsr).
 
 This dense implementation caps each node at 16,384 components, each contraction at 16 factors and one million coordinate visits weighted by input slots. No fixed order cutoff applies to the language. Resource limits on source and integer size still apply. Tensor programs use the source-preserving graph with checked wire metadata. Lean expansion is limited to 12,000 component definitions and operand references combined. It exports concrete integer equations and shares index planning with the compiler.
+
+## Finite claims and local arithmetic
+
+Use assert forall _i,_j : T[_i,_j] = T[_j,_i] or substitute exists. Both sides must be indexed products with exactly the declared free indices. Each side consumes one node. Tests range over basis coordinates only. Comparison follows the declared output order. See [scope and examples](docs/DOMAINS.md).
+
+ord(x,p) gives the valuation of a nonzero signed integer. primePart(x,p) gives the positive power p raised to that valuation. Both arguments are named scalars. Supported primes are 2, 3, 5 and 7. Zero and unsupported primes are errors.

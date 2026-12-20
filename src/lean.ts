@@ -42,7 +42,16 @@ function tuple(entries: string[]) {
 export function emitLean(program: Program): string {
   const validated = readProgram(program)
   evaluate(validated) // Enforce the integer growth limit. Never use results as proof.
-  if (validated.nodes.some((n) => n.wire || n.kind === 'tensor' || n.op === 'tensor'))
+  if (
+    validated.nodes.some(
+      (n) =>
+        n.op === 'ord' ||
+        n.op === 'primePart' ||
+        n.wire ||
+        n.kind === 'tensor' ||
+        n.op === 'tensor',
+    )
+  )
     return emitComponents(validated)
   if (validated.format !== 'tensorscript/1') return emitNamed(validated)
   const { nodes, checks } = validated

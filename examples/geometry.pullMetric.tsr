@@ -1,0 +1,9 @@
+space V = 2
+space W = 3
+import geometry.pullMetric(V,W)
+J : V -> W = matrix(1,0,0,1,1,1)
+g : [W* W*] = tensor(1,0,0,0,1,0,0,0,1)
+h = pullMetric(J,g)
+answer : [V* V*] = tensor(2,1,1,2)
+assert h = answer
+assert forall _i,_j : h[_i,_j] = h[_j,_i]

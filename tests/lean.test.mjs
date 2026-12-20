@@ -1,3 +1,5 @@
+import { domains } from '../src/language/domains.ts'
+import { exampleFor } from '../src/language/imports.ts'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -57,6 +59,10 @@ test(
       const source = readFileSync('examples/' + name + '.tsr', 'utf8')
       const checked = check(source)
       assert.equal(checked.code, 0, checked.message)
+    }
+    for (const entry of domains) {
+      const result = check(exampleFor(entry))
+      assert.equal(result.code, 0, entry.id + ' ' + result.message)
     }
     const changed = check(
       readFileSync('examples/pullback.tsr', 'utf8').replace(

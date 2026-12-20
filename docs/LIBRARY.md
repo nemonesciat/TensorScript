@@ -1,4 +1,4 @@
-# Mathematical library · TensorScript 0.4
+# Mathematical library · TensorScript 0.7
 
 In Tensor Space 0.35, choose **Workbench → Labs → TensorScript → Library**. Search by object or formula. Try a worked example, inspect a component, then return to your draft. To use an operator in your own program, declare spaces, insert the import and call it by its short name.
 
@@ -15,6 +15,8 @@ assert back = x
 ```
 
 The metric turns (5,3) into the covector (−5,3). Applying this covector to the original vector gives −16. Here the same diagonal table also raises an index because G² = I. In general pass the inverse to sharp. The language stores these tables in map slots for a chosen basis. You are responsible for symmetry, nondegeneracy and supplying the correct inverse. TensorScript currently requires integer components.
+
+See [the eleven additional constructions](DOMAINS.md) for ordered tensors, local arithmetic and finite assertions.
 
 ## Find a construction
 

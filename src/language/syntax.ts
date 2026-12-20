@@ -2,6 +2,8 @@ import { ordered, fail, type Op, type Slots, type Space } from './types.ts'
 export const legacyOps = ['matrix', 'vector', 'apply', 'add', 'sub', 'compose']
 export const operations: Op[] = [
   'tensor',
+  'ord',
+  'primePart',
   'matrix',
   'vector',
   'apply',

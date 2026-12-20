@@ -165,6 +165,7 @@ export function explain(program: Program, name: string, index: number) {
     throw Error('Component outside ' + name)
   const [a, b] = n.args
   const terms: { left: number; right?: number; factors?: number[]; value: string }[] = []
+  if (n.op === 'ord' || n.op === 'primePart') return { value: values[name][index], terms }
   if (n.wire) {
     for (const indices of offsets(n.wire, index))
       terms.push({

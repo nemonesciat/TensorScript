@@ -1,0 +1,8 @@
+space V = 2
+space W = 3
+import arithmetic.replication(V,W)
+A : V -> W = matrix(1,0,0,1,1,1)
+B : W -> V = matrix(1,0,0,0,1,0)
+roundtrip = replication(A,B)
+I : V -> V = matrix(1,0,0,1)
+assert roundtrip = I

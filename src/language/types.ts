@@ -6,6 +6,8 @@ export type Kind = 'tensor' | 'map' | 'vector' | 'covector' | 'scalar'
 export type Op =
   | 'tensor'
   | 'wire'
+  | 'ord'
+  | 'primePart'
   | 'matrix'
   | 'vector'
   | 'covector'
@@ -34,7 +36,7 @@ export type Node = {
   origin?: { id: string; step: number }
   stack?: { fn: string; line: number }[]
 }
-export type Check = { left: string; right: string; line: number }
+export type Check = { quantifier?: 'forall' | 'exists'; left: string; right: string; line: number }
 export type Program = { nodes: Node[]; checks: Check[] } & (
   | { format: 'tensorscript/1' }
   | { format: 'tensorscript/2'; spaces: Space[] }
@@ -138,6 +140,8 @@ export function infer(
   }
   const signature: Partial<Record<Op, [Kind, Kind]>> = {
     mul: ['scalar', 'scalar'],
+    ord: ['scalar', 'scalar'],
+    primePart: ['scalar', 'scalar'],
     apply: ['map', 'vector'],
     compose: ['map', 'map'],
     pair: ['covector', 'vector'],

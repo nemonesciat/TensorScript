@@ -1,0 +1,9 @@
+space V = 2
+import geometry.ricci(V)
+I : V -> V = matrix(1,0,0,1)
+g : [V* V*] = tensor(1,0,0,1)
+P = I[^i,_k] g[_j,_l] -> ^i,_j,_k,_l
+Q = I[^i,_l] g[_j,_k] -> ^i,_j,_k,_l
+R = sub(P,Q)
+Ric = ricci(R)
+assert Ric = g

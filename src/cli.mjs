@@ -93,8 +93,13 @@ function main([command, path, focus, ...rest]) {
   if (command !== 'run') {
     if (!p.checks.length) console.log('Well typed · no assertions')
     for (const [i, a] of p.checks.entries()) {
-      const label = 'line ' + a.line + ' · ' + a.left + ' = ' + a.right
-      if (result.checks[i]) console.log('PASS ' + label)
+      const label = 'line ' + a.line + ' · ' + (a.quantifier ?? '') + ' ' + a.left + ' = ' + a.right
+      if (a.quantifier === 'exists') {
+        const j = result.values[a.left].findIndex((v, k) => v === result.values[a.right][k])
+        console.log(
+          (j < 0 ? 'FAIL · no witness ' : 'PASS · witness at component ' + (j + 1) + ' ') + label,
+        )
+      } else if (result.checks[i]) console.log('PASS ' + label)
       else {
         const l = result.values[a.left],
           r = result.values[a.right],

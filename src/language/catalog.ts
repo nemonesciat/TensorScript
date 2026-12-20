@@ -1,3 +1,4 @@
+import { domains } from './domains.ts'
 /** Offline definitions. @V and @W stand only for declared coordinate spaces. */
 export type Entry = {
   id: string
@@ -11,6 +12,7 @@ export type Entry = {
 }
 
 export const library: readonly Entry[] = [
+  ...domains,
   {
     id: 'geometry.leviCivita',
     title: 'Levi-Civita volume form',

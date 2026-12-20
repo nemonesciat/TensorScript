@@ -1,0 +1,9 @@
+space V = 2
+space W = 3
+import category.square(V,W)
+A : V -> V = matrix(0,1,1,0)
+B : W -> W = matrix(0,1,0,1,0,0,0,0,1)
+F : V -> W = matrix(1,0,0,1,1,1)
+defect = square(A,B,F)
+zero : V -> W = matrix(0,0,0,0,0,0)
+assert defect = zero

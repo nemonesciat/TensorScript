@@ -1,0 +1,11 @@
+space V = 2
+import representation.exterior(V)
+x : V = vector(1,2)
+y : V = vector(3,4)
+B = exterior(x,y)
+A : V -> V = matrix(1,2,0,1)
+u = apply(A,x)
+v = apply(A,y)
+left = exterior(u,v)
+right = A[^i,_k] A[^j,_l] B[^k,^l] -> ^i,^j
+assert left = right
