@@ -1,0 +1,12 @@
+frame Plane(r,phi) +
+frame Cartesian(x,y) +
+g = metric(Plane; 2,0.4; 1,0,0,r^2)
+flat = metric(Cartesian; 0,0; 1,0,0,1)
+J = jacobian(g,Cartesian; r*cos(phi),r*sin(phi))
+via = pullback(flat,J)
+difference = sub(g,via)
+Gamma = connection(g)
+viaGamma = transformConnection(flat,J)
+R = riemann(Gamma)
+viaR = transformRiemann(flat,J)
+residual = sub(R,viaR)

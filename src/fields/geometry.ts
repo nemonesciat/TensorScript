@@ -1,3 +1,5 @@
+import { transition, pullback } from './charts.ts'
+import { manifold, type MetricField } from './manifold.ts'
 import {
   type Frame,
   type Tensor,
@@ -9,7 +11,13 @@ import {
   lineProjection,
 } from './slots.ts'
 
-export type Result = Tensor & { name: string; op: string; inputs: string[]; line: number }
+export type Result = Tensor & {
+  field?: MetricField
+  name: string
+  op: string
+  inputs: string[]
+  line: number
+}
 const list = (s: string) => s.split(',').map((x) => x.trim())
 function numbers(s: string) {
   return list(s).map((x) => {
@@ -18,10 +26,12 @@ function numbers(s: string) {
     return Number(x)
   })
 }
-export function geometry(source: string) {
+export function geometry(source: string, probe?: { metric: string; point: number[] }) {
   if (source.length > 32000) throw Error('Limit geometry source to 32,000 characters.')
   const frames = new Map<string, Frame>(),
     nodes = new Map<string, Result>()
+  const charts = new Map<string, ReturnType<typeof transition>>()
+  const origins = new Map<string, ReturnType<typeof manifold>>()
   function frame(name: string) {
     const f = frames.get(name)
     if (!f) throw Error('Declare frame ' + name + ' first.')
@@ -34,7 +44,7 @@ export function geometry(source: string) {
       if (nodes.size + frames.size >= 64) throw Error('Use at most 64 declarations.')
       const declaration = row.match(/^frame\s+([A-Za-z]\w*)\(([^()]+)\)\s*([+-])$/)
       const call = row.match(/^([A-Za-z]\w*)\s*=\s*([A-Za-z]\w*)\((.*)\)$/)
-      const name = declaration?.[1] ?? call?.[1]
+      const name = declaration?.[1] ?? call?.[1] ?? ''
       if (!name) throw Error('Expected frame V(x,y) + or name = operation(...).')
       if (frames.has(name) || nodes.has(name)) throw Error('Duplicate name ' + name)
       if (declaration) {
@@ -43,7 +53,9 @@ export function geometry(source: string) {
           coordinates.length < 2 ||
           coordinates.length > 4 ||
           new Set(coordinates).size !== coordinates.length ||
-          coordinates.some((x) => !/^[A-Za-z]\w*$/.test(x))
+          coordinates.some(
+            (x) => ['pi', 'sin', 'cos', 'exp'].includes(x) || !/^[A-Za-z]\w*$/.test(x),
+          )
         )
           throw Error('Choose 2–4 distinct coordinate names.')
         frames.set(name, { name, coordinates, orientation: declaration[3] === '+' ? 1 : -1 })
@@ -52,13 +64,41 @@ export function geometry(source: string) {
       const [, , op, body] = call!
       const args = list(body),
         inputs: string[] = []
+      let field: MetricField | undefined
       function input(i: number) {
         const x = nodes.get(args[i])
         if (!x) throw Error('Unknown tensor ' + args[i])
+        if ((x.op === 'connection' && op !== 'riemann') || x.op === 'transformConnection')
+          throw Error('Connection coefficients are not tensor components. Use riemann first.')
         inputs.push(x.name)
         return x
       }
       function evaluate(): Tensor {
+        if (op === 'jacobian') {
+          const terms = body.split(';').map((x) => x.trim())
+          if (terms.length !== 2 || list(terms[0]).length !== 2)
+            throw Error('Use jacobian(g,Target; expressions).')
+          const [src, dst] = list(terms[0])
+          const field = nodes.get(src)?.field
+          if (!field) throw Error('Choose a source metric.')
+          inputs.push(src)
+          const chart = transition(field, frame(dst), list(terms[1]))
+          charts.set(name, chart)
+          return chart.jacobian
+        }
+        if (
+          ['pullback', 'transformConnection', 'transformRiemann'].includes(op) &&
+          args.length === 2
+        ) {
+          const target = input(0).field,
+            chart = charts.get(input(1).name)
+          if (!target || !chart) throw Error('Choose a target metric and chart Jacobian.')
+          const pulled = pullback(target, chart)
+          if (op === 'pullback') return pulled.metric
+          if (op === 'transformRiemann') return pulled.riemann
+          const s = chart.jacobian.slots[1]
+          return tensor([{ ...s, dual: false }, s, s], pulled.gamma)
+        }
         if (op === 'tensor') {
           const fields = body.split(';').map((s) => s.trim())
           if (fields.length !== 3) throw Error('Use tensor(V V*; unit; entries).')
@@ -69,11 +109,42 @@ export function geometry(source: string) {
         }
         if (op === 'metric') {
           const fields = body.split(';').map((s) => s.trim())
-          if (fields.length !== 2) throw Error('Use metric(V; entries).')
-          const s = { frame: frame(fields[0]), dual: true }
-          const g = tensor([s, s], numbers(fields[1]))
-          inverseMetric(g)
-          return g
+          if (fields.length !== 2 && fields.length !== 3)
+            throw Error('Use metric(V; entries) or metric(V; point; entries).')
+          const f = frame(fields[0])
+          const point = fields.length === 3 ? numbers(fields[1]) : f.coordinates.map(() => 0)
+          if (point.length !== f.coordinates.length) throw Error('Wrong point dimension.')
+          field = {
+            frame: f,
+            point: probe?.metric === name ? probe.point : point,
+            formulas: list(fields.at(-1)!),
+          }
+          const model = manifold(f, field.formulas, field.point)
+          origins.set(name, model)
+          return model.g
+        }
+        if (['connection', 'riemann', 'weyl'].includes(op) && args.length === 1) {
+          const x = input(0)
+          const expected =
+            op === 'connection' ? 'metric' : op === 'riemann' ? 'connection' : 'riemann'
+          const model = origins.get(x.name)
+          if (!model || x.op !== expected) throw Error('Expected the output of ' + expected + '.')
+          origins.set(name, model)
+          if (op === 'connection') return model.connection
+          const curvature = model.curvature()
+          return op === 'riemann' ? curvature.R : curvature.weyl()
+        }
+        if (op === 'einstein' && args.length === 3) {
+          const r = input(0),
+            g = input(1),
+            s = input(2)
+          compatible(r, g)
+          if (g.op !== 'metric' || s.slots.length || s.unit !== '1')
+            throw Error('Give Ricci, metric and dimensionless scalar.')
+          return tensor(
+            g.slots,
+            r.data.map((x, i) => x - 0.5 * s.data[0] * g.data[i]),
+          )
         }
         if (op === 'inverse' && args.length === 1) return inverseMetric(input(0))
         if ((op === 'raise' || op === 'lower') && args.length === 3)
@@ -94,7 +165,7 @@ export function geometry(source: string) {
         throw Error('Unknown operation or wrong input count for ' + op + '.')
       }
       const result = evaluate()
-      nodes.set(name, { ...result, name, op, inputs, line: index + 1 })
+      nodes.set(name, { ...result, field, name, op, inputs, line: index + 1 })
     } catch (error) {
       throw Error('Line ' + (index + 1) + ' · ' + (error as Error).message)
     }

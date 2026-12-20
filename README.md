@@ -6,7 +6,7 @@ An experimental language for exact, inspectable tensor calculations. Version 0.1
 
 ## 0.12 · [Numerical geometry](docs/GEOMETRY.md)
 
-Explore named real frames, metric duals, contractions and projections in the experimental geometry dialect. [Typed slots](examples/typed-slots.tsr)
+Explore named real frames, metric duals, contractions and projections in the experimental geometry dialect. [Typed slots](examples/typed-slots.tsr) · [Polar overlap](examples/metric-overlap.tsr) · [Metric to Einstein](examples/metric-schwarzschild.tsr)
 
 ## 0.11.1 · Dissect a tensor slot
 
