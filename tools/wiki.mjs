@@ -170,6 +170,7 @@ pages.set(
     list.sort().join('\n') +
     '\n\nThe library works on exact integer components. For instance, forms.exterior takes supplied derivative data. In [polynomial charts](Charts.md), d differentiates expressions. In [frames](Frames.md), the metric and connection can be derived from formulas.',
 )
+for (const name of ['newNotebook','readNotebook','compareMetrics','metricCsv']) add(name,'Notebook')
 for (const name of labs.keys()) add(name, 'Live-Labs')
 add('neckpinch', 'Ricci-Flow')
 add('surgery', 'Ricci-Flow')

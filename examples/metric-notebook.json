@@ -1,0 +1,21 @@
+{
+  "format": "tensorscript.metric-notebook/1",
+  "title": "How does metric strength change the response?",
+  "trial": {
+    "gains": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "seed": [
+      0.2,
+      0.7,
+      0.1
+    ],
+    "base": 16,
+    "lag": false,
+    "tick": 0
+  },
+  "notes": []
+}

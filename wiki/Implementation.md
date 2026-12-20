@@ -351,6 +351,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L32) · function
 
+## notebook.ts
+
+- [`Trial`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L5) · type
+- [`Notebook`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L6) · type
+- [`newNotebook()`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L12) · function
+- [`readNotebook(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L45) · function
+- [`compareMetrics(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L68) · function
+- [`MetricRun`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L102) · type
+- [`metricCsv(runs)`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L103) · function
+
 ## proofs/bounds.ts
 
 - [`ProofMap`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L6) · type
@@ -407,4 +417,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.35.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.36.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

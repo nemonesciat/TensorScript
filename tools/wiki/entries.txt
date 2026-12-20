@@ -142,6 +142,7 @@ source|source examples/pullback.json|Read a compatible interchange file and prin
 library|library metric.flat|Print an importable example with assumptions and a commented definition. Omit the identifier to list the offline library.
 proof|proof examples/composition.proof|Trace the selected conclusion and report missing inputs and conditional premises. See [Proof canvas](Proof-Canvas.md).
 proof-lean|proof-lean examples/swap.proof|Emit a conditional Lean theorem for a fully wired goal.
+compare|compare examples/metric-notebook.json|Replay a metric strength comparison. See [Research notebooks](Notebook.md).
 live|live examples/liveFlow.live 0.5|Evaluate a connected laboratory graph at t in [−2,2]. See [Live labs](Live-Labs.md).
 flow-proof|flow-proof examples/surgery.tsr|List dependencies, diagnostics and open geometric obligations for two components.
 flow-lean|flow-lean examples/surgery.tsr|Export finite sample claims and conditional reconstruction for Lean.

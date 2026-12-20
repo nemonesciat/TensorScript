@@ -15,6 +15,8 @@ Volume = det(Cloud)
 
 The seed encodes phase and two memory components. This example chooses to interpret the resulting triple as a spatial direction. That choice couples two models and carries no geometric theorem. Set the last feedback argument to 0 to compare against the input vector. Volume is the signed determinant. Its absolute value is the volume ratio.
 
+[Compare metric strengths in a research notebook](Notebook.md)
+
 ## Recurrent networks
 
 [Play the feedback experiment](https://nemonesciat.github.io/Tensor-Space/loops-078.html#liveLoop) · [Add one tick of metric lag](https://nemonesciat.github.io/Tensor-Space/loops-078.html#liveLag)

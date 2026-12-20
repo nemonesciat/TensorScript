@@ -25,6 +25,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [chart](Charts.md#chart) · Charts
 - [check](Commands.md#check) · Commands
 - [cloudLab](Live-Labs.md) · Live-Labs
+- [compare](Commands.md#compare) · Commands
+- [compareMetrics](Notebook.md) · Notebook
 - [compose](Exact.md#compose) · Exact
 - [compose2](Frames.md#compose2) · Frames
 - [connection](Frames.md#connection) · Frames
@@ -115,10 +117,12 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [metric.flat](Library-metric-flat.md) · Library
 - [metric.inner](Library-metric-inner.md) · Library
 - [metric.sharp](Library-metric-sharp.md) · Library
+- [metricCsv](Notebook.md) · Notebook
 - [metricLab](Live-Labs.md) · Live-Labs
 - [metricStep](Frames.md#metricstep) · Frames
 - [mul](Exact.md#mul) · Exact
 - [neckpinch](Ricci-Flow.md) · Ricci-Flow
+- [newNotebook](Notebook.md) · Notebook
 - [norm2](Frames.md#norm2) · Frames
 - [ord](Exact.md#ord) · Exact
 - [outer](Exact.md#outer) · Exact
@@ -137,6 +141,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [pullback](Frames.md#pullback) · Frames
 - [raise](Frames.md#raise) · Frames
 - [raiseLab](Live-Labs.md) · Live-Labs
+- [readNotebook](Notebook.md) · Notebook
 - [reframe](Frames.md#reframe) · Frames
 - [reliefLab](Live-Labs.md) · Live-Labs
 - [representation.action](Library-representation-action.md) · Library
@@ -196,4 +201,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.35.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.36.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
