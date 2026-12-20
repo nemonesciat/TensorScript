@@ -1,5 +1,7 @@
 # TensorScript
 
+**[White paper · From indexed expressions to inspectable evidence](paper/TensorScript.pdf)** · [Rebuild and reproduce](paper/README.md) · [Launch Tensor Space](https://nemonesciat.github.io/Tensor-Space/)
+
 An experimental language for exact, inspectable tensor calculations. Version 0.7 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
 ## New in 0.7 · Cross-domain experiments
