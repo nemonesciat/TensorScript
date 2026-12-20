@@ -1,3 +1,4 @@
+import { formals } from './generics.ts'
 import { literal, fail, same, slotsOf, kindOf, type Node, type Slots, type Space } from './types.ts'
 import { annotation, checkName, operations } from './syntax.ts'
 
@@ -8,14 +9,20 @@ export type Template = {
   inputs: Map<string, Binding>
   output: Slots
   body: Scope
+  params: string[]
+  types?: string[]
   result?: string
 }
 
 // Parameters provide types only. They are replaced by caller references before execution.
 export function header(text: string, line: number, spaces: Space[]): Template {
-  const match = /^def\s+(\w+)\s*\(([^()]*)\)\s*:\s*(.+)$/.exec(text)
+  const match = /^def\s+(\w+)(?:<([^<>]*)>)?\s*\(([^()]*)\)\s*:\s*(.+)$/.exec(text)
   if (!match || !spaces.length) fail(line, 'Declare spaces first, then use def F(x : V) : W.')
-  const [, name, params, tag] = match
+  const [, name, vars, params, tag] = match
+  const formal = formals(vars, spaces, line)
+  if (formal.includes(name))
+    fail(line, 'A function and its space parameter must have different names.')
+  spaces = spaces.concat(formal.map((name) => ({ name, line, dimension: 1 })))
   checkName(name, line)
   if (
     operations.some((op) => op === name) &&
@@ -24,6 +31,7 @@ export function header(text: string, line: number, spaces: Space[]): Template {
     fail(line, 'Cannot redefine ' + name + '.')
   return {
     name,
+    params: formal,
     inputs: parameters(params, line, spaces),
     output: annotation(tag, line, spaces),
     body: new Map(),
@@ -69,7 +77,10 @@ export function instantiate(
     fail(line, 'Expansion of ' + fn.name + ' exceeds 40 definitions.')
   for (const n of fn.body.values()) {
     const path = n.name === fn.result ? name : name + '.' + n.name
-    const stack = [{ fn: fn.name, line }, ...(n.stack ?? [])]
+    const stack = [
+      { fn: fn.name, line, ...(fn.types ? { types: fn.types } : {}) },
+      ...(n.stack ?? []),
+    ]
     if (stack.length > 8) fail(line, 'Call depth exceeds 8.')
     const actual = literal(n.op) ? n.args.slice() : n.args.map((key) => bindings.get(key)!)
     dest.set(path, { ...n, name: path, args: actual, stack })

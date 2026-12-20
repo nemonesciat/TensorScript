@@ -1,6 +1,6 @@
-# TensorScript 0.7 specification
+# TensorScript 0.9 specification
 
-A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments are names except in literal constructors, which take signed decimal integers with at most 12 digits.
+A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments can be names, projected fields or nested calls except in literal constructors, which take signed decimal integers with at most 12 digits.
 
 ```text
 space V = 2
@@ -99,3 +99,25 @@ answer = pair(sample.form,sample.point)
 ```
 
 Products are immutable local groupings. Pass individual fields to functions. A whole product cannot yet be a parameter, result or nested field. Only declared fields are accessible with dot syntax. Dotted expansion paths in the debugger remain private. Graph version 3 retains the original source and represents field projections as typed copies.
+
+## Generic spaces
+
+After declaring concrete spaces, parameterize a function or structure with up to eight distinct fresh space names. They range over named free integer modules. Genericity here covers dimensions, variance and slot words, with fixed rank per parameter type. Scalar domains and units remain fixed or external.
+
+```text
+space V = 2
+structure Probe<X>(point : X, form : X*)
+def measure<X>(x : X, f : X*) : Int
+  sample = Probe(x,f)
+  return pair(sample.form,sample.point)
+end
+x : V = vector(2,3)
+f : V* = covector(4,-1)
+a = measure(x,f)
+b = measure<V>(vector(2,3),f)
+assert a = b
+```
+
+Functions accept inferred or explicit positional space arguments. Inference matches the signed axes of the inputs simultaneously by name. Distinct parameters may specialize to the same space. Repeated parameters must agree throughout. Outputs never determine missing space arguments. Pass all spaces explicitly for output-only parameters and nested literals needing a generic expected type. Structure constructors infer from their named values. Every structure parameter must occur in a field.
+
+The body must type-check with all formal spaces distinct, including unused definitions. A fixed literal cannot depend on a formal dimension. The constructors `dim(X)` and `identity(X)` produce an integer and an endomorphism respectively. Existing user functions with those names retain precedence. The specialization step regenerates these values and each contraction range before enforcing the ordinary limits. Graph version 3 records a generator on generated literals and the ordered list of concrete space names in generic call frames. Revalidation recomputes both from source.

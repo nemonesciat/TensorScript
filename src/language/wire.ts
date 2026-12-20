@@ -63,8 +63,7 @@ export function plan(
   )
   const order = keys.concat(bound)
   const sizes = order.map((k) => spaces.find((s) => s.name === labels.get(k)!.space)!.dimension)
-  if (sizes.reduce((p, n) => p * n, 1) * Math.max(1, inputs.flat().length) > 1000000)
-    fail(line, 'Contraction exceeds the work limit. Split it into smaller steps.')
+  checkWork(sizes, inputs, line)
   const wire: Wire = {
     order,
     sizes,
@@ -74,6 +73,10 @@ export function plan(
   return { wire, args, slots }
 }
 
+export function checkWork(sizes: number[], inputs: unknown[][], line: number) {
+  if (sizes.reduce((p, n) => p * n, 1) * Math.max(1, inputs.flat().length) > 1000000)
+    fail(line, 'Contraction exceeds the work limit. Split it into smaller steps.')
+}
 export function coordinates(sizes: number[], offset: number) {
   const at = sizes.slice()
   for (let i = at.length - 1; i >= 0; i--) {

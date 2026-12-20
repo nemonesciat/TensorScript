@@ -34,7 +34,8 @@ export type Node = {
   line: number
   slots?: Slots
   origin?: { id: string; step: number }
-  stack?: { fn: string; line: number }[]
+  generator?: { kind: 'identity' | 'dim'; space: string }
+  stack?: { fn: string; line: number; types?: string[] }[]
 }
 export type Check = { quantifier?: 'forall' | 'exists'; left: string; right: string; line: number }
 export type Program = { nodes: Node[]; checks: Check[] } & (

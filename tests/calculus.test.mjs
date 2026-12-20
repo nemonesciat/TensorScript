@@ -40,7 +40,15 @@ test('lattice costs survive a change of orientation but require full rank', () =
   assert.throws(() => run(source.replace('2,0,0,3', '2,0,0,0')), /infinite/)
 })
 
-for (const name of ['nested-jacobi', 'einstein', 'lattice-cost', 'probe']) {
+for (const name of [
+  'nested-jacobi',
+  'einstein',
+  'lattice-cost',
+  'probe',
+  'dimension',
+  'dual-composition',
+  'trace-free',
+]) {
   test(name + ' produces concrete Lean obligations', () => {
     const text = emitLean(compile(read(name)))
     assert.match(text, /theorem /)

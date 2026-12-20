@@ -1,0 +1,20 @@
+# Remove the trace without division over the integers.
+space V = 2
+space W = 3
+def removeTrace<X>(A : X -> X) : X -> X
+  I = identity(X)
+  n = dim(X)
+  t = trace(A)
+  scaled = n[] A[^i,_j] -> ^i,_j
+  radial = t[] I[^i,_j] -> ^i,_j
+  return sub(scaled,radial)
+end
+A : V -> V = matrix(4,1,0,2)
+B : W -> W = matrix(2,1,0,0,3,1,1,0,4)
+plane = removeTrace(A)
+spacePart = removeTrace(B)
+zero = scalar(0)
+p = trace(plane)
+q = trace(spacePart)
+assert p = zero
+assert q = zero

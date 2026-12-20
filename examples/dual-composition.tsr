@@ -1,0 +1,21 @@
+# The dual of a composite reverses the arrows.
+space U = 2
+space V = 3
+space W = 2
+def dual<X,Y>(A : X -> Y, f : Y*) : X*
+  return f[_j] A[^j,_i] -> _i
+end
+def staged<X,Y,Z>(A : X -> Y, B : Y -> Z, f : Z*) : X*
+  return dual(A,dual(B,f))
+end
+A : U -> V = matrix(1,0,0,1,1,1)
+B : V -> W = matrix(1,2,0,0,1,3)
+f : W* = covector(2,-1)
+x : U = vector(3,4)
+viaV = dual(B,f)
+left = staged(A,B,f)
+right = dual(compose(B,A),f)
+assert left = right
+before = pair(left,x)
+after = pair(f,apply(B,apply(A,x)))
+assert before = after

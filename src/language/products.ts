@@ -1,3 +1,4 @@
+import { formals, matchInputs, mentions } from './generics.ts'
 import { parameters, type Binding, type Scope } from './functions.ts'
 import { operations } from './syntax.ts'
 import { fail, same, slotsOf, type Slots, type Space } from './types.ts'
@@ -5,7 +6,7 @@ import { fail, same, slotsOf, type Slots, type Space } from './types.ts'
 // A finite product has no single tensor shape. Lower its projections to ordinary
 // typed copies so the evaluator, component debugger and Lean share one graph.
 export class Products {
-  schemas = new Map<string, Map<string, Binding>>()
+  schemas = new Map<string, { name: string; params: string[]; inputs: Map<string, Binding> }>()
   private instances = new WeakMap<Scope, Map<string, Map<string, Binding>>>()
 
   has(scope: Scope, name: string) {
@@ -14,15 +15,23 @@ export class Products {
 
   declare(text: string, line: number, spaces: Space[], fresh: (key: string) => void) {
     if (this.schemas.size >= 16) fail(line, 'Use at most 16 structures.')
-    const match = /^structure\s+(\w+)\s*\(([^()]*)\)$/.exec(text)
+    const match = /^structure\s+(\w+)(?:<([^<>]*)>)?\s*\(([^()]*)\)$/.exec(text)
     if (!match || !spaces.length)
       fail(line, 'Declare spaces first, then use structure Probe(point : V, form : V*).')
-    const [, name, params] = match
-    const inputs = parameters(params, line, spaces)
+    const [, name, vars, params] = match
+    const formal = formals(vars, spaces, line)
+    const inputs = parameters(
+      params,
+      line,
+      spaces.concat(formal.map((name) => ({ name, line, dimension: 1 }))),
+    )
+    for (const key of formal)
+      if (key === name || ![...inputs.values()].some((field) => mentions(slotsOf(field), [key])))
+        fail(line, 'Structure parameter ' + key + ' needs a distinct name and a field.')
     fresh(name)
     if (operations.some((op) => op === name) || name === 'Int')
       fail(line, 'Reserved constructor ' + name + '.')
-    this.schemas.set(name, inputs)
+    this.schemas.set(name, { name, params: formal, inputs })
   }
 
   field(scope: Scope, key: string) {
@@ -59,14 +68,16 @@ export class Products {
     if (!schema) return false
     if (expected) fail(line, 'A structure needs a field projection before use as a tensor.')
     const args = call[2].split(',').map((s) => s.trim())
-    if (args.length !== schema.size) fail(line, call[1] + ' expects ' + schema.size + ' fields.')
+    if (args.length !== schema.inputs.size)
+      fail(line, call[1] + ' expects ' + schema.inputs.size + ' fields.')
     if (scope.size + args.length > 40) fail(line, 'Structure exceeds 40 definitions.')
     const fields = new Map<string, Binding>()
     let i = 0
-    for (const [key, type] of schema) {
-      const value = lookup(args[i++])
-      same(slotsOf(type), slotsOf(value), line, call[1] + '.' + key)
-      const field = { ...type, name: name + '.' + key }
+    const values = args.map(lookup)
+    matchInputs(schema, values, new Map(), line)
+    for (const [key, type] of schema.inputs) {
+      const value = values[i++]
+      const field = { ...type, slots: slotsOf(value), name: name + '.' + key }
       fields.set(key, field)
       scope.set(field.name, { ...field, op: 'copy', args: [value.name], line })
     }

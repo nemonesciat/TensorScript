@@ -2,9 +2,13 @@
 
 **[White paper · From indexed expressions to inspectable evidence](paper/TensorScript.pdf)** · [Rebuild and reproduce](paper/README.md) · [Launch Tensor Space](https://nemonesciat.github.io/Tensor-Space/)
 
-An experimental language for exact, inspectable tensor calculations. Version 0.8 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
+An experimental language for exact, inspectable tensor calculations. Version 0.9 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
-## New in 0.8 · Calculus of definitions
+## New in 0.9 · Generic spaces
+
+[One program, eight dimensions](docs/GENERICS.md). Infer space parameters, follow the dual of a composite, and compare exact results with `node src/cli.mjs sweep examples/dimension.tsr V actual`.
+
+## 0.8 · Calculus of definitions
 
 [Run the three experiments](docs/CALCULUS.md) or [inspect a typed structure](examples/probe.tsr). Compose calls directly inside arguments and returns, then follow each intermediate back to its source. See the [release plan](ROADMAP.md).
 

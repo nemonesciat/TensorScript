@@ -1,0 +1,26 @@
+# The antisymmetrizer I - swap on X tensor X.
+space V = 3
+space Plane = 2
+def alternating<X>(I : X -> X) : [X X X* X*]
+  direct = I[^i,_k] I[^j,_l] -> ^i,^j,_k,_l
+  swap = I[^i,_l] I[^j,_k] -> ^i,^j,_k,_l
+  return sub(direct,swap)
+end
+def contract<X>(R : [X X X* X*]) : X -> X
+  return R[^i,^j,_i,_l] -> ^j,_l
+end
+def total<X>(A : X -> X) : Int
+  return trace(contract(alternating(A)))
+end
+I = identity(V)
+R = alternating(I)
+partial = contract(R)
+actual = trace(partial)
+n = dim(V)
+expected = mul(n,sub(n,scalar(1)))
+assert actual = expected
+
+# Reuse the same definition at a second dimension.
+baseline = total<Plane>(identity(Plane))
+two = scalar(2)
+assert baseline = two

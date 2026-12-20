@@ -48,9 +48,13 @@ function matches(expected: unknown, actual: unknown): boolean {
   )
 }
 
+export function callLabel(frame: { fn: string; types?: string[] }) {
+  return frame.fn + (frame.types ? '<' + frame.types.join(', ') + '>' : '')
+}
+
 export function location(n: Program['nodes'][number]) {
   return [
-    ...(n.stack ?? []).map((f) => f.fn + ' @ ' + f.line),
+    ...(n.stack ?? []).map((f) => callLabel(f) + ' @ ' + f.line),
     n.origin ? n.origin.id + ' line ' + n.origin.step : String(n.line),
   ].join(' → ')
 }

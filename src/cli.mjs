@@ -1,3 +1,4 @@
+import { sweep } from './sweep.ts'
 import { analyze, conditionalLean } from './proofs/bounds.ts'
 import { library } from './language/catalog.ts'
 import { exampleFor, definition } from './language/imports.ts'
@@ -7,7 +8,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -31,11 +32,22 @@ function main([command, path, focus, ...rest]) {
     console.log(usage)
     return
   }
-  if (!path || rest.length || (focus && !['debug', 'bounds', 'bounds-lean'].includes(command)))
+  if (
+    !path ||
+    (command === 'sweep'
+      ? !focus || rest.length !== 1
+      : rest.length || (focus && !['debug', 'bounds', 'bounds-lean'].includes(command)))
+  )
     throw Error(usage)
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   const raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'sweep') {
+    const runs = Array.from(sweep(raw, focus, rest[0]), ({ script, ...result }) => result)
+    console.log(JSON.stringify(runs, null, 2))
+    if (runs.some((r) => r.error || r.checks?.includes(false))) process.exitCode = 1
+    return
+  }
   if (command === 'bounds' || command === 'bounds-lean') {
     const disabled = focus ? focus.split(',') : []
     if (command === 'bounds-lean') return process.stdout.write(conditionalLean(raw, disabled))

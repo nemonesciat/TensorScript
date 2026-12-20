@@ -1,3 +1,4 @@
+import { explicit, specialize, generate, mentions, substitute } from './generics.ts'
 import {
   fail,
   infer,
@@ -16,6 +17,7 @@ import { operations, legacyOps } from './syntax.ts'
 import { instantiate, type Binding, type Scope, type Template } from './functions.ts'
 
 type Context = {
+  params: string[]
   names: Scope
   functions: ReadonlyMap<string, Template>
   spaces: Space[]
@@ -31,8 +33,9 @@ function argumentsOf(body: string, line: number) {
   let start = 0,
     depth = 0
   for (let j = 0; j < body.length; j++) {
-    if (body[j] === '(') depth++
-    if (body[j] === ')' && --depth < 0) fail(line, 'Unexpected closing parenthesis.')
+    if (body[j] === '(' || body[j] === '<') depth++
+    if ((body[j] === ')' || body[j] === '>') && --depth < 0)
+      fail(line, 'Unexpected closing parenthesis.')
     if (body[j] === ',' && depth === 0) {
       args.push(body.slice(start, j).trim())
       start = j + 1
@@ -58,11 +61,29 @@ export function lowerExpression(
   function lower(expr: string, name: string, expected: Slots | undefined, depth: number) {
     if (depth > 8) fail(line, 'Expression depth exceeds 8 calls.')
     if (names.size >= 40) fail(line, 'Use at most 40 definitions.')
-    const call = /^(\w+)\s*\((.*)\)$/.exec(expr)
+    const call = /^(\w+)(?:<([^<>]*)>)?\s*\((.*)\)$/.exec(expr)
     let op: Op, args: string[]
     if (call) {
       const fn = origin ? undefined : functions.get(call[1])
-      const keys = argumentsOf(call[2], line)
+      const keys = argumentsOf(call[3], line)
+      if (!fn && call[2] !== undefined) fail(line, 'Only generic functions take space arguments.')
+      const types = fn ? explicit(fn, call[2], spaces, line) : new Map<string, string>()
+      if (!fn && (call[1] === 'dim' || call[1] === 'identity')) {
+        if (keys.length !== 1) fail(line, call[1] + ' expects a single space.')
+        const scalar = call[1] === 'dim'
+        const axis = scalar ? null : keys[0]
+        const slots = { upper: axis, lower: axis }
+        if (expected) same(expected, slots, line, 'Annotation')
+        names.set(name, {
+          name,
+          line,
+          slots,
+          kind: kindOf(slots),
+          op: scalar ? 'scalar' : 'matrix',
+          ...generate(call[1], keys[0], spaces, line),
+        })
+        return
+      }
       const argument = (key: string, j: number) => {
         if (!key.includes('(')) return lookup(key)
         if (!spaces.length) fail(line, 'Declare a named space before nesting calls.')
@@ -70,13 +91,19 @@ export function lowerExpression(
         // Numeric-prefixed segments cannot equal local names or assertion keys.
         const path = name + '.' + (j + 1) + 'a'
         const type = fn ? [...fn.inputs.values()][j]?.slots : undefined
-        lower(key, path, type, depth + 1)
+        const hint =
+          type && fn && (!mentions(type, fn.params) || types.size)
+            ? substitute(type, types)
+            : undefined
+        lower(key, path, hint, depth + 1)
         return names.get(path)!
       }
       if (fn) {
         if (keys.length !== fn.inputs.size)
           fail(line, fn.name + ' expects ' + fn.inputs.size + ' arguments.')
-        instantiate(fn, keys.map(argument), names, name, line, expected)
+        const args = keys.map(argument)
+        const instance = specialize(fn, args, types, spaces, line)
+        instantiate(instance, args, names, name, line, expected)
         return
       }
       const found = operations.find((s) => s === call[1])
@@ -106,6 +133,11 @@ export function lowerExpression(
           : { upper: 'Z3', lower: op === 'matrix' ? 'Z3' : null })
       if (op !== 'tensor' && kindOf(slots) !== (op === 'matrix' ? 'map' : op))
         fail(line, op + ' cannot construct ' + typeName(slots) + '.')
+      if (mentions(slots, context.params))
+        fail(
+          line,
+          'A fixed literal cannot depend on a generic dimension. Pass a typed argument or use identity.',
+        )
       const [m, n] = shape(spaces, slots)
       if (m * n > 16384) fail(line, 'Tensor exceeds 16384 components.')
       if (args.length !== m * n)

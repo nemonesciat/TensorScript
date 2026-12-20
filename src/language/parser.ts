@@ -22,9 +22,9 @@ export function compile(source: string): Program {
 
   const rows = source.split(/\r\n?|\n/)
   if (rows.length > 2048) fail(0, 'Use at most 2048 lines.')
+  const concrete: Space[] = []
   const global = new Map<string, Node>(),
     functions = new Map<string, Template>(),
-    spaces: Space[] = [],
     checks: Check[] = []
   const products = new Products()
   let nested = false
@@ -33,6 +33,9 @@ export function compile(source: string): Program {
     const line = i + 1,
       text = raw.split('#', 1)[0].trim()
     if (!text) return
+    const spaces = current?.params.length
+      ? concrete.concat(current.params.map((name) => ({ name, line, dimension: 1 })))
+      : concrete
     const names = current?.body ?? global
     const lookup = (key: string) =>
       (/^[A-Za-z]\w*$/.test(key) ? names.get(key) : undefined) ??
@@ -50,7 +53,7 @@ export function compile(source: string): Program {
         fail(line, key + ' is already defined.')
     }
 
-    if (!origin && /^structure\s+\w+\s*\(/.test(text)) {
+    if (!origin && /^structure\s+\w+(?:<[^<>]*>)?\s*\(/.test(text)) {
       if (current || global.size) fail(line, 'Declare structures before calculations.')
       products.declare(text, line, spaces, fresh)
       return
@@ -179,6 +182,7 @@ export function compile(source: string): Program {
     const expanded = lowerExpression(expr, name, expected, {
       names,
       functions,
+      params: current?.params ?? [],
       spaces,
       line,
       origin,
@@ -188,6 +192,7 @@ export function compile(source: string): Program {
   }
   rows.forEach((raw, i) => parseLine(raw, i))
   if (current) fail(rows.length, 'Missing end for ' + current.name + '.')
+  const spaces = concrete
   if (!spaces.length && source.length > 32768)
     fail(0, 'Use at most 32768 characters of legacy source.')
   if (!global.size) fail(0, 'Define at least one value.')
@@ -196,7 +201,7 @@ export function compile(source: string): Program {
     products.schemas.size ||
     nested ||
     functions.size ||
-    nodes.some((n) => n.wire || n.op === 'tensor')
+    nodes.some((n) => n.generator || n.wire || n.op === 'tensor')
   )
     return { format: 'tensorscript/3', source, spaces, nodes, checks }
   return spaces.length
