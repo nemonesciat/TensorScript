@@ -92,8 +92,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/geometry.ts
 
-- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L21) · type
-- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L38) · function
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L22) · type
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L39) · function
 
 ## fields/holonomy.ts
 
@@ -148,6 +148,13 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`travel`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L11) · value
 - [`launchX`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L12) · value
 - [`relief(pins)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L14) · function
+
+## fields/routed.ts
+
+- [`sheetAt(site, signature, unit, entries)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L12) · function
+- [`carry(t, site, Q)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L31) · function
+- [`seamAt(t, site, Q)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L52) · function
+- [`sheetOperation(op, values)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L64) · function
 
 ## fields/sculpt.ts
 
@@ -340,4 +347,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.25.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.26.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

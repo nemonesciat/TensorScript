@@ -29,3 +29,11 @@ Every upper slot receives Q and every lower slot receives its inverse transpose.
 - `add`, `scale` and `norm` supply vector addition, scalar multiplication and length. Scalar arithmetic uses `scalarPlus`, `scalarMinus` and `mul`.
 
 These results depend on placement, routes and frame conventions. A residual from sending the operands of a local identity along different routes is not a counterexample to the identity.
+
+## Routed sheets and seams
+
+Run [the two-chart ribbon](https://github.com/nemonesciat/TensorScript/blob/main/examples/ribbon.tsr) in the geometry dialect. A rank-four tensor travels through A and B. The first transition keeps the frame and the return reverses the transverse axis. Component (1,1,1,2) changes from 2 to −2 Pa. Subtracting the return from the original gives 4 Pa. Replace the last −1 with 1 for a cylinder.
+
+- `sheetAt(g; u,v; 2u 2d 3d; Pa; 1=2,6=-1)` uses dimensions followed by u for upper and d for lower. Entries use one-based row-major offsets, last index fastest. Write 0 for an empty sheet. Omitted entries vanish. Use 1 for dimensionless data. Limits are eight slots, dimensions 2–12, 16,384 entries and 32,000 source characters.
+- `vertex3(g; u,v; pass; T)` carries every slot. Each slot uses a tangent plane and fixed extra axes. Upper slots use the transport matrix, lower slots its inverse transpose. In the local orthonormal frame `joinSheets` and `subtractSheets` require compatible units and slots, `entry` takes one-based coordinates, and `traceAxes` contracts two distinct equal-size axes using the orthonormal metric for same variance. Standard three-component operations require dimensionless inputs.
+- `seamAt(h; s,t; T; a,b,c,d)` identifies the current exit with the target entry by a row-major orthogonal matrix in the two local orthonormal frames. Use pass to reach the exit first and another pass to continue. Chain any number within the declaration and integration budgets. The user supplies the identification. Orthogonality is checked at that point. Smoothness on overlaps and global consistency are separate obligations.

@@ -128,9 +128,11 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [scalar](Charts.md#scalar) · Charts
 - [scalarfield](Frames.md#scalarfield) · Frames
 - [sculpt](Frames.md#sculpt) · Frames
+- [seamAt](Frames.md#seamat) · Frames
 - [secondForm](Frames.md#secondform) · Frames
 - [shapeOperator](Frames.md#shapeoperator) · Frames
 - [sharp](Charts.md#sharp) · Charts
+- [sheetAt](Frames.md#sheetat) · Frames
 - [simplify](Definitions.md#simplify) · Definitions
 - [sin](Frames.md#sin) · Frames
 - [source](Commands.md#source) · Commands
@@ -167,4 +169,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.25.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.26.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

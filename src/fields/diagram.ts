@@ -1,7 +1,7 @@
 import { type Tensor, type Frame, tensor, inverseMatrix } from './slots.ts'
 import { type MetricField, modelAt } from './manifold.ts'
 import { integratePath, product2 } from './holonomy.ts'
-import { reframe } from './charts.ts'
+import { carry, sheetOperation } from './routed.ts'
 import type { UV } from './paths.ts'
 
 export type Site = { metric: string; point: UV }
@@ -173,41 +173,46 @@ export function vertex(
   )
     throw Error('Use two surface coordinates and 4–128 integration steps.')
   coframe(modelAt(field, site.point).g.data)
-  const types = args.map((a) => (typeof a === 'number' ? 's' : kind(a))).join('')
+  const special = ['pass', 'joinSheets', 'subtractSheets', 'entry', 'traceAxes'].includes(op)
+  const types = args
+    .map((a) =>
+      typeof a === 'number'
+        ? 's'
+        : a.unit === '1' && a.slots.every((s) => s.frame.coordinates.length === 3)
+          ? (kind(a) ?? '?')
+          : '?',
+    )
+    .join('')
   const spec = Object.hasOwn(signatures, op)
     ? signatures[op]
     : op === 'pass' && args.length === 1
       ? types + ':' + types
       : ''
   const [required, out] = spec.split(':')
-  if (!out || required !== types)
+  if (!special && (!out || required !== types))
     throw Error('Unknown vertex operation or incompatible ports for ' + op + '.')
   const frame = frameAt(site),
     arrivals: Arrival[] = []
   const values = args.map((a) => {
-    if (typeof a === 'number') return [a]
+    if (typeof a === 'number') return tensor([], [a])
     if (a.site.metric !== site.metric) throw Error('Each wire must remain in the same metric.')
     if (!a.slots.length || same(a.site.point, site.point)) {
       arrivals.push({ from: a.name, angle: 0, drift: 0 })
-      return a.data
+      return tensor(a.slots, a.data, a.unit)
     }
     spend(steps)
     const { data, angle, drift } = wireTransport(field, a.site.point, site.point, steps)
     arrivals.push({ from: a.name, angle, drift })
-    return reframe(
-      a,
-      tensor(
-        [
-          { frame, dual: false },
-          { frame: frameAt(a.site), dual: true },
-        ],
-        data,
-      ),
-    ).data
+    return carry(a, site, [data[0], data[1], data[3], data[4]])
   })
-  const value = tensor(
-    slots[out].map((dual) => ({ frame, dual })),
-    compute(op, values),
-  )
+  const value = special
+    ? sheetOperation(op, values)
+    : tensor(
+        slots[out].map((dual) => ({ frame, dual })),
+        compute(
+          op,
+          values.map((t) => t.data),
+        ),
+      )
   return { value, arrivals }
 }

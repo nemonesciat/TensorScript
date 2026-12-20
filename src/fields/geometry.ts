@@ -1,3 +1,4 @@
+import { seamAt, sheetAt } from './routed.ts'
 import { vertex, type Site, type Arrival } from './diagram.ts'
 import { surfaceSample } from './sculpt.ts'
 import { painted, seam, compose2, square, type Edge } from './atlas.ts'
@@ -89,6 +90,22 @@ export function geometry(source: string, probe?: { metric: string; point: number
         return x
       }
       function evaluate(): Tensor {
+        if (op === 'sheetAt' || op === 'seamAt') {
+          const parts = body.split(';').map((x) => x.trim())
+          const [id, xy, spec, extra, entries] = parts
+          const metric = nodes.get(id)
+          if (!metric?.field || parts.length !== (op === 'sheetAt' ? 5 : 4))
+            throw Error('Expected metric and point followed by sheet or seam parameters.')
+          inputs.push(id)
+          site = { metric: id, point: numbers(xy) as UV }
+          if (tileMetric(metric.op)) square(site.point)
+          vertex(metric.field, site, 'scalar', [0], 4, () => {})
+          if (op === 'sheetAt') return sheetAt(site, spec, extra, entries)
+          const source = nodes.get(spec)
+          if (!source?.site) throw Error('Expected a located input at the seam exit.')
+          inputs.push(spec)
+          return seamAt(source, site, numbers(extra))
+        }
         if (op === 'vertex3') {
           const parts = body.split(';').map((x) => x.trim()),
             [id, xy, operation, ports, resolution = '24'] = parts

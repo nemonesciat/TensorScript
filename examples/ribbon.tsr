@@ -1,0 +1,11 @@
+frame A(u,v) +
+frame B(s,t) +
+g = metric(A; 0,0; 1,0,0,1)
+h = metric(B; 0,0; 1,0,0,1)
+T = sheetAt(g; 0,0; 2u 2d 2d 2d; Pa; 1=3,2=2)
+exitA = vertex3(g; 1,0; pass; T)
+enterB = seamAt(h; -1,0; exitA; 1,0,0,1)
+exitB = vertex3(h; 1,0; pass; enterB)
+back = seamAt(g; -1,0; exitB; 1,0,0,-1)
+gap = vertex3(g; 0,0; subtractSheets; T,back)
+readout = vertex3(g; 0,0; entry; gap,1,1,1,2)
