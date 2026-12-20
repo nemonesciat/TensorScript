@@ -2,9 +2,13 @@
 
 **[White paper · From indexed expressions to inspectable evidence](paper/TensorScript.pdf)** · [Rebuild and reproduce](paper/README.md) · [Launch Tensor Space](https://nemonesciat.github.io/Tensor-Space/)
 
-An experimental language for exact, inspectable tensor calculations. Version 0.10 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
+An experimental language for exact, inspectable tensor calculations. Version 0.11 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
-## New in 0.10 · Ordered symbolic mathematics
+## New in 0.11 · Polynomial fields
+
+[Explore a Jacobian, differentiate a matrix field and check d² = 0](docs/FIELDS.md). Each chart has two or three real coordinates. The separate field dialect supports exact integer polynomial formulas and approximate probes. Try `npm run tsr -- sample examples/field-flow.tsr D 2,3,4 0.1`.
+
+## 0.10 · Ordered symbolic mathematics
 
 [Replay Jacobi without choosing matrices](docs/SYMBOLIC.md) or [inspect its independent Lean proof](lean/jacobi.lean). Run `node src/cli.mjs check examples/symbolic-jacobi.tsr` for the signed expansion.
 

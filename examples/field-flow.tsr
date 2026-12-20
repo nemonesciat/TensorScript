@@ -1,0 +1,7 @@
+chart Cartesian(x,y,z)
+F = vector(x^3-y,y^2+x,z*x)
+D = jacobian(F)
+expansion = div(F)
+spin = curl(F)
+balance = div(spin)
+assert balance = zero

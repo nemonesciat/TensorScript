@@ -137,3 +137,7 @@ prove L = R
 Declare symbols at top level after spaces and any functions. Use End(V) in a symbol declaration for V -> V. Rectangular symbols use U -> V. This mode accepts composition, addition, subtraction, identity, and copies, including functions lowering to these operations. The right side of prove may be the reserved name zero. Ordinary named equalities also become formal goals. With no requests the final map is simplified. A nonzero residual leaves a goal open. Unsupported operations including division are rejected.
 
 The graph retains source and requests in version 3. Formal graphs require a 0.10 reader. The symbolic evaluator allows up to 512 terms per node, 64 factors per word, 161 graph visits per term and 32,768 combined visits and factors per compilation. The input program still observes the usual type and size rules. See [the derivation guide](docs/SYMBOLIC.md).
+
+## Coordinate fields
+
+A leading chart declaration selects the [polynomial field dialect](docs/FIELDS.md). Its exact checks compare coefficients. It does not yet mix with module declarations, symbolic words or Lean export.

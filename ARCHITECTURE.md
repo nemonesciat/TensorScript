@@ -50,3 +50,7 @@ Start with the grammar in LANGUAGE.md. Trace a good input and a nearby invalid o
 A new operation needs a typing rule, an exact interpretation, an explanation of its domain and an explicit export policy. Compare a small numerical example with a hand calculation. Test malformed graphs as well as bad source. For a new proof translation, record what is quantified, how witnesses are obtained and which assumptions enter the generated declaration. Run the pinned Lean checker before publishing.
 
 For 0.8, follow examples/nested-jacobi.tsr through expressions.ts and functions.ts, then compare tests/nested.test.mjs with the independently checkable instances in tests/calculus.test.mjs. See tests/products.test.mjs for field privacy and variance checks. The four scripts in the Tensor Space Definitions menu are generated from the pinned checkout.
+
+## Coordinate fields
+
+The field front end in `src/fields/calculus.ts` compiles a chart into ordered nodes. Each derivative has one signed component plan interpreted over sparse polynomials and over centered samples of its input. The private evaluator cache follows node lifetime. Import recompiles source and discards cached claims. See [Fields](docs/FIELDS.md).

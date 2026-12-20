@@ -1,0 +1,9 @@
+chart Plane(u,v)
+g = matrix(1+u^2,u*v,u*v,1+v^2)
+change = partial(g,u)
+f = scalar(u^2*v+v^3)
+slope = grad(f)
+H = jacobian(slope)
+df = d(f)
+ddf = d(df)
+assert ddf = zero

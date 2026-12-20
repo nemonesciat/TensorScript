@@ -1,0 +1,5 @@
+chart Cartesian(x,y,z)
+alpha = form1(y*z,2*x*z,4*x*y)
+beta = d(alpha)
+omega = d(beta)
+assert omega = zero

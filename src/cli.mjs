@@ -1,3 +1,4 @@
+import { fieldSource, compileFields, isFieldSource, sampleField } from './fields/calculus.ts'
 import { derive, symbolic, normalText } from './symbolic.ts'
 import { sweep } from './sweep.ts'
 import { analyze, conditionalLean } from './proofs/bounds.ts'
@@ -9,7 +10,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -35,13 +36,15 @@ function main([command, path, focus, ...rest]) {
   }
   if (
     !path ||
-    (command === 'sweep'
-      ? !focus || rest.length !== 1
-      : rest.length || (focus && !['debug', 'bounds', 'bounds-lean'].includes(command)))
+    (command === 'sample'
+      ? !focus || rest.length < 1 || rest.length > 2
+      : command === 'sweep'
+        ? !focus || rest.length !== 1
+        : rest.length || (focus && !['debug', 'bounds', 'bounds-lean'].includes(command)))
   )
     throw Error(usage)
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
-  const raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
+  let raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
   if (command === 'sweep') {
     const runs = Array.from(sweep(raw, focus, rest[0]), ({ script, ...result }) => result)
@@ -57,6 +60,47 @@ function main([command, path, focus, ...rest]) {
     if (!result.entailed) process.exitCode = 1
     return
   }
+  if (raw.trimStart().startsWith('{')) {
+    const json = JSON.parse(raw)
+    if (json?.format === 'tensorscript/fields/1') raw = fieldSource(json)
+  }
+  if (isFieldSource(raw)) {
+    const fields = compileFields(raw)
+    if (command === 'sample') {
+      const point = rest[0].split(',').map((x) => (x.trim() ? Number(x) : NaN)),
+        h = Number(rest[1] ?? 0.01)
+      return console.log(
+        JSON.stringify(
+          {
+            chart: fields.chart,
+            vars: fields.vars,
+            field: focus,
+            point,
+            h,
+            ...sampleField(fields, focus, point, h),
+          },
+          null,
+          2,
+        ),
+      )
+    }
+    if (command === 'source') return process.stdout.write(raw)
+    if (command === 'json')
+      return console.log(
+        JSON.stringify({ format: 'tensorscript/fields/1', source: raw, ...fields }, null, 2),
+      )
+    if (!['run', 'check'].includes(command))
+      throw Error('Fields support run, check, sample, source and json.')
+    if (command === 'run')
+      for (const n of fields.nodes)
+        console.log(n.name + ' · ' + n.kind + ' (' + n.components.join(', ') + ')')
+    for (const c of fields.checks) {
+      console.log((c.pass ? 'EXACT' : 'FAILED') + ' · ' + c.left + ' = ' + c.right)
+      if (!c.pass) process.exitCode = 1
+    }
+    return
+  }
+  if (command === 'sample') throw Error('Sample requires a chart.')
   const p = raw.trimStart().startsWith('{') ? readProgram(JSON.parse(raw)) : compile(raw)
   switch (command) {
     case 'source':
