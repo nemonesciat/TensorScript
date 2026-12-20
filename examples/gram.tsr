@@ -1,0 +1,12 @@
+frame Plane(x,y) +
+frame Pair(a,b) +
+g = metric(Plane; 2,1,1,2)
+u = tensor(Plane; 1; 1,0)
+v = tensor(Plane; 1; 1,1)
+flatU = lower(u,g,1)
+flatV = lower(v,g,1)
+uv = inner(g,u,v)
+uu = norm2(g,u)
+G = gram(Pair,g,u,v)
+areaSquared = gramdet(g,u,v)
+volumeFactorSquared = det(g)

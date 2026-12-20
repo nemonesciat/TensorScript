@@ -2,7 +2,17 @@
 
 The reference baseline is 0.7. Each stage below needs a runnable example, a failing case, a guide, regression tests, a Tensor Space counterpart and a review of evidence boundaries. Keep old projects readable. Versions designate goals, not dates.
 
-## Ordered milestones
+## Implementation priorities after 0.16-dev
+
+[Executable inventory and examples](OPERATORS.md). The version numbers below are original design targets. Newer release numbers also include work on recurrence and geometry. A release number alone does not mark a target complete.
+
+1. **Metric calculus.** Give chart fields named metric and orientation inputs. Compare the Laplace–Beltrami operator on a radial function in Cartesian and polar charts. Add covariant Hessians, divergence, curl and a general Hodge star.
+2. **Volumes and subspaces.** Exterior products, induced metrics, surface and volume measures, coarea, pullbacks and singular directions. Test reparametrization and track orientation separately from magnitude.
+3. **Integration and transforms.** Define integrals with bounds, units and convergence information. Begin with the one-sided Laplace transform of exponentials and verify its convergence domain. Add Fourier transforms and sampled transforms with explicit normalizations.
+4. **Dynamics.** Time-dependent metrics, variational equations, moving frames, Lyapunov spectra and ATG recurrent examples. Compare refinement levels before reporting sensitive quantities.
+5. **Composition and proof.** Connect field, geometry and exact programs with typed interfaces. Preserve provenance and add Lean-checked identities for exact subexpressions. Grow the package catalog and category and cost interfaces alongside these experiments.
+
+## Original milestones
 
 | Version | Goal | Acceptance experiment |
 | --- | --- | --- |

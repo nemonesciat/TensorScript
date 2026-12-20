@@ -1,3 +1,4 @@
+import { gram, determinant } from './measure.ts'
 import { transition, pullback } from './charts.ts'
 import { manifold, type MetricField } from './manifold.ts'
 import {
@@ -145,6 +146,32 @@ export function geometry(source: string, probe?: { metric: string; point: number
             g.slots,
             r.data.map((x, i) => x - 0.5 * s.data[0] * g.data[i]),
           )
+        }
+        if (op === 'det' && args.length === 1) {
+          const a = input(0)
+          if (
+            a.unit !== '1' ||
+            a.slots.length !== 2 ||
+            a.slots[0].frame.coordinates.length !== a.slots[1].frame.coordinates.length
+          )
+            throw Error('Use a dimensionless square component matrix.')
+          return tensor([], [determinant(a.data, a.slots[0].frame.coordinates.length)])
+        }
+        if (['inner', 'norm2', 'gramdet', 'gram'].includes(op)) {
+          const label = op === 'gram' ? frame(args[0]) : undefined
+          const start = label ? 1 : 0
+          const metric = input(start)
+          const vectors = args.slice(start + 1).map((_, i) => input(start + 1 + i))
+          if ((op === 'inner' && vectors.length !== 2) || (op === 'norm2' && vectors.length !== 1))
+            throw Error('Use inner(g,u,v) or norm2(g,u).')
+          const m = gram(metric, vectors)
+          if (label) {
+            if (label.coordinates.length !== vectors.length)
+              throw Error('One Gram frame axis per vector.')
+            const slot = { frame: label, dual: true }
+            return tensor([slot, slot], m.entries)
+          }
+          return tensor([], [op === 'inner' ? m.entries[1] : m.det])
         }
         if (op === 'inverse' && args.length === 1) return inverseMetric(input(0))
         if ((op === 'raise' || op === 'lower') && args.length === 3)

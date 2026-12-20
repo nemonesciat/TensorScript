@@ -1,6 +1,6 @@
 import { type Poly, parsePoly, plus, minus, partial, isZero, formatPoly, at } from './polynomial.ts'
 
-type Term = { component: number; axis: number; sign: number }
+type Term = { second?: number; component: number; axis: number; sign: number }
 type Node = {
   name: string
   kind: string
@@ -31,6 +31,10 @@ function derivative(
   const axes = Array.from({ length: n }, (_, i) => i)
   if (op === 'partial' && axis >= 0)
     return [kind, Array.from({ length: count }, (_, i) => [term(i, axis)])]
+  if (kind === 'scalar' && op === 'hessian')
+    return ['matrix', axes.flatMap((i) => axes.map((j) => [{ ...term(0, i), second: j }]))]
+  if (kind === 'scalar' && op === 'laplacian')
+    return ['scalar', [axes.map((i) => ({ ...term(0, i), second: i }))]]
   if (kind === 'scalar' && (op === 'grad' || op === 'd'))
     return [op === 'grad' ? 'vector' : 'form1', axes.map((i) => [term(0, i)])]
   if (kind === 'vector') {
@@ -130,7 +134,13 @@ export function compileFields(source: string): FieldProgram {
         const zero = parsePoly('0', vars)
         const values = plan.map((row) =>
           row.reduce(
-            (sum, t) => (t.sign === 1 ? plus : minus)(sum, partial(original[t.component], t.axis)),
+            (sum, t) =>
+              (t.sign === 1 ? plus : minus)(
+                sum,
+                t.second === undefined
+                  ? partial(original[t.component], t.axis)
+                  : partial(partial(original[t.component], t.axis), t.second),
+              ),
             zero,
           ),
         )
@@ -169,7 +179,7 @@ export function sampleField(program: FieldProgram, name: string, point: number[]
     throw Error('Use finite chart coordinates and a positive finite step.')
   const values = entry.values.map((p) => at(p, point))
   const slopes = entry.plan?.map((row) =>
-    row.reduce((sum, { component, axis, sign }) => {
+    row.reduce((sum, { component, axis, sign, second }) => {
       const high = point.slice(),
         low = point.slice()
       high[axis] += h
@@ -177,6 +187,21 @@ export function sampleField(program: FieldProgram, name: string, point: number[]
       if (high[axis] === point[axis] || low[axis] === point[axis])
         throw Error('Step too small for this point.')
       const p = entry.input![component]
+      if (second !== undefined) {
+        if (second === axis)
+          return sum + (sign * (at(p, high) - 2 * at(p, point) + at(p, low))) / (h * h)
+        const corner = (q: number[], step: number) => {
+          const r = q.slice()
+          r[second] += step
+          if (r[second] === q[second]) throw Error('Step too small for this point.')
+          return at(p, r)
+        }
+        return (
+          sum +
+          (sign * (corner(high, h) - corner(high, -h) - corner(low, h) + corner(low, -h))) /
+            (4 * h * h)
+        )
+      }
       return sum + (sign * (at(p, high) - at(p, low))) / (2 * h)
     }, 0),
   )

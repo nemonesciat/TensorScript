@@ -3,7 +3,7 @@ export type Jet = { v: number; d: number[]; h: number[] }
 export function jet(formula: string, vars: string[], point: number[]): Jet {
   const n = vars.length
   const tokens = formula.match(/(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z]\w*|[^\s]/g) ?? []
-  if (tokens.length > 128) throw Error('Use at most 128 tokens per metric component.')
+  if (tokens.length > 512) throw Error('Use at most 512 tokens per metric component.')
   let pos = 0
   function take(x: string) {
     if (tokens[pos] !== x) return false

@@ -1,0 +1,11 @@
+chart Cartesian(x,y,z)
+f = scalar(x^3+x*y+z^2)
+G = grad(f)
+H = hessian(f)
+L = laplacian(f)
+D = div(G)
+A = jacobian(G)
+C = curl(G)
+assert H = A
+assert L = D
+assert C = zero

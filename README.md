@@ -4,6 +4,8 @@
 
 An experimental language for exact, inspectable tensor calculations. Version 0.11 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
+## 0.16 · [Directional metrics, Gram determinants and field operators](OPERATORS.md)
+
 ## 0.12 · [Numerical geometry](docs/GEOMETRY.md)
 
 Explore named real frames, metric duals, contractions and projections in the experimental geometry dialect. [Typed slots](examples/typed-slots.tsr) · [Polar overlap](examples/metric-overlap.tsr) · [Metric to Einstein](examples/metric-schwarzschild.tsr)
