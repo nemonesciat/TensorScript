@@ -4,7 +4,7 @@ Definitions expand into a directed acyclic graph. Distinguish a calculation on c
 
 ## In this chapter
 
-[import](#import) · [def](#def) · [return](#return) · [end](#end) · [structure](#structure) · [generic](#generic) · [assert](#assert) · [forall](#forall) · [exists](#exists) · [symbol](#symbol) · [End](#end) · [expand](#expand) · [simplify](#simplify) · [prove](#prove) · [zero](#zero)
+[import](#import) · [def](#def) · [return](#return) · [end](#end) · [structure](#structure) · [generic](#generic) · [assert](#assert) · [forall](#forall) · [exists](#exists) · [symbol](#symbol) · [End](#end-type) · [expand](#expand) · [simplify](#simplify) · [prove](#prove) · [zero](#zero)
 
 ## import
 
@@ -66,7 +66,7 @@ Require a matching coordinate assignment. A single diagonal match can suffice ev
 
 Declare formal maps with no numerical values. Use U -> V for a rectangular map. Formal expressions support ordered composition, sums, differences, identity and forwarding.
 
-## End
+## End type
 
 `End(V)`
 

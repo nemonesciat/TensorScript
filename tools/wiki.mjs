@@ -19,8 +19,10 @@ const code = (s) => '\n\n```text\n' + s.trim() + '\n```\n'
 const writers = new Map()
 for (const f of fs.readdirSync('tools/wiki').filter((f) => f.endsWith('.md')))
   pages.set(f.slice(0, -3), read('tools/wiki/' + f))
+const heading = (name) => (name === 'End' ? 'End type' : name)
+const slug = (name) => heading(name).toLowerCase().replaceAll(' ', '-')
 function add(name, page, section = '') {
-  const anchor = section ? '#' + section.toLowerCase() : ''
+  const anchor = section ? '#' + slug(section) : ''
   index.push({ name, page, anchor })
 }
 const example = (f) => read('examples/' + f)
@@ -34,10 +36,10 @@ const chapter = (id, title, file, ex, intro) => {
       '# ' + title,
       intro,
       '## In this chapter',
-      [...entries.keys()].map((n) => '[' + n + '](#' + n.toLowerCase() + ')').join(' · '),
+      [...entries.keys()].map((n) => '[' + n + '](#' + slug(n) + ')').join(' · '),
       ...Array.from(
         entries,
-        ([name, [syntax, note]]) => '## ' + name + '\n\n`' + syntax + '`\n\n' + note,
+        ([name, [syntax, note]]) => '## ' + heading(name) + '\n\n`' + syntax + '`\n\n' + note,
       ),
       '## Worked program',
       link(fileName, 'examples/' + fileName) + ' · ' + link('Implementation', src),
@@ -233,7 +235,7 @@ for (const name of files) {
       rows.push('- ' + link('`' + d.name.getText() + args + '`', file + '#L' + line) + ' · ' + kind)
     }
   }
-  if (rows.length) api.push('## ' + name + '\n\n' + rows.join('\n'))
+  if (rows.length) api.push('## ' + heading(name) + '\n\n' + rows.join('\n'))
 }
 pages.set('Implementation', api.join('\n\n'))
 pages.set(
@@ -265,6 +267,16 @@ const clean = (s) =>
     .trim()
     .replace(/[ \t]+$/gm, '')
     .replace(/\n{3,}/g, '\n\n') + '\n'
+const sections = new Map()
+for (const [key, body] of pages) {
+  const anchors = new Set()
+  for (const [, title] of body.matchAll(/^## (.+)$/gm)) {
+    const anchor = title.toLowerCase().replaceAll(' ', '-')
+    if (anchors.has(anchor)) throw Error('Duplicate heading in ' + key + ' · ' + title)
+    anchors.add(anchor)
+  }
+  sections.set(key, anchors)
+}
 for (const [key, body] of pages) {
   let page = clean(
     body +
@@ -276,14 +288,7 @@ for (const [key, body] of pages) {
       link('Maintain this reference', 'CONTRIBUTING.md'),
   )
   page = page.replace(/\]\(([\w-]+)\.md(#[\w-]+)?\)/g, (full, target, hash) => {
-    if (
-      !pages.has(target) ||
-      (hash &&
-        !pages
-          .get(target)
-          .toLowerCase()
-          .includes('## ' + hash.slice(1).toLowerCase() + '\n'))
-    )
+    if (!pages.has(target) || (hash && !sections.get(target).has(hash.slice(1))))
       throw Error(key + ' links to missing ' + target + (hash ?? ''))
     return stage ? '](' + base + '/wiki/' + target + (hash ?? '') + ')' : full
   })

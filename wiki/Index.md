@@ -2,7 +2,7 @@
 
 Choose the section matching your source. Names are case-sensitive. Some entries describe syntax or internal graph concepts. For imported definitions use the complete dotted name.
 
-- [End](Definitions.md#end) · Definitions
+- [End](Definitions.md#end-type) · Definitions
 - [Int](Exact.md#int) · Exact
 - [add](Exact.md#add) · Exact
 - [add](Frames.md#add) · Frames
