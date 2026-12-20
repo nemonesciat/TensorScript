@@ -1,3 +1,4 @@
+import { fieldSample, divergence } from './differential.ts'
 import { gram, determinant } from './measure.ts'
 import { transition, pullback } from './charts.ts'
 import { manifold, type MetricField } from './manifold.ts'
@@ -31,6 +32,8 @@ export function geometry(source: string, probe?: { metric: string; point: number
   if (source.length > 32000) throw Error('Limit geometry source to 32,000 characters.')
   const frames = new Map<string, Frame>(),
     nodes = new Map<string, Result>()
+  const scalars = new Map<string, ReturnType<typeof fieldSample>>()
+  const derivatives = new Map<string, Tensor>()
   const charts = new Map<string, ReturnType<typeof transition>>()
   const origins = new Map<string, ReturnType<typeof manifold>>()
   function frame(name: string) {
@@ -75,6 +78,32 @@ export function geometry(source: string, probe?: { metric: string; point: number
         return x
       }
       function evaluate(): Tensor {
+        if (op === 'scalarfield' || op === 'vectorfield') {
+          const parts = body.split(';').map((x) => x.trim())
+          const metric = nodes.get(parts[0]),
+            model = origins.get(parts[0])
+          if (parts.length !== 2 || !metric?.field || !model)
+            throw Error('Use a declared metric followed by a semicolon and field formulas.')
+          inputs.push(metric.name)
+          const sample = fieldSample(metric.field, model, list(parts[1]), op === 'scalarfield')
+          if (op === 'scalarfield') scalars.set(name, sample)
+          else derivatives.set(name, sample.derivative)
+          return sample.value
+        }
+        if (
+          args.length === 1 &&
+          (op === 'grad' || op === 'd' || op === 'hessian' || op === 'laplaceBeltrami')
+        ) {
+          const sample = scalars.get(input(0).name)
+          if (!sample?.grad) throw Error('Expected a scalarfield with derivatives.')
+          if (op === 'grad') derivatives.set(name, sample.derivative)
+          return sample[op]!
+        }
+        if (args.length === 1 && (op === 'div' || op === 'covariant')) {
+          const derivative = derivatives.get(input(0).name)
+          if (!derivative) throw Error('Expected a vectorfield or grad with derivatives.')
+          return op === 'div' ? divergence(derivative) : derivative
+        }
         if (op === 'jacobian') {
           const terms = body.split(';').map((x) => x.trim())
           if (terms.length !== 2 || list(terms[0]).length !== 2)

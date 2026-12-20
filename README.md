@@ -4,6 +4,10 @@
 
 An experimental language for exact, inspectable tensor calculations. Version 0.11 supports named integer modules of dimensions 1–8, duals, rectangular maps and a small checked index notation. Each named calculation becomes a node you can inspect in [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The command line, editor, JSON reader and Lean exporter use the same typed graph.
 
+## 0.17 · [Metric calculus](OPERATORS.md)
+
+Run [the sphere height experiment](examples/metric-calculus.tsr) in the geometry evaluator. Compare the metric dual of the gradient with the differential, then trace the covariant derivative.
+
 ## 0.16 · [Directional metrics, Gram determinants and field operators](OPERATORS.md)
 
 ## 0.12 · [Numerical geometry](docs/GEOMETRY.md)
