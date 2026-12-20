@@ -24,6 +24,18 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`ProjectionStep`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L81) · type
 - [`compareRoutes(sizes, components, a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L85) · function
 
+## fields/atlas.ts
+
+- [`Stamp`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L5) · type
+- [`edges`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L6) · value
+- [`Edge`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L7) · type
+- [`boundary(edge, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L9) · function
+- [`seam(from, to, end, start, exit, entry, sign)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L16) · function
+- [`compose2(after, before)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L50) · function
+- [`square(point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L64) · function
+- [`paintScale([u, v], stamps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L68) · function
+- [`painted(frame, point, stamps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L78) · function
+
 ## fields/calculus.ts
 
 - [`FieldProgram`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L16) · type
@@ -73,8 +85,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/geometry.ts
 
-- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L18) · type
-- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L33) · function
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L19) · type
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L34) · function
 
 ## fields/holonomy.ts
 
@@ -307,4 +319,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.22.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.23.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

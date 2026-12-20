@@ -1,0 +1,33 @@
+# Manifold construction studio
+
+[Open the studio](https://nemonesciat.github.io/Tensor-Space/atlas-064.html#atlas) · [Run the example](https://github.com/nemonesciat/TensorScript/blob/main/examples/atlas.tsr) with `node src/cli.mjs geometry examples/atlas.tsr`.
+
+## Build an atlas
+
+Each tile is a copy of $[-1,1]^2$ with coordinates $(u,v)$. East and west fix $u$ and use $t=v$. North and south fix $v$ and use $t=u$. Identify two open edges by $t' = s t$ with $s=1$ or $-1$. Unpaired edges remain boundaries. Corners are excluded from transport. Arbitrary vertex identifications may produce singularities, and the studio makes no claim of smoothness at those vertices.
+
+## Paint lengths
+
+[painted](Frames.md#painted) takes a frame, a sample pair and up to five rows of center coordinates, radius and signed strength. Empty paint gives the Euclidean metric. Write
+
+$$
+g=e^{2f}(du^2+dv^2),\qquad
+f=[(1-u^2)(1-v^2)]^3\sum_i h_i\exp(-\|p-c_i\|^2/r_i^2).
+$$
+
+Positive paint increases lengths and negative paint decreases them. This intrinsic metric does not prescribe an embedding. The cubic envelope makes $f$ and its derivatives through order two vanish along each edge. The metric is therefore compatible up to second order across the rigid joins. Try [gaussian](Frames.md#gaussian) or [connection](Frames.md#connection) at the sample.
+
+## Carry a tensor across an edge
+
+1. Start [along](Frames.md#along) at the painted metric sample. Keep every control pair within the square.
+2. [stitch](Frames.md#stitch) reads that path and the next painted metric. It checks the exit and arrival coordinates. Its Jacobian J sends the outward normal to the inward normal and the increasing edge tangent to s times its counterpart.
+3. If P and Q are the two path transports, use [compose2](Frames.md#compose2) twice for $M=QJP$. It checks intermediate frames. The user supplies the order and base points for general compositions.
+4. [reframe](Frames.md#reframe) sends $x$ to $Mx$, a covector to $M^{-T}a$ and a mixed tensor to $MTM^{-1}$. Compare the pairing and trace before and after crossing. The Euclidean length of the coordinate vector can change even as metric length stays constant.
+
+The route uses numerical Levi-Civita transport. Refine the step count to check drift. The seam changes coordinates exactly up to floating-point arithmetic. The project stores the editable atlas. A script replays the chosen route. A schematic stores endpoint maps.
+
+---
+
+[Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
+
+TensorScript 0.23.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

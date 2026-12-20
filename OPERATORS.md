@@ -1,4 +1,6 @@
-# TensorScript operator inventory · 0.22-dev
+# TensorScript operator inventory · 0.23-dev
+
+[Square atlases](wiki/Atlas.md) · painted, stitch, compose2.
 
 Choose the appropriate source dialect. They currently have separate evaluators.
 

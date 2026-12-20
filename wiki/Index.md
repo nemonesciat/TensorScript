@@ -24,6 +24,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [chart](Charts.md#chart) · Charts
 - [check](Commands.md#check) · Commands
 - [compose](Exact.md#compose) · Exact
+- [compose2](Frames.md#compose2) · Frames
 - [connection](Frames.md#connection) · Frames
 - [contract](Frames.md#contract) · Frames
 - [copy](Exact.md#copy) · Exact
@@ -101,6 +102,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [norm2](Frames.md#norm2) · Frames
 - [ord](Exact.md#ord) · Exact
 - [outer](Exact.md#outer) · Exact
+- [painted](Frames.md#painted) · Frames
 - [pair](Exact.md#pair) · Exact
 - [pair](Frames.md#pair) · Frames
 - [partial](Charts.md#partial) · Charts
@@ -129,6 +131,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [source](Commands.md#source) · Commands
 - [space](Exact.md#space) · Exact
 - [star](Charts.md#star) · Charts
+- [stitch](Frames.md#stitch) · Frames
 - [stokes](Charts.md#stokes) · Charts
 - [structure](Definitions.md#structure) · Definitions
 - [sub](Exact.md#sub) · Exact
@@ -158,4 +161,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.22.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.23.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

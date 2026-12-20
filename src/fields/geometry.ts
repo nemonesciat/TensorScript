@@ -1,3 +1,4 @@
+import { painted, seam, compose2, square, type Edge } from './atlas.ts'
 import { along, loopReading, gaussian, type UV } from './paths.ts'
 import { parallelPath, loopTransport } from './holonomy.ts'
 import { fieldSample, divergence } from './differential.ts'
@@ -108,13 +109,56 @@ export function geometry(source: string, probe?: { metric: string; point: number
           if (!derivative) throw Error('Expected a vectorfield or grad with derivatives.')
           return op === 'div' ? divergence(derivative) : derivative
         }
+        if (op === 'painted') {
+          const [id, p, ...brushes] = body.split(';').map((x) => x.trim())
+          if (!p) throw Error('Supply a frame and starting point.')
+          field = painted(
+            frame(id),
+            probe?.metric === name ? probe.point : numbers(p),
+            brushes.map(numbers),
+          )
+          const model = manifold(field.frame, field.formulas, field.point)
+          origins.set(name, model)
+          return model.g
+        }
+        if (op === 'stitch') {
+          const parts = body.split(';').map((x) => x.trim())
+          const [id, target] = list(parts[0]),
+            run = paths.get(id),
+            to = nodes.get(target)
+          if (
+            parts.length !== 2 ||
+            list(parts[0]).length !== 2 ||
+            !run ||
+            nodes.get(nodes.get(id)!.inputs[0])?.op !== 'painted' ||
+            to?.op !== 'painted' ||
+            !to.field
+          )
+            throw Error('Join an along path on a painted square to another painted metric.')
+          const [exit, entry, sign] = list(parts[1])
+          if (list(parts[1]).length !== 3 || !['1', '-1'].includes(sign))
+            throw Error('Specify exit, entry and sign.')
+          inputs.push(id, target)
+          return seam(
+            run.transport.slots[0].frame,
+            to.field.frame,
+            run.points.at(-1)!,
+            to.field.point,
+            exit as Edge,
+            entry as Edge,
+            +sign,
+          )
+        }
+        if (op === 'compose2' && args.length === 2) return compose2(input(0), input(1))
         if (op === 'along') {
           const [id, step, ...coords] = body.split(';').map((x) => x.trim())
           const metric = nodes.get(id)
           if (!metric?.field || !/^\d+$/.test(step)) throw Error('Use along(g; steps; u0,v0; ...).')
           if ((pathBudget -= (+step * (coords.length - 1)) / 3) < 0)
             throw Error('Use up to 4096 path steps per program.')
-          const run = along(metric.field, coords.map(numbers) as UV[], +step)
+          const points = coords.map(numbers) as UV[]
+          if (metric.op === 'painted') points.forEach(square)
+          const run = along(metric.field, points, +step)
           inputs.push(id)
           paths.set(name, run)
           return run.transport
@@ -205,7 +249,8 @@ export function geometry(source: string, probe?: { metric: string; point: number
           const expected =
             op === 'connection' ? 'metric' : op === 'riemann' ? 'connection' : 'riemann'
           const model = origins.get(x.name)
-          if (!model || x.op !== expected) throw Error('Expected the output of ' + expected + '.')
+          if (!model || (x.op !== expected && !(expected === 'metric' && x.op === 'painted')))
+            throw Error('Expected the output of ' + expected + '.')
           origins.set(name, model)
           if (op === 'connection') return model.connection
           const curvature = model.curvature()
@@ -216,7 +261,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
             g = input(1),
             s = input(2)
           compatible(r, g)
-          if (g.op !== 'metric' || s.slots.length || s.unit !== '1')
+          if ((g.op !== 'metric' && g.op !== 'painted') || s.slots.length || s.unit !== '1')
             throw Error('Give Ricci, metric and dimensionless scalar.')
           return tensor(
             g.slots,

@@ -1,0 +1,16 @@
+frame A(u,v) +
+frame B(u,v) +
+gA = painted(A; -0.8,0; 0,0.25,0.55,0.45)
+gB = painted(B; 0,-1)
+x = tensor(A; 1; 1,0)
+a = tensor(A*; 1; 0,1)
+T = tensor(A A*; 1; 1,0.3,0,2)
+P = along(gA; 48; -0.8,0; -0.2,0; 0.4,0; 1,0)
+J = stitch(P,gB; E,S,-1)
+Q = along(gB; 48; 0,-1; 0,-0.5; 0,0; 0,0.5)
+H = compose2(J,P)
+M = compose2(Q,H)
+y = reframe(x,M)
+b = reframe(a,M)
+U = reframe(T,M)
+check = pair(b,y)
