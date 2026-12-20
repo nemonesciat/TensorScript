@@ -1,0 +1,9 @@
+# Integral A and B act on one tensor leg, with BA = I.
+# Assume a local functional P monotone under these maps.
+measure initial : Price | P(T)
+measure encoded : Price | P(AT)
+measure restored : Price | P(BAT)
+given forward : encoded <= initial | Apply monotonicity to A
+given backward : restored <= encoded | Apply monotonicity to B
+given inverse : restored = initial | BA = I implies BAT = T
+goal encoded = initial

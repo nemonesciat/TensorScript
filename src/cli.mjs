@@ -1,3 +1,4 @@
+import { analyze, conditionalLean } from './proofs/bounds.ts'
 import { library } from './language/catalog.ts'
 import { exampleFor, definition } from './language/imports.ts'
 import { readFileSync, statSync } from 'node:fs'
@@ -6,7 +7,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr library [module.name]\ntsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr <run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -30,10 +31,19 @@ function main([command, path, focus, ...rest]) {
     console.log(usage)
     return
   }
-  if (!path || rest.length || (focus && command !== 'debug')) throw Error(usage)
+  if (!path || rest.length || (focus && !['debug', 'bounds', 'bounds-lean'].includes(command)))
+    throw Error(usage)
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   const raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'bounds' || command === 'bounds-lean') {
+    const disabled = focus ? focus.split(',') : []
+    if (command === 'bounds-lean') return process.stdout.write(conditionalLean(raw, disabled))
+    const result = analyze(raw, disabled)
+    console.log(JSON.stringify(result, null, 2))
+    if (!result.entailed) process.exitCode = 1
+    return
+  }
   const p = raw.trimStart().startsWith('{') ? readProgram(JSON.parse(raw)) : compile(raw)
   switch (command) {
     case 'source':

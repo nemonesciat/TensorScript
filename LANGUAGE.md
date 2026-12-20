@@ -1,4 +1,4 @@
-# TensorScript 0.4 specification
+# TensorScript 0.5 specification
 
 A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments are names except in literal constructors, which take signed decimal integers with at most 12 digits.
 
@@ -56,3 +56,7 @@ Named declarations opt into `tensorscript/2`. The spaces list adds name, dimensi
 readProgram validates fields, ordering, sizes, names and types by reconstructing canonical statements and compiling them. The invariant is compile(print(readProgram(p))) = readProgram(p). Printing preserves line positions and canonicalizes indexed products to calls. Comments and original spelling require saving the source. Unknown versions fail explicitly. Computed results and verification labels are outside the graph.
 
 evaluate returns decimal-string arrays and a list of assertion booleans in assertion order. explain(program,name,index) uses a zero-based row-major offset and reports the contributing operand offsets. The visual inspector uses one-based labels. A Workbench projection is one-way. Keep the source or JSON for round trips.
+
+## Proof maps
+
+The separate [.bounds grammar](docs/BOUNDS.md) checks abstract implications. No tensor evaluation is promoted to a theorem by the map reader.

@@ -1,0 +1,8 @@
+# Logical outline of the rank argument for a fixed elliptic curve over ℚ.
+# Only the two abstract inequalities are modeled. The analytic setup is assumed.
+# https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/
+measure algebraic : Count | Mordell–Weil rank
+measure analytic : Count | Order of vanishing at s = 1
+given points : algebraic <= analytic | Vanishing from points · external theorem in the preprint
+given zeros : analytic <= algebraic | Points from vanishing · external theorem in the preprint
+goal algebraic = analytic
