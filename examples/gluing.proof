@@ -1,0 +1,6 @@
+given left : LeftSphere | Left component is a three-sphere (hypothesis)
+given right : RightSphere | Right component is a three-sphere (hypothesis)
+rule glue : LeftSphere, RightSphere => ParentSphere | Conditional gluing rule
+goal parent : ParentSphere
+link left -> glue.1
+link glue -> parent.1

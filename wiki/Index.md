@@ -121,6 +121,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [polynomial](Charts.md#polynomial) · Charts
 - [primePart](Exact.md#primepart) · Exact
 - [project](Frames.md#project) · Frames
+- [proof](Commands.md#proof) · Commands
+- [proof-lean](Commands.md#proof-lean) · Commands
 - [prove](Definitions.md#prove) · Definitions
 - [pull](Exact.md#pull) · Exact
 - [pullback](Frames.md#pullback) · Frames
@@ -182,4 +184,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.32.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.33.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

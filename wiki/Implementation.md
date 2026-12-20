@@ -336,6 +336,21 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`analyze(source, disabled?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L55) · function
 - [`conditionalLean(source, disabled?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L87) · function
 
+## proofs/canvas-examples.ts
+
+- [`proofExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas-examples.ts#L1) · value
+
+## proofs/canvas.ts
+
+- [`Step`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L2) · type
+- [`Link`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L3) · type
+- [`Canvas`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L4) · type
+- [`readCanvas(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L75) · function
+- [`printCanvas(g)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L102) · function
+- [`traceCanvas(g, focus?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L131) · function
+- [`connectCanvas(g, to, slot, from?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L176) · function
+- [`canvasLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L183) · function
+
 ## proofs/examples.ts
 
 - [`maps`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/examples.ts#L1) · value
@@ -370,4 +385,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.32.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.33.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

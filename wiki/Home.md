@@ -61,8 +61,10 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Rotational Ricci flow, cap surgery and Lean matrix import](Ricci-Flow.md)
 
+[Mathematical proof canvas and Lean export](Proof-Canvas.md)
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.32.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.33.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

@@ -1,0 +1,10 @@
+given both : P & Q | Start from a conjunction
+first p : P, Q
+second q : P, Q
+pair swap : Q, P
+goal flipped : Q & P
+link both -> p.1
+link both -> q.1
+link q -> swap.1
+link p -> swap.2
+link swap -> flipped.1

@@ -12,6 +12,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [category.square.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.square.tsr) | `run` | pass |
 | [category.tensorSquare.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.tensorSquare.tsr) | `run` | pass |
 | [change-order.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/change-order.tsr) | `run` | pass |
+| [composition.proof](https://github.com/nemonesciat/TensorScript/blob/main/examples/composition.proof) | `proof` | conditional · 0 open inputs |
 | [curvature.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/curvature.tsr) | `run` | pass |
 | [diagram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/diagram.tsr) | `geometry` | 6 numerical nodes |
 | [dimension.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dimension.tsr) | `run` | pass, pass |
@@ -28,6 +29,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [functions.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/functions.tsr) | `run` | pass |
 | [geometry.pullMetric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.pullMetric.tsr) | `run` | pass, pass |
 | [geometry.ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.ricci.tsr) | `run` | pass |
+| [gluing.proof](https://github.com/nemonesciat/TensorScript/blob/main/examples/gluing.proof) | `proof` | open · 1 open inputs |
 | [gram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/gram.tsr) | `geometry` | 10 numerical nodes |
 | [jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/jacobi.tsr) | `run` | pass |
 | [lattice-cost.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/lattice-cost.tsr) | `run` | pass, pass, pass, pass |
@@ -67,6 +69,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [stitched.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/stitched.tsr) | `geometry` | 15 numerical nodes |
 | [stokes.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/stokes.tsr) | `run` | 10 polynomial fields and numerical integration |
 | [surgery.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/surgery.tsr) | `flow` | 103 frames |
+| [swap.proof](https://github.com/nemonesciat/TensorScript/blob/main/examples/swap.proof) | `proof` | conditional · 0 open inputs |
 | [symbolic-jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/symbolic-jacobi.tsr) | `derive` | 3 formal requests |
 | [symbolic-leibniz.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/symbolic-leibniz.tsr) | `derive` | 1 formal requests |
 | [trace-free.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/trace-free.tsr) | `run` | pass, pass |
@@ -79,4 +82,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.32.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.33.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

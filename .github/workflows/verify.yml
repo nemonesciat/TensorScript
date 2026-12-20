@@ -27,3 +27,7 @@ jobs:
           lean lean/jacobi.lean
           node src/cli.mjs flow-lean examples/surgery.tsr > /tmp/Surgery.lean
           lean /tmp/Surgery.lean
+          node src/cli.mjs proof-lean examples/swap.proof > /tmp/Swap.lean
+          lean /tmp/Swap.lean
+          node src/cli.mjs proof-lean examples/composition.proof > /tmp/Composition.lean
+          lean /tmp/Composition.lean

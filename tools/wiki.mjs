@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { compileFields, isFieldSource } from '../src/fields/calculus.ts'
+import { readCanvas, traceCanvas } from '../src/proofs/canvas.ts'
 import { flow } from '../src/fields/flow.ts'
 import { geometry } from '../src/fields/geometry.ts'
 import { analyze } from '../src/proofs/bounds.ts'
@@ -174,12 +175,16 @@ add('continueFlow', 'Ricci-Flow')
 const examples = []
 for (const f of fs
   .readdirSync('examples')
-  .filter((f) => /\.(tsr|bounds)$/.test(f))
+  .filter((f) => /\.(tsr|bounds|proof)$/.test(f))
   .sort()) {
   const src = example(f),
     first = src.replace(/#[^\n]*/g, '').trim()
   let mode, caption
-  if (first.startsWith('flow =')) {
+  if (f.endsWith('.proof')) {
+    mode = 'proof'
+    const t = traceCanvas(readCanvas(src))
+    caption = t.status + ' · ' + t.open.length + ' open inputs'
+  } else if (first.startsWith('flow =')) {
     mode = 'flow'
     caption = flow(src).frames.length + ' frames'
   } else if (f.endsWith('.bounds')) {

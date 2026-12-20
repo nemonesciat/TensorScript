@@ -1,0 +1,9 @@
+given a : InvertibleA | A is invertible
+given b : InvertibleB | B is invertible
+rule compose : InvertibleA, InvertibleB => InvertibleBA | Composition preserves invertibility
+rule kernel : InvertibleBA => TrivialKernel | An invertible map is injective
+goal result : TrivialKernel | The kernel of BA is zero
+link a -> compose.1
+link b -> compose.2
+link compose -> kernel.1
+link kernel -> result.1

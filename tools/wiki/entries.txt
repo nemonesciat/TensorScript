@@ -140,6 +140,8 @@ derive|derive examples/symbolic-jacobi.tsr|Emit ordered terms, cancellations and
 json|json examples/probe.tsr|Serialize a checked graph. Version 3 includes source. Chart JSON contains a field report and can replay a numerical Stokes comparison.
 source|source examples/pullback.json|Read a compatible interchange file and print source. Older exact formats canonicalize syntax. Preserve the original when comments matter.
 library|library metric.flat|Print an importable example with assumptions and a commented definition. Omit the identifier to list the offline library.
+proof|proof examples/composition.proof|Trace the selected conclusion and report missing inputs and conditional premises. See [Proof canvas](Proof-Canvas.md).
+proof-lean|proof-lean examples/swap.proof|Emit a conditional Lean theorem for a fully wired goal.
 flow-proof|flow-proof examples/surgery.tsr|List dependencies, diagnostics and open geometric obligations for two components.
 flow-lean|flow-lean examples/surgery.tsr|Export finite sample claims and conditional reconstruction for Lean.
 flow|flow examples/neck.tsr|Evolve a rotational metric and optionally cap both sides. See [Ricci flow](Ricci-Flow.md).
