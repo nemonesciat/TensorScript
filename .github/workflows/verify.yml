@@ -16,8 +16,10 @@ jobs:
       - run: npm run verify
       - name: Install pinned Lean and check the export
         run: |
-          sudo apt-get update
-          sudo apt-get install -y elan
+          # Elan comes from Ubuntu. Unrelated runner feeds can fail independently.
+          sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${sources[@]}" update
+          sudo apt-get "${sources[@]}" install -y elan
           elan toolchain install leanprover/lean4:v4.24.0
           elan default leanprover/lean4:v4.24.0
           LEAN_BIN=lean node --test tests/lean.test.mjs tests/bounds.test.mjs tests/calculus.test.mjs
