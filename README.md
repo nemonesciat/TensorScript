@@ -6,6 +6,10 @@
 
 TensorScript is an experimental language for inspectable tensor calculations. Use named integer modules and ordered indices for exact calculations, symbolic maps for algebraic identities, polynomial charts for differential forms, and real frames for numerical geometry. [Choose an evaluator](wiki/Notation.md) or [follow a calculation through the implementation](wiki/Execution.md).
 
+## 0.22 · [Paths and experimental curvature](wiki/Paths.md)
+
+[Carry a vector around a sphere rectangle](examples/path.tsr) and compare the return angle per tangent area to Gaussian curvature.
+
 ## 0.21 · [Holonomy](wiki/Holonomy.md)
 
 Compare [one and two laps](examples/mobius.tsr) with transport and holonomy.

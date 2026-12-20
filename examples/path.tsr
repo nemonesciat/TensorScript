@@ -1,0 +1,10 @@
+frame Patch(u,v) +
+g = metric(Patch; 0,0; cos(v)^2,0,0,1)
+x = tensor(Patch; 1; 1,0)
+P = along(g; 16; 0,0; 0.1,0; 0.2,0; 0.3,0; 0.3,0.1; 0.3,0.2; 0.3,0.3; 0.2,0.3; 0.1,0.3; 0,0.3; 0,0.2; 0,0.1; 0,0)
+y = reframe(x,P)
+turn = loopAngle(P)
+area = tangentArea(P)
+measured = loopK(P)
+direct = gaussian(g)
+gap = sub(measured,direct)

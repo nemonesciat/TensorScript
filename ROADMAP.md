@@ -2,6 +2,20 @@
 
 The reference baseline is 0.7. Each stage below needs a runnable example, a failing case, a guide, regression tests, a Tensor Space counterpart and a review of evidence boundaries. Keep old projects readable. Versions designate goals, not dates.
 
+## Mathematical studio roadmap
+
+**Paths and curvature.** The Path Laboratory uses editable cubic curves, vector, covector, frame and tensor transport, comparisons at shared endpoints and shrinking-loop estimates. Extend to multiple charts, path-dependent connections, arbitrary loops through seams and full curvature operators in higher dimensions.
+
+**Manifold construction.** Build patches and atlases, stitch edges and faces, extrude, introduce handles and twists, paint metrics and browse higher-dimensional slices. Keep embedding, topology and intrinsic geometry distinct.
+
+**Editable fields.** Add stress, strain, electromagnetism, flow, vorticity, Riemannian and Lorentzian metrics, gauge connections, diffusion and conductivity with compatible operators and units.
+
+**Bidirectional representations.** Synchronize geometry, schematic, TensorScript, indexed notation and evidence where translation is defined. Preserve noninvertible choices and source provenance. Every new object should support construction, inspection, execution, composition, editing, serialization, documentation and independent checks wherever applicable.
+
+**Experiment notebook.** Save scenes, conjectures, parameter sweeps, derivations, counterexamples and evidence in replayable, publication-ready sequences.
+
+**Arithmetic transport.** Compare displacement, orientation, distortion, arithmetic cost, retained information and history dependence on common paths. Require explicit definitions and composition laws before reporting ATG observables.
+
 ## Implementation priorities after 0.17-dev
 
 [Executable inventory and examples](OPERATORS.md). The version numbers below are original design targets. Newer release numbers also include work on recurrence and geometry. A release number alone does not mark a target complete.

@@ -4,7 +4,7 @@ A frame gives coordinates and orientation. Its metric supplies lengths and the L
 
 ## In this chapter
 
-[frame](#frame) · [tensor](#tensor) · [unit](#unit) · [metric](#metric) · [inverse](#inverse) · [raise](#raise) · [lower](#lower) · [contract](#contract) · [add](#add) · [sub](#sub) · [project](#project) · [inner](#inner) · [norm2](#norm2) · [gram](#gram) · [gramdet](#gramdet) · [det](#det) · [scalarfield](#scalarfield) · [vectorfield](#vectorfield) · [d](#d) · [grad](#grad) · [hessian](#hessian) · [laplaceBeltrami](#laplacebeltrami) · [covariant](#covariant) · [div](#div) · [connection](#connection) · [riemann](#riemann) · [weyl](#weyl) · [einstein](#einstein) · [transport](#transport) · [holonomy](#holonomy) · [reframe](#reframe) · [unframe](#unframe) · [pair](#pair) · [jacobian](#jacobian) · [pullback](#pullback) · [transformConnection](#transformconnection) · [transformRiemann](#transformriemann) · [pi](#pi) · [sin](#sin) · [cos](#cos) · [exp](#exp)
+[frame](#frame) · [tensor](#tensor) · [unit](#unit) · [metric](#metric) · [inverse](#inverse) · [raise](#raise) · [lower](#lower) · [contract](#contract) · [add](#add) · [sub](#sub) · [project](#project) · [inner](#inner) · [norm2](#norm2) · [gram](#gram) · [gramdet](#gramdet) · [det](#det) · [scalarfield](#scalarfield) · [vectorfield](#vectorfield) · [d](#d) · [grad](#grad) · [hessian](#hessian) · [laplaceBeltrami](#laplacebeltrami) · [covariant](#covariant) · [div](#div) · [connection](#connection) · [riemann](#riemann) · [weyl](#weyl) · [einstein](#einstein) · [along](#along) · [loopAngle](#loopangle) · [tangentArea](#tangentarea) · [loopK](#loopk) · [gaussian](#gaussian) · [transport](#transport) · [holonomy](#holonomy) · [reframe](#reframe) · [unframe](#unframe) · [pair](#pair) · [jacobian](#jacobian) · [pullback](#pullback) · [transformConnection](#transformconnection) · [transformRiemann](#transformriemann) · [pi](#pi) · [sin](#sin) · [cos](#cos) · [exp](#exp)
 
 ## frame
 
@@ -174,6 +174,36 @@ Remove the Ricci and scalar parts from the lowered curvature. Requires at least 
 
 Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
 
+## along
+
+`P = along(g; 16; 0,0; 0.1,0; 0.2,0; 0.3,0)`
+
+Parallel transport along 1–32 cubic Bézier segments in a positive definite 2D metric. Supply 3n+1 control pairs starting at the metric sample and 4–512 steps per segment within the 4096-step program budget. See [paths](Paths.md).
+
+## loopAngle
+
+`theta = loopAngle(P)`
+
+Principal return angle in radians relative to increasing coordinate order. Supply a closed along result with nondegenerate signed area.
+
+## tangentArea
+
+`A = tangentArea(P)`
+
+Signed coordinate area times the initial metric density. The metric is frozen at the base point.
+
+## loopK
+
+`K = loopK(P)`
+
+Divide principal angle by signed tangent area. Shrink the loop and refine resolution before interpreting the number. See [the experiment](Paths.md).
+
+## gaussian
+
+`K = gaussian(g)`
+
+Evaluate half the scalar curvature of a two-dimensional positive definite metric at its sample.
+
 ## transport
 
 `P = transport(g; 3.141592653589793,128)`
@@ -277,4 +307,4 @@ source = div(X)
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.21.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.22.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

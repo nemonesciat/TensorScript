@@ -73,14 +73,15 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## fields/geometry.ts
 
-- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L17) · type
-- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L32) · function
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L18) · type
+- [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L33) · function
 
 ## fields/holonomy.ts
 
 - [`product2([a, b, c, d], [e, f, g, h])`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L5) · function
 - [`parallelPath(field, length, steps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L20) · function
-- [`loopTransport(field, period, sign, steps, laps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L75) · function
+- [`integratePath(field, segments, steps, curve)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L36) · function
+- [`loopTransport(field, period, sign, steps, laps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L103) · function
 
 ## fields/jets.ts
 
@@ -98,6 +99,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`determinant(entries, n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L5) · function
 - [`gram(g, vectors)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L17) · function
+
+## fields/paths.ts
+
+- [`UV`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L3) · type
+- [`cubic(points, i, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L4) · function
+- [`along(field, points, steps)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L15) · function
+- [`loopReading(run)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L37) · function
+- [`gaussian(field)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L67) · function
 
 ## fields/polynomial.ts
 
@@ -298,4 +307,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.21.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.22.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

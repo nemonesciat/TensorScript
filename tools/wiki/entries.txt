@@ -93,6 +93,11 @@ connection|Gamma = connection(g)|Compute Levi-Civita connection coefficients fro
 riemann|R = riemann(Gamma)|Compute mixed curvature from the metric behind the connection. For a unit two-sphere the scalar curvature obtained by tracing twice is +2.
 weyl|weyl(R)|Remove the Ricci and scalar parts from the lowered curvature. Requires at least three dimensions. In dimension three the Weyl tensor vanishes identically up to numerical error.
 einstein|einstein(Ric,g,S)|Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
+along|P = along(g; 16; 0,0; 0.1,0; 0.2,0; 0.3,0)|Parallel transport along 1–32 cubic Bézier segments in a positive definite 2D metric. Supply 3n+1 control pairs starting at the metric sample and 4–512 steps per segment within the 4096-step program budget. See [paths](Paths.md).
+loopAngle|theta = loopAngle(P)|Principal return angle in radians relative to increasing coordinate order. Supply a closed along result with nondegenerate signed area.
+tangentArea|A = tangentArea(P)|Signed coordinate area times the initial metric density. The metric is frozen at the base point.
+loopK|K = loopK(P)|Divide principal angle by signed tangent area. Shrink the loop and refine resolution before interpreting the number. See [the experiment](Paths.md).
+gaussian|K = gaussian(g)|Evaluate half the scalar curvature of a two-dimensional positive definite metric at its sample.
 transport|P = transport(g; 3.141592653589793,128)|Integrate the Levi-Civita transport matrix along the first coordinate of a positive definite two-dimensional metric g. Supply a signed interval and 4–512 steps. P uses the two local coordinate bases, before applying any closing seam.
 holonomy|H = holonomy(g; 6.283185307179586,-1,128,2)|Supply a positive period, transverse sign ±1, 4–512 steps per circuit and 1–32 whole circuits. The seam identifies the two ends. Use v = 0 for reflection. See [the Möbius example](Holonomy.md).
 reframe|U = reframe(T,J)|Apply an invertible dimensionless square map J to every primal slot and its inverse transpose to every dual slot. All slots must start in the source frame. Units are preserved. See [the seam calculation](Seams.md).

@@ -1,3 +1,4 @@
+import { along, loopReading, gaussian, type UV } from './paths.ts'
 import { parallelPath, loopTransport } from './holonomy.ts'
 import { fieldSample, divergence } from './differential.ts'
 import { gram, determinant } from './measure.ts'
@@ -35,6 +36,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
     nodes = new Map<string, Result>()
   const scalars = new Map<string, ReturnType<typeof fieldSample>>()
   const derivatives = new Map<string, Tensor>()
+  const paths = new Map<string, ReturnType<typeof along>>()
   let pathBudget = 4096
   const charts = new Map<string, ReturnType<typeof transition>>()
   const origins = new Map<string, ReturnType<typeof manifold>>()
@@ -105,6 +107,31 @@ export function geometry(source: string, probe?: { metric: string; point: number
           const derivative = derivatives.get(input(0).name)
           if (!derivative) throw Error('Expected a vectorfield or grad with derivatives.')
           return op === 'div' ? divergence(derivative) : derivative
+        }
+        if (op === 'along') {
+          const [id, step, ...coords] = body.split(';').map((x) => x.trim())
+          const metric = nodes.get(id)
+          if (!metric?.field || !/^\d+$/.test(step)) throw Error('Use along(g; steps; u0,v0; ...).')
+          if ((pathBudget -= (+step * (coords.length - 1)) / 3) < 0)
+            throw Error('Use up to 4096 path steps per program.')
+          const run = along(metric.field, coords.map(numbers) as UV[], +step)
+          inputs.push(id)
+          paths.set(name, run)
+          return run.transport
+        }
+        if ((op === 'loopAngle' || op === 'tangentArea' || op === 'loopK') && args.length === 1) {
+          const path = paths.get(input(0).name)
+          if (!path) throw Error('Use the output of along.')
+          const r = loopReading(path)
+          return tensor(
+            [],
+            [op === 'loopAngle' ? r.angle : op === 'loopK' ? r.estimate : r.tangentArea],
+          )
+        }
+        if (op === 'gaussian' && args.length === 1) {
+          const g = input(0).field
+          if (!g) throw Error('Use a declared metric.')
+          return tensor([], [gaussian(g)])
         }
         if (op === 'transport' || op === 'holonomy') {
           const parts = body.split(';').map((x) => x.trim()),
