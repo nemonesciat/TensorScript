@@ -101,6 +101,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [metric.flat](Library-metric-flat.md) · Library
 - [metric.inner](Library-metric-inner.md) · Library
 - [metric.sharp](Library-metric-sharp.md) · Library
+- [metricStep](Frames.md#metricstep) · Frames
 - [mul](Exact.md#mul) · Exact
 - [norm2](Frames.md#norm2) · Frames
 - [ord](Exact.md#ord) · Exact
@@ -121,6 +122,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [representation.action](Library-representation-action.md) · Library
 - [representation.exterior](Library-representation-exterior.md) · Library
 - [representation.symmetric](Library-representation-symmetric.md) · Library
+- [resumeAt](Frames.md#resumeat) · Frames
 - [return](Definitions.md#return) · Definitions
 - [riemann](Frames.md#riemann) · Frames
 - [run](Commands.md#run) · Commands
@@ -171,4 +173,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.28.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.29.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

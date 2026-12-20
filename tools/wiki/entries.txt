@@ -94,6 +94,8 @@ riemann|R = riemann(Gamma)|Compute mixed curvature from the metric behind the co
 weyl|weyl(R)|Remove the Ricci and scalar parts from the lowered curvature. Requires at least three dimensions. In dimension three the Weyl tensor vanishes identically up to numerical error.
 einstein|einstein(Ric,g,S)|Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.
 sheetAt|T = sheetAt(g; 0,0; 2u 2d; Pa; 1=2,4=3)|Place a sparse mixed tensor in local orthonormal axes. See [sheets](Diagrams.md).
+metricStep|g1 = metricStep(hit1; 16,0.54,0.78,0.52; 0.4,0.6,-0.2)|Update a painted metric from an arriving tensor and the [Paper XIV driver](Atlas.md#dynamic-geometry).
+resumeAt|T1 = resumeAt(hit1,g1)|Keep orthonormal components at the same point in the updated metric.
 wireAt|mid = wireAt(seed; 1,0.4; 24,48)|Sample all slots at a step of a [transported wire](Atlas.md#living-atlas).
 crossEdge|y = crossEdge(x; gB; E,S,-1,0.4; 48)|Transport to an edge, then carry all slots through a checked [atlas identification](Atlas.md).
 seamAt|B = seamAt(h; -1,0; A; 1,0,0,-1)|Glue the current point to a new chart using an orthogonal frame map.

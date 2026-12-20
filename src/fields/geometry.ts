@@ -1,7 +1,8 @@
+import { metricStep, type Evolution } from './dynamics.ts'
 import { seamAt, sheetAt } from './routed.ts'
 import { wireSeries, vertex, type Site, type Arrival } from './diagram.ts'
 import { surfaceSample } from './sculpt.ts'
-import { boundary, painted, seam, compose2, square, type Edge } from './atlas.ts'
+import { type Stamp, boundary, painted, seam, compose2, square, type Edge } from './atlas.ts'
 import { along, loopReading, gaussian, type UV } from './paths.ts'
 import { parallelPath, loopTransport } from './holonomy.ts'
 import { fieldSample, divergence } from './differential.ts'
@@ -20,6 +21,8 @@ import {
 } from './slots.ts'
 
 export type Result = Tensor & {
+  evolution?: Evolution
+  stamps?: Stamp[]
   site?: Site
   arrivals?: Arrival[]
   field?: MetricField
@@ -42,7 +45,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
     nodes = new Map<string, Result>()
   const scalars = new Map<string, ReturnType<typeof fieldSample>>()
   const derivatives = new Map<string, Tensor>()
-  const tileMetric = (op?: string) => op === 'painted' || op === 'sculpt'
+  const tileMetric = (op?: string) => op === 'metricStep' || op === 'painted' || op === 'sculpt'
   const paths = new Map<string, ReturnType<typeof along>>()
   let pathBudget = 4096
   const identifications = new Map<string, string>()
@@ -96,6 +99,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
       const args = list(body),
         inputs: string[] = []
       let site: Site | undefined, arrivals: Arrival[] | undefined
+      let evolution: Evolution | undefined, stamps: Stamp[] | undefined
       let field: MetricField | undefined
       function input(i: number) {
         const x = nodes.get(args[i])
@@ -260,14 +264,41 @@ export function geometry(source: string, probe?: { metric: string; point: number
             ),
           )
         }
+        if (op === 'resumeAt' && args.length === 2) {
+          const t = input(0),
+            g = input(1)
+          if (!t.site || g.evolution?.source !== t.name)
+            throw Error('Resume the same tensor that updated this metric.')
+          site = { metric: g.name, point: t.site.point }
+          return seamAt(t, site, [1, 0, 0, 1])
+        }
+        if (op === 'metricStep') {
+          const parts = body.split(';').map((x) => x.trim())
+          const [key, controls, initial] = parts
+          const t = nodes.get(key),
+            g = t?.site && nodes.get(t.site.metric)
+          if (!t?.site || !g?.field || !g.stamps || parts.length !== (g.evolution ? 2 : 3))
+            throw Error(
+              'Start metricStep on a painted tile with angle,x,y. Subsequent steps inherit the memory.',
+            )
+          const seed = g.evolution ? undefined : numbers(initial)
+          if (seed && seed.length !== 3) throw Error('Give angle,x,y.')
+          const state = g.evolution?.next ?? { t: seed![0], x: seed![1], y: seed![2] }
+          const update = metricStep({ ...t, site: t.site }, g.stamps, state, numbers(controls))
+          evolution = update.evolution
+          stamps = update.stamps
+          inputs.push(key, g.name)
+          const point = probe?.metric === name ? probe.point : t.site.point
+          field = painted(g.field.frame, point, stamps)
+          const model = modelAt(field)
+          origins.set(name, model)
+          return model.g
+        }
         if (op === 'painted') {
           const [id, p, ...brushes] = body.split(';').map((x) => x.trim())
           if (!p) throw Error('Supply a frame and starting point.')
-          field = painted(
-            frame(id),
-            probe?.metric === name ? probe.point : numbers(p),
-            brushes.map(numbers),
-          )
+          stamps = brushes.map(numbers) as Stamp[]
+          field = painted(frame(id), probe?.metric === name ? probe.point : numbers(p), stamps)
           const model = manifold(field.frame, field.formulas, field.point)
           origins.set(name, model)
           return model.g
@@ -467,6 +498,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
       const result = evaluate()
       nodes.set(name, {
         ...result,
+        ...(stamps ? { stamps, evolution } : {}),
         ...(site ? { site, arrivals } : {}),
         field,
         name,

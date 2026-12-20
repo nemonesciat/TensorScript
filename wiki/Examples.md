@@ -18,6 +18,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [dissect.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dissect.tsr) | `run` | pass, pass, pass, pass |
 | [distribute.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/distribute.tsr) | `run` | pass |
 | [dual-composition.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dual-composition.tsr) | `run` | pass, pass |
+| [dynamic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dynamic.tsr) | `geometry` | 11 numerical nodes |
 | [einstein.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/einstein.tsr) | `run` | pass, pass |
 | [field-flow.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-flow.tsr) | `run` | 5 polynomial fields |
 | [field-forms.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-forms.tsr) | `run` | 3 polynomial fields |
@@ -74,4 +75,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.28.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.29.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
