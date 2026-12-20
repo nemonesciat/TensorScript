@@ -1,6 +1,6 @@
 {
   "name": "tensorscript",
-  "version": "0.11.1-dev.0",
+  "version": "0.11.2-dev.0",
   "private": true,
   "license": "MIT",
   "type": "module",

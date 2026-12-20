@@ -1,0 +1,23 @@
+# Compare two Euclidean projection routes on the supplied tensor.
+space V1 = 2
+space V2 = 2
+T : [V1* V2*] = tensor(1,0,0,1)
+# along slot 1 direction (1,0)
+A1Map : V1 -> V1 = matrix(1,0,0,0)
+A1 = A1Map[^k,_i1] T[_k,_i2] -> _i1,_i2
+# along slot 2 direction (1,1)
+A2Map : V2 -> V2 = matrix(1,1,1,1)
+A2 = A2Map[^k,_i2] A1[_i1,_k] -> _i1,_i2
+# along slot 2 direction (1,1)
+B1Map : V2 -> V2 = matrix(1,1,1,1)
+B1 = B1Map[^k,_i2] T[_i1,_k] -> _i1,_i2
+# along slot 1 direction (1,0)
+B2Map : V1 -> V1 = matrix(1,0,0,0)
+B2 = B2Map[^k,_i1] B1[_k,_i2] -> _i1,_i2
+dA = scalar(2)
+dB = scalar(2)
+Left = dB[] A2[_i1,_i2] -> _i1,_i2
+Right = dA[] B2[_i1,_i2] -> _i1,_i2
+# Divide Gap by dA times dB to recover the signed difference.
+Gap = sub(Left,Right)
+assert Left = Right

@@ -1,13 +1,6 @@
 import { compile, evaluate } from './core.ts'
 
-// Emit ordinary Einstein expressions. Multiplying both projections by d = uᵀu
-// keeps the entire certificate in the integer fragment, even for oblique u.
-export function dissectionSource(
-  sizes: number[],
-  components: number[],
-  slot: number,
-  direction: number[],
-) {
+function projection(sizes: number[], components: number[], slot: number, direction: number[]) {
   if (
     sizes.length < 2 ||
     sizes.length > 8 ||
@@ -40,6 +33,18 @@ export function dissectionSource(
   const scale = (tensor: string) => 'd[] ' + tensor + '[' + indices + '] -> ' + indices
   const matrix = (other: boolean) =>
     u.flatMap((x, i) => u.map((y, j) => (other ? (i === j ? d : 0n) - x * y : x * y)))
+  return { spaces, indices, contract, scale, matrix, d, V }
+}
+
+// Emit ordinary Einstein expressions. Multiplying both projections by d = uᵀu
+// keeps the entire certificate in the integer fragment, even for oblique u.
+export function dissectionSource(
+  sizes: number[],
+  components: number[],
+  slot: number,
+  direction: number[],
+) {
+  const { spaces, contract, scale, matrix, d, V } = projection(sizes, components, slot, direction)
   const source =
     [
       '# Euclidean slot ' +
@@ -71,4 +76,73 @@ export function dissectionSource(
   const result = evaluate(compile(source))
   if (!result.checks.every(Boolean)) throw Error('The slot calculation failed an exact check.')
   return source
+}
+
+export type ProjectionStep = { slot: number; direction: number[]; part: 'along' | 'across' }
+
+// Compare final outputs on one tensor. Products of denominators can differ,
+// so the comparison always uses cross multiplication.
+export function compareRoutes(
+  sizes: number[],
+  components: number[],
+  a: ProjectionStep[],
+  b: ProjectionStep[],
+) {
+  if (!a.length && !b.length) throw Error('Choose at least one projection.')
+  if (a.length + b.length > 16)
+    throw Error('Use at most sixteen enabled projections across both routes.')
+  const lines: string[] = []
+  function route(prefix: string, steps: ProjectionStep[]) {
+    let denominator = 1n,
+      name = 'T'
+    for (const [i, step] of steps.entries()) {
+      if (step.part !== 'along' && step.part !== 'across') throw Error('Choose along or across.')
+      const { spaces, contract, matrix, d, V } = projection(
+        sizes,
+        components,
+        step.slot,
+        step.direction,
+      )
+      if (!lines.length)
+        lines.push(
+          '# Compare two Euclidean projection routes on the supplied tensor.',
+          ...spaces.map((s, j) => 'space ' + s + ' = ' + sizes[j]),
+          'T : [' + spaces.map((x) => x + '*').join(' ') + '] = tensor(' + components + ')',
+        )
+      const key = prefix + (i + 1),
+        map = key + 'Map'
+      lines.push(
+        '# ' + step.part + ' slot ' + step.slot + ' direction (' + step.direction + ')',
+        map + ' : ' + V + ' -> ' + V + ' = matrix(' + matrix(step.part === 'across') + ')',
+        key + ' = ' + contract(map, name),
+      )
+      name = key
+      denominator *= d
+    }
+    return { name, denominator }
+  }
+  const left = route('A', a),
+    right = route('B', b)
+  const free = sizes.map((_, i) => '_i' + (i + 1)).join(',')
+  const scale = (factor: string, name: string) =>
+    factor + '[] ' + name + '[' + free + '] -> ' + free
+  lines.push(
+    'dA = scalar(' + left.denominator + ')',
+    'dB = scalar(' + right.denominator + ')',
+    'Left = ' + scale('dB', left.name),
+    'Right = ' + scale('dA', right.name),
+    '# Divide Gap by dA times dB to recover the signed difference.',
+    'Gap = sub(Left,Right)',
+    'assert Left = Right',
+  )
+  const source = lines.join('\n') + '\n'
+  const result = evaluate(compile(source))
+  const index = result.values.Gap.findIndex((x) => x !== '0')
+  return {
+    source,
+    equal: result.checks[0],
+    index,
+    numerator: result.values.Gap[index],
+    denominator: String(left.denominator * right.denominator),
+  }
 }

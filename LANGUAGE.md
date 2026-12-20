@@ -147,3 +147,9 @@ A leading chart declaration selects the [polynomial field dialect](docs/FIELDS.m
 [Example](examples/dissect.tsr) · For a nonzero integer column u put d = uᵀu, L = uuᵀ and C = dI − L. Since L² = dL and LC = 0, the two symmetric operators L/d and C/d project orthogonally onto the chosen line and its complement. Acting on just one slot leaves the other indices free. Along and Across are the two numerators. Divide each by d before comparing with floating-point output.
 
 The portable dissectionSource(sizes, components, slot, direction) function emits ordinary TensorScript. It accepts row-major safe integers, a one-based slot and a matching integer direction, subject to compiler limits. Each slot is represented by a distinct Cartesian space with a lower index. The Euclidean identification is explicit in the choice of symmetric matrices. It does not infer a metric from data. Generated assertions check reconstruction, repeated line projection, annihilation and the matrix product LC on this example. They do not certify an arbitrary edited projector or the provenance of imported numbers.
+
+## Comparing projection routes
+
+In 0.11.2, [projection order](examples/projection-order.tsr) runs two products of slot projections on the same tensor. The compareRoutes function in src/dissection.ts takes sizes, integer entries, and two ordered lists of steps with slot, direction and part (along or across). The empty list acts as identity. Use at most 16 steps total and at least one, within compiler limits.
+
+Each route has its own denominator. Left and Right are multiplied by the other denominator, so the actual difference is Gap divided by dA dB. A failed assertion supplies a counterexample at the first unequal row-major component. A passing equality checks the supplied tensor only. It does not show operator equality on all tensors.
