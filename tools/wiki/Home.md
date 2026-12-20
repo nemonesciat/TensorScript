@@ -58,3 +58,5 @@ The forward route gives y = (4,1,1), then 3·4 − 2·1 + 1·1 = 11. The reverse
 - [Theory](Theory.md) derives four examples. [Provenance](Provenance.md) links the project history, white paper and evidence policy.
 
 This reference follows the source revision in the same checkout. The displayed development version identifies the language package. Tensor Space has its own release numbering.
+
+[Rotational Ricci flow, cap surgery and Lean matrix import](Ricci-Flow.md)

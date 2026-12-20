@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { compileFields, isFieldSource } from '../src/fields/calculus.ts'
+import { flow } from '../src/fields/flow.ts'
 import { geometry } from '../src/fields/geometry.ts'
 import { analyze } from '../src/proofs/bounds.ts'
 import { derive, symbolic } from '../src/symbolic.ts'
@@ -111,6 +112,10 @@ requireNames(
 for (const [name, page] of pages) {
   if (writers.has(name)) continue // Example files are checked by domain below.
   for (const block of page.matchAll(/```text\n([\s\S]*?)\n```/g)) {
+    if (block[1].startsWith('flow =')) {
+      flow(block[1])
+      continue
+    }
     const r = evaluate(compile(block[1]))
     if (r.checks.includes(false)) throw Error('Broken walkthrough ' + name)
   }
@@ -162,6 +167,9 @@ pages.set(
     list.sort().join('\n') +
     '\n\nThe library works on exact integer components. For instance, forms.exterior takes supplied derivative data. In [polynomial charts](Charts.md), d differentiates expressions. In [frames](Frames.md), the metric and connection can be derived from formulas.',
 )
+add('neckpinch', 'Ricci-Flow')
+add('surgery', 'Ricci-Flow')
+
 const examples = []
 for (const f of fs
   .readdirSync('examples')
@@ -170,7 +178,10 @@ for (const f of fs
   const src = example(f),
     first = src.replace(/#[^\n]*/g, '').trim()
   let mode, caption
-  if (f.endsWith('.bounds')) {
+  if (first.startsWith('flow =')) {
+    mode = 'flow'
+    caption = flow(src).frames.length + ' frames'
+  } else if (f.endsWith('.bounds')) {
     mode = 'bounds'
     caption = analyze(src).entailed ? 'Conditional goal follows' : 'Open goal'
   } else if (first.startsWith('frame ')) {

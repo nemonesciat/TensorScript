@@ -47,6 +47,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [metric-schwarzschild.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-schwarzschild.tsr) | `geometry` | 9 numerical nodes |
 | [metric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric.tsr) | `run` | pass |
 | [mobius.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/mobius.tsr) | `geometry` | 11 numerical nodes |
+| [neck.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/neck.tsr) | `flow` | 103 frames |
 | [nested-jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/nested-jacobi.tsr) | `run` | pass |
 | [path.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/path.tsr) | `geometry` | 9 numerical nodes |
 | [probe.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/probe.tsr) | `run` | pass |
@@ -77,4 +78,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.30.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.31.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

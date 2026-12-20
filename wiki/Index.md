@@ -50,6 +50,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [exp](Frames.md#exp) · Frames
 - [expand](Definitions.md#expand) · Definitions
 - [flat](Charts.md#flat) · Charts
+- [flow](Commands.md#flow) · Commands
 - [forall](Definitions.md#forall) · Definitions
 - [form1](Charts.md#form1) · Charts
 - [form2](Charts.md#form2) · Charts
@@ -80,6 +81,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [holonomy](Frames.md#holonomy) · Frames
 - [identity](Exact.md#identity) · Exact
 - [import](Definitions.md#import) · Definitions
+- [import-lean](Commands.md#import-lean) · Commands
 - [inner](Frames.md#inner) · Frames
 - [inverse](Frames.md#inverse) · Frames
 - [jacobian](Charts.md#jacobian) · Charts
@@ -104,6 +106,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [metric.sharp](Library-metric-sharp.md) · Library
 - [metricStep](Frames.md#metricstep) · Frames
 - [mul](Exact.md#mul) · Exact
+- [neckpinch](Ricci-Flow.md) · Ricci-Flow
 - [norm2](Frames.md#norm2) · Frames
 - [ord](Exact.md#ord) · Exact
 - [outer](Exact.md#outer) · Exact
@@ -149,6 +152,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [sub](Exact.md#sub) · Exact
 - [sub](Frames.md#sub) · Frames
 - [surface](Charts.md#surface) · Charts
+- [surgery](Ricci-Flow.md) · Ricci-Flow
 - [sweep](Commands.md#sweep) · Commands
 - [symbol](Definitions.md#symbol) · Definitions
 - [tangentArea](Frames.md#tangentarea) · Frames
@@ -175,4 +179,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.30.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.31.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

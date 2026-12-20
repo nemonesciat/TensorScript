@@ -97,6 +97,12 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`inspectStep(state, b?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L59) · function
 - [`sampledLift(template, { t, x, y }, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L77) · function
 
+## fields/flow.ts
+
+- [`Profile`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L3) · type
+- [`flow(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L10) · function
+- [`surgery(f)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L85) · function
+
 ## fields/geometry.ts
 
 - [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L23) · type
@@ -333,6 +339,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`maps`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/examples.ts#L1) · value
 
+## proofs/lean-input.ts
+
+- [`leanInput(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/lean-input.ts#L3) · function
+
 ## recurrent.ts
 
 - [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function
@@ -354,4 +364,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.30.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.31.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

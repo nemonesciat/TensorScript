@@ -140,6 +140,8 @@ derive|derive examples/symbolic-jacobi.tsr|Emit ordered terms, cancellations and
 json|json examples/probe.tsr|Serialize a checked graph. Version 3 includes source. Chart JSON contains a field report and can replay a numerical Stokes comparison.
 source|source examples/pullback.json|Read a compatible interchange file and print source. Older exact formats canonicalize syntax. Preserve the original when comments matter.
 library|library metric.flat|Print an importable example with assumptions and a commented definition. Omit the identifier to list the offline library.
+flow|flow examples/neck.tsr|Evolve a rotational metric and optionally cap both sides. See [Ricci flow](Ricci-Flow.md).
+import-lean|import-lean examples/neck.lean|Read literal square integer lists and closed equality claims as data. See [accepted syntax](Ricci-Flow.md).
 geometry|geometry examples/metric-calculus.tsr|Evaluate frame declarations, formulas and typed sampled components. Inspect the entries of the residual named check. Its name does not assert equality.
 sample|sample examples/field-flow.tsr spin 1,2,3 0.01|Evaluate a chart field at the given coordinates. The optional positive step controls centered finite differences for derivative nodes. Large or tiny steps may increase error.
 sweep|sweep examples/dimension.tsr V actual|Recompile for ranks 1 through 8. A literal with a fixed number of entries may become ill-typed. Successful instances are finite evidence.
