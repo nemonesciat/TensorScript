@@ -1,3 +1,4 @@
+import { geometry } from './fields/geometry.ts'
 import { fieldSource, compileFields, isFieldSource, sampleField } from './fields/calculus.ts'
 import { derive, symbolic, normalText } from './symbolic.ts'
 import { sweep } from './sweep.ts'
@@ -10,7 +11,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -46,6 +47,7 @@ function main([command, path, focus, ...rest]) {
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   let raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'geometry') return console.log(JSON.stringify(geometry(raw), null, 2))
   if (command === 'sweep') {
     const runs = Array.from(sweep(raw, focus, rest[0]), ({ script, ...result }) => result)
     console.log(JSON.stringify(runs, null, 2))

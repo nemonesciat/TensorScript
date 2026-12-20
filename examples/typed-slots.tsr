@@ -1,0 +1,11 @@
+frame V(x,y) +
+g = metric(V; 2,1,1,3)
+A = tensor(V* V*; Pa; 4,1,1,2)
+M = raise(A,g,1)
+back = lower(M,g,1)
+residual = sub(back,A)
+trace = contract(M,1,2)
+x = tensor(V; m; 3,4)
+u = tensor(V; 1; 1,0)
+along = project(x,u,g)
+across = sub(x,along)
