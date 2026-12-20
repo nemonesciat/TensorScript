@@ -31,6 +31,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [cos](Frames.md#cos) · Frames
 - [covariant](Frames.md#covariant) · Frames
 - [covector](Exact.md#covector) · Exact
+- [crossEdge](Frames.md#crossedge) · Frames
 - [curl](Charts.md#curl) · Charts
 - [d](Charts.md#d) · Charts
 - [d](Frames.md#d) · Frames
@@ -169,4 +170,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.26.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.27.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

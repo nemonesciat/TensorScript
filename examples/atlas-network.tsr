@@ -1,0 +1,10 @@
+frame A(u,v) +
+frame B(u,v) +
+gA = painted(A; 0,0; 0,0.3,0.56,0.47)
+gB = painted(B; 0,0)
+seed = vertex3(gA; -0.6,0; vector; 1,0,0)
+upper = crossEdge(seed; gB; E,S,-1,0.4; 48)
+lower = crossEdge(seed; gB; E,S,-1,-0.4; 48)
+negative = vertex3(gB; 0,0; scale; -1,lower)
+gap = vertex3(gB; 0,0; add; upper,negative)
+size = vertex3(gB; 0,0; norm; gap)

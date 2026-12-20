@@ -28,8 +28,18 @@ Alternatively, use a [sculpted graph](Sculptor.md) on any patch. It has the same
 
 The route uses numerical Levi-Civita transport. Refine the step count to check drift. The seam changes coordinates exactly up to floating-point arithmetic. The project stores the editable atlas. A script replays the chosen route. A schematic stores endpoint maps.
 
+## Networks across painted charts
+
+[Open the atlas network workshop](https://nemonesciat.github.io/Tensor-Space/atlas-network-068.html#atlasNetwork) or [run the two-route example](https://github.com/nemonesciat/TensorScript/blob/main/examples/atlas-network.tsr).
+
+`upper = crossEdge(seed; gB; E,S,-1,0.4; 48)` starts at the site of seed. It integrates along a straight chart segment to the east edge at (1,0.4), then enters the south edge of gB at (−0.4,−1). The sign reverses the edge parameter. The outward normal maps to the inward normal. Upper and lower slots use the orthogonal frame identification and its inverse transpose. Additional axes stay fixed. The result is located at the entry. Continue with another crossEdge or use vertex3 to reach the destination.
+
+Both metrics must be painted or sculpted squares with Euclidean rims. Each metric name identifies a patch. Repeated uses of an edge must agree on its partner and sign, including reverse crossings. Self-gluing uses distinct edges. Use a parameter strictly between −1 and 1. Steps default to 24 and range from 4 to 128 within the 4096-step program budget. The checks cover used edge pairs. They do not certify regularity at corners.
+
+To isolate the effect of paint, keep all joins and paths fixed and remove the brush parameters from painted. Compare the final norm. In Tensor Space, Flat atlas also removes sculpted heights. Diagram exports record the patch metrics and the actual crossings. Save the project to preserve the editable topology and placement.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.26.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.27.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

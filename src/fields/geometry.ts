@@ -1,7 +1,7 @@
 import { seamAt, sheetAt } from './routed.ts'
 import { vertex, type Site, type Arrival } from './diagram.ts'
 import { surfaceSample } from './sculpt.ts'
-import { painted, seam, compose2, square, type Edge } from './atlas.ts'
+import { boundary, painted, seam, compose2, square, type Edge } from './atlas.ts'
 import { along, loopReading, gaussian, type UV } from './paths.ts'
 import { parallelPath, loopTransport } from './holonomy.ts'
 import { fieldSample, divergence } from './differential.ts'
@@ -45,6 +45,22 @@ export function geometry(source: string, probe?: { metric: string; point: number
   const tileMetric = (op?: string) => op === 'painted' || op === 'sculpt'
   const paths = new Map<string, ReturnType<typeof along>>()
   let pathBudget = 4096
+  const identifications = new Map<string, string>()
+  function identify(a: string, b: string, sign: number) {
+    if (a === b) throw Error('Join two distinct edges.')
+    for (const [x, y] of [
+      [a, b],
+      [b, a],
+    ]) {
+      const key = y + ':' + sign
+      if (identifications.has(x) && identifications.get(x) !== key)
+        throw Error('Inconsistent edge identification for ' + x)
+      identifications.set(x, key)
+    }
+  }
+  function spend(n: number) {
+    if ((pathBudget -= n) < 0) throw Error('Use up to 4096 path steps per program.')
+  }
   const charts = new Map<string, ReturnType<typeof transition>>()
   const origins = new Map<string, ReturnType<typeof manifold>>()
   function frame(name: string) {
@@ -90,6 +106,41 @@ export function geometry(source: string, probe?: { metric: string; point: number
         return x
       }
       function evaluate(): Tensor {
+        if (op === 'crossEdge') {
+          const parts = body.split(';').map((x) => x.trim())
+          const [key, target, route = '', resolution = '24'] = parts
+          const t = nodes.get(key),
+            from = t?.site && nodes.get(t.site.metric),
+            to = nodes.get(target)
+          if (!t?.site || !from?.field || !to?.field || !tileMetric(from.op) || !tileMetric(to.op))
+            throw Error('Use a located tensor and painted or sculpted tiles.')
+          const [a, b, sg, y] = list(route)
+          if (
+            parts.length < 3 ||
+            parts.length > 4 ||
+            list(route).length !== 4 ||
+            !['1', '-1'].includes(sg) ||
+            !/^\d+$/.test(resolution)
+          )
+            throw Error('Use crossEdge(T; target; E,W,1,0; steps).')
+          const parameter = numbers(y)[0]
+          const exit = boundary(a as Edge, parameter),
+            entry = boundary(b as Edge, +sg * parameter)
+          identify(from.name + '.' + a, target + '.' + b, +sg)
+          const J = seam(from.field.frame, to.field.frame, exit, entry, a as Edge, b as Edge, +sg)
+          const run = vertex(
+            from.field,
+            { metric: from.name, point: exit },
+            'pass',
+            [{ ...t, site: t.site }],
+            +resolution,
+            spend,
+          )
+          site = { metric: target, point: entry }
+          inputs.push(key, target)
+          arrivals = run.arrivals
+          return seamAt(run.value, site, J.data)
+        }
         if (op === 'sheetAt' || op === 'seamAt') {
           const parts = body.split(';').map((x) => x.trim())
           const [id, xy, spec, extra, entries] = parts
@@ -122,9 +173,7 @@ export function geometry(source: string, probe?: { metric: string; point: number
             inputs.push(k)
             return { ...value, site: value.site }
           })
-          const result = vertex(metric.field, site, operation, values, +resolution, (n) => {
-            if ((pathBudget -= n) < 0) throw Error('Use up to 4096 path steps per program.')
-          })
+          const result = vertex(metric.field, site, operation, values, +resolution, spend)
           arrivals = result.arrivals
           return result.value
         }

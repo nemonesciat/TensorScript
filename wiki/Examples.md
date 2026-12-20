@@ -7,6 +7,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [arithmetic.localPart.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.localPart.tsr) | `run` | pass |
 | [arithmetic.replication.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.replication.tsr) | `run` | pass |
 | [arithmetic.valuation.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.valuation.tsr) | `run` | pass |
+| [atlas-network.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/atlas-network.tsr) | `geometry` | 8 numerical nodes |
 | [atlas.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/atlas.tsr) | `geometry` | 14 numerical nodes |
 | [category.square.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.square.tsr) | `run` | pass |
 | [category.tensorSquare.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/category.tensorSquare.tsr) | `run` | pass |
@@ -72,4 +73,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.26.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.27.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

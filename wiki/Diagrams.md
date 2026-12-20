@@ -38,8 +38,10 @@ Run [the two-chart ribbon](https://github.com/nemonesciat/TensorScript/blob/main
 - `vertex3(g; u,v; pass; T)` carries every slot. Each slot uses a tangent plane and fixed extra axes. Upper slots use the transport matrix, lower slots its inverse transpose. In the local orthonormal frame `joinSheets` and `subtractSheets` require compatible units and slots, `entry` takes one-based coordinates, and `traceAxes` contracts two distinct equal-size axes using the orthonormal metric for same variance. Standard three-component operations require dimensionless inputs.
 - `seamAt(h; s,t; T; a,b,c,d)` identifies the current exit with the target entry by a row-major orthogonal matrix in the two local orthonormal frames. Use pass to reach the exit first and another pass to continue. Chain any number within the declaration and integration budgets. The user supplies the identification. Orthogonality is checked at that point. Smoothness on overlaps and global consistency are separate obligations.
 
+Use [crossEdge](Atlas.md#networks-across-painted-charts) for routed networks on painted or sculpted patches.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.26.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.27.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
