@@ -11,6 +11,8 @@ radius = 0.02
 
 Run `tsr local examples/local-crossing.tsr`. The JSON contains the patch and sampled crossing arcs. Each crossing records two material coordinate pairs in degrees, a common position and the distance between their computed images. IR stores the replay inputs. The [eversion article](Topology.md) explains the underlying parametrization.
 
+For higher orders and simultaneous probes use the [Local Geometry Inspector](Inspector.md).
+
 ## Compare with a singularity
 
 ```local

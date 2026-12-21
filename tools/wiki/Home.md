@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Local Geometry Inspector · Taylor comparisons](Inspector.md)
+
 [Intersections and local Jacobians](Neighborhoods.md)
 
 [Topology · sphere eversion](Topology.md)

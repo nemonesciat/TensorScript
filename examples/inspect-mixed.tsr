@@ -1,0 +1,9 @@
+inspect Mixed(x,y)
+shape = scalar
+field = x^2*y^2+x^3-y
+component = 1
+axes = x,y
+order = 4
+radius = 1
+A = probe(0,0)
+B = probe(1,-1)

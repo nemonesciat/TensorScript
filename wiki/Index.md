@@ -108,6 +108,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [import](Definitions.md#import) · Definitions
 - [import-lean](Commands.md#import-lean) · Commands
 - [inner](Frames.md#inner) · Frames
+- [inspect](Commands.md#inspect) · Commands
 - [inverse](Frames.md#inverse) · Frames
 - [ir](Commands.md#ir) · Commands
 - [jacobian](Charts.md#jacobian) · Charts
@@ -226,4 +227,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.44.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.45.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

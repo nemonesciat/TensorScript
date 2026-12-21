@@ -1,0 +1,10 @@
+inspect Wave(x,y,z)
+shape = 2,2
+field = sin(x+y)*exp(-z); x*y; x*y; cos(x-y)+z^2
+component = 1
+axes = x,y
+order = 3
+radius = 0.75
+A = probe(0,0,0)
+B = probe(1.5707963267948966,0,0)
+C = probe(0,0,1)

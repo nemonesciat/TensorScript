@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Local Geometry Inspector · Taylor comparisons](Inspector.md)
+
 [Intersections and local Jacobians](Neighborhoods.md)
 
 [Topology · sphere eversion](Topology.md)
@@ -89,4 +91,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.44.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.45.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

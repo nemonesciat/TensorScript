@@ -43,6 +43,8 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [geometry.ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.ricci.tsr) | `run` | pass |
 | [gluing.proof](https://github.com/nemonesciat/TensorScript/blob/main/examples/gluing.proof) | `proof` | open · 1 open inputs |
 | [gram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/gram.tsr) | `geometry` | 10 numerical nodes |
+| [inspect-mixed.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/inspect-mixed.tsr) | `inspection` | 2 Taylor probes |
+| [inspect-wave.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/inspect-wave.tsr) | `inspection` | 3 Taylor probes |
 | [jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/jacobi.tsr) | `run` | pass |
 | [lattice-cost.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/lattice-cost.tsr) | `run` | pass, pass, pass, pass |
 | [liveCaps.live](https://github.com/nemonesciat/TensorScript/blob/main/examples/liveCaps.live) | `live` | 7 live nodes |
@@ -112,4 +114,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.44.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.45.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

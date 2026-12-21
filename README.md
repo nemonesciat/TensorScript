@@ -199,3 +199,7 @@ Original software is available under the [MIT License](LICENSE), copyright © 20
 ## Intersections and local maps
 
 [Local programs](wiki/Neighborhoods.md) evaluate patches, Jacobians, numerical rank and tangent errors for eversion and three-component maps of two variables. Eversion programs also return pairs of crossing coordinates.
+
+## Local Geometry Inspector
+
+[Inspect field components](wiki/Inspector.md) at up to four probes. Compare degree-zero through degree-six Taylor approximations on the same coordinate slice and inspect sampled errors.

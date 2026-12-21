@@ -148,6 +148,7 @@ check|check examples/pullback.tsr|Test assertions without printing all intermedi
 debug|debug examples/nested-jacobi.tsr J|Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
 ir|ir examples/ricci.tsr|Emit a replayable mathematical graph. Use .live for live networks.
 metric|metric examples/metric-chart-1.tsr|Derive metric compatibility, curvature and divergence exactly.
+inspect|inspect examples/inspect-wave.tsr|Compare tensor component neighborhoods with bivariate Taylor polynomials through order six.
 local|local examples/local-crossing.tsr|Compare a mapped patch with its differential and sample eversion crossings.
 topology|topology examples/eversion.tsr|Compute the immersion, differential, Gram matrix and pushed tangent dyad.
 spacetime|spacetime examples/spacetime-1.tsr|Derive static spherical curvature and optionally trace an equatorial geodesic.
