@@ -404,6 +404,13 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`readTensorViews(t, raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L70) · function
 - [`componentPlane(shape, data, prefix)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L76) · function
 
+## fields/world.ts
+
+- [`WorldTensor`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/world.ts#L2) · type
+- [`worldSample(t, input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/world.ts#L13) · function
+- [`WorldInputs`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/world.ts#L45) · type
+- [`worldResults(batch)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/world.ts#L50) · function
+
 ## gluing-examples.ts
 
 - [`gluingExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/gluing-examples.ts#L1) · value
@@ -618,4 +625,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.52.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.53.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
