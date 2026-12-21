@@ -19,6 +19,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`usesAlgebra(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L7) · function
 - [`algebra(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L71) · function
 
+## atlas-examples.ts
+
+- [`atlasExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/atlas-examples.ts#L1) · value
+
 ## bianchi.ts
 
 - [`bianchiExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/bianchi.ts#L1) · value
@@ -176,6 +180,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`surgery(f)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L104) · function
 - [`capRadius(b, k, angle)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L117) · function
 
+## fields/geodesic-atlas.ts
+
+- [`wrapAngle(a)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L6) · function
+- [`AtlasPlan`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L7) · type
+- [`isGeodesicAtlas(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L17) · function
+- [`atlasSource(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L18) · function
+- [`atlasPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L30) · function
+- [`chartDistance(surface, [x, y], [u, v])`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L91) · function
+- [`geodesicAtlas(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L144) · function
+
 ## fields/geometry.ts
 
 - [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L23) · type
@@ -244,6 +258,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`isNeighborhood(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L5) · function
 - [`neighborhoodPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L6) · function
 - [`neighborhoodSource(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L61) · function
+- [`sphereFrame([x, y])`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L87) · function
 - [`exponential(p, [x, y])`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L146) · function
 - [`logarithm(p, target)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L158) · function
 - [`predict(coefficients, r, order)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L208) · function
@@ -360,9 +375,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L29) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L47) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L125) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L31) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L49) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L131) · function
 
 ## language/abstract.ts
 
@@ -568,4 +583,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.47.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.48.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

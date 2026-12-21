@@ -84,7 +84,7 @@ function basis(g: number[]) {
   if (!(x > 0 && z > 0)) throw Error('A positive definite metric is required.')
   return (a: number, b: number) => [(a - (y * b) / z) / x, b / z]
 }
-function sphereFrame([x, y]: number[]) {
+export function sphereFrame([x, y]: number[]) {
   return [
     [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)],
     [-Math.sin(x), Math.cos(x), 0],

@@ -1,0 +1,10 @@
+geodesicAtlas Conflict
+surface = torus
+A = -1,-0.35
+B = 0.1,0.9
+C = 1,-0.4
+probe = 0.15,0.12
+radius = 1.65
+seams = AB,BC,AC
+tensor = 2,1,0,1
+target = 1,0,1,2

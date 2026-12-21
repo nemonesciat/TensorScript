@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Geodesic atlas and cut loci](Geodesic-Atlas.md)
+
 [Geodesic neighborhoods and reconstruction](Geodesic-Neighborhoods.md)
 
 [Covariant Taylor expansions and transport](Covariant-Taylor.md)

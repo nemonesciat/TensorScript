@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Geodesic atlas and cut loci](Geodesic-Atlas.md)
+
 [Geodesic neighborhoods and reconstruction](Geodesic-Neighborhoods.md)
 
 [Covariant Taylor expansions and transport](Covariant-Taylor.md)
@@ -95,4 +97,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.47.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.48.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

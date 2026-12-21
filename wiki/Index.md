@@ -89,6 +89,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [gauge.curvature](Library-gauge-curvature.md) · Library
 - [gaussian](Frames.md#gaussian) · Frames
 - [generic](Definitions.md#generic) · Definitions
+- [geodesic-atlas](Commands.md#geodesic-atlas) · Commands
 - [geometry](Commands.md#geometry) · Commands
 - [geometry.christoffel](Library-geometry-christoffel.md) · Library
 - [geometry.covariant](Library-geometry-covariant.md) · Library
@@ -229,4 +230,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.47.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.48.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

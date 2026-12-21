@@ -10,7 +10,9 @@ import { isLocal, localPlan } from './fields/local.ts'
 import { isInspection, inspectionPlan } from './fields/inspector.ts'
 import { isCovariantTaylor, covariantPlan } from './fields/covariant-taylor.ts'
 import { isNeighborhood, neighborhoodPlan } from './fields/neighborhood.ts'
+import { isGeodesicAtlas, atlasPlan } from './fields/geodesic-atlas.ts'
 type Mode =
+  | 'geodesicAtlas'
   | 'neighborhood'
   | 'covariantTaylor'
   | 'inspection'
@@ -46,28 +48,32 @@ export function tensorIR(p: Program) {
 
 export function mathIR(
   source: string,
-  mode: Mode = isNeighborhood(source)
-    ? 'neighborhood'
-    : isCovariantTaylor(source)
-      ? 'covariantTaylor'
-      : isInspection(source)
-        ? 'inspection'
-        : isLocal(source)
-          ? 'local'
-          : isTopology(source)
-            ? 'topology'
-            : isSpacetime(source)
-              ? 'spacetime'
-              : isMetricChart(source)
-                ? 'metric'
-                : isAbstract(source)
-                  ? 'abstract'
-                  : isFieldSource(source)
-                    ? 'field'
-                    : 'tensor',
+  mode: Mode = isGeodesicAtlas(source)
+    ? 'geodesicAtlas'
+    : isNeighborhood(source)
+      ? 'neighborhood'
+      : isCovariantTaylor(source)
+        ? 'covariantTaylor'
+        : isInspection(source)
+          ? 'inspection'
+          : isLocal(source)
+            ? 'local'
+            : isTopology(source)
+              ? 'topology'
+              : isSpacetime(source)
+                ? 'spacetime'
+                : isMetricChart(source)
+                  ? 'metric'
+                  : isAbstract(source)
+                    ? 'abstract'
+                    : isFieldSource(source)
+                      ? 'field'
+                      : 'tensor',
   clock = 0,
 ) {
   const base = { format, source }
+  if (mode === 'geodesicAtlas')
+    return { ...base, mode, domain: 'normal chart transitions', ...atlasPlan(source) }
   if (mode === 'neighborhood')
     return { ...base, mode, domain: 'geodesic polar', ...neighborhoodPlan(source) }
   if (mode === 'covariantTaylor')
@@ -137,6 +143,7 @@ export function readIR(raw: unknown) {
       'spacetime',
       'topology',
       'local',
+      'geodesicAtlas',
       'neighborhood',
       'covariantTaylor',
       'inspection',

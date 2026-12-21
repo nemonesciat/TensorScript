@@ -45,6 +45,9 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [field-metric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-metric.tsr) | `run` | 7 polynomial fields |
 | [film.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/film.tsr) | `run` | 3 polynomial fields and numerical integration |
 | [functions.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/functions.tsr) | `run` | pass |
+| [geodesic-atlas-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geodesic-atlas-1.tsr) | `geodesicAtlas` | Compatible at the probe |
+| [geodesic-atlas-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geodesic-atlas-2.tsr) | `geodesicAtlas` | Compatible at the probe |
+| [geodesic-atlas-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geodesic-atlas-3.tsr) | `geodesicAtlas` | Unresolved or conflicting |
 | [geometry.pullMetric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.pullMetric.tsr) | `run` | pass, pass |
 | [geometry.ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.ricci.tsr) | `run` | pass |
 | [gluing.proof](https://github.com/nemonesciat/TensorScript/blob/main/examples/gluing.proof) | `proof` | open · 1 open inputs |
@@ -127,4 +130,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.47.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.48.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
