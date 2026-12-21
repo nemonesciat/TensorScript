@@ -148,6 +148,7 @@ check|check examples/pullback.tsr|Test assertions without printing all intermedi
 debug|debug examples/nested-jacobi.tsr J|Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
 ir|ir examples/ricci.tsr|Emit a replayable mathematical graph. Use .live for live networks.
 metric|metric examples/metric-chart-1.tsr|Derive metric compatibility, curvature and divergence exactly.
+wires|wires examples/wires.json|Replay typed operations over Cartesian tensors. See Studio Views.
 world|world examples/world.json|Evaluate independent Cartesian snapshots on a shared probe. See Studio Views.
 disk-curvature|disk-curvature examples/geodesic-atlas-1.tsr|Sample a new conformal metric on Atlas or Gluing disks. See Studio Views.
 views|views examples/typed-slots.tsr|Inspect ordered tensor slots, component planes and geometric requirements.

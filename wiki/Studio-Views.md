@@ -24,14 +24,20 @@ For disk radius r, set f = strength × (r/π) × mean(h). On the unit sphere eac
 
 ## Explorer World
 
-[Open the interactive world](https://nemonesciat.github.io/Tensor-Space/world-096.html#world). Drag objects from the Workbench list into the world, or click + beside a name. Each placement copies the current numerical values. Several copies can have different poses and colors. Use Project to save the complete scene. **Export inputs** saves the numerical comparison for `tsr world world.json`. Try `tsr world examples/world.json` in the source checkout.
+[Open the interactive world](https://nemonesciat.github.io/Tensor-Space/wires-097.html#liveWorld). Drag objects from the Workbench list into the world, or click + beside a name. New top-level placements follow the named result. Freeze to keep a numerical copy. Several copies can have different poses and colors. Use Project to save the complete scene. **Export inputs** saves the numerical comparison for `tsr world world.json`. Try `tsr world examples/world.json` in the source checkout.
 
 The `tensorscript/world/1` JSON object contains one input triple and an ordered objects array of up to 24 entries. Each entry declares name, frame `euclidean3`, kind and finite row-major values. A vector (3 entries) is constant. A map (9) acts on the common input u. A bilinear tensor (27, output index first) requires bindAxis = 1, 2 or 3 and evaluates T(eᵢ,u). Its displayed matrix consists of row i from each output slice, matching Workbench bind. No frame is inferred from an arbitrary sheet. The API operations worldSample and worldResults return the effective matrix when applicable, output vector and Euclidean length. Repeated names are allowed and order is preserved.
 
 The mesh shows the image of the unit sphere. The arrow shows the output at the shared probe. Translation, visual rotation, magnification and visibility affect presentation only. Changing the bound axis or the input changes the mathematical observation. Hidden objects remain in the export. These are floating-point computations.
 
+## Live wires
+
+Open [Explorer World](https://nemonesciat.github.io/Tensor-Space/wires-097.html#liveWorld). Choose Wire and pick two linked objects. Two maps A then B create compose(B, A), so A acts first. A map and vector produce apply, two vectors produce add, and a bilinear tensor and vector bind the first input. Use the result's input selectors to change a connection. Placement, rotation and display scale are visual only. Freeze holds a copy. Links resolve by top-level name and kind.
+
+Run `tsr wires examples/wires.json` or substitute an Export wires file. The tensorscript/wires/1 format contains Cartesian numerical inputs and named steps with op and two argument names. The planner wirePlan chooses an operation. runWires checks dependencies, types and cycles and evaluates apply, compose, add, bind, plus and minus. Other expressions become numerical leaves at export time. Save the Workbench source to retain parameter dependence.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.53.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.54.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

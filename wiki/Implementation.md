@@ -404,6 +404,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`readTensorViews(t, raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L70) · function
 - [`componentPlane(shape, data, prefix)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L76) · function
 
+## fields/wires.ts
+
+- [`WireOp`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L4) · type
+- [`WireStep`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L5) · type
+- [`WireProgram`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L6) · type
+- [`isWireOp(key)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L19) · function
+- [`wirePlan(from, to)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L20) · function
+- [`wireValues(op, a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L43) · function
+- [`runWires(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L60) · function
+
 ## fields/world.ts
 
 - [`WorldTensor`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/world.ts#L2) · type
@@ -625,4 +635,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.53.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.54.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

@@ -228,6 +228,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [weyl](Frames.md#weyl) · Frames
 - [wire](Exact.md#wire) · Exact
 - [wireAt](Frames.md#wireat) · Frames
+- [wires](Commands.md#wires) · Commands
 - [workbench](Commands.md#workbench) · Commands
 - [world](Commands.md#world) · Commands
 - [zero](Definitions.md#zero) · Definitions
@@ -236,4 +237,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.53.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.54.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

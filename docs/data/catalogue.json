@@ -50,7 +50,7 @@
     "summary": "Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Commands.md",
     "group": "Wiki",
-    "keys": "command-line in-this-chapter run check debug ir metric world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
+    "keys": "command-line in-this-chapter run check debug ir metric wires world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/commands/"
   },
   {
@@ -185,7 +185,7 @@
     "summary": "These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Implementation.md",
     "group": "Wiki",
-    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests discoveryts dissectionts fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelocalts languageparserts languageproductsts languageruntimets languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants livets metric-examplests neighborhood-examplests notebookts proofsboundsts proofscanvas-examplests proofscanvasts proofsexamplests proofslean-inputts proofssurgeryts recurrentts spacetime-examplests sweepts symbolicts",
+    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests discoveryts dissectionts fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelocalts languageparserts languageproductsts languageruntimets languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants livets metric-examplests neighborhood-examplests notebookts proofsboundsts proofscanvas-examplests proofscanvasts proofsexamplests proofslean-inputts proofssurgeryts recurrentts spacetime-examplests sweepts symbolicts",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/"
   },
   {
@@ -563,7 +563,7 @@
     "summary": "Run tsr views examples/typed-slots.tsr. Each geometry program result reports its original ordered slots, coordinate names, orientation, units, shape and available component plane. The geometry field is…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Studio-Views.md",
     "group": "Wiki",
-    "keys": "studio-views-and-tensor-types inspect-a-typed-tensor presentation-contract disk-curvature-in-the-geometry-layout explorer-world",
+    "keys": "studio-views-and-tensor-types inspect-a-typed-tensor presentation-contract disk-curvature-in-the-geometry-layout explorer-world live-wires",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/studio-views/"
   },
   {
@@ -725,7 +725,7 @@
     "summary": "See the wiki for the other evaluators, notation, operations and evidence conventions.",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/LANGUAGE.md",
     "group": "Guide",
-    "keys": "tensorscript-exact-and-symbolic-language types library-imports reusable-functions bounds compatibility-and-machine-interchange proof-maps ordered-tensor-slots finite-claims-and-local-arithmetic named-products generic-spaces formal-maps coordinate-fields slot-dissection comparing-projection-routes static-spherical-spacetimes sphere-eversion intersections-and-local-maps local-geometry-inspector covariant-taylor-comparisons geodesic-neighborhoods disk-curvature-in-the-geometry-layout explorer-world",
+    "keys": "tensorscript-exact-and-symbolic-language types library-imports reusable-functions bounds compatibility-and-machine-interchange proof-maps ordered-tensor-slots finite-claims-and-local-arithmetic named-products generic-spaces formal-maps coordinate-fields slot-dissection comparing-projection-routes static-spherical-spacetimes sphere-eversion intersections-and-local-maps local-geometry-inspector covariant-taylor-comparisons geodesic-neighborhoods disk-curvature-in-the-geometry-layout explorer-world live-wires",
     "url": "https://nemonesciat.github.io/TensorScript/reference/language/"
   },
   {
