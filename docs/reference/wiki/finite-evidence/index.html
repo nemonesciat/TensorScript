@@ -9,7 +9,7 @@ assert exists _i,_j : T[_i,_j] = S[_i,_j]
 node src/cli.mjs replay-evidence swap.tsr report.json
 </code></pre>
 <p>The first assertion has a witness at (1,1), where both entries are 1. Both commands initially succeed. Replace exists with forall and regenerate the report. The revised assertion has a counterexample at (1,2), where 2 differs from 3. Both commands return status 1 after the change because the assertion fails. Status 0 means all assertions pass. Status 2 indicates an error such as a changed report or invalid source.</p>
-<h2 id="reading-the-report">Reading the report</h2><p>The format is <code>tensorscript/finite-evidence/1</code>. Each assertion records its line, elaborated operands, quantifier and ordered output slots. Coordinates start at one and the last slot varies fastest. Scalars have the single coordinate tuple (). Values are exact decimal integer strings. An ordinary assertion compares all components.</p>
+<h2 id="reading-the-report">Reading the report</h2><p>The format is <code>tensorscript/finite-evidence/1</code>. Each assertion records its line, elaborated operands, quantifier and ordered output slots. Coordinates start at one and the last slot varies fastest. Scalars have the single coordinate tuple (). Values are exact integer or reduced rational strings. An ordinary assertion compares all components.</p>
 <table>
 <thead>
 <tr>
@@ -35,8 +35,8 @@ node src/cli.mjs replay-evidence swap.tsr report.json
 </tr>
 </tbody></table>
 <p>The examined count describes the comparison scan, excluding the work of evaluating the operands. The last two outcomes exhaust the finite range and have no decisive tuple.</p>
-<h2 id="scope-and-trust">Scope and trust</h2><p>Replay recomputes the report from separately supplied source and compares every field. It normalizes CRLF and a leading byte order mark. Even a comment edit otherwise changes the source. Replay uses the same compiler and integer evaluator. It provides reproducibility for this input only. It establishes neither a universal law over arbitrary tensors nor an independently checked Lean proof.</p>
-<p>Use concrete integer programs with at least one assertion. Symbolic programs and sampled fields require their own evidence methods.</p>
+<h2 id="scope-and-trust">Scope and trust</h2><p>Replay recomputes the report from separately supplied source and compares every field. It normalizes CRLF and a leading byte order mark. Even a comment edit otherwise changes the source. Replay uses the same compiler and exact evaluator. It provides reproducibility for this input only. It establishes neither a universal law over arbitrary tensors nor an independently checked Lean proof.</p>
+<p>Use concrete <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-domains/">integer or rational programs</a> with at least one assertion. Symbolic programs and sampled fields require their own evidence methods.</p>
 <hr>
 <p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
 <p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>

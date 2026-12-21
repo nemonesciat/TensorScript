@@ -42,6 +42,7 @@ function tuple(entries: string[]) {
 export function emitLean(program: Program): string {
   const validated = readProgram(program)
   evaluate(validated) // Enforce the integer growth limit. Never use results as proof.
+  if (validated.format === 'tensorscript/4') return emitComponents(validated)
   if (
     validated.nodes.some(
       (n) =>

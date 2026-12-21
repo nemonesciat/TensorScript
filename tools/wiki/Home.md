@@ -1,6 +1,6 @@
 # TensorScript · A working mathematical reference
 
-[Mathematical conformance](Conformance.md) · [Exact witnesses and counterexamples](Finite-Evidence.md)
+[Exact scalar domains](Scalar-Domains.md) · [Mathematical conformance](Conformance.md) · [Exact witnesses and counterexamples](Finite-Evidence.md)
 
 [Predicting the order of gradient updates](Schedule-Order.md)
 

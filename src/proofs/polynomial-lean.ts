@@ -1,4 +1,4 @@
-import { dimensions, literal, sizesOf, coordinates, type Node } from '../core.ts'
+import { scalarDomain, dimensions, literal, sizesOf, coordinates, type Node } from '../core.ts'
 import { polynomialProgram } from './conformance.ts'
 import { fail } from '../language/types.ts'
 
@@ -6,6 +6,7 @@ import { fail } from '../language/types.ts'
 // Bound both eager products and duplication when a shared subexpression is inlined.
 export function polynomialLean(source: string) {
   const p = polynomialProgram(source)
+  const domain = scalarDomain(p)
   const inputs: string[] = [],
     premises: string[] = [],
     lines = ['namespace TensorScriptPolynomial']
@@ -20,7 +21,7 @@ export function polynomialLean(source: string) {
   }
   function product(n: Node, offset: number) {
     const [a, b] = n.args.map((k) => expressions.get(k)!)
-    if (literal(n.op)) return '(' + n.args[offset] + ' : Int)'
+    if (literal(n.op)) return '(' + n.args[offset] + ' : ' + domain + ')'
     if (n.op === 'symbol') {
       const id = '_x' + inputs.length
       if (inputs.length >= 100) fail(n.line, 'Use at most 100 symbolic components for Lean.')
@@ -28,6 +29,12 @@ export function polynomialLean(source: string) {
       lines.push('-- ' + id + ' = ' + n.name + '[' + tuple.join(',') + '] (line ' + n.line + ')')
       inputs.push(id)
       return id
+    }
+    if (n.op === 'div') {
+      const divisor = p.nodes.find((x) => x.name === n.args[1])!
+      if (!literal(divisor.op) || divisor.args[0] === '0')
+        fail(n.line, 'Lean polynomial export needs a nonzero literal divisor.')
+      return '(' + a[0] + ' / ' + b[0] + ')'
     }
     if (n.op === 'copy' || n.op === 'asRow' || n.op === 'asColumn') return a[offset]
     if (n.op === 'add' || n.op === 'sub')
@@ -94,7 +101,7 @@ export function polynomialLean(source: string) {
         )
       })
   }
-  const binders = '(' + inputs.join(' ') + ' : Int) ' + premises.join(' ')
+  const binders = '(' + inputs.join(' ') + ' : ' + domain + ') ' + premises.join(' ')
   for (const [index, c] of p.checks.entries()) {
     const left = expressions.get(c.left)!,
       right = expressions.get(c.right)
@@ -110,7 +117,7 @@ export function polynomialLean(source: string) {
         ' : ' +
         v +
         ' = ' +
-        (right ? right[i] : '(0 : Int)') +
+        (right ? right[i] : '(0 : ' + domain + ')') +
         ' := by grind'
       charge(statement.length)
       lines.push(statement)

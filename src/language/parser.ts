@@ -23,6 +23,8 @@ export function compile(source: string): Program {
 
   const rows = source.split(/\r\n?|\n/)
   if (rows.length > 2048) fail(0, 'Use at most 2048 lines.')
+  let domain: 'Int' | 'Rat' | undefined
+  const first = rows.findIndex((row) => row.split('#', 1)[0].trim())
   const concrete: Space[] = []
   const global = new Map<string, Node>(),
     functions = new Map<string, Template>(),
@@ -31,9 +33,19 @@ export function compile(source: string): Program {
   let nested = false
   let current: Template | undefined
   function parseLine(raw: string, i: number, origin?: { id: string; step: number }) {
-    const line = i + 1,
-      text = raw.split('#', 1)[0].trim()
+    const line = i + 1
+    let text = raw.split('#', 1)[0].trim()
     if (!text) return
+    if (!origin && /^domain\s+(Int|Rat)$/.test(text)) {
+      if (i !== first) fail(line, 'Declare the scalar domain once before all calculations.')
+      domain = text.endsWith('Rat') ? 'Rat' : 'Int'
+      return
+    }
+    if (domain === 'Rat' && !origin) {
+      if (/\bInt\b/.test(text)) fail(line, 'Use Rat for scalars in domain Rat.')
+      // The existing slot grammar uses Int for the empty tuple.
+      text = text.replace(/\bRat\b/g, 'Int')
+    }
     const spaces = current?.params.length
       ? concrete.concat(current.params.map((name) => ({ name, line, dimension: 1 })))
       : concrete
@@ -45,6 +57,7 @@ export function compile(source: string): Program {
       fail(line, 'Define ' + key + ' on an earlier line.')
     function fresh(key: string) {
       checkName(key, line)
+      if (domain === 'Rat' && key === 'Int') fail(line, 'Rat is reserved for scalars.')
       if (
         names.has(key) ||
         products.has(names, key) ||
@@ -95,7 +108,8 @@ export function compile(source: string): Program {
 
     const symbols = /^symbol\s+([^:]+)\s*:\s*(.+)$/.exec(text)
     if (symbols) {
-      if (current || !spaces.length) fail(line, 'Declare map symbols at top level after spaces.')
+      if (current || (!spaces.length && !domain))
+        fail(line, 'Declare map symbols at top level after spaces.')
       const tag = symbols[2].trim().replace(/^End\((\w+)\)$/, '$1 -> $1')
       const slots = annotation(tag, line, spaces)
       const [m, n] = shape(spaces, slots)
@@ -211,7 +225,7 @@ export function compile(source: string): Program {
     const [, name, tag, expr] = definition
     if (!returning) fresh(name)
     if (names.size >= 40) fail(line, 'Use at most 40 definitions.')
-    if (!spaces.length && (tag || expr.includes('[')))
+    if (!domain && !spaces.length && (tag || expr.includes('[')))
       fail(line, 'Declare a named space first, for example space V = 3.')
     const expected = returning
       ? current!.output
@@ -238,6 +252,7 @@ export function compile(source: string): Program {
       return
     }
     const expanded = lowerExpression(expr, name, expected, {
+      domain,
       names,
       functions,
       params: current?.params ?? [],
@@ -255,8 +270,10 @@ export function compile(source: string): Program {
     fail(0, 'Use at most 32768 characters of legacy source.')
   if (!global.size) fail(0, 'Define at least one value.')
   const nodes = [...global.values()]
+
   if (global.has('zero') && nodes.some((n) => n.op === 'symbol'))
     fail(global.get('zero')!.line, 'The name zero is reserved in formal programs.')
+  if (domain) return { format: 'tensorscript/4', domain, source, spaces, nodes, checks }
   if (
     products.schemas.size ||
     nested ||

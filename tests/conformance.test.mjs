@@ -7,7 +7,7 @@ import { conform } from '../src/proofs/conformance.ts'
 import { polynomialLean } from '../src/proofs/polynomial-lean.ts'
 import { emitLean } from '../src/lean.ts'
 const file = (name) => readFileSync('examples/' + name + '.tsr', 'utf8')
-const pairs = ['duality', 'jacobi', 'swap', 'ricci'].map((name) => ({
+const pairs = ['duality', 'jacobi', 'swap', 'ricci', 'rational'].map((name) => ({
   name,
   source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
   sample: file('conformance/' + name + '-input'),
@@ -19,9 +19,19 @@ for (const { name, source, sample } of pairs) {
   test(name + ' compares every intermediate and emits a general integer obligation', () => {
     const r = conform(source, sample)
     assert.ok(r.exact.passed)
-    assert.equal(r.components, { duality: 42, jacobi: 92, swap: 19, ricci: 279 }[name])
+    assert.equal(
+      r.components,
+      { duality: 42, jacobi: 92, swap: 19, ricci: 279, rational: 27 }[name],
+    )
     assert.ok(r.claims.every((c) => c.closed && c.holds))
     const lean = polynomialLean(source)
+    if (name === 'rational') {
+      const values = evaluate(compile(r.exact.source)).values
+      assert.deepEqual(values.left, ['17/42', '-1/21'])
+      assert.deepEqual(values.average, ['2/3'])
+      assert.equal(r.exact.domain, 'rational')
+      assert.match(lean, /: Rat/)
+    }
     if (name === 'ricci') {
       assert.match(lean, /-- _x5 = g\[2,3\]/)
       assert.deepEqual(evaluate(compile(r.exact.source)).values.Ric, [
@@ -104,6 +114,18 @@ test(
       lean(polynomialLean(source), true)
       lean(emitLean(compile(conform(source, sample).exact.source)), true)
     }
+    const wrong = pairs[4].source.replace('5/6', '4/6')
+    const mismatch = conform(wrong, pairs[4].sample)
+    assert.equal(mismatch.claims[0].holds, false)
+    assert.equal(mismatch.claims[0].closed, false)
+    lean(polynomialLean(wrong), false)
+    // Check actual inequalities. A tactic timeout on a false equality is inconclusive.
+    const counterexample = emitLean(compile(mismatch.exact.source)).replace(
+      /(theorem claim1_\d+ : \w+) = /g,
+      '$1 ≠ ',
+    )
+    assert.equal(counterexample.match(/claim1_\d+ : \w+ ≠/g)?.length, 2)
+    lean(counterexample, true)
     lean(polynomialLean(commute), false)
     lean(emitLean(compile(conform(commute, maps).exact.source)), false)
     lean(polynomialLean(pairs[2].source.replace('assume symmetric(S,1,2)', '')), false)

@@ -1,3 +1,4 @@
+import { scalarDomain, exact as parseExact, times, type Exact } from '../language/scalars.ts'
 import { compile, coordinates, evaluate, literal, sizesOf, slotsOf, typeName } from '../core.ts'
 import { fail, same } from '../language/types.ts'
 import { algebraAt } from '../algebra.ts'
@@ -18,6 +19,8 @@ export function polynomialProgram(source: string) {
 export function conform(source: string, sample: string) {
   const p = polynomialProgram(source)
   const input = compile(sample)
+  if (scalarDomain(p) !== scalarDomain(input))
+    throw Error('Scalar domain mismatch. Declare the same domain in both files.')
   const symbols = p.nodes.filter((n) => n.op === 'symbol')
   if (
     input.checks.length ||
@@ -26,7 +29,7 @@ export function conform(source: string, sample: string) {
   )
     throw Error('Supply exactly one typed literal for each symbol.')
   const rows = source.split(/\r\n?|\n/)
-  const variables = new Map<string, bigint>()
+  const variables = new Map<string, Exact>()
   const declarations = new Map<number, string[]>()
   for (const n of symbols) {
     const value = input.nodes.find((v) => v.name === n.name)
@@ -37,7 +40,7 @@ export function conform(source: string, sample: string) {
     if (shape.some((d, i) => d !== supplied[i])) fail(n.line, 'Dimension mismatch for ' + n.name)
     value.args.forEach((v, k) => {
       const tuple = coordinates(shape, k).map((i) => i + 1)
-      variables.set(n.name + (tuple.length ? '[' + tuple.join(',') + ']' : ''), BigInt(v))
+      variables.set(n.name + (tuple.length ? '[' + tuple.join(',') + ']' : ''), parseExact(v))
     })
     for (const swap of n.swaps ?? []) {
       const stride = (i: number) => shape.slice(i + 1).reduce((x, y) => x * y, 1)
@@ -46,13 +49,20 @@ export function conform(source: string, sample: string) {
         size = shape[swap.i]
       value.args.forEach((v, k) => {
         const delta = (Math.floor(k / b) % size) - (Math.floor(k / a) % size)
-        if (BigInt(v) !== BigInt(swap.sign) * BigInt(value.args[k + delta * (a - b)]))
+        if (v !== String(times(BigInt(swap.sign), parseExact(value.args[k + delta * (a - b)]))))
           fail(swap.line, n.name + ' violates the declared swap at component ' + (k + 1))
       })
       rows[swap.line - 1] = ''
     }
     const lines = declarations.get(n.line) ?? []
-    lines.push(n.name + ' : ' + typeName(slotsOf(n)) + ' = tensor(' + value.args.join(',') + ')')
+    lines.push(
+      n.name +
+        ' : ' +
+        (n.kind === 'scalar' ? scalarDomain(p) : typeName(slotsOf(n))) +
+        ' = tensor(' +
+        value.args.join(',') +
+        ')',
+    )
     declarations.set(n.line, lines)
   }
   for (const [line, lines] of declarations) rows[line - 1] = lines.join('\n')

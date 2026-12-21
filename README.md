@@ -32,7 +32,7 @@
 
 **[TensorScript wiki](wiki/Home.md) · [Language index](wiki/Index.md) · [Library](wiki/Library.md) · [Worked examples](wiki/Examples.md) · [Theory](wiki/Theory.md)**
 
-TensorScript is an experimental language for inspectable tensor calculations. Use named integer modules and ordered indices for exact calculations, symbolic maps for algebraic identities, polynomial charts for differential forms, and real frames for numerical geometry. [Choose an evaluator](wiki/Notation.md) or [follow a calculation through the implementation](wiki/Execution.md).
+TensorScript is an experimental language for inspectable tensor calculations. Use [exact integer and rational domains](wiki/Scalar-Domains.md) and ordered indices for exact calculations, symbolic maps for algebraic identities, polynomial charts for differential forms, and real frames for numerical geometry. [Choose an evaluator](wiki/Notation.md) or [follow a calculation through the implementation](wiki/Execution.md).
 
 ## 0.29 · [Dynamic geometry](wiki/Atlas.md#dynamic-geometry)
 
@@ -176,7 +176,7 @@ Replace the filename with `-` for standard input. The JSON command emits the pro
 
 ## What has been checked?
 
-The evaluator uses bounded exact integers. [Lean](docs/LEAN.md) separately checks exported concrete equalities. The supplied general Lean theorem proves distributivity for all integer matrices and vectors of the specified dimensions. The [Jacobi example](examples/jacobi.tsr) checks one triple.
+The exact evaluator uses bounded integers or reduced fractions. [Lean](docs/LEAN.md) separately checks exported concrete equalities. The supplied general Lean theorem proves distributivity for all integer matrices and vectors of the specified dimensions. The [Jacobi example](examples/jacobi.tsr) checks one triple.
 
 ## Project guide
 

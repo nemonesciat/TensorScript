@@ -21,6 +21,7 @@ export type Op =
   | 'pull'
   | 'outer'
   | 'trace'
+  | 'div'
   | 'mul'
   | 'asRow'
   | 'asColumn'
@@ -49,6 +50,7 @@ export type Check = {
 export type Program = { nodes: Node[]; checks: Check[] } & (
   | { format: 'tensorscript/1' }
   | { format: 'tensorscript/2'; spaces: Space[] }
+  | { format: 'tensorscript/4'; domain: 'Int' | 'Rat'; spaces: Space[]; source: string }
   | { format: 'tensorscript/3'; spaces: Space[]; source: string }
 )
 export type Result = { values: Record<string, string[]>; checks: boolean[] }
@@ -113,7 +115,13 @@ export function describe(p: Program, node: Node) {
   if (node.slots?.axes) return typeName(node.slots) + ' · ' + sizesOf(p, node).join('×')
   if (!node.slots) return node.kind
   const [m, n] = dimensions(p, node)
-  return typeName(node.slots) + ' · ' + m + '×' + n
+  return (
+    (node.kind === 'scalar' && p.format === 'tensorscript/4' ? p.domain : typeName(node.slots)) +
+    ' · ' +
+    m +
+    '×' +
+    n
+  )
 }
 
 export function same(a: Slots, b: Slots, line: number, operation: string) {
@@ -148,6 +156,7 @@ export function infer(
     return a
   }
   const signature: Partial<Record<Op, [Kind, Kind]>> = {
+    div: ['scalar', 'scalar'],
     mul: ['scalar', 'scalar'],
     ord: ['scalar', 'scalar'],
     primePart: ['scalar', 'scalar'],

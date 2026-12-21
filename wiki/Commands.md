@@ -16,13 +16,13 @@ Find an adjacent-swap certificate of least height and then least area for two co
 
 `conform examples/conformance/duality.tsr examples/conformance/duality-input.tsr`
 
-Compare typed integer specialization with every polynomial component. See [Conformance](Conformance.md).
+Compare typed exact specialization with every polynomial component. See [Conformance](Conformance.md).
 
 ## polynomial-lean
 
 `polynomial-lean examples/conformance/duality.tsr`
 
-Export general integer component obligations at the declared dimensions. See [Conformance](Conformance.md).
+Export general exact component obligations at the declared dimensions. See [Conformance](Conformance.md).
 
 ## evidence
 

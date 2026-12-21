@@ -1,3 +1,5 @@
+import { exact, times, type Exact } from './language/scalars.ts'
+export { scalarDomain } from './language/scalars.ts'
 import { offsets } from './language/wire.ts'
 export { axesOf, sizesOf } from './language/types.ts'
 export { coordinates } from './language/wire.ts'
@@ -62,6 +64,12 @@ export function location(n: Program['nodes'][number]) {
 // Decode to canonical source. Check supplied types and argument spelling
 // against the inferred graph before exposing any node to an evaluator.
 export function readProgram(value: unknown): Program {
+  if ((value as { format?: unknown } | null)?.format === 'tensorscript/4') {
+    const raw = record(value, ['format', 'domain', 'source', 'spaces', 'nodes', 'checks'])
+    const p = compile(raw.source as string)
+    if (!matches(p, raw)) fail(0, 'The domain or graph differs from its source.')
+    return p
+  }
   if ((value as { format?: unknown } | null)?.format === 'tensorscript/3') {
     const raw = record(value, ['format', 'source', 'spaces', 'nodes', 'checks'])
     const p = compile(raw.source as string)
@@ -139,7 +147,7 @@ export function readProgram(value: unknown): Program {
 export function print(program: Program): string {
   const p = readProgram(program),
     lines: string[] = []
-  if (p.format === 'tensorscript/3') return p.source
+  if ('source' in p) return p.source
   if (p.format === 'tensorscript/2')
     for (const s of p.spaces) lines[s.line - 1] = 'space ' + s.name + ' = ' + s.dimension
   for (const n of p.nodes)
@@ -169,13 +177,16 @@ export function explain(program: Program, name: string, index: number) {
     throw Error('Component outside ' + name)
   const [a, b] = n.args
   const terms: { left: number; right?: number; factors?: number[]; value: string }[] = []
-  if (n.op === 'ord' || n.op === 'primePart') return { value: values[name][index], terms }
+  if (n.op === 'div' || n.op === 'ord' || n.op === 'primePart')
+    return { value: values[name][index], terms }
   if (n.wire) {
     for (const indices of offsets(n.wire, index))
       terms.push({
         left: indices[0],
         factors: indices,
-        value: String(indices.reduce((v, j, k) => v * BigInt(values[n.args[k]][j]), 1n)),
+        value: String(
+          indices.reduce<Exact>((v, j, k) => times(v, exact(values[n.args[k]][j])), 1n),
+        ),
       })
   } else if (!literal(n.op)) {
     if (n.op === 'copy' || n.op === 'asRow' || n.op === 'asColumn')
@@ -191,7 +202,7 @@ export function explain(program: Program, name: string, index: number) {
         terms.push({
           left: j,
           right: k,
-          value: String(BigInt(values[a][j]) * BigInt(values[b][k])),
+          value: String(times(exact(values[a][j]), exact(values[b][k]))),
         })
   }
   return { value: values[name][index], terms }

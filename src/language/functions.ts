@@ -26,7 +26,7 @@ export function header(text: string, line: number, spaces: Space[]): Template {
   checkName(name, line)
   if (
     operations.some((op) => op === name) &&
-    !['mul', 'asRow', 'asColumn', 'tensor', 'ord', 'primePart'].includes(name)
+    !['div', 'mul', 'asRow', 'asColumn', 'tensor', 'ord', 'primePart'].includes(name)
   )
     fail(line, 'Cannot redefine ' + name + '.')
   return {

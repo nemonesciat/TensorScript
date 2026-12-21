@@ -1,3 +1,4 @@
+import { scalarDomain } from './language/scalars.ts'
 import { local } from './language/local.ts'
 import { executeValidated } from './language/runtime.ts'
 import { dimensions, literal, type Program, typeName } from './language/types.ts'
@@ -14,7 +15,11 @@ function sum(xs: string[]): string {
 export function emitComponents(p: Program) {
   const values = executeValidated(p).values
   const names = new Map<string, string>()
-  const lines = ['namespace TensorScript', '-- Concrete integer components in row-major order.']
+  const domain = scalarDomain(p)
+  const lines = [
+    'namespace TensorScript',
+    '-- Concrete ' + domain + ' components in row-major order.',
+  ]
   let budget = 12000
   for (const [i, n] of p.nodes.entries()) {
     const [r, c] = dimensions(p, n)
@@ -44,6 +49,11 @@ export function emitComponents(p: Program) {
             ' : Nat)) ≠ 0 := by decide +kernel',
         )
         return n.op === 'ord' ? String(e) : prime + ' ^ (' + e + ' : Nat)'
+      }
+      if (n.op === 'div') {
+        const divisor = parent(1, 0)
+        lines.push('theorem nonzero' + i + ' : ' + divisor + ' ≠ 0 := by decide +kernel')
+        return parent(0, 0) + ' / ' + divisor
       }
       if (literal(n.op)) return n.args[j]
       if (n.op === 'add' || n.op === 'sub')
@@ -75,14 +85,14 @@ export function emitComponents(p: Program) {
       '-- ' +
         n.name +
         ' · ' +
-        typeName(n.slots!) +
+        (n.kind === 'scalar' ? domain : typeName(n.slots!)) +
         ' · source line ' +
         n.line +
         (n.origin ? ' · ' + n.origin.id + ' line ' + n.origin.step : ''),
     )
     for (let j = 0; j < r * c; j++) {
       if (--budget < 0) throw Error('Split large calculations before exporting Lean.')
-      lines.push('def n' + i + '_' + j + ' : Int := ' + expression(j))
+      lines.push('def n' + i + '_' + j + ' : ' + domain + ' := ' + expression(j))
     }
   }
   for (const [i, h] of p.checks.entries()) {

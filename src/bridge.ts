@@ -42,6 +42,8 @@ export function workbench(input: Program): string {
   const p = readProgram(input),
     { values } = evaluate(p),
     names = new Map<string, string>()
+  if (p.format === 'tensorscript/4' && p.domain === 'Rat')
+    throw Error('Rational programs require the exact evaluator.')
   if (p.nodes.some((n) => n.op === 'ord' || n.op === 'primePart'))
     throw Error('Local arithmetic stays in the exact inspector.')
   if (p.nodes.some((n) => n.wire || n.kind === 'tensor' || n.op === 'tensor'))

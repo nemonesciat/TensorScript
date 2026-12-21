@@ -119,10 +119,10 @@
   {
     "id": "wiki/Exact.md",
     "title": "Exact tensor algebra",
-    "summary": "A declared space is a finite free module over the integers with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with…",
+    "summary": "A declared space is a finite free module over the selected domain with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Exact.md",
     "group": "Wiki",
-    "keys": "exact-tensor-algebra in-this-chapter space int scalar vector covector map matrix tensor identity dim add sub mul apply compose pair pull outer trace asrow ascolumn ord primepart wire copy worked-program",
+    "keys": "exact-tensor-algebra in-this-chapter space domain rat div int scalar vector covector map matrix tensor identity dim add sub mul apply compose pair pull outer trace asrow ascolumn ord primepart wire copy worked-program",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/exact/"
   },
   {
@@ -221,7 +221,7 @@
     "summary": "These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Implementation.md",
     "group": "Wiki",
-    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests discoveryts dissectionts fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelocalts languageparserts languageproductsts languageruntimets languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants livets metric-examplests neighborhood-examplests notebookts proofsbianchits proofsboundsts proofscanvas-examplests proofscanvasts proofsconformancets proofsexamplests proofsfinitets proofslean-inputts proofspath-replayts proofspath-searchts proofsperturbationsts proofspolynomial-leants proofssurgeryts proofstheorem-leants proofstheoremsts recurrentts spacetime-examplests sweepts symbolicts",
+    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests discoveryts dissectionts fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelocalts languageparserts languageproductsts languageruntimets languagescalarsts languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants livets metric-examplests neighborhood-examplests notebookts proofsbianchits proofsboundsts proofscanvas-examplests proofscanvasts proofsconformancets proofsexamplests proofsfinitets proofslean-inputts proofspath-replayts proofspath-searchts proofsperturbationsts proofspolynomial-leants proofssurgeryts proofstheorem-leants proofstheoremsts recurrentts spacetime-examplests sweepts symbolicts",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/"
   },
   {
@@ -574,6 +574,15 @@
     "group": "Wiki",
     "keys": "ricci-flow-and-surgery neckpinch surgery import-lean continueflow proof-workspace",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/ricci-flow/"
+  },
+  {
+    "id": "wiki/Scalar-Domains.md",
+    "title": "Exact scalar domains",
+    "summary": "Use domain Rat as the first statement to work over the rational numbers. Use domain Int for integers. Existing programs without a declaration retain integer semantics. Each program uses one domain…",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Scalar-Domains.md",
+    "group": "Wiki",
+    "keys": "exact-scalar-domains try-an-exact-pairing rational-syntax run-the-conformance-example interchange",
+    "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-domains/"
   },
   {
     "id": "wiki/Schedule-Order.md",

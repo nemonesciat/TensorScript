@@ -10,14 +10,14 @@
 These milestones organize the detailed contracts below. Track support per operation and domain. A passing example establishes only the stated scope.
 
 1. **Semantics audit.** Inventory accepted syntax, domains, undefined cases and resource limits. Pair each supported operation with a positive example and a rejected misuse.
-2. **Types and scalar domains.** Preserve named spaces, dimensions, ordered variance, basis, units and assumptions across boundaries. Require explicit domain conversions. The conformance binder now checks named integer slots, dimensions and signed swaps. Next cover exact rational scalars, units and conversion laws.
+2. **Types and scalar domains.** Preserve named spaces, dimensions, ordered variance, basis, units and assumptions across boundaries. Require explicit domain conversions. The conformance binder now checks named integer slots, dimensions and signed swaps. The [scalar domain contract](wiki/Scalar-Domains.md) now covers exact Int and Rat programs. Next cover units and explicit conversion laws.
 3. **Symbolic and concrete evaluation.** [Mathematical conformance](wiki/Conformance.md) compares every specialized component against its collected polynomial. Test duality, rectangular traces, Jacobi and signed contraction in Lean. Extend the corpus to generics, higher ranks, changes of basis and randomized inputs with reproducible seeds.
 4. **Differential geometry.** Test coordinate changes, tensor fields, connections, curvature and transport across charts. Record regularity, chart boundaries and singular cases. Separate exact identities from numerical convergence.
 5. **Reusable mathematics.** Stabilize generic functions, structures, imports and library specifications. Replay one law at multiple dimensions and in downstream projects without editing its definition.
 6. **Proof construction and replay.** Keep hypotheses, derivations, costs and witnesses. Check both true and intentionally false exports with a pinned Lean version. Extend fixed-dimension polynomial checks to reusable quantified results. Audit each backend's trusted translation.
 7. **Stable specification.** Publish the grammar, typing and evaluation rules, evidence levels, versioned interchange formats and migration guarantees. Gate releases on the conformance corpus, documentation examples and downstream compatibility.
 
-The first cross-stage suite covers a fixed-dimensional integer fragment. Passing it leaves the remaining requirements open.
+The first cross-stage suite covers fixed-dimensional integer and rational fragments. Passing it leaves the remaining requirements open.
 
 
 ## Guided roadmap · mathematical objects, constructions and evidence

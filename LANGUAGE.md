@@ -10,7 +10,7 @@
 
 See the [wiki](wiki/Home.md) for the other evaluators, [notation](wiki/Notation.md), [operations](wiki/Index.md) and [evidence conventions](wiki/Provenance.md).
 
-A program consists of optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments can be names, projected fields or nested calls except in literal constructors, which take signed decimal integers with at most 12 digits.
+An exact program starts with an optional scalar domain declaration, followed by optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments can be names, projected fields or nested calls except in literal constructors, which take signed integers or, in domain Rat, signed fractions with at most 12 digits per part.
 
 ```text
 space V = 2
@@ -24,7 +24,7 @@ assert y = expected
 
 ## Types
 
-The coefficient ring is ℤ. A **space** is a named finite free module with a chosen ordered basis. Its declared dimension is the rank of that module. Different names denote distinct types even at identical rank. A dual V* is Hom(V,ℤ). Int designates the scalar type and cannot name a space. In named programs give each vector, covector and matrix literal a type. The scalar literal `scalar(11)` has type Int. Inferred results may also carry a type annotation, which must agree. A matrix from V to W has shape dim W × dim V in row order. No implicit coercions, broadcasts, metrics or basis changes occur.
+The default coefficient ring is ℤ. An explicit first statement selects domain Int or domain Rat. In domain Rat, replace Int with Rat in scalar annotations and indexed outputs, and ℤ with ℚ in the module descriptions below. [Scalar domains](wiki/Scalar-Domains.md) specifies fraction syntax, limits and division. A **space** is a named finite free module with a chosen ordered basis. Its declared dimension is the rank of that module. Different names denote distinct types even at identical rank. A dual V* is Hom(V,ℤ). Int designates the scalar type and cannot name a space. In named programs give each vector, covector and matrix literal a type. The scalar literal `scalar(11)` has type Int. Inferred results may also carry a type annotation, which must agree. A matrix from V to W has shape dim W × dim V in row order. No implicit coercions, broadcasts, metrics or basis changes occur.
 
 | Expression | Index spelling | Inputs | Result |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ A caret denotes an upper slot and an underscore a lower slot. Each index is one 
 
 After the space declarations, use import module.function(V) as alias. The alias is optional. Two-space entries take (V,W) in source-to-target order. Omitting parentheses selects declared spaces in order only when their count matches. The closed [library](docs/LIBRARY.md) resolves offline. Each import counts as a function. Imported nodes add origin with id and one-based definition step to tensorscript/3. The source line points to the import. Runtime values never enter the definition.
 
-mul multiplies two Int scalars. asRow converts a vector to a covector with identical coordinates in the chosen basis. asColumn reverses the operation. Both depend on that basis. Use metric.flat and metric.sharp for explicit metric tables. Earlier user functions named mul, asRow or asColumn take precedence in user code. Library bodies always refer to the primitives.
+mul multiplies two scalars. In domain Rat, div divides two scalars with a nonzero divisor. asRow converts a vector to a covector with identical coordinates in the chosen basis. asColumn reverses the operation. Both depend on that basis. Use metric.flat and metric.sharp for explicit metric tables. Earlier user functions named mul, asRow or asColumn take precedence in user code. Library bodies always refer to the primitives.
 
 ## Reusable functions
 
@@ -63,7 +63,7 @@ Given endomorphisms A, B and C, write `T = bracket(A,bracket(B,C))`. Inspect `T.
 
 Up to 16 functions, 1–8 distinct parameters per function and 8 call frames are supported. The 40-node limit applies after expansion to each body and the program. A returned reference may use a copy node. The Workbench shares that reference. Dotted local names are private debugger paths and cannot be used in source.
 
-Programs containing functions or nested calls use tensorscript/3. This adds the complete source (including comments) to the named graph. Expanded nodes carry an optional stack of function names (fn) and one-based call sites (line), outermost first. Node lines identify body statements and may repeat. The reader recompiles the supplied source and compares the entire tree before use. Printing returns the source unchanged. The following canonical printing and unique line conventions apply to versions 1 and 2.
+Explicit domains select tensorscript/4, which adds a checked domain field to the source graph. Otherwise programs containing functions or nested calls use tensorscript/3. This adds the complete source (including comments) to the named graph. Expanded nodes carry an optional stack of function names (fn) and one-based call sites (line), outermost first. Node lines identify body statements and may repeat. The reader recompiles the supplied source and compares the entire tree before use. Printing returns the source unchanged. The following canonical printing and unique line conventions apply to versions 1 and 2.
 
 ## Bounds
 
@@ -87,7 +87,7 @@ The separate [.bounds grammar](docs/BOUNDS.md) checks abstract implications. No 
 
 Bracket an ordered, space-separated list of slots. V is upper and V* lower. Use tensor(...) in row-major order, last slot fastest. Scalars, vectors, covectors and maps retain their usual types. For general products use indexed factors followed by -> and a comma-separated list of signed free indices, or Int. A repeated index must appear twice with opposite signs on the same space. An unpaired index must occur once on the right with the same sign. Output order controls permutation. See [Ricci](examples/ricci.tsr).
 
-This dense implementation caps each node at 16,384 components, each contraction at 16 factors and one million coordinate visits weighted by input slots. No fixed order cutoff applies to the language. Resource limits on source and integer size still apply. Tensor programs use the source-preserving graph with checked wire metadata. Lean expansion is limited to 12,000 component definitions and operand references combined. It exports concrete integer equations and shares index planning with the compiler.
+This dense implementation caps each node at 16,384 components, each contraction at 16 factors and one million coordinate visits weighted by input slots. No fixed order cutoff applies to the language. Resource limits on source and integer size still apply. Tensor programs use the source-preserving graph with checked wire metadata. Lean expansion is limited to 12,000 component definitions and operand references combined. It exports concrete integer or rational equations and shares index planning with the compiler.
 
 ## Finite claims and local arithmetic
 
@@ -112,7 +112,7 @@ Products are immutable local groupings. Pass individual fields to functions. A w
 
 ## Generic spaces
 
-After declaring concrete spaces, parameterize a function or structure with up to eight distinct fresh space names. They range over named free integer modules. Genericity here covers dimensions, variance and slot words, with fixed rank per parameter type. Scalar domains and units remain fixed or external.
+After declaring concrete spaces, parameterize a function or structure with up to eight distinct fresh space names. They range over named free modules over the selected scalar domain. Genericity here covers dimensions, variance and slot words, with fixed rank per parameter type. Scalar domains and units remain fixed or external.
 
 ```text
 space V = 2

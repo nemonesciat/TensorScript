@@ -1,3 +1,13 @@
+import {
+  scalarDomain,
+  exact,
+  plus,
+  times,
+  divide,
+  numerator,
+  oversized,
+  type Exact,
+} from './language/scalars.ts'
 import { readProgram, literal, coordinates, type Program, type Node } from './core.ts'
 import { tensorIR } from './ir.ts'
 import { offsets } from './language/wire.ts'
@@ -7,13 +17,13 @@ import { fail } from './language/types.ts'
 export function usesAlgebra(p: Program) {
   return (
     p.nodes.some((n) => n.op === 'symbol') &&
-    p.nodes.some((n) => n.kind !== 'map' || n.wire || n.swaps)
+    (scalarDomain(p) === 'Rat' || p.nodes.some((n) => n.kind !== 'map' || n.wire || n.swaps))
   )
 }
 
 // Scalar variables commute only after slots have been assigned.
-type Poly = Map<string, bigint>
-const constant = (v: bigint): Poly => (v ? new Map([['', v]]) : new Map())
+type Poly = Map<string, Exact>
+const constant = (v: Exact): Poly => (v ? new Map([['', v]]) : new Map())
 const unit = constant(1n)
 function display(p: Poly) {
   return (
@@ -21,9 +31,9 @@ function display(p: Poly) {
       .sort()
       .map((m, i) => {
         const c = p.get(m)!,
-          a = c < 0n ? -c : c
+          a = numerator(c) < 0n ? times(-1n, c) : c
         return (
-          (c < 0n ? (i ? ' − ' : '-') : i ? ' + ' : '') +
+          (numerator(c) < 0n ? (i ? ' − ' : '-') : i ? ' + ' : '') +
           (m && a === 1n ? '' : String(a) + (m ? '*' : '')) +
           m
         )
@@ -75,8 +85,8 @@ export function algebra(program: Program) {
 // Substitute into the collected monomials before any display formatting.
 export function algebraAt(
   program: Program,
-  variables?: ReadonlyMap<string, bigint>,
-  visit?: (name: string, index: number, value: bigint) => void,
+  variables?: ReadonlyMap<string, Exact>,
+  visit?: (name: string, index: number, value: Exact) => void,
 ) {
   const ir = tensorIR(readProgram(program))
   let line = 0,
@@ -94,11 +104,10 @@ export function algebraAt(
       for (const [y, v] of b) {
         const m = x && y ? (x + '*' + y).split('*').sort().join('*') : x || y
         if (m.length > 1024) fail(line, 'Monomial length limit exceeded.')
-        const c = (out.get(m) ?? 0n) + sign * u * v
+        const c = plus(out.get(m) ?? 0n, times(sign, times(u, v)))
         if (c === 0n) out.delete(m)
         else {
-          if (c.toString().length > 256 || out.size > 20000)
-            fail(line, 'Polynomial size limit exceeded.')
+          if (oversized(c) || out.size > 20000) fail(line, 'Polynomial size limit exceeded.')
           out.set(m, c)
         }
       }
@@ -126,7 +135,7 @@ export function algebraAt(
     const values = Array.from({ length: rows * cols }, (_, i) => {
       spend(1)
       if (op === 'symbol') return symbol(i)
-      if (literal(op)) return constant(BigInt(n.inputs[i].value))
+      if (literal(op)) return constant(exact(n.inputs[i].value))
       const out: Poly = new Map()
       if (wire) {
         for (const indices of offsets(wire, i)) {
@@ -139,6 +148,11 @@ export function algebraAt(
       }
       if (op === 'ord' || op === 'primePart')
         fail(line, 'Valuations are outside polynomial algebra.')
+      if (op === 'div') {
+        if (b[0].size !== 1 || !b[0].has(''))
+          fail(line, 'Polynomial division needs a nonzero constant divisor.')
+        return accumulate(out, a[0], constant(divide(1n, b[0].get('')!, line)))
+      }
       if (op === 'copy' || op === 'asRow' || op === 'asColumn') return a[i]
       if (op === 'add' || op === 'sub')
         return accumulate(accumulate(out, a[i]), b[i], unit, op === 'sub' ? -1n : 1n)
@@ -149,16 +163,16 @@ export function algebraAt(
     })
     if (variables && visit)
       values.forEach((poly, i) => {
-        let total = 0n
+        let total: Exact = 0n
         for (const [key, coefficient] of poly) {
           let term = coefficient
           if (key)
             for (const factor of key.split('*')) {
               const value = variables.get(factor)
               if (value === undefined) fail(line, 'Missing component ' + factor)
-              term *= value
+              term = times(term, value)
             }
-          total += term
+          total = plus(total, term)
         }
         visit(n.name, i, total)
       })
@@ -177,7 +191,7 @@ export function algebraAt(
       return { ...c, closed: residual.every((p) => !p.size), residual: report(residual) }
     })
   return {
-    domain: 'integer polynomials',
+    domain: ir.domain + ' polynomials',
     spaces: ir.spaces,
     assumptions: ir.nodes.flatMap((n) => (n.swaps ?? []).map((s) => ({ symbol: n.name, ...s }))),
     nodes,

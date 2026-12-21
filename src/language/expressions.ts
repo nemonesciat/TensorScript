@@ -16,7 +16,9 @@ import { indexed } from './indices.ts'
 import { operations, legacyOps } from './syntax.ts'
 import { instantiate, type Binding, type Scope, type Template } from './functions.ts'
 
+import { rationalLiteral } from './scalars.ts'
 type Context = {
+  domain?: 'Rat' | 'Int'
   params: string[]
   names: Scope
   functions: ReadonlyMap<string, Template>
@@ -86,7 +88,8 @@ export function lowerExpression(
       }
       const argument = (key: string, j: number) => {
         if (!key.includes('(')) return lookup(key)
-        if (!spaces.length) fail(line, 'Declare a named space before nesting calls.')
+        if (!spaces.length && !context.domain)
+          fail(line, 'Declare a named space before nesting calls.')
         nested = true
         // Numeric-prefixed segments cannot equal local names or assertion keys.
         const path = name + '.' + (j + 1) + 'a'
@@ -108,9 +111,12 @@ export function lowerExpression(
       }
       const found = operations.find((s) => s === call[1])
       if (!found) fail(line, 'Unknown operation ' + call[1] + '.')
-      if (!spaces.length && !legacyOps.includes(found))
+      if (!context.domain && !spaces.length && !legacyOps.includes(found))
         fail(line, found + ' requires a named space declaration.')
       op = found
+      if (op === 'div' && context.domain !== 'Rat') fail(line, 'Division requires domain Rat.')
+      if (context.domain === 'Rat' && (op === 'ord' || op === 'primePart'))
+        fail(line, 'Valuations require domain Int.')
       if (literal(op)) args = keys
       else {
         if (keys.length !== (['trace', 'asRow', 'asColumn'].includes(op) ? 1 : 2))
@@ -124,7 +130,7 @@ export function lowerExpression(
     }
     let slots: Slots
     if (literal(op)) {
-      if (spaces.length && !expected && op !== 'scalar')
+      if ((spaces.length || context.domain) && !expected && op !== 'scalar')
         fail(line, 'Give ' + name + ' a type, for example x : V, f : V* or A : V -> W.')
       slots =
         expected ??
@@ -146,6 +152,7 @@ export function lowerExpression(
           typeName(slots) + ' needs ' + m * n + ' entries (' + m + ' rows × ' + n + ' columns).',
         )
       args = args.map((s, j) => {
+        if (context.domain === 'Rat') return rationalLiteral(s, line)
         if (!/^[+-]?\d{1,12}$/.test(s))
           fail(
             line,
@@ -164,7 +171,7 @@ export function lowerExpression(
       if (expected) same(expected, slots, line, 'Annotation')
     }
     const node: Node = { name, kind: kindOf(slots), op, args, line }
-    if (spaces.length) node.slots = slots
+    if (spaces.length || context.domain) node.slots = slots
     if (origin) node.origin = origin
     if (names.size >= 40) fail(line, 'Use at most 40 definitions.')
     names.set(name, node)

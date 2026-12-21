@@ -4,6 +4,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 - [End](Definitions.md#end-type) · Definitions
 - [Int](Exact.md#int) · Exact
+- [Rat](Exact.md#rat) · Exact
 - [abstract](Commands.md#abstract) · Commands
 - [abstract-lean](Commands.md#abstract-lean) · Commands
 - [add](Exact.md#add) · Exact
@@ -65,9 +66,11 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [discover](Commands.md#discover) · Commands
 - [discover](Discovery.md) · Discovery
 - [disk-curvature](Commands.md#disk-curvature) · Commands
+- [div](Exact.md#div) · Exact
 - [div](Charts.md#div) · Charts
 - [div](Frames.md#div) · Frames
 - [divergence](Frames.md#divergence) · Frames
+- [domain](Exact.md#domain) · Exact
 - [dual.pullback](Library-dual-pullback.md) · Library
 - [einstein](Frames.md#einstein) · Frames
 - [end](Definitions.md#end) · Definitions

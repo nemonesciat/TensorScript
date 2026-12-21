@@ -1,15 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exact tensor algebra · TensorScript</title><meta name="description" content="A declared space is a finite free module over the integers with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/exact/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Exact tensor algebra","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/exact/","description":"A declared space is a finite free module over the integers with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Exact.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="exact-tensor-algebra">Exact tensor algebra</h1><p>A declared space is a finite free module over the integers with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with the final index changing fastest.</p>
-<h2 id="in-this-chapter">In this chapter</h2><p><a href="#space">space</a> · <a href="#int">Int</a> · <a href="#scalar">scalar</a> · <a href="#vector">vector</a> · <a href="#covector">covector</a> · <a href="#map">map</a> · <a href="#matrix">matrix</a> · <a href="#tensor">tensor</a> · <a href="#identity">identity</a> · <a href="#dim">dim</a> · <a href="#add">add</a> · <a href="#sub">sub</a> · <a href="#mul">mul</a> · <a href="#apply">apply</a> · <a href="#compose">compose</a> · <a href="#pair">pair</a> · <a href="#pull">pull</a> · <a href="#outer">outer</a> · <a href="#trace">trace</a> · <a href="#asrow">asRow</a> · <a href="#ascolumn">asColumn</a> · <a href="#ord">ord</a> · <a href="#primepart">primePart</a> · <a href="#wire">wire</a> · <a href="#copy">copy</a></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exact tensor algebra · TensorScript</title><meta name="description" content="A declared space is a finite free module over the selected domain with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/exact/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Exact tensor algebra","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/exact/","description":"A declared space is a finite free module over the selected domain with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Exact.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="exact-tensor-algebra">Exact tensor algebra</h1><p>A declared space is a finite free module over the selected domain with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with the final index changing fastest.</p>
+<h2 id="in-this-chapter">In this chapter</h2><p><a href="#space">space</a> · <a href="#domain">domain</a> · <a href="#rat">Rat</a> · <a href="#div">div</a> · <a href="#int">Int</a> · <a href="#scalar">scalar</a> · <a href="#vector">vector</a> · <a href="#covector">covector</a> · <a href="#map">map</a> · <a href="#matrix">matrix</a> · <a href="#tensor">tensor</a> · <a href="#identity">identity</a> · <a href="#dim">dim</a> · <a href="#add">add</a> · <a href="#sub">sub</a> · <a href="#mul">mul</a> · <a href="#apply">apply</a> · <a href="#compose">compose</a> · <a href="#pair">pair</a> · <a href="#pull">pull</a> · <a href="#outer">outer</a> · <a href="#trace">trace</a> · <a href="#asrow">asRow</a> · <a href="#ascolumn">asColumn</a> · <a href="#ord">ord</a> · <a href="#primepart">primePart</a> · <a href="#wire">wire</a> · <a href="#copy">copy</a></p>
 <h2 id="space">space</h2><p><code>space V = 2</code></p>
 <p>Declare one of up to 12 modules of rank 1 through 8. The rank fixes the number of coordinates of each V slot. Without spaces the original language only supports triples, 3 × 3 matrices, apply, compose, add and sub.</p>
+<h2 id="domain">domain</h2><p><code>domain Rat</code></p>
+<p>Declare the domain before spaces or calculations. The default is Int. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-domains/">Exact scalar domains</a>.</p>
+<h2 id="rat">Rat</h2><p><code>q : Rat = scalar(2/3)</code></p>
+<p>Exact rationals with reduced numerator and positive denominator in domain Rat.</p>
+<h2 id="div">div</h2><p><code>div(a,b)</code></p>
+<p>Divide rational scalars. A zero divisor is an error. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-domains/">Exact scalar domains</a> for symbolic restrictions.</p>
 <h2 id="int">Int</h2><p><code>n : Int = scalar(3)</code></p>
 <p>The coefficient ring ℤ. A scalar has no slots. Storage limits still apply to intermediate integers.</p>
 <h2 id="scalar">scalar</h2><p><code>scalar(-7)</code></p>
-<p>Construct one integer from a signed decimal literal. Named programs accept at most 12 digits in a literal.</p>
+<p>Construct a scalar. In domain Rat, signed fractions are accepted. Each part allows up to 12 digits.</p>
 <h2 id="vector">vector</h2><p><code>x : V = vector(2,1)</code></p>
-<p>A vector is a column in V with one upper slot. Supply one integer per basis vector.</p>
+<p>A vector is a column in V with one upper slot. Supply one scalar per basis vector.</p>
 <h2 id="covector">covector</h2><p><code>f : V* = covector(3,-2)</code></p>
-<p>A linear functional V → ℤ has one lower slot. Evaluation on (2,1) gives 4. A metric is unnecessary for evaluation.</p>
+<p>A linear functional on V has one lower slot. Evaluation on (2,1) gives 4. A metric is unnecessary for evaluation.</p>
 <h2 id="map">map</h2><p><code>A : V -&gt; W</code></p>
 <p>A linear map has an upper W slot and a lower V slot. An endomorphism has the same space at both ends.</p>
 <h2 id="matrix">matrix</h2><p><code>A : V -&gt; W = matrix(1,2,0,1,-1,3)</code></p>
@@ -25,15 +31,15 @@
 <h2 id="sub">sub</h2><p><code>sub(A,B)</code></p>
 <p>Compute the signed componentwise difference. The zero residual tests equality for these supplied arrays.</p>
 <h2 id="mul">mul</h2><p><code>mul(m,n)</code></p>
-<p>Multiply two Int scalars. No broadcasting over vectors or matrices is implied.</p>
+<p>Multiply two scalars. No broadcasting over vectors or matrices is implied.</p>
 <h2 id="apply">apply</h2><p><code>apply(A,x)</code></p>
 <p>For A from V to W and x in V, sum each row against x. The example below sends (2,1) to (4,1,1).</p>
 <h2 id="compose">compose</h2><p><code>compose(A,B)</code></p>
 <p>Apply B first and then A. The intermediate module must match by name. Entries are row-column dot products.</p>
 <h2 id="pair">pair</h2><p><code>pair(f,x)</code></p>
-<p>Evaluate the covector f on the vector x in the same space. The result is an integer.</p>
+<p>Evaluate the covector f on the vector x in the same space. The result is a scalar.</p>
 <h2 id="pull">pull</h2><p><code>pull(f,A)</code></p>
-<p>For f in W* and A from V to W, return f ∘ A in V*. Pairing with x gives the same integer as pairing f with Ax.</p>
+<p>For f in W* and A from V to W, return f ∘ A in V*. Pairing with x gives the same scalar as pairing f with Ax.</p>
 <h2 id="outer">outer</h2><p><code>outer(y,f)</code></p>
 <p>The rank-at-most-one map x ↦ y f(x). Its upper slot comes from y and its lower slot from f.</p>
 <h2 id="trace">trace</h2><p><code>trace(A)</code></p>
@@ -47,7 +53,7 @@
 <h2 id="primepart">primePart</h2><p><code>primePart(x,p)</code></p>
 <p>Return p raised to ord(x,p). With −12 and 2 the result is 4. Zero is outside this finite valuation model.</p>
 <h2 id="wire">wire</h2><p><code>Ric = R[^i,_j,_i,_l] -&gt; _j,_l</code></p>
-<p>Internal name for a general indexed contraction or permutation. Use signed indices in source. Pair one upper and one lower occurrence in the same module. List each free index once in output order, or write Int for a scalar. The shorter A[^i,_j] x[^j] lowers to apply.</p>
+<p>Internal name for a general indexed contraction or permutation. Use signed indices in source. Pair one upper and one lower occurrence in the same module. List each free index once in output order, or write the domain name for a scalar. The shorter A[^i,_j] x[^j] lowers to apply.</p>
 <h2 id="copy">copy</h2><p><code>return x</code></p>
 <p>An internal graph node can forward the value and type of a returned reference or product field. The compiler creates it. Use a return or field projection in source.</p>
 <h2 id="worked-program">Worked program</h2><p><a href="https://nemonesciat.github.io/TensorScript/examples/pullback.tsr/">pullback.tsr</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts">Implementation</a></p>

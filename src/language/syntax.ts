@@ -15,6 +15,7 @@ export const operations: Op[] = [
   'pair',
   'trace',
   'mul',
+  'div',
   'asRow',
   'asColumn',
   'pull',

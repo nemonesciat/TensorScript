@@ -19,7 +19,7 @@ The first assertion has a witness at (1,1), where both entries are 1. Both comma
 
 ## Reading the report
 
-The format is `tensorscript/finite-evidence/1`. Each assertion records its line, elaborated operands, quantifier and ordered output slots. Coordinates start at one and the last slot varies fastest. Scalars have the single coordinate tuple (). Values are exact decimal integer strings. An ordinary assertion compares all components.
+The format is `tensorscript/finite-evidence/1`. Each assertion records its line, elaborated operands, quantifier and ordered output slots. Coordinates start at one and the last slot varies fastest. Scalars have the single coordinate tuple (). Values are exact integer or reduced rational strings. An ordinary assertion compares all components.
 
 | Conclusion | Meaning |
 | --- | --- |
@@ -32,9 +32,9 @@ The examined count describes the comparison scan, excluding the work of evaluati
 
 ## Scope and trust
 
-Replay recomputes the report from separately supplied source and compares every field. It normalizes CRLF and a leading byte order mark. Even a comment edit otherwise changes the source. Replay uses the same compiler and integer evaluator. It provides reproducibility for this input only. It establishes neither a universal law over arbitrary tensors nor an independently checked Lean proof.
+Replay recomputes the report from separately supplied source and compares every field. It normalizes CRLF and a leading byte order mark. Even a comment edit otherwise changes the source. Replay uses the same compiler and exact evaluator. It provides reproducibility for this input only. It establishes neither a universal law over arbitrary tensors nor an independently checked Lean proof.
 
-Use concrete integer programs with at least one assertion. Symbolic programs and sampled fields require their own evidence methods.
+Use concrete [integer or rational programs](Scalar-Domains.md) with at least one assertion. Symbolic programs and sampled fields require their own evidence methods.
 
 ---
 

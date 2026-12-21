@@ -1,11 +1,20 @@
-import { axesOf, compile, coordinates, evaluate, matches, sizesOf, slotsOf } from '../core.ts'
+import {
+  scalarDomain,
+  axesOf,
+  compile,
+  coordinates,
+  evaluate,
+  matches,
+  sizesOf,
+  slotsOf,
+} from '../core.ts'
 
 /** A finite assertion ranges over the ordered output slots of one concrete program. */
 export function finiteEvidence(text: string) {
   const source = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n')
   const program = compile(source)
   if (program.nodes.some((n) => n.op === 'symbol') || !program.checks.length)
-    throw Error('Finite evidence requires concrete integer tensors and at least one assertion.')
+    throw Error('Finite evidence requires concrete exact tensors and at least one assertion.')
   const { values, checks } = evaluate(program)
   const assertions = program.checks.map(({ left, right, line, quantifier = 'forall' }, i) => {
     const node = program.nodes.find((n) => n.name === left)!
@@ -45,7 +54,7 @@ export function finiteEvidence(text: string) {
   return {
     format: 'tensorscript/finite-evidence/1',
     source,
-    domain: 'integer',
+    domain: scalarDomain(program) === 'Rat' ? 'rational' : 'integer',
     coordinateBase: 1,
     assertions,
     passed: checks.every(Boolean),

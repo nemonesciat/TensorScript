@@ -1,4 +1,13 @@
-import { compile, axesOf, slotsOf, sizesOf, dimensions, literal, type Program } from './core.ts'
+import {
+  scalarDomain,
+  compile,
+  axesOf,
+  slotsOf,
+  sizesOf,
+  dimensions,
+  literal,
+  type Program,
+} from './core.ts'
 import { compileFields, isFieldSource } from './fields/calculus.ts'
 import { live } from './live.ts'
 
@@ -33,7 +42,7 @@ const ref = (value: string) => ({ kind: 'reference' as const, value })
 export function tensorIR(p: Program) {
   return {
     mode: 'tensor' as const,
-    domain: 'integer',
+    domain: scalarDomain(p) === 'Rat' ? 'rational' : 'integer',
     spaces: 'spaces' in p ? p.spaces : [{ name: 'Z3', dimension: 3, line: 0 }],
     nodes: p.nodes.map(({ ...n }) => ({
       ...n,

@@ -1,16 +1,34 @@
 # Exact tensor algebra
 
-A declared space is a finite free module over the integers with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with the final index changing fastest.
+A declared space is a finite free module over the selected domain with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with the final index changing fastest.
 
 ## In this chapter
 
-[space](#space) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
+[space](#space) · [domain](#domain) · [Rat](#rat) · [div](#div) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
 
 ## space
 
 `space V = 2`
 
 Declare one of up to 12 modules of rank 1 through 8. The rank fixes the number of coordinates of each V slot. Without spaces the original language only supports triples, 3 × 3 matrices, apply, compose, add and sub.
+
+## domain
+
+`domain Rat`
+
+Declare the domain before spaces or calculations. The default is Int. See [Exact scalar domains](Scalar-Domains.md).
+
+## Rat
+
+`q : Rat = scalar(2/3)`
+
+Exact rationals with reduced numerator and positive denominator in domain Rat.
+
+## div
+
+`div(a,b)`
+
+Divide rational scalars. A zero divisor is an error. See [Exact scalar domains](Scalar-Domains.md) for symbolic restrictions.
 
 ## Int
 
@@ -22,19 +40,19 @@ The coefficient ring ℤ. A scalar has no slots. Storage limits still apply to i
 
 `scalar(-7)`
 
-Construct one integer from a signed decimal literal. Named programs accept at most 12 digits in a literal.
+Construct a scalar. In domain Rat, signed fractions are accepted. Each part allows up to 12 digits.
 
 ## vector
 
 `x : V = vector(2,1)`
 
-A vector is a column in V with one upper slot. Supply one integer per basis vector.
+A vector is a column in V with one upper slot. Supply one scalar per basis vector.
 
 ## covector
 
 `f : V* = covector(3,-2)`
 
-A linear functional V → ℤ has one lower slot. Evaluation on (2,1) gives 4. A metric is unnecessary for evaluation.
+A linear functional on V has one lower slot. Evaluation on (2,1) gives 4. A metric is unnecessary for evaluation.
 
 ## map
 
@@ -82,7 +100,7 @@ Compute the signed componentwise difference. The zero residual tests equality fo
 
 `mul(m,n)`
 
-Multiply two Int scalars. No broadcasting over vectors or matrices is implied.
+Multiply two scalars. No broadcasting over vectors or matrices is implied.
 
 ## apply
 
@@ -100,13 +118,13 @@ Apply B first and then A. The intermediate module must match by name. Entries ar
 
 `pair(f,x)`
 
-Evaluate the covector f on the vector x in the same space. The result is an integer.
+Evaluate the covector f on the vector x in the same space. The result is a scalar.
 
 ## pull
 
 `pull(f,A)`
 
-For f in W* and A from V to W, return f ∘ A in V*. Pairing with x gives the same integer as pairing f with Ax.
+For f in W* and A from V to W, return f ∘ A in V*. Pairing with x gives the same scalar as pairing f with Ax.
 
 ## outer
 
@@ -148,7 +166,7 @@ Return p raised to ord(x,p). With −12 and 2 the result is 4. Zero is outside t
 
 `Ric = R[^i,_j,_i,_l] -> _j,_l`
 
-Internal name for a general indexed contraction or permutation. Use signed indices in source. Pair one upper and one lower occurrence in the same module. List each free index once in output order, or write Int for a scalar. The shorter A[^i,_j] x[^j] lowers to apply.
+Internal name for a general indexed contraction or permutation. Use signed indices in source. Pair one upper and one lower occurrence in the same module. List each free index once in output order, or write the domain name for a scalar. The shorter A[^i,_j] x[^j] lowers to apply.
 
 ## copy
 

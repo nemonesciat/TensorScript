@@ -1,6 +1,6 @@
 # Mathematical conformance
 
-Start with a law and a separate file of examples. TensorScript checks that each supplied tensor belongs to the declared spaces and satisfies the stated symmetries. It evaluates the example in exact integer arithmetic, then substitutes those same components into the collected polynomials. It compares every intermediate component, even when the final result is zero.
+Start with a law and a separate file of examples. TensorScript checks that each supplied tensor belongs to the declared spaces and satisfies the stated symmetries. It evaluates the example in exact integer or rational arithmetic, then substitutes those same components into the collected polynomials. It compares every intermediate component, even when the final result is zero.
 
 ## Try duality in unequal dimensions
 
@@ -29,7 +29,7 @@ A pair of maps can commute when one is the identity. That gives holds = true whi
 
 ## What Lean checks
 
-The polynomial-lean command expands the original operations into component equations with arbitrary integer inputs. Swap conditions appear as explicit premises. The exported proof attempts use Lean's grind tactic. Check the file with Lean 4.24.0 before treating it as certified. A tactic failure alone cannot refute a theorem. The proof covers the declared finite dimensions. The translation itself remains part of the trusted code.
+The polynomial-lean command expands the original operations into component equations with arbitrary inputs over the declared scalar domain. Swap conditions appear as explicit premises. The exported proof attempts use Lean's grind tactic. Check the file with Lean 4.24.0 before treating it as certified. A tactic failure alone cannot refute a theorem. The proof covers the declared finite dimensions. The translation itself remains part of the trusted code.
 
 For a concrete example, save the text in exact.source and run the existing lean command on that file. The [suite](https://github.com/nemonesciat/TensorScript/blob/main/tests/conformance.test.mjs) checks both exports when LEAN_BIN points to Lean. It includes the [Jacobi identity](https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/jacobi.tsr), a [symmetric and alternating contraction](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-1.tsr) a [rank-four contraction](https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/ricci.tsr) and deliberately false controls. The rank-four example checks the algebraic formula Ric = 2g for the specified expression in dimension three. It requires no symmetry of g and makes no claim that the input defines a physical metric.
 
@@ -39,4 +39,4 @@ LEAN_BIN=lean node --test tests/conformance.test.mjs
 
 ## Scope
 
-Use named spaces, integer literals and polynomial operations with unquantified equality claims. Supply one row-major literal per symbol with matching name, space, dimension and variance. The Lean exporter limits expansion to 100 symbolic components and a bounded expression budget. Floating point, valuations, arbitrary dimensions and manifold identities require separate methods. The [roadmap](https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md) lists the next checks.
+Use [matching scalar domains](Scalar-Domains.md), typed literals and polynomial operations with unquantified equality claims. Supply one row-major literal per symbol with matching name, space, dimension and variance. The Lean exporter limits expansion to 100 symbolic components and a bounded expression budget. Floating point, valuations, arbitrary dimensions and manifold identities require separate methods. The [roadmap](https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md) lists the next checks.
