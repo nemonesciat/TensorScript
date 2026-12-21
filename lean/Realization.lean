@@ -118,4 +118,29 @@ theorem ts_neutralBias (v_x : R) (v_a : R) (v_b : R) (v_t : R) (v_s : R) :
 
 #print axioms ts_neutralBias
 
+def ts_wireRead (v_x : R) (v_y : R) (v_p : R) (v_q : R) : R := (((v_x - v_y) - v_p) - v_q)
+
+theorem ts_wireNeutral (v_t : R) (v_q : R) :
+    (ts_wireRead ((v_t + v_q) + v_q) v_t v_q v_q) = (v_q - v_q) := by
+  try simp only [ts_wireRead]
+  all_goals grind
+
+#print axioms ts_wireNeutral
+
+theorem ts_wireWrite (v_t : R) (v_x : R) (v_y : R) (v_p : R) (v_q : R) :
+    (ts_wireRead (v_x + v_t) (v_y + v_t) v_p v_q) = (ts_wireRead v_x v_y v_p v_q) := by
+  try simp only [ts_wireRead]
+  all_goals grind
+
+#print axioms ts_wireWrite
+
+def ts_swapScaled (v_x : R) (v_y : R) : R := ((ts_four v_x) - ((ts_four v_x) - (ts_four v_y)))
+
+theorem ts_wireSwap (v_x : R) (v_y : R) :
+    (ts_swapScaled v_x v_y) = (ts_four v_y) := by
+  try simp only [ts_swapScaled, ts_four]
+  all_goals grind
+
+#print axioms ts_wireSwap
+
 end TensorScript.Equations

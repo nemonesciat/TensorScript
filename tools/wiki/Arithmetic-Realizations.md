@@ -33,3 +33,9 @@ The telescope identity is the local step of a rank-one construction. Label state
 Paper XXXV, draft 4, keeps the grid, bias and write direction fixed. A reference bit supplies the first table entry. Each successive prefix bit adds an adjacent difference. A control coordinate rounds to zero on the code but contributes to the exact bias pairing. The correction here denotes its entire weighted contribution.
 
 `fixedReference` and `neutralBias` check the three-entry read and cancellation in the ring language. The latter preserves multiplication order. Neither proves a rounding inequality, an orthogonal realization or a program count. See the [construction and proofs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/visibility).
+
+## Circuit wiring by orientation
+
+[Paper XXXV, Theorem 16](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-16/) uses four coordinates per signal slot. The read is x − y − p − q. Writing the same increment to x and y preserves the exact read. Two quarter controls cancel the half-unit bias. After rounding only the first bit remains. A sparse reflection pairs a spare read direction with a source slot. A NAND gate reads two such slots.
+
+`wireNeutral` and `wireWrite` certify cancellation. `wireSwap` checks the scaled scalar swap identity after reduction to the two directions. Orthogonality, threshold margins and circuit simulation require the separate geometric and integer arguments. See the [compiler](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/04-realizations/wire_frame.py).

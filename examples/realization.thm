@@ -50,3 +50,16 @@ theorem fixedReference(x:R,y:R,z:R) : referenceScore(x,y,z) = z
 def pivotCorrection(x:R,a:R,b:R,t:R,s:R) = x-x-(x+a*t+b*s)
 theorem neutralBias(x:R,a:R,b:R,t:R,s:R) : x+a*t+b*s+pivotCorrection(x,a,b,t,s) = x-x
   normalize
+
+# Active pair and two quarter-bias controls. q is one quarter.
+def wireRead(x:R,y:R,p:R,q:R) = x-y-p-q
+theorem wireNeutral(t:R,q:R) : wireRead(t+q+q,t,q,q) = q-q
+  normalize
+
+theorem wireWrite(t:R,x:R,y:R,p:R,q:R) : wireRead(x+t,y+t,p,q) = wireRead(x,y,p,q)
+  normalize
+
+# A scaled reflection acts on the two orthogonal wire directions.
+def swapScaled(x:R,y:R) = four(x)-(four(x)-four(y))
+theorem wireSwap(x:R,y:R) : swapScaled(x,y) = four(y)
+  normalize
