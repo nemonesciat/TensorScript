@@ -1,0 +1,4 @@
+local Fold
+map = field(x;y^2;0)
+point = probe(0,0)
+radius = 0.25

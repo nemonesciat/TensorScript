@@ -1,0 +1,4 @@
+local Crossing
+map = eversion(0.5)
+point = probe(90,24.469800520702194)
+radius = 0.02

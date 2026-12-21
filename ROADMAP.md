@@ -111,3 +111,7 @@ Extend the type system first with lists of named upper and lower slots, alternat
 ## Sphere eversion
 
 [Topology programs](wiki/Topology.md) follow a material point on an immersed sphere, measure its induced metric with Gram operators and push a vector and its tensor square into ambient coordinates.
+
+## Intersections and local maps
+
+[Local programs](wiki/Neighborhoods.md) evaluate patches, Jacobians, numerical rank and tangent errors for eversion and three-component maps of two variables. Eversion programs also return pairs of crossing coordinates.

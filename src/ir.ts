@@ -6,7 +6,8 @@ import { parseAbstract, isAbstract } from './language/abstract.ts'
 import { metricGeometry, isMetricChart } from './fields/metric-chart.ts'
 import { isSpacetime, spacetimePlan } from './fields/spacetime.ts'
 import { isTopology, topologyPlan } from './fields/eversion.ts'
-type Mode = 'topology' | 'spacetime' | 'metric' | 'abstract' | 'tensor' | 'field' | 'live'
+import { isLocal, localPlan } from './fields/local.ts'
+type Mode = 'local' | 'topology' | 'spacetime' | 'metric' | 'abstract' | 'tensor' | 'field' | 'live'
 const format = 'tensorscript/math-ir/1' as const
 const ref = (value: string) => ({ kind: 'reference' as const, value })
 
@@ -31,20 +32,23 @@ export function tensorIR(p: Program) {
 
 export function mathIR(
   source: string,
-  mode: Mode = isTopology(source)
-    ? 'topology'
-    : isSpacetime(source)
-      ? 'spacetime'
-      : isMetricChart(source)
-        ? 'metric'
-        : isAbstract(source)
-          ? 'abstract'
-          : isFieldSource(source)
-            ? 'field'
-            : 'tensor',
+  mode: Mode = isLocal(source)
+    ? 'local'
+    : isTopology(source)
+      ? 'topology'
+      : isSpacetime(source)
+        ? 'spacetime'
+        : isMetricChart(source)
+          ? 'metric'
+          : isAbstract(source)
+            ? 'abstract'
+            : isFieldSource(source)
+              ? 'field'
+              : 'tensor',
   clock = 0,
 ) {
   const base = { format, source }
+  if (mode === 'local') return { ...base, mode, domain: 'local differential', ...localPlan(source) }
   if (mode === 'topology')
     return { ...base, mode, domain: 'immersed sphere', ...topologyPlan(source) }
   if (mode === 'spacetime')
@@ -98,7 +102,9 @@ export function readIR(raw: unknown) {
     !r ||
     r.format !== format ||
     typeof r.source !== 'string' ||
-    !['tensor', 'field', 'live', 'abstract', 'metric', 'spacetime', 'topology'].includes(r.mode)
+    !['tensor', 'field', 'live', 'abstract', 'metric', 'spacetime', 'topology', 'local'].includes(
+      r.mode,
+    )
   )
     throw Error('Expected TensorScript math IR v1.')
   const fresh = mathIR(r.source, r.mode, r.mode === 'live' ? r.t : 0)

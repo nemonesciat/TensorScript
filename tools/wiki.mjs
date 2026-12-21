@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { abstractReason } from '../src/abstract.ts'
+import { isLocal, localStudy } from '../src/fields/local.ts'
 import { isTopology, topology } from '../src/fields/eversion.ts'
 import { isSpacetime, spacetime } from '../src/fields/spacetime.ts'
 import { isMetricChart, metricGeometry } from '../src/fields/metric-chart.ts'
@@ -210,6 +211,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isLocal(src)) {
+    mode = 'local'
+    caption = 'Jacobian rank ' + localStudy(src).patch.rank
   } else if (isTopology(src)) {
     mode = 'topology'
     caption = 'Area ratio ' + topology(src).area.toPrecision(5)

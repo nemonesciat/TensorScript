@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Intersections and local Jacobians](Neighborhoods.md)
+
 [Topology · sphere eversion](Topology.md)
 
 [Spacetime · light cones and geodesics](Spacetime.md)

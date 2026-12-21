@@ -119,6 +119,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [leftLab](Live-Labs.md) · Live-Labs
 - [library](Commands.md#library) · Commands
 - [live](Commands.md#live) · Commands
+- [local](Commands.md#local) · Commands
 - [logic.swap](Library-logic-swap.md) · Library
 - [loopAngle](Frames.md#loopangle) · Frames
 - [loopK](Frames.md#loopk) · Frames
@@ -225,4 +226,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.43.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.44.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

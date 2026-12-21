@@ -177,6 +177,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`integratePath(field, segments, steps, curve)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L36) · function
 - [`loopTransport(field, period, sign, steps, laps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L103) · function
 
+## fields/intersections.ts
+
+- [`Crossing`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/intersections.ts#L4) · type
+- [`intersections(time, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/intersections.ts#L11) · function
+
 ## fields/jets.ts
 
 - [`Jet`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/jets.ts#L2) · type
@@ -187,6 +192,15 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`LiveKind`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L7) · type
 - [`labs`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L61) · value
 - [`liveExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L146) · value
+
+## fields/local.ts
+
+- [`isLocal(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L5) · function
+- [`localPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L12) · function
+- [`patch(center, u, v, r, at)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L42) · function
+- [`surfacePatch(time, lon, lat, r)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L89) · function
+- [`fieldPatch(formula, x, y, r)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L105) · function
+- [`localStudy(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L116) · function
 
 ## fields/manifold.ts
 
@@ -307,9 +321,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L14) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L32) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L95) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L15) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L33) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L99) · function
 
 ## language/abstract.ts
 
@@ -511,4 +525,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.43.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.44.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
