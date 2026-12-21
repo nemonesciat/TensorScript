@@ -51,3 +51,9 @@ For binary arithmetic the smallest mixing block has four coordinates. The numera
 Compose the four-axis reflection on positions 1–4 with a second on 2–5, rounding only after both. With the denominator four cleared, `overlapRow` computes row two and `overlapLast` computes row five. The other interior rows follow by permuting b, c and d. Scaling the untouched axis at each stage is essential.
 
 [Paper XXXVI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-4/) uses these coefficients to transmit a signed coordinate pulse in one orientation and suppress it in another. The identities verify two matrix rows. Quantization and the mesh cut require separate arguments. Compare [the exact experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/04-realizations/exchange.py).
+
+## Prediction from dependent questions
+
+For signs a and b, two coordinates a and ab recover b by multiplication because a² = 1. The unconditional identity `recoverParity` leaves the residual a²b − b visible. `updateParity` isolates the commutator a(ub − bu)v, which vanishes for ordinary sign changes. `undoShear` recovers a after adding a multiple of b, so invertibility alone does not select angles.
+
+[Paper XXXVII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-2/) distinguishes the state count from the dimension of a linear readout. These symbolic equations and their Lean exports check algebra, not training convergence or the optimal error bound.

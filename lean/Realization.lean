@@ -190,4 +190,29 @@ theorem ts_overlapLast (v_a : R) (v_b : R) (v_c : R) (v_d : R) (v_e : R) :
 
 #print axioms ts_overlapLast
 
+def ts_parityPair (v_a : R) (v_b : R) : R := (v_a * v_b)
+
+theorem ts_recoverParity (v_a : R) (v_b : R) :
+    ((ts_parityPair v_a (ts_parityPair v_a v_b)) - v_b) = (((v_a * v_a) * v_b) - v_b) := by
+  try simp only [ts_parityPair]
+  all_goals grind
+
+#print axioms ts_recoverParity
+
+theorem ts_updateParity (v_a : R) (v_b : R) (v_u : R) (v_v : R) :
+    ((ts_parityPair (v_a * v_u) (v_b * v_v)) - ((ts_parityPair v_a v_b) * (ts_parityPair v_u v_v))) = ((v_a * ((v_u * v_b) - (v_b * v_u))) * v_v) := by
+  try simp only [ts_parityPair]
+  all_goals grind
+
+#print axioms ts_updateParity
+
+def ts_shearSignal (v_a : R) (v_b : R) (v_t : R) : R := (v_a + (v_t * v_b))
+
+theorem ts_undoShear (v_a : R) (v_b : R) (v_t : R) :
+    ((ts_shearSignal v_a v_b v_t) - (v_t * v_b)) = v_a := by
+  try simp only [ts_shearSignal]
+  all_goals grind
+
+#print axioms ts_undoShear
+
 end TensorScript.Equations

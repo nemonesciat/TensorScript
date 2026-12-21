@@ -87,3 +87,16 @@ theorem overlapRow(a:R,b:R,c:R,d:R,e:R) : overlap(a,b,c,d,e) = a+three(b)-c-d-do
 def lastAxis(a:R,b:R,c:R,d:R,e:R) = axis4(doubleAxis(e),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c))
 theorem overlapLast(a:R,b:R,c:R,d:R,e:R) : lastAxis(a,b,c,d,e) = three(a)+b+c+d+doubleAxis(e)
   normalize
+
+# Two signs recover a third parity. The residual makes the hypothesis explicit.
+def parityPair(a:R,b:R) = a*b
+theorem recoverParity(a:R,b:R) : parityPair(a,parityPair(a,b))-b = a*a*b-b
+  normalize
+
+theorem updateParity(a:R,b:R,u:R,v:R) : parityPair(a*u,b*v) - parityPair(a,b)*parityPair(u,v) = a*(u*b-b*u)*v
+  normalize
+
+# A shear and its inverse need not preserve angles.
+def shearSignal(a:R,b:R,t:R) = a+t*b
+theorem undoShear(a:R,b:R,t:R) : shearSignal(a,b,t)-t*b = a
+  normalize
