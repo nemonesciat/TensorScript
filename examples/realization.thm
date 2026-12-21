@@ -127,3 +127,13 @@ theorem residualPair(a:R,b:R) : afterTurn(a,b)*afterTurn(a,b) = b*b-b*a-a*b+a*a
 
 theorem endpointPrice(x:R,y:R) : vibration(x+x,y-y) = x*x+x*x+x*x+x*x
   normalize
+
+# Noncommuting split. Three cyclic words collapse to the scalar barrier.
+def mixedCube(a:R,b:R) = a*a*b+a*b*a+b*a*a+a*b*b+b*a*b+b*b*a
+theorem splitCharge(a:R,b:R) : (a+b)*(a+b)*(a+b)-a*a*a-b*b*b = mixedCube(a,b)
+  normalize
+
+# The second difference cancels any common internal energy.
+def twiceEnergy(h:R,p:R) = h+p*p
+theorem boostCurvature(h:R,p:R,d:R) : twiceEnergy(h,p+d)+twiceEnergy(h,p-d)-twiceEnergy(h,p)-twiceEnergy(h,p) = d*d+d*d
+  normalize

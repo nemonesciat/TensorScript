@@ -256,6 +256,8 @@ test('arithmetic realization readout and leakage', () => {
       proof.report.source.replace('afterTurn(a:R,b:R) = b-a', 'afterTurn(a:R,b:R) = b+a'),
     ),
   )
+  assert.throws(() => theoremProgram(proof.report.source.replace('b*a*b+b*b*a', 'b*a*b+b*a*b')))
+  assert.throws(() => theoremProgram(proof.report.source.replace('h+p*p', 'h-p*p')))
   assert.equal(proof.lean, loadProof('lean/Realization.lean'))
   assert.throws(() =>
     theoremProgram(proof.report.source.replace('portB(e:R,o:R) = e-o', 'portB(e:R,o:R) = e+o')),

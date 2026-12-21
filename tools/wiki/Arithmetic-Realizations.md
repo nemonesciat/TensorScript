@@ -69,3 +69,12 @@ For standing sine waves vanishing at both ends, let e and o sum amplitudes on pa
 A two-site field drives a harmonic bond. Removing charge a moves its equilibrium by a/2. After half a period the displacement has reversed, so a second removal b leaves displacement (b − a)/2 and zero velocity. For equal removals the bond is at its new equilibrium. Charge is still lost.
 
 In [the readout theorem](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-9/), twice the displacement and velocity form a plane vector. Its squared length divided by eight gives the excess energy. `quietPair` and `residualPair` check the half-turn algebra. `endpointPrice` checks how two equal contributions (x,y) and (x,−y) cancel perpendicular to the middle of the observation window. The dynamics, noise assumptions and optimality proof are in the manuscript.
+
+## Transporting a record
+
+A moving pulse can remember which way its internal phase winds. [Paper XXXVIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-12/) distinguishes changing that record from moving the entire pulse.
+
+* `splitCharge` subtracts two pure cubes from the cube of a sum. Six mixed words survive. For scalar channel charges a and b, commuting factors gives 3ab(a+b). Equal splitting maximizes this deficit at fixed total charge.
+* `boostCurvature` subtracts twice the energy at the middle momentum from the two endpoint energies. In units with unit inertia and doubled energy the answer is twice the squared step. The common internal energy disappears.
+
+Both checks work with ordered products. They do not assume the field equations or prove the existence of a pulse. The continuum argument and the exact barrier require the manuscript hypotheses.

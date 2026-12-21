@@ -271,4 +271,22 @@ theorem ts_endpointPrice (v_x : R) (v_y : R) :
 
 #print axioms ts_endpointPrice
 
+def ts_mixedCube (v_a : R) (v_b : R) : R := (((((((v_a * v_a) * v_b) + ((v_a * v_b) * v_a)) + ((v_b * v_a) * v_a)) + ((v_a * v_b) * v_b)) + ((v_b * v_a) * v_b)) + ((v_b * v_b) * v_a))
+
+theorem ts_splitCharge (v_a : R) (v_b : R) :
+    (((((v_a + v_b) * (v_a + v_b)) * (v_a + v_b)) - ((v_a * v_a) * v_a)) - ((v_b * v_b) * v_b)) = (ts_mixedCube v_a v_b) := by
+  try simp only [ts_mixedCube]
+  all_goals grind
+
+#print axioms ts_splitCharge
+
+def ts_twiceEnergy (v_h : R) (v_p : R) : R := (v_h + (v_p * v_p))
+
+theorem ts_boostCurvature (v_h : R) (v_p : R) (v_d : R) :
+    ((((ts_twiceEnergy v_h (v_p + v_d)) + (ts_twiceEnergy v_h (v_p - v_d))) - (ts_twiceEnergy v_h v_p)) - (ts_twiceEnergy v_h v_p)) = ((v_d * v_d) + (v_d * v_d)) := by
+  try simp only [ts_twiceEnergy]
+  all_goals grind
+
+#print axioms ts_boostCurvature
+
 end TensorScript.Equations
