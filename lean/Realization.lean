@@ -352,4 +352,16 @@ theorem ts_frameStep (v_r : R) (v_u : R) :
 
 #print axioms ts_frameStep
 
+theorem ts_carrierGap (v_x : R) (v_y : R) :
+    (((v_x + v_y) * (v_x + v_y)) - ((v_x - v_y) * (v_x - v_y))) = ((((v_x * v_y) + (v_x * v_y)) + (v_y * v_x)) + (v_y * v_x)) := by
+  all_goals grind
+
+#print axioms ts_carrierGap
+
+theorem ts_pointerCross (v_m : R) (v_n : R) (v_p : R) (v_q : R) :
+    ((((v_m + v_p) * (v_n + v_q)) - (v_m * v_n)) - (v_p * v_q)) = ((v_m * v_q) + (v_p * v_n)) := by
+  all_goals grind
+
+#print axioms ts_pointerCross
+
 end TensorScript.Equations

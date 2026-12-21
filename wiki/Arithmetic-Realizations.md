@@ -95,6 +95,12 @@ A nonlinear field connecting two distinct vacua can move with energy E and momen
 
 [Paper XL](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf) represents r supporting directions by r orthogonal occupied oscillator modes. The odd levels sum to r². `frameStep` checks the marginal increase. For one direction and equal prices, a fixed support leaves one geometric series of excitations. A writable support allows two. `writableBalance` clears the denominator of the resulting balance equation, and `ratioClear` factors the two-step denominator. These ordered polynomial checks use u as a parameter, specialized to the identity for scalar formulas. The choice of a positive root and the information bounds require the order and analytic arguments in the paper.
 
+## Paper XLI · A persistent phase record
+
+[Paper and proofs](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf) · [Finite search](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/09-scale)
+
+For m modes of tension price a and N excitations of action coefficient b, substitute x = amR and y = bN/R at radius R. In commuting scalars, `carrierGap` says the squared energy exceeds 4abmN by exactly (x−y)². `pointerCross` tracks both cross terms when a separate pointer shares that radius. In a general ring the product order matters. The equations leave positivity, physical scale, fault assumptions and the Fourier decoding argument to the paper. Try swapping p and n in just the final product. The checker should reject the change.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)

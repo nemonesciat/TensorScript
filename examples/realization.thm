@@ -174,3 +174,12 @@ theorem ratioClear(u:R,x:R) : (u-x)*(u+x) = u*u+u*x-x*u-x*x
 # Adding one support mode to an occupied frame.
 theorem frameStep(r:R,u:R) : (r+u)*(r+u)-r*r = r*u+u*r+u*u
   normalize
+
+# Paper XLI. x is tension energy, y the circulating energy.
+# In scalar units x*y = tension per mode times mode count times action times occupation.
+theorem carrierGap(x:R,y:R) : (x+y)*(x+y)-(x-y)*(x-y) = x*y+x*y+y*x+y*x
+  normalize
+
+# A pointer with p modes and q excitations shares the radius.
+theorem pointerCross(m:R,n:R,p:R,q:R) : (m+p)*(n+q)-m*n-p*q = m*q+p*n
+  normalize
