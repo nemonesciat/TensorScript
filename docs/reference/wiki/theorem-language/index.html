@@ -60,7 +60,17 @@ lean Check.lean
 <p>R denotes the ring and I labels directions. Expressions use 0, parentheses, addition, subtraction, multiplication, named calls and D(i,x). Multiplication binds most tightly. D is additive, preserves zero and satisfies the Leibniz rule. Reordering derivative directions requires the explicit commuting hypothesis. Multiplication order is always preserved. A proof using a conditional lemma must carry its hypothesis.</p>
 <p>The checker accepts no arbitrary axiom declarations. Normalization has finite size and depth limits. Rejection can indicate an unsupported expression, missing premise, incorrect equation or resource limit. It is not by itself a counterexample.</p>
 <h2 id="reading-a-report">Reading a report</h2><p>Each proof node records its source line, equation, declared assumptions, rule, term count and typed lemma applications. Follow uses to earlier nodes. Targets count the dependency closure once per declaration, including the target. The top-level cost covers the entire file. A repeated lemma application is charged at each use.</p>
-<p>The initial language supports first-order ring equations with these fixed calculus rules. General quantification over propositions, tensor slot binders, imports across proof files, arbitrary hypotheses and automatic proof search remain outside this fragment.</p>
+<h2 id="indexed-coefficients-and-equality-transport">Indexed coefficients and equality transport</h2><p>The <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/reconstruction/">reconstruction experiment</a> uses fields with one through four ordered slots. A:[I] supplies coefficients A[i] and G:[I I] supplies entries G[i,j]. Each index has sort I. A complete lookup has sort R. Pass a whole family to a lemma by its name. Substitution renames the family and the indices together.</p>
+<pre><code>def square(x:R) = x*x
+lemma same(A:[I],i:I) : A[i]+0 = A[i]
+  normalize
+theorem transported(B:[I],j:I) : square(B[j]+0) = square(B[j])
+  use same(B,j) through square
+  sum
+</code></pre>
+<p>The through rule applies the same declared unary ring-valued operation to both sides of an established equation. Lean emits congrArg. Reversing the transformation itself would require separate evidence of injectivity.</p>
+<p>The unfold rule opens exactly the outer definition on the left. The result must match the right structurally. Lean checks the equality by reflexivity. Its cost counts additive occurrences on both sides after that one unfolding. Indexed families are functions of ordered directions. They carry no automatic variance, summation, basis-change law or multilinearity claim.</p>
+<p>The initial language supports first-order ring equations with these fixed calculus rules. General quantification over propositions, implicit contractions, imports across proof files, arbitrary hypotheses and automatic proof search remain outside this fragment.</p>
 <hr>
 <p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
 <p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>

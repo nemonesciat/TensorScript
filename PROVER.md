@@ -2,6 +2,10 @@
 
 TensorScript is strongest when it can show exactly where an index, sign or assumption enters a calculation. The first release worth demonstrating as a prover should let someone else reproduce that explanation, change a premise and see precisely what breaks.
 
+## Indexed observations
+
+[Reconstruction](wiki/Reconstruction.md) joins ordered coefficient fields, typed lemma substitution, exact unfolding and forward equality transport. A field has up to four direction slots. Variance, changes of basis and contraction still belong to separate fragments. The next integration test should transport a proof through an explicit finite contraction and reject a free index that would be captured.
+
 ## Typed equations and the second identity
 
 The [theorem language](wiki/Theorem-Language.md) implements named equations, sorted arguments, assumption checks and explicit linear combinations of earlier results. [Second Bianchi](wiki/Second-Bianchi.md) checks two derivations, a defect formula and a commutator probe. The two Bianchi exporters still speak different fragments. A next milestone is a shared statement representation that preserves free and contracted slots and certifies the translation.

@@ -44,3 +44,8 @@
 .meter meter{width:100%;height:1.4rem}
 .meter small{color:var(--muted)}
 @media(max-width:760px){.meter{grid-template-columns:8rem 1fr 2rem;gap:4px}.meter small{grid-column:1/-1}}
+
+#mask-study output{display:block;white-space:pre-wrap;background:var(--panel);padding:16px 20px;border-left:3px solid var(--accent);margin:18px 0;font-weight:550}
+#mask-study label{display:grid;gap:4px;font-size:.9rem}
+#mask-study .links{align-items:end}
+#mask-study button{cursor:pointer}

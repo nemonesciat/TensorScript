@@ -1,12 +1,12 @@
 import { prelude } from './theorem-lean.ts'
 // First-order equations in a possibly noncommutative differential ring.
 // Keep direction variables distinct from scalar expressions. No raw Lean input.
-type Sort = 'I' | 'R'
+type Sort = 'I' | 'R' | 'T1' | 'T2' | 'T3' | 'T4'
 type Param = { name: string; sort: Sort }
 type Expr = { op: string; args: Expr[]; sort: Sort }
 type Def = { params: Param[]; body: Expr }
 type Claim = { params: Param[]; lhs: Expr; rhs: Expr; commuting: boolean; differential: boolean }
-type Use = { name: string; args: Expr[]; reverse: boolean }
+type Use = { name: string; args: Expr[]; reverse: boolean; through?: string }
 const binary = (op: string) => ['+', '-', '*'].includes(op)
 const quote = (e: Expr): string =>
   binary(e.op)
@@ -15,11 +15,14 @@ const quote = (e: Expr): string =>
 const paramsOf = (s: string) => {
   const seen = new Set<string>()
   return s.split(',').map((p) => {
-    const m = /^([a-zA-Z]\w*)\s*:\s*([IR])$/.exec(p.trim())
+    const m = /^([a-zA-Z]\w*)\s*:\s*([IR]|\[I(?:\s+I){0,3}\])$/.exec(p.trim())
     if (!m || seen.has(m[1]) || m[1] === 'D')
-      throw Error('Expected distinct binders of type I or R.')
+      throw Error('Expected distinct binders of type I, R or [I ... I].')
     seen.add(m[1])
-    return { name: m[1], sort: m[2] as Sort }
+    return {
+      name: m[1],
+      sort: (m[2].startsWith('[') ? 'T' + (m[2].split('I').length - 1) : m[2]) as Sort,
+    }
   })
 }
 function parse(s: string, params: Param[], defs: Map<string, Def>, claims?: Map<string, Claim>) {
@@ -35,6 +38,18 @@ function parse(s: string, params: Param[], defs: Map<string, Def>, claims?: Map<
     if (op === '(') {
       e = read()
       take(')')
+    } else if (tokens[n] === '[') {
+      const sort = params.find((p) => p.name === op)?.sort
+      if (!sort?.startsWith('T')) throw Error('Expected indexed field ' + op)
+      take('[')
+      const args = Array.from({ length: Number(sort[1]) }, (_, i) => {
+        if (i) take(',')
+        const a = read()
+        if (a.sort !== 'I') throw Error('A field index must have type I.')
+        return a
+      })
+      take(']')
+      e = { op: '@' + op, args, sort: 'R' }
     } else if (tokens[n] === '(') {
       const target = claims && n === 1 ? claims.get(op) : defs.get(op)
       const signature =
@@ -76,10 +91,24 @@ function parse(s: string, params: Param[], defs: Map<string, Def>, claims?: Map<
 function replace(e: Expr, params: Param[], args: Expr[]): Expr {
   const i = params.findIndex((p) => p.name === e.op)
   if (i >= 0 && !e.args.length) return args[i]
-  return { ...e, args: e.args.map((x) => replace(x, params, args)) }
+  const field = e.op.startsWith('@') ? params.findIndex((p) => p.name === e.op.slice(1)) : -1
+  return {
+    ...e,
+    op: field < 0 ? e.op : '@' + args[field].op,
+    args: e.args.map((x) => replace(x, params, args)),
+  }
 }
 type Term = { sign: number; word: string[][] }
 const neg = (p: Term[]) => p.map((t) => ({ ...t, sign: -t.sign }))
+function unfoldOnce(claim: Claim, defs: Map<string, Def>) {
+  const { lhs, rhs } = claim
+  const def = defs.get(lhs.op)
+  if (!def || !lhs.args.length || quote(replace(def.body, def.params, lhs.args)) !== quote(rhs))
+    throw Error('Expected one exact unfolding on the left.')
+  const width = (e: Expr): number =>
+    ['+', '-'].includes(e.op) ? width(e.args[0]) + width(e.args[1]) : e.op === '0' ? 0 : 1
+  return 2 * width(rhs)
+}
 function check(claim: Claim, uses: Use[], defs: Map<string, Def>, claims: Map<string, Claim>) {
   let fuel = 50000
   const bound = (size: number) => {
@@ -119,7 +148,10 @@ function check(claim: Claim, uses: Use[], defs: Map<string, Def>, claims: Map<st
   const terms = [...poly(claim.lhs), ...neg(poly(claim.rhs))]
   for (const use of uses) {
     const c = claims.get(use.name)!
-    const inst = (e: Expr) => poly(replace(e, c.params, use.args))
+    const inst = (e: Expr) => {
+      const value = replace(e, c.params, use.args)
+      return poly(use.through ? { op: use.through, args: [value], sort: 'R' } : value)
+    }
     const delta = [...inst(c.lhs), ...neg(inst(c.rhs))]
     terms.push(...(use.reverse ? delta : neg(delta)))
   }
@@ -172,6 +204,7 @@ export function theoremProgram(source: string) {
         if (binary(e.op)) return '(' + args.join(' ' + e.op + ' ') + ')'
         if (e.op === '0') return '(0 : R)'
         if (!args.length) return 'v_' + e.op
+        if (e.op.startsWith('@')) return '(v_' + e.op.slice(1) + ' ' + args.join(' ') + ')'
         return (
           '(' +
           (e.op === 'D' ? 'C.d' : 'ts_' + e.op + (calculus.has(e.op) ? ' C' : '')) +
@@ -184,7 +217,16 @@ export function theoremProgram(source: string) {
         'ts_' +
         name +
         (diff ? ' (C : Calculus I R)' : '') +
-        params.map((p) => ' (v_' + p.name + ' : ' + p.sort + ')').join('')
+        params
+          .map(
+            (p) =>
+              ' (v_' +
+              p.name +
+              ' : ' +
+              (p.sort.startsWith('T') ? 'I → '.repeat(Number(p.sort[1])) + 'R' : p.sort) +
+              ')',
+          )
+          .join('')
       if (kind === 'def') {
         if (sep !== '=') throw Error('Expected definition.')
         const value = read(body)
@@ -200,21 +242,40 @@ export function theoremProgram(source: string) {
       if (commuting) n++
       const uses: Use[] = []
       while (lines[n + 1]?.s.startsWith('use ')) {
-        const call = lines[++n].s.slice(4).trim()
+        const parts = lines[++n].s
+          .slice(4)
+          .trim()
+          .split(/\s+through\s+/)
+        const [call, through] = parts
+        if (parts.length > 1) {
+          const f = defs.get(through)
+          if (parts.length !== 2 || !f || f.params.length !== 1 || f.params[0].sort !== 'R')
+            throw Error('Transport needs one unary R definition.')
+        }
         const e = parse(call.replace(/^-\s*/, ''), params, defs, claims)
         if (claims.get(e.op)!.commuting && !commuting)
           throw Error(e.op + ' requires assume commuting.')
-        uses.push({ name: e.op, args: e.args, reverse: call.startsWith('-') })
+        uses.push({
+          name: e.op,
+          args: e.args,
+          reverse: call.startsWith('-'),
+          ...(through ? { through } : {}),
+        })
       }
-      const rule = uses.length ? 'sum' : 'normalize'
+      const rule = uses.length ? 'sum' : lines[n + 1]?.s === 'unfold' ? 'unfold' : 'normalize'
       if (lines[++n]?.s !== rule) throw Error('Expected ' + rule + '.')
       const differential =
         commuting ||
         needs(lhs) ||
         needs(rhs) ||
-        uses.some((u) => claims.get(u.name)!.differential || u.args.some(needs))
+        uses.some(
+          (u) =>
+            claims.get(u.name)!.differential ||
+            u.args.some(needs) ||
+            !!(u.through && calculus.has(u.through)),
+        )
       const claim = { params, lhs, rhs, differential, commuting }
-      const terms = check(claim, uses, defs, claims)
+      const terms = rule === 'unfold' ? unfoldOnce(claim, defs) : check(claim, uses, defs, claims)
       const assumptions = [
         'Ring',
         ...(differential ? ['Calculus'] : []),
@@ -239,9 +300,11 @@ export function theoremProgram(source: string) {
           ' ' +
           u.args.map(render).join(' ') +
           (c.commuting ? ' h' : '')
-        return '  have step' + i + ' := (' + call + ')' + (u.reverse ? '.symm' : '')
+        const proof = '(' + call + ')' + (u.reverse ? '.symm' : '')
+        const map = u.through ? 'ts_' + u.through + (calculus.has(u.through) ? ' C' : '') : ''
+        return '  have step' + i + ' := ' + (map ? 'congrArg (' + map + ') (' + proof + ')' : proof)
       })
-      if (!uses.length) {
+      if (rule === 'normalize') {
         const used = new Set<string>()
         function visit(e: Expr) {
           const def = defs.get(e.op)
@@ -261,7 +324,7 @@ export function theoremProgram(source: string) {
         }
         if (simp.length) steps.push('  try simp only [' + simp.join(', ') + ']')
       }
-      steps.push('  all_goals grind')
+      steps.push(rule === 'unfold' ? '  rfl' : '  all_goals grind')
       lean.push([head, ...steps].join('\n'))
       if (kind === 'theorem') {
         final = true

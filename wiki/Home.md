@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Recovering laws from perturbations](Reconstruction.md)
+
 [Write a theorem](Theorem-Language.md) · [Second Bianchi, commutators and proof costs](Second-Bianchi.md)
 
 [First Bianchi from one geometric hypothesis](First-Bianchi.md)

@@ -1,3 +1,4 @@
+import { perturbations } from '../../src/proofs/perturbations.ts'
 import { theoremProgram } from '../../src/proofs/theorems.ts'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -111,6 +112,32 @@ const tours = readings
     )
   })
   .join('')
+const maskStudy = perturbations().designs
+const masks = ['100', '010', '001', '110', '101', '011', '111']
+const labels = ['X', 'Y', 'Z', 'X + Y', 'X + Z', 'Y + Z', 'X + Y + Z']
+const choices = ['110', '101', '011']
+  .map(
+    (v, i) =>
+      '<label>Reading ' +
+      'abc'[i] +
+      ' <select>' +
+      masks
+        .map(
+          (m, j) =>
+            '<option value="' +
+            m +
+            '"' +
+            (v === m ? ' selected' : '') +
+            '>' +
+            m +
+            ' · ' +
+            labels[j] +
+            '</option>',
+        )
+        .join('') +
+      '</select></label>',
+  )
+  .join('')
 export const front = `<div class="hero opening">
 <div><div class="eyebrow">A language for tensor mathematics</div><h1>TensorScript</h1>
 <p class="lead">Write tensor contractions in index notation, check symbolic identities and export selected claims to Lean 4.</p>
@@ -129,6 +156,13 @@ export const front = `<div class="hero opening">
 <ol class="path">${steps}</ol>
 <p class="result">The target needs budget 2. Seven swaps suffice, and each swap can change the inversion count by only one. The count must rise from 1 to 8.</p></div>
 <div class="links"><a href="reference/wiki/proof-paths/">Replay the certificate →</a><a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/ProofPath.lean">Read the Lean proof ↗</a></div></section>
+<section id="mask-study" class="study"><div class="eyebrow">Perturbation experiment · Three questions</div>
+<h2>Can a failed identity tell us the law?</h2>
+<p>X, Y and Z measure how much changing the order of two derivatives changes a test value. Add that test to the slots marked 1. Each reading is the change in the Bianchi sum from the same baseline.</p>
+<div class="links">${choices}<button type="button">Try a universal design</button></div>
+<output aria-live="polite">Pair measurements cannot distinguish 111 from 000 modulo two. Change the last mask to 111 to recover all three responses.</output>
+<div class="links"><a href="reference/wiki/reconstruction/">Why 28 of 35 designs work →</a><a href="examples/reconstruction.thm/">Read the proof</a></div>
+<script type="application/json">${JSON.stringify(maskStudy)}</script><script defer src="perturbations.js"></script></section>
 <section class="study"><div class="eyebrow">Theorem language · Second Bianchi identity</div>
 <h2>Can a longer proof have smaller steps?</h2>
 <p>Compare two Lean-checked derivations of the same curvature identity. Each bar counts signed terms before cancellation in one step. Open a proof to see which lemmas it uses, then see what survives without commuting derivatives.</p>

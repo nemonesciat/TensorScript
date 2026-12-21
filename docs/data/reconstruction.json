@@ -1,0 +1,777 @@
+{
+  "format": "tensorscript/equations/1",
+  "source": "# Recover derivative commutators from perturbations of a nonzero background\ndef br(x:R,y:R) = x*y - y*x\ndef F(j:I,k:I,y:R,z:R) = D(j,z) - D(k,y) + br(y,z)\ndef cov(i:I,x:R,t:R) = D(i,t) + br(x,t)\ndef row(i:I,j:I,k:I,x:R,y:R,z:R) = cov(i,x,F(j,k,y,z))\ndef B(i:I,j:I,k:I,x:R,y:R,z:R) = row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y)\ndef K(i:I,j:I,t:R) = D(i,D(j,t)) - D(j,D(i,t))\ndef delta(A:[I],i:I,j:I,k:I,u:R,v:R,w:R) = B(i,j,k,A[i]+u,A[j]+v,A[k]+w) - B(i,j,k,A[i],A[j],A[k])\n\nlemma defect(i:I,j:I,k:I,x:R,y:R,z:R) : B(i,j,k,x,y,z) = K(j,k,x) + K(k,i,y) + K(i,j,z)\n  normalize\n\nlemma openDelta(A:[I],i:I,j:I,k:I,u:R,v:R,w:R) : delta(A,i,j,k,u,v,w) = B(i,j,k,A[i]+u,A[j]+v,A[k]+w) - B(i,j,k,A[i],A[j],A[k])\n  unfold\n\nlemma additive(i:I,j:I,x:R,t:R) : K(i,j,x+t) - K(i,j,x) = K(i,j,t)\n  normalize\n\ntheorem perturb(A:[I],i:I,j:I,k:I,u:R,v:R,w:R) : delta(A,i,j,k,u,v,w) = K(j,k,u) + K(k,i,v) + K(i,j,w)\n  use openDelta(A,i,j,k,u,v,w)\n  use defect(i,j,k,A[i]+u,A[j]+v,A[k]+w)\n  use -defect(i,j,k,A[i],A[j],A[k])\n  use additive(j,k,A[i],u)\n  use additive(k,i,A[j],v)\n  use additive(i,j,A[k],w)\n  sum\n\nlemma zeroLaw(i:I,j:I) : K(i,j,0) = 0\n  normalize\n\ntheorem isolate(A:[I],i:I,j:I,k:I,t:R) : delta(A,i,j,k,t,t,t) - delta(A,i,j,k,t,t,0) = K(i,j,t)\n  use perturb(A,i,j,k,t,t,t)\n  use -perturb(A,i,j,k,t,t,0)\n  use -zeroLaw(i,j)\n  sum\n\ntheorem pairs(A:[I],i:I,j:I,k:I,t:R) : delta(A,i,j,k,t,0,t) + delta(A,i,j,k,0,t,t) - delta(A,i,j,k,t,t,0) = K(i,j,t) + K(i,j,t)\n  use perturb(A,i,j,k,t,0,t)\n  use perturb(A,i,j,k,0,t,t)\n  use -perturb(A,i,j,k,t,t,0)\n  use zeroLaw(k,i)\n  use zeroLaw(j,k)\n  use -zeroLaw(i,j)\n  sum\n\ndef square(x:R) = x*x\ntheorem observe(G:[I I],i:I,j:I) : square(G[i,j] - G[j,i]) = square(G[j,i] - G[i,j])\n  normalize\n\ntheorem squared(A:[I],i:I,j:I,k:I,t:R) : square(delta(A,i,j,k,t,t,t) - delta(A,i,j,k,t,t,0)) = square(K(i,j,t))\n  use isolate(A,i,j,k,t) through square\n  sum\n",
+  "proof": [
+    {
+      "kind": "lemma",
+      "name": "defect",
+      "line": 10,
+      "rule": "normalize",
+      "terms": 48,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [],
+      "goal": "B(i,j,k,x,y,z) = K(j,k,x) + K(k,i,y) + K(i,j,z)"
+    },
+    {
+      "kind": "lemma",
+      "name": "openDelta",
+      "line": 13,
+      "rule": "unfold",
+      "terms": 4,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [],
+      "goal": "delta(A,i,j,k,u,v,w) = B(i,j,k,A[i]+u,A[j]+v,A[k]+w) - B(i,j,k,A[i],A[j],A[k])"
+    },
+    {
+      "kind": "lemma",
+      "name": "additive",
+      "line": 16,
+      "rule": "normalize",
+      "terms": 8,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [],
+      "goal": "K(i,j,x+t) - K(i,j,x) = K(i,j,t)"
+    },
+    {
+      "kind": "theorem",
+      "name": "perturb",
+      "line": 19,
+      "rule": "sum",
+      "terms": 24,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [
+        {
+          "name": "openDelta",
+          "args": [
+            {
+              "op": "A",
+              "args": [],
+              "sort": "T1"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "u",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "v",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "w",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "defect",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "@A",
+                  "args": [
+                    {
+                      "op": "i",
+                      "args": [],
+                      "sort": "I"
+                    }
+                  ],
+                  "sort": "R"
+                },
+                {
+                  "op": "u",
+                  "args": [],
+                  "sort": "R"
+                }
+              ],
+              "sort": "R"
+            },
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "@A",
+                  "args": [
+                    {
+                      "op": "j",
+                      "args": [],
+                      "sort": "I"
+                    }
+                  ],
+                  "sort": "R"
+                },
+                {
+                  "op": "v",
+                  "args": [],
+                  "sort": "R"
+                }
+              ],
+              "sort": "R"
+            },
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "@A",
+                  "args": [
+                    {
+                      "op": "k",
+                      "args": [],
+                      "sort": "I"
+                    }
+                  ],
+                  "sort": "R"
+                },
+                {
+                  "op": "w",
+                  "args": [],
+                  "sort": "R"
+                }
+              ],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "defect",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "@A",
+              "args": [
+                {
+                  "op": "i",
+                  "args": [],
+                  "sort": "I"
+                }
+              ],
+              "sort": "R"
+            },
+            {
+              "op": "@A",
+              "args": [
+                {
+                  "op": "j",
+                  "args": [],
+                  "sort": "I"
+                }
+              ],
+              "sort": "R"
+            },
+            {
+              "op": "@A",
+              "args": [
+                {
+                  "op": "k",
+                  "args": [],
+                  "sort": "I"
+                }
+              ],
+              "sort": "R"
+            }
+          ],
+          "reverse": true
+        },
+        {
+          "name": "additive",
+          "args": [
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "@A",
+              "args": [
+                {
+                  "op": "i",
+                  "args": [],
+                  "sort": "I"
+                }
+              ],
+              "sort": "R"
+            },
+            {
+              "op": "u",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "additive",
+          "args": [
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "@A",
+              "args": [
+                {
+                  "op": "j",
+                  "args": [],
+                  "sort": "I"
+                }
+              ],
+              "sort": "R"
+            },
+            {
+              "op": "v",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "additive",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "@A",
+              "args": [
+                {
+                  "op": "k",
+                  "args": [],
+                  "sort": "I"
+                }
+              ],
+              "sort": "R"
+            },
+            {
+              "op": "w",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        }
+      ],
+      "goal": "delta(A,i,j,k,u,v,w) = K(j,k,u) + K(k,i,v) + K(i,j,w)"
+    },
+    {
+      "kind": "lemma",
+      "name": "zeroLaw",
+      "line": 28,
+      "rule": "normalize",
+      "terms": 0,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [],
+      "goal": "K(i,j,0) = 0"
+    },
+    {
+      "kind": "theorem",
+      "name": "isolate",
+      "line": 31,
+      "rule": "sum",
+      "terms": 12,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [
+        {
+          "name": "perturb",
+          "args": [
+            {
+              "op": "A",
+              "args": [],
+              "sort": "T1"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "perturb",
+          "args": [
+            {
+              "op": "A",
+              "args": [],
+              "sort": "T1"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "0",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": true
+        },
+        {
+          "name": "zeroLaw",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            }
+          ],
+          "reverse": true
+        }
+      ],
+      "goal": "delta(A,i,j,k,t,t,t) - delta(A,i,j,k,t,t,0) = K(i,j,t)"
+    },
+    {
+      "kind": "theorem",
+      "name": "pairs",
+      "line": 37,
+      "rule": "sum",
+      "terms": 20,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [
+        {
+          "name": "perturb",
+          "args": [
+            {
+              "op": "A",
+              "args": [],
+              "sort": "T1"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "0",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "perturb",
+          "args": [
+            {
+              "op": "A",
+              "args": [],
+              "sort": "T1"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "0",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "perturb",
+          "args": [
+            {
+              "op": "A",
+              "args": [],
+              "sort": "T1"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "0",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": true
+        },
+        {
+          "name": "zeroLaw",
+          "args": [
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "zeroLaw",
+          "args": [
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "zeroLaw",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            }
+          ],
+          "reverse": true
+        }
+      ],
+      "goal": "delta(A,i,j,k,t,0,t) + delta(A,i,j,k,0,t,t) - delta(A,i,j,k,t,t,0) = K(i,j,t) + K(i,j,t)"
+    },
+    {
+      "kind": "theorem",
+      "name": "observe",
+      "line": 47,
+      "rule": "normalize",
+      "terms": 8,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "square(G[i,j] - G[j,i]) = square(G[j,i] - G[i,j])"
+    },
+    {
+      "kind": "theorem",
+      "name": "squared",
+      "line": 50,
+      "rule": "sum",
+      "terms": 4,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [
+        {
+          "name": "isolate",
+          "args": [
+            {
+              "op": "A",
+              "args": [],
+              "sort": "T1"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false,
+          "through": "square"
+        }
+      ],
+      "goal": "square(delta(A,i,j,k,t,t,t) - delta(A,i,j,k,t,t,0)) = square(K(i,j,t))"
+    }
+  ],
+  "targets": [
+    {
+      "name": "perturb",
+      "dependencies": [
+        "defect",
+        "openDelta",
+        "additive",
+        "perturb"
+      ],
+      "totalTerms": 84,
+      "peakTerms": 48,
+      "applications": 6
+    },
+    {
+      "name": "isolate",
+      "dependencies": [
+        "defect",
+        "openDelta",
+        "additive",
+        "perturb",
+        "zeroLaw",
+        "isolate"
+      ],
+      "totalTerms": 96,
+      "peakTerms": 48,
+      "applications": 9
+    },
+    {
+      "name": "pairs",
+      "dependencies": [
+        "defect",
+        "openDelta",
+        "additive",
+        "perturb",
+        "zeroLaw",
+        "pairs"
+      ],
+      "totalTerms": 104,
+      "peakTerms": 48,
+      "applications": 12
+    },
+    {
+      "name": "observe",
+      "dependencies": [
+        "observe"
+      ],
+      "totalTerms": 8,
+      "peakTerms": 8,
+      "applications": 0
+    },
+    {
+      "name": "squared",
+      "dependencies": [
+        "defect",
+        "openDelta",
+        "additive",
+        "perturb",
+        "zeroLaw",
+        "isolate",
+        "squared"
+      ],
+      "totalTerms": 100,
+      "peakTerms": 48,
+      "applications": 10
+    }
+  ],
+  "evidence": "symbolic",
+  "cost": {
+    "totalTerms": 128,
+    "peakTerms": 48,
+    "applications": 16
+  }
+}

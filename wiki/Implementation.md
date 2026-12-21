@@ -621,6 +621,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`searchPath(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/path-search.ts#L3) · function
 
+## proofs/perturbations.ts
+
+- [`design(masks)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/perturbations.ts#L13) · function
+- [`perturbations()`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/perturbations.ts#L38) · function
+
 ## proofs/surgery.ts
 
 - [`surgeryTrace(run)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/surgery.ts#L20) · function
@@ -632,7 +637,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## proofs/theorems.ts
 
-- [`theoremProgram(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorems.ts#L135) · function
+- [`theoremProgram(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorems.ts#L167) · function
 
 ## recurrent.ts
 

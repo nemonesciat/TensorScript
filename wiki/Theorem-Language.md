@@ -55,7 +55,24 @@ The checker accepts no arbitrary axiom declarations. Normalization has finite si
 
 Each proof node records its source line, equation, declared assumptions, rule, term count and typed lemma applications. Follow uses to earlier nodes. Targets count the dependency closure once per declaration, including the target. The top-level cost covers the entire file. A repeated lemma application is charged at each use.
 
-The initial language supports first-order ring equations with these fixed calculus rules. General quantification over propositions, tensor slot binders, imports across proof files, arbitrary hypotheses and automatic proof search remain outside this fragment.
+## Indexed coefficients and equality transport
+
+The [reconstruction experiment](Reconstruction.md) uses fields with one through four ordered slots. A:[I] supplies coefficients A[i] and G:[I I] supplies entries G[i,j]. Each index has sort I. A complete lookup has sort R. Pass a whole family to a lemma by its name. Substitution renames the family and the indices together.
+
+```
+def square(x:R) = x*x
+lemma same(A:[I],i:I) : A[i]+0 = A[i]
+  normalize
+theorem transported(B:[I],j:I) : square(B[j]+0) = square(B[j])
+  use same(B,j) through square
+  sum
+```
+
+The through rule applies the same declared unary ring-valued operation to both sides of an established equation. Lean emits congrArg. Reversing the transformation itself would require separate evidence of injectivity.
+
+The unfold rule opens exactly the outer definition on the left. The result must match the right structurally. Lean checks the equality by reflexivity. Its cost counts additive occurrences on both sides after that one unfolding. Indexed families are functions of ordered directions. They carry no automatic variance, summation, basis-change law or multilinearity claim.
+
+The initial language supports first-order ring equations with these fixed calculus rules. General quantification over propositions, implicit contractions, imports across proof files, arbitrary hypotheses and automatic proof search remain outside this fragment.
 
 ---
 

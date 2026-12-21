@@ -221,3 +221,15 @@ test('the theorem tutorial runs and the matrix probe detects noncommutation', ()
     j = (t) => br([0, 0, 1, 0], t)
   assert.deepEqual(sub(i(j(z)), j(i(z))), [0, 2, 0, 0])
 })
+
+test(
+  'Lean checks indexed reconstruction, ambiguity and binary witnesses',
+  { skip: !process.env.LEAN_BIN },
+  () => {
+    for (const name of ['Reconstruction', 'Observation']) {
+      const r = spawnSync(process.env.LEAN_BIN, ['lean/' + name + '.lean'], { encoding: 'utf8' })
+      assert.equal(r.status, 0, r.stdout + r.stderr)
+      assert.doesNotMatch(r.stdout, /sorryAx|native_decide/)
+    }
+  },
+)

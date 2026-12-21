@@ -1,0 +1,52 @@
+# Recover derivative commutators from perturbations of a nonzero background
+def br(x:R,y:R) = x*y - y*x
+def F(j:I,k:I,y:R,z:R) = D(j,z) - D(k,y) + br(y,z)
+def cov(i:I,x:R,t:R) = D(i,t) + br(x,t)
+def row(i:I,j:I,k:I,x:R,y:R,z:R) = cov(i,x,F(j,k,y,z))
+def B(i:I,j:I,k:I,x:R,y:R,z:R) = row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y)
+def K(i:I,j:I,t:R) = D(i,D(j,t)) - D(j,D(i,t))
+def delta(A:[I],i:I,j:I,k:I,u:R,v:R,w:R) = B(i,j,k,A[i]+u,A[j]+v,A[k]+w) - B(i,j,k,A[i],A[j],A[k])
+
+lemma defect(i:I,j:I,k:I,x:R,y:R,z:R) : B(i,j,k,x,y,z) = K(j,k,x) + K(k,i,y) + K(i,j,z)
+  normalize
+
+lemma openDelta(A:[I],i:I,j:I,k:I,u:R,v:R,w:R) : delta(A,i,j,k,u,v,w) = B(i,j,k,A[i]+u,A[j]+v,A[k]+w) - B(i,j,k,A[i],A[j],A[k])
+  unfold
+
+lemma additive(i:I,j:I,x:R,t:R) : K(i,j,x+t) - K(i,j,x) = K(i,j,t)
+  normalize
+
+theorem perturb(A:[I],i:I,j:I,k:I,u:R,v:R,w:R) : delta(A,i,j,k,u,v,w) = K(j,k,u) + K(k,i,v) + K(i,j,w)
+  use openDelta(A,i,j,k,u,v,w)
+  use defect(i,j,k,A[i]+u,A[j]+v,A[k]+w)
+  use -defect(i,j,k,A[i],A[j],A[k])
+  use additive(j,k,A[i],u)
+  use additive(k,i,A[j],v)
+  use additive(i,j,A[k],w)
+  sum
+
+lemma zeroLaw(i:I,j:I) : K(i,j,0) = 0
+  normalize
+
+theorem isolate(A:[I],i:I,j:I,k:I,t:R) : delta(A,i,j,k,t,t,t) - delta(A,i,j,k,t,t,0) = K(i,j,t)
+  use perturb(A,i,j,k,t,t,t)
+  use -perturb(A,i,j,k,t,t,0)
+  use -zeroLaw(i,j)
+  sum
+
+theorem pairs(A:[I],i:I,j:I,k:I,t:R) : delta(A,i,j,k,t,0,t) + delta(A,i,j,k,0,t,t) - delta(A,i,j,k,t,t,0) = K(i,j,t) + K(i,j,t)
+  use perturb(A,i,j,k,t,0,t)
+  use perturb(A,i,j,k,0,t,t)
+  use -perturb(A,i,j,k,t,t,0)
+  use zeroLaw(k,i)
+  use zeroLaw(j,k)
+  use -zeroLaw(i,j)
+  sum
+
+def square(x:R) = x*x
+theorem observe(G:[I I],i:I,j:I) : square(G[i,j] - G[j,i]) = square(G[j,i] - G[i,j])
+  normalize
+
+theorem squared(A:[I],i:I,j:I,k:I,t:R) : square(delta(A,i,j,k,t,t,t) - delta(A,i,j,k,t,t,0)) = square(K(i,j,t))
+  use isolate(A,i,j,k,t) through square
+  sum
