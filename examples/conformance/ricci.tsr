@@ -1,0 +1,9 @@
+space V = 3
+symbol g : [V* V*]
+I = identity(V)
+P = I[^i,_k] g[_j,_l] -> ^i,_j,_k,_l
+Q = I[^i,_l] g[_j,_k] -> ^i,_j,_k,_l
+R = sub(P,Q)
+Ric = R[^i,_j,_i,_l] -> _j,_l
+twice = add(g,g)
+prove Ric = twice

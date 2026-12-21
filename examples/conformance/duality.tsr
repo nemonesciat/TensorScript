@@ -1,0 +1,18 @@
+space V = 2
+space W = 3
+symbol A : V -> W
+symbol B : W -> V
+symbol x : V
+symbol f : W*
+y = apply(A,x)
+z = A[^i,_j] x[^j] -> ^i
+prove y = z
+lhs = pair(f,y)
+g = pull(f,A)
+rhs = pair(g,x)
+prove lhs = rhs
+AB = compose(A,B)
+BA = compose(B,A)
+u = trace(AB)
+v = trace(BA)
+prove u = v

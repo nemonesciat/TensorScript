@@ -37,6 +37,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [compareMetrics](Notebook.md) · Notebook
 - [compose](Exact.md#compose) · Exact
 - [compose2](Frames.md#compose2) · Frames
+- [conform](Commands.md#conform) · Commands
 - [connection](Definitions.md#connection) · Definitions
 - [connection](Frames.md#connection) · Frames
 - [continueFlow](Ricci-Flow.md) · Ricci-Flow
@@ -162,6 +163,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [partial](Charts.md#partial) · Charts
 - [pi](Frames.md#pi) · Frames
 - [polynomial](Charts.md#polynomial) · Charts
+- [polynomial-lean](Commands.md#polynomial-lean) · Commands
 - [ports](Commands.md#ports) · Commands
 - [primePart](Exact.md#primepart) · Exact
 - [project](Frames.md#project) · Frames

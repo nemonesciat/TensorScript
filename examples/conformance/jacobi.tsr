@@ -1,0 +1,16 @@
+space V = 2
+symbol A,B,C : End(V)
+AB = compose(A,B)
+BA = compose(B,A)
+BC = compose(B,C)
+CB = compose(C,B)
+CA = compose(C,A)
+AC = compose(A,C)
+X = sub(BC,CB)
+Y = sub(CA,AC)
+Z = sub(AB,BA)
+first = sub(compose(A,X),compose(X,A))
+second = sub(compose(B,Y),compose(Y,B))
+third = sub(compose(C,Z),compose(Z,C))
+J = add(first,add(second,third))
+prove J = zero

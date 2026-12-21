@@ -18,6 +18,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`usesAlgebra(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L7) · function
 - [`algebra(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L71) · function
+- [`algebraAt(program, variables?, visit?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L76) · function
 
 ## atlas-examples.ts
 
@@ -603,6 +604,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`connectCanvas(g, to, slot, from?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L176) · function
 - [`canvasLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L183) · function
 
+## proofs/conformance.ts
+
+- [`polynomialProgram(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/conformance.ts#L6) · function
+- [`conform(source, sample)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/conformance.ts#L18) · function
+
 ## proofs/examples.ts
 
 - [`maps`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/examples.ts#L1) · value
@@ -630,6 +636,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`design(masks)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/perturbations.ts#L13) · function
 - [`perturbations()`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/perturbations.ts#L38) · function
+
+## proofs/polynomial-lean.ts
+
+- [`polynomialLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/polynomial-lean.ts#L7) · function
 
 ## proofs/surgery.ts
 

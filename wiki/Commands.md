@@ -4,13 +4,25 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[proof-path](#proof-path) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[proof-path](#proof-path) · [conform](#conform) · [polynomial-lean](#polynomial-lean) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## proof-path
 
 `proof-path examples/commuting.json`
 
 Find an adjacent-swap certificate of least height and then least area for two commuting matrix actions. See [Proof paths](Proof-Paths.md).
+
+## conform
+
+`conform examples/conformance/duality.tsr examples/conformance/duality-input.tsr`
+
+Compare typed integer specialization with every polynomial component. See [Conformance](Conformance.md).
+
+## polynomial-lean
+
+`polynomial-lean examples/conformance/duality.tsr`
+
+Export general integer component obligations at the declared dimensions. See [Conformance](Conformance.md).
 
 ## evidence
 

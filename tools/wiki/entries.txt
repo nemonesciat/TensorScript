@@ -144,6 +144,8 @@ given|given forward : encoded <= initial ¦ Apply monotonicity|Assume a weak ine
 goal|goal encoded = initial|Ask whether the final relation follows. Equality requires both directions. Delete one premise to see which implication relies on it.
 Commands|Command line|cli.mjs|dimension|Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart declaration selects the polynomial evaluator for run and check.
 proof-path|proof-path examples/commuting.json|Find an adjacent-swap certificate of least height and then least area for two commuting matrix actions. See [Proof paths](Proof-Paths.md).
+conform|conform examples/conformance/duality.tsr examples/conformance/duality-input.tsr|Compare typed integer specialization with every polynomial component. See [Conformance](Conformance.md).
+polynomial-lean|polynomial-lean examples/conformance/duality.tsr|Export general integer component obligations at the declared dimensions. See [Conformance](Conformance.md).
 evidence|evidence examples/logic.swap.tsr > report.json|Record exact finite checks. See [Finite evidence](Finite-Evidence.md).
 replay-evidence|replay-evidence examples/logic.swap.tsr report.json|Recompute and compare the entire report against the supplied source.
 proof-replay|proof-replay examples/commuting-witness.json|Check a complete certificate independently, including the minimum for its embedded problem. See [Proof paths](Proof-Paths.md).

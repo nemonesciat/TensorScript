@@ -69,6 +69,15 @@ function components(n: Node, shape: number[], spend: (cost: number) => void) {
 }
 
 export function algebra(program: Program) {
+  return algebraAt(program)
+}
+
+// Substitute into the collected monomials before any display formatting.
+export function algebraAt(
+  program: Program,
+  variables?: ReadonlyMap<string, bigint>,
+  visit?: (name: string, index: number, value: bigint) => void,
+) {
   const ir = tensorIR(readProgram(program))
   let line = 0,
     budget = 1500000,
@@ -138,6 +147,21 @@ export function algebra(program: Program) {
       } else for (const [j, k] of factors(i, cols, a.length / rows)) accumulate(out, a[j], b[k])
       return out
     })
+    if (variables && visit)
+      values.forEach((poly, i) => {
+        let total = 0n
+        for (const [key, coefficient] of poly) {
+          let term = coefficient
+          if (key)
+            for (const factor of key.split('*')) {
+              const value = variables.get(factor)
+              if (value === undefined) fail(line, 'Missing component ' + factor)
+              term *= value
+            }
+          total += term
+        }
+        visit(n.name, i, total)
+      })
     memory.set(n.name, values)
     return { name: n.name, components: report(values) }
   })
