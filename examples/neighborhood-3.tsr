@@ -1,0 +1,7 @@
+neighborhood Plane(x,y)
+metric = 1; 0; 1
+center = 0,0
+radius = 1.5
+rays = 32
+steps = 48
+order = 5

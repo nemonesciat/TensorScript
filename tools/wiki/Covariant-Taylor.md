@@ -16,6 +16,8 @@ detour = 0.45
 
 Run `tsr covariant-taylor examples/covariant-taylor-1.tsr`. The CLI returns the Taylor coefficients, sampled values, transport matrices, metric drift and errors. The math IR stores the replay plan.
 
+Use the [Geodesic Neighborhood Laboratory](Geodesic-Neighborhoods.md) to compare directions from one point.
+
 ## Reading the program
 
 - Declare two coordinates. The metric line lists g₁₁, g₁₂, g₂₂. The solver requires a positive definite metric at integration samples.

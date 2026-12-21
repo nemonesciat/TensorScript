@@ -9,7 +9,9 @@ import { isTopology, topologyPlan } from './fields/eversion.ts'
 import { isLocal, localPlan } from './fields/local.ts'
 import { isInspection, inspectionPlan } from './fields/inspector.ts'
 import { isCovariantTaylor, covariantPlan } from './fields/covariant-taylor.ts'
+import { isNeighborhood, neighborhoodPlan } from './fields/neighborhood.ts'
 type Mode =
+  | 'neighborhood'
   | 'covariantTaylor'
   | 'inspection'
   | 'local'
@@ -44,26 +46,30 @@ export function tensorIR(p: Program) {
 
 export function mathIR(
   source: string,
-  mode: Mode = isCovariantTaylor(source)
-    ? 'covariantTaylor'
-    : isInspection(source)
-      ? 'inspection'
-      : isLocal(source)
-        ? 'local'
-        : isTopology(source)
-          ? 'topology'
-          : isSpacetime(source)
-            ? 'spacetime'
-            : isMetricChart(source)
-              ? 'metric'
-              : isAbstract(source)
-                ? 'abstract'
-                : isFieldSource(source)
-                  ? 'field'
-                  : 'tensor',
+  mode: Mode = isNeighborhood(source)
+    ? 'neighborhood'
+    : isCovariantTaylor(source)
+      ? 'covariantTaylor'
+      : isInspection(source)
+        ? 'inspection'
+        : isLocal(source)
+          ? 'local'
+          : isTopology(source)
+            ? 'topology'
+            : isSpacetime(source)
+              ? 'spacetime'
+              : isMetricChart(source)
+                ? 'metric'
+                : isAbstract(source)
+                  ? 'abstract'
+                  : isFieldSource(source)
+                    ? 'field'
+                    : 'tensor',
   clock = 0,
 ) {
   const base = { format, source }
+  if (mode === 'neighborhood')
+    return { ...base, mode, domain: 'geodesic polar', ...neighborhoodPlan(source) }
   if (mode === 'covariantTaylor')
     return { ...base, mode, domain: 'Levi-Civita path', ...covariantPlan(source) }
   if (mode === 'inspection')
@@ -131,6 +137,7 @@ export function readIR(raw: unknown) {
       'spacetime',
       'topology',
       'local',
+      'neighborhood',
       'covariantTaylor',
       'inspection',
     ].includes(r.mode)

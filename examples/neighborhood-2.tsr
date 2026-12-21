@@ -1,0 +1,7 @@
+neighborhood Hyperbolic(x,y)
+metric = disk
+center = 0,0
+radius = 2.5
+rays = 32
+steps = 48
+order = 5

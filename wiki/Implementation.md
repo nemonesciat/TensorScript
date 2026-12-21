@@ -239,6 +239,22 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`isMetricChart(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/metric-chart.ts#L13) · function
 - [`metricGeometry(source, point?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/metric-chart.ts#L43) · function
 
+## fields/neighborhood.ts
+
+- [`isNeighborhood(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L5) · function
+- [`neighborhoodPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L6) · function
+- [`neighborhoodSource(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L61) · function
+- [`exponential(p, [x, y])`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L146) · function
+- [`logarithm(p, target)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L158) · function
+- [`predict(coefficients, r, order)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L208) · function
+- [`normalMetric(angle, r, j)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L212) · function
+- [`neighborhood(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L218) · function
+
+## fields/normal-jets.ts
+
+- [`normalJets(field)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/normal-jets.ts#L6) · function
+- [`jacobiSeries(curvature)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/normal-jets.ts#L83) · function
+
 ## fields/paths.ts
 
 - [`UV`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L3) · type
@@ -344,9 +360,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L27) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L45) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L119) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L29) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L47) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L125) · function
 
 ## language/abstract.ts
 
@@ -478,6 +494,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`metricExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/metric-examples.ts#L1) · value
 
+## neighborhood-examples.ts
+
+- [`neighborhoodExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/neighborhood-examples.ts#L1) · value
+
 ## notebook.ts
 
 - [`Trial`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L5) · type
@@ -548,4 +568,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.46.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.47.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

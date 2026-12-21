@@ -1,3 +1,4 @@
+import { isNeighborhood, neighborhood } from './fields/neighborhood.ts'
 import { isCovariantTaylor, covariantTaylor } from './fields/covariant-taylor.ts'
 import { isInspection, inspectField } from './fields/inspector.ts'
 import { isLocal, localStudy } from './fields/local.ts'
@@ -29,7 +30,7 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 const usage =
-  'tsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr neighborhood <file.tsr>\ntsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -90,6 +91,11 @@ function main([command, path, focus, ...rest]) {
     (isCovariantTaylor(raw) && ['derive', 'run', 'check'].includes(command))
   )
     return console.log(JSON.stringify(covariantTaylor(raw), null, 2))
+  if (
+    command === 'neighborhood' ||
+    (isNeighborhood(raw) && ['derive', 'run', 'check'].includes(command))
+  )
+    return console.log(JSON.stringify(neighborhood(raw), null, 2))
   if (command === 'abstract-lean') return process.stdout.write(abstractLean(raw))
   if (command === 'abstract' || (isAbstract(raw) && ['run', 'check', 'derive'].includes(command))) {
     const r = abstractReason(raw)

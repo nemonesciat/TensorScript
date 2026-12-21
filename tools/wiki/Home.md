@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Geodesic neighborhoods and reconstruction](Geodesic-Neighborhoods.md)
+
 [Covariant Taylor expansions and transport](Covariant-Taylor.md)
 
 [Local Geometry Inspector · Taylor comparisons](Inspector.md)

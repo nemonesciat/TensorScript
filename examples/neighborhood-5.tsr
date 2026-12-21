@@ -1,0 +1,7 @@
+neighborhood Saddle(x,y)
+metric = 1+x^2; -x*y; 1+y^2
+center = 0,0
+radius = 1.8
+rays = 32
+steps = 48
+order = 5

@@ -183,3 +183,7 @@ Each route has its own denominator. Left and Right are multiplied by the other d
 ## Covariant Taylor comparisons
 
 [Covariant Taylor programs](wiki/Covariant-Taylor.md) compare fields in a shared tangent space, including two routes to one endpoint, through order six on positive definite surface charts.
+
+## Geodesic neighborhoods
+
+[Neighborhood programs](wiki/Geodesic-Neighborhoods.md) reconstruct angular separation and normal-coordinate metric coefficients from a metric jet at one center. Compare through degree seven with independently traced geodesics.

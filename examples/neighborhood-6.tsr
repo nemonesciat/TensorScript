@@ -1,0 +1,7 @@
+neighborhood Bump(x,y)
+metric = 1+4*x^2; 4*x*y; 1+4*y^2
+center = 0,0
+radius = 1.25
+rays = 32
+steps = 48
+order = 5

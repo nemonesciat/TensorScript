@@ -1,0 +1,7 @@
+neighborhood Sphere(x,y)
+metric = sphere
+center = 0,0
+radius = 3.7699111843077517
+rays = 32
+steps = 48
+order = 5

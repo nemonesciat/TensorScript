@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { abstractReason } from '../src/abstract.ts'
+import { isNeighborhood, neighborhood } from '../src/fields/neighborhood.ts'
 import { isCovariantTaylor, covariantTaylor } from '../src/fields/covariant-taylor.ts'
 import { isInspection, inspectField } from '../src/fields/inspector.ts'
 import { isLocal, localStudy } from '../src/fields/local.ts'
@@ -213,6 +214,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isNeighborhood(src)) {
+    mode = 'neighborhood'
+    caption = neighborhood(src).fan.length + ' geodesic rays'
   } else if (isCovariantTaylor(src)) {
     mode = 'covariantTaylor'
     caption = 'Covariant order ' + covariantTaylor(src).plan.order
