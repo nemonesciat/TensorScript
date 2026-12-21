@@ -55,6 +55,18 @@ export function finiteEvidence(text: string) {
     format: 'tensorscript/finite-evidence/1',
     source,
     domain: scalarDomain(program) === 'Rat' ? 'rational' : 'integer',
+    ...(program.nodes.some((n) => n.nonzeroLine)
+      ? {
+          assumptions: program.nodes
+            .filter((n) => n.nonzeroLine)
+            .map((n) => ({
+              kind: 'nonzero',
+              name: n.name,
+              line: n.nonzeroLine,
+              value: values[n.name][0],
+            })),
+        }
+      : {}),
     coordinateBase: 1,
     assertions,
     passed: checks.every(Boolean),

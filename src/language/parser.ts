@@ -41,6 +41,8 @@ export function compile(source: string): Program {
       domain = text.endsWith('Rat') ? 'Rat' : 'Int'
       return
     }
+    const extended = domain === 'Rat' && /^symbol\s+.+\s+from\s+Int$/.test(text)
+    if (extended) text = text.replace(/\s+from\s+Int$/, '')
     if (domain === 'Rat' && !origin) {
       if (/\bInt\b/.test(text)) fail(line, 'Use Rat for scalars in domain Rat.')
       // The existing slot grammar uses Int for the empty tuple.
@@ -82,6 +84,8 @@ export function compile(source: string): Program {
       if (current || global.size || functions.size >= 16)
         fail(line, 'Put up to 16 functions between spaces and calculations.')
       const fn = header(text, line, spaces)
+      if (domain === 'Rat' && fn.name === 'fromInt')
+        fail(line, 'fromInt is reserved for integer extension in domain Rat.')
       fresh(fn.name)
       current = fn
       return
@@ -117,8 +121,27 @@ export function compile(source: string): Program {
       for (const key of symbols[1].split(',').map((x) => x.trim())) {
         fresh(key)
         if (names.size >= 40) fail(line, 'Use at most 40 definitions.')
-        names.set(key, { name: key, slots, kind: kindOf(slots), op: 'symbol', args: [], line })
+        names.set(key, {
+          name: key,
+          slots,
+          kind: kindOf(slots),
+          op: 'symbol',
+          args: [],
+          line,
+          ...(extended ? { extension: 'Int' as const } : {}),
+        })
       }
+      return
+    }
+    const nonzero = /^assume\s+nonzero\(\s*(\w+)\s*\)$/.exec(text)
+    if (nonzero) {
+      const target = global.get(nonzero[1])
+      if (domain !== 'Rat' || current || checks.length || target?.kind !== 'scalar')
+        fail(line, 'Assume nonzero on an earlier Rat scalar before any claims.')
+      if (target.nonzeroLine) fail(line, 'Duplicate nonzero assumption.')
+      if ([...global.values()].some((n) => n.op === 'div' && n.args[1] === target.name))
+        fail(line, 'Declare nonzero before dividing by ' + target.name + '.')
+      target.nonzeroLine = line
       return
     }
     const swap = /^assume\s+(symmetric|antisymmetric)\(\s*(\w+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(
@@ -233,6 +256,28 @@ export function compile(source: string): Program {
         ? annotation(tag.trim(), line, spaces)
         : undefined
 
+    const lift = /^fromInt\((.*)\)$/.exec(expr)
+    if (lift && domain === 'Rat') {
+      if (current || !expected) fail(line, 'Use a typed top-level declaration for fromInt.')
+      const args = lift[1].split(',').map((s) => s.trim())
+      const [r, c] = shape(spaces, expected)
+      if (
+        args.length !== r * c ||
+        args.length > 16384 ||
+        args.some((s) => !/^[-+]?\d{1,12}$/.test(s))
+      )
+        fail(line, 'fromInt expects ' + r * c + ' integer entries of up to 12 digits.')
+      names.set(name, {
+        name,
+        line,
+        slots: expected,
+        kind: kindOf(expected),
+        op: 'tensor',
+        extension: 'Int',
+        args: args.map((s) => String(BigInt(s))),
+      })
+      return
+    }
     if (!origin && products.bind(names, name, expr, line, lookup, expected)) return
     if (expr.includes('->')) {
       const { slots, args, wire } = plan(expr, line, spaces, lookup)

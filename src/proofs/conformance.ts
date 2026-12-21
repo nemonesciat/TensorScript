@@ -19,21 +19,28 @@ export function polynomialProgram(source: string) {
 export function conform(source: string, sample: string) {
   const p = polynomialProgram(source)
   const input = compile(sample)
-  if (scalarDomain(p) !== scalarDomain(input))
-    throw Error('Scalar domain mismatch. Declare the same domain in both files.')
   const symbols = p.nodes.filter((n) => n.op === 'symbol')
+  const integralSample =
+    scalarDomain(input) === 'Int' &&
+    scalarDomain(p) === 'Rat' &&
+    symbols.every((n) => n.extension === 'Int')
+  if (!integralSample && scalarDomain(p) !== scalarDomain(input))
+    throw Error('Scalar domain mismatch. Declare the same domain in both files.')
   if (
     input.checks.length ||
     input.nodes.length !== symbols.length ||
     input.nodes.some((n) => !literal(n.op))
   )
     throw Error('Supply exactly one typed literal for each symbol.')
+  evaluate(input) // Enforce assumptions carried by the sample itself.
   const rows = source.split(/\r\n?|\n/)
   const variables = new Map<string, Exact>()
   const declarations = new Map<number, string[]>()
   for (const n of symbols) {
     const value = input.nodes.find((v) => v.name === n.name)
     if (!value) fail(n.line, 'Missing binding for ' + n.name)
+    if (n.extension && !integralSample && value.extension !== 'Int')
+      fail(n.line, 'Bind ' + n.name + ' with fromInt or an Int sample.')
     same(slotsOf(n), slotsOf(value), n.line, n.name)
     const shape = sizesOf(p, n)
     const supplied = sizesOf(input, value)
@@ -59,7 +66,7 @@ export function conform(source: string, sample: string) {
       n.name +
         ' : ' +
         (n.kind === 'scalar' ? scalarDomain(p) : typeName(slotsOf(n))) +
-        ' = tensor(' +
+        (n.extension ? ' = fromInt(' : ' = tensor(') +
         value.args.join(',') +
         ')',
     )
@@ -94,6 +101,8 @@ export function conform(source: string, sample: string) {
     source,
     sample,
     components,
+    assumptions: symbolic.assumptions,
+    extensions: symbolic.extensions,
     exact,
     claims: symbolic.checks.map((c, i) => {
       const holds = exact.assertions[i].passed

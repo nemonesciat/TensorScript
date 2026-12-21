@@ -1,0 +1,18 @@
+domain Rat
+space V = 2
+symbol A : End(V) from Int
+I = identity(V)
+one = scalar(1)
+two = scalar(2)
+t = trace(A)
+s = trace(compose(A,A))
+det = div(sub(mul(t,t),s),two)
+assume nonzero(det)
+diagonal = t[] I[^i,_j] -> ^i,_j
+adj = sub(diagonal,A)
+reciprocal = div(one,det)
+inverse = reciprocal[] adj[^i,_j] -> ^i,_j
+left = compose(A,inverse)
+right = compose(inverse,A)
+prove left = I
+prove right = I

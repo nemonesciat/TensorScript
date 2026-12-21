@@ -106,13 +106,13 @@ In abstract mode, require the sum of three cyclic rotations to vanish. See Bianc
 
 `assume antisymmetric(F,1,2)`
 
-Declare symmetric or antisymmetric swaps before calculations. Slots are numbered from one and must agree in space and variance.
+For scalar premises see [nonzero](Scalar-Extension.md). Declare symmetric or antisymmetric swaps before calculations. Slots are numbered from one and must agree in space and variance.
 
 ## symbol
 
 `symbol A, B : End(V)`
 
-Declare formal values including Int, V, V*, maps and ordered slot lists. See the Algebra page for component polynomials.
+Declare formal values including Int, V, V*, maps and ordered slot lists. Append from Int in domain Rat for an integer input. See [Scalar extension](Scalar-Extension.md).
 
 ## End type
 

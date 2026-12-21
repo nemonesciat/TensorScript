@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scalar extension and nonzero assumptions · TensorScript</title><meta name="description" content="An integer matrix can have a rational inverse. For example, the matrix with rows (3,1) and (1,1) has determinant 2. Its inverse has rows (1/2,−1/2) and (−1/2,3/2). The canonical inclusion ℤ → ℚ lets us…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-extension/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Scalar extension and nonzero assumptions","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-extension/","description":"An integer matrix can have a rational inverse. For example, the matrix with rows (3,1) and (1,1) has determinant 2. Its inverse has rows (1/2,−1/2) and (−1/2,3/2). The canonical inclusion ℤ → ℚ lets us…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Scalar-Extension.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="scalar-extension-and-nonzero-assumptions">Scalar extension and nonzero assumptions</h1><p>An integer matrix can have a rational inverse. For example, the matrix with rows (3,1) and (1,1) has determinant 2. Its inverse has rows (1/2,−1/2) and (−1/2,3/2). The canonical inclusion ℤ → ℚ lets us check both products over ℚ while keeping the integer origin of the entries.</p>
+<h2 id="start-with-a-scalar">Start with a scalar</h2><pre><code class="language-text">domain Rat
+d : Rat = fromInt(-3)
+assume nonzero(d)
+x = scalar(5/7)
+y = div(x,d)
+recovered = mul(y,d)
+assert recovered = x
+</code></pre>
+<p>The value of y is −5/21. Set d to zero and evaluation stops at the assumption, even if a later simplification would cancel the divisor.</p>
+<h2 id="bind-an-integer-tensor">Bind an integer tensor</h2><p>In a rational law write <code>symbol A : End(V) from Int</code>. The slots still name V and its dual. Each component is an integer embedded into ℚ. The Lean export binds Int variables and explicitly casts them into Rat.</p>
+<ul>
+<li>When every symbol declares this extension, the sample can be a typed integer program containing one literal for each symbol.</li>
+<li>For mixed inputs use a Rat sample. Bind each extended symbol to a typed, top-level <code>fromInt(...)</code> literal. Write the other inputs in the usual rational syntax.</li>
+<li>Use signed integers of up to twelve digits in fromInt. The constructor rejects fractional syntax, including 4/2. Slot order, named spaces, variance and dimensions must agree. No conversion back to Int is inferred.</li>
+</ul>
+<h2 id="check-a-two-sided-inverse">Check a two-sided inverse</h2><p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/inverse.tsr">inverse law</a> computes d = ((tr A)² − tr(A²))/2 and B = ((tr A)I − A)/d in dimension two. It checks AB = I and BA = I under the premise d ≠ 0. Run it with the <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/inverse-input.tsr">integer sample</a>.</p>
+<pre><code class="language-sh">node src/cli.mjs conform examples/conformance/inverse.tsr examples/conformance/inverse-input.tsr
+node src/cli.mjs polynomial-lean examples/conformance/inverse.tsr &gt; Inverse.lean
+lean Inverse.lean
+</code></pre>
+<p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/metric-dual.tsr">metric example</a> contracts an alternating array with the metric to form its adjugate. It lowers a rational vector to a covector and raises it back. The <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/metric-dual-input.tsr">mixed sample</a> has determinant −3. This example uses symmetry and nondegeneracy without requiring positive definiteness.</p>
+<h2 id="scope-of-a-premise">Scope of a premise</h2><p>Declare <code>assume nonzero(d)</code> once on an earlier, named Rat scalar before division and before any claims. Assumptions apply to the whole program. Use separate programs for claims with different hypotheses. The checker does not infer that a product is nonzero from assumptions about its factors.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What happens to d ≠ 0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Exact evaluation</td>
+<td>Checks the value. An excluded sample raises an error, distinct from a false equation.</td>
+</tr>
+<tr>
+<td>Symbolic algebra</td>
+<td>Keeps numerator and denominator polynomials and compares by cross multiplication. A zero numerator in a residual means equality on the stated domain. Identically zero premises are rejected.</td>
+</tr>
+<tr>
+<td>Finite evidence</td>
+<td>Records the name, line and exact value of the guarded scalar for replay.</td>
+</tr>
+<tr>
+<td>General Lean export</td>
+<td>Includes d ≠ 0 as an explicit hypothesis. A successful proof is conditional.</td>
+</tr>
+<tr>
+<td>Concrete Lean export</td>
+<td>Generates separate nonzero obligations for the supplied values.</td>
+</tr>
+</tbody></table>
+<p>The exporter uses the declared dimensions. This first extension covers ℤ → ℚ and scalar nonvanishing. The inverse and metric constructions are executable two-dimensional examples. General matrix inversion, automatic inference of denominator conditions and user-defined field extensions remain open.</p>
+<p>See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-domains/">scalar domains</a> and <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/conformance/">mathematical conformance</a>.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Scalar-Extension.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

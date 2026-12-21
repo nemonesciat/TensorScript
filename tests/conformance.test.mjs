@@ -7,24 +7,49 @@ import { conform } from '../src/proofs/conformance.ts'
 import { polynomialLean } from '../src/proofs/polynomial-lean.ts'
 import { emitLean } from '../src/lean.ts'
 const file = (name) => readFileSync('examples/' + name + '.tsr', 'utf8')
-const pairs = ['duality', 'jacobi', 'swap', 'ricci', 'rational'].map((name) => ({
-  name,
-  source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
-  sample: file('conformance/' + name + '-input'),
-}))
+const pairs = ['duality', 'jacobi', 'swap', 'ricci', 'rational', 'inverse', 'metric-dual'].map(
+  (name) => ({
+    name,
+    source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
+    sample: file('conformance/' + name + '-input'),
+  }),
+)
 const commute =
   'space V = 2\nsymbol A,B : End(V)\nAB = compose(A,B)\nBA = compose(B,A)\nprove AB = BA'
 const maps = 'space V = 2\nA : V -> V = matrix(1,2,0,1)\nB : V -> V = matrix(1,0,3,1)'
 for (const { name, source, sample } of pairs) {
-  test(name + ' compares every intermediate and emits a general integer obligation', () => {
+  test(name + ' compares every intermediate and emits a general typed obligation', () => {
     const r = conform(source, sample)
     assert.ok(r.exact.passed)
     assert.equal(
       r.components,
-      { duality: 42, jacobi: 92, swap: 19, ricci: 279, rational: 27 }[name],
+      {
+        duality: 42,
+        jacobi: 92,
+        swap: 19,
+        ricci: 279,
+        rational: 27,
+        inverse: 40,
+        'metric-dual': 27,
+      }[name],
     )
     assert.ok(r.claims.every((c) => c.closed && c.holds))
     const lean = polynomialLean(source)
+    if (name === 'inverse' || name === 'metric-dual') {
+      const values = evaluate(compile(r.exact.source)).values
+      assert.match(lean, /\(_x0 : Int\)/)
+      assert.match(lean, / ≠ 0/)
+      assert.equal(r.extensions[0].from, 'Int')
+      assert.equal(r.exact.assumptions[0].name, 'det')
+      if (name === 'inverse') {
+        assert.deepEqual(values.det, ['2'])
+        assert.deepEqual(values.inverse, ['1/2', '-1/2', '-1/2', '3/2'])
+      } else {
+        assert.deepEqual(values.det, ['-3'])
+        assert.deepEqual(values.flat, ['5/3', '-1/6'])
+        assert.deepEqual(values.sharp, ['1/2', '2/3'])
+      }
+    }
     if (name === 'rational') {
       const values = evaluate(compile(r.exact.source)).values
       assert.deepEqual(values.left, ['17/42', '-1/21'])
@@ -114,6 +139,14 @@ test(
       lean(polynomialLean(source), true)
       lean(emitLean(compile(conform(source, sample).exact.source)), true)
     }
+    // Strip only the hypothesis in a one-component export. The kernel must not accept cancellation at zero.
+    const cancellation = polynomialLean(
+      'domain Rat\nsymbol x : Rat from Int\nassume nonzero(x)\none = scalar(1)\nr = div(x,x)\nprove r = one',
+    )
+    lean(cancellation, true)
+    const withoutPremise = cancellation.replace('(h0 : (_x0 : Rat) ≠ 0)', '')
+    assert.notEqual(cancellation, withoutPremise)
+    lean(withoutPremise, false)
     const wrong = pairs[4].source.replace('5/6', '4/6')
     const mismatch = conform(wrong, pairs[4].sample)
     assert.equal(mismatch.claims[0].holds, false)

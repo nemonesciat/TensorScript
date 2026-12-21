@@ -22,9 +22,9 @@ The two products are 1/4 and 1/6. Their sum is 5/12. The pairing uses the dual s
 
 - Write signed integers or fractions such as `-7/12`. Each part accepts up to twelve digits. Decimal approximations are rejected. A negative denominator moves its sign to the numerator. A zero denominator is an error.
 - Results are reduced fractions with positive denominators. Whole results print as integers, including zero. The program domain still determines their type. Stored components allow up to 256 digits each for numerator and denominator. Large intermediate denominators have a separate work limit.
-- Use `div(a,b)` on two rational scalars. Concrete division checks b at runtime. Polynomial algebra requires b to reduce to a nonzero constant. For the general Lean exporter, bind b directly to a nonzero literal. A symbolic divisor needs additional nonvanishing hypotheses, which this fragment does not support.
+- Use `div(a,b)` on two rational scalars. Concrete division checks b at runtime. For a symbolic divisor, declare assume nonzero(b) before division. A nonzero literal needs no assumption. The polynomial checker also accepts expressions reducing to nonzero constants. The Lean exporter requires an explicit premise for computed divisors.
 - Multiply a tensor by a scalar with an indexed expression such as `y = c[] x[^i] -> ^i`. Use `mul` for scalar products. Rational programs reject integer valuation primitives and the floating point Workbench bridge.
-- Use matching domains in the law and sample files. There is no automatic cross-domain conversion. The numerical chart and geometry evaluators have their own scalar rules.
+- Use matching domains unless the law declares [explicit integer extension](Scalar-Extension.md). There is no automatic cross-domain conversion. The numerical chart and geometry evaluators have their own scalar rules.
 
 ## Run the conformance example
 

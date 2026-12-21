@@ -16,7 +16,7 @@ Find an adjacent-swap certificate of least height and then least area for two co
 
 `conform examples/conformance/duality.tsr examples/conformance/duality-input.tsr`
 
-Compare typed exact specialization with every polynomial component. See [Conformance](Conformance.md).
+Compare typed exact specialization with each polynomial or rational component. See [Conformance](Conformance.md).
 
 ## polynomial-lean
 

@@ -1,0 +1,4 @@
+domain Rat
+space V = 2
+g : [V* V*] = fromInt(2,1,1,-1)
+v : V = vector(1/2,2/3)

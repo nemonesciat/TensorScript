@@ -122,7 +122,7 @@
     "summary": "A declared space is a finite free module over the selected domain with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Exact.md",
     "group": "Wiki",
-    "keys": "exact-tensor-algebra in-this-chapter space domain rat div int scalar vector covector map matrix tensor identity dim add sub mul apply compose pair pull outer trace asrow ascolumn ord primepart wire copy worked-program",
+    "keys": "exact-tensor-algebra in-this-chapter space domain fromint nonzero rat div int scalar vector covector map matrix tensor identity dim add sub mul apply compose pair pull outer trace asrow ascolumn ord primepart wire copy worked-program",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/exact/"
   },
   {
@@ -583,6 +583,15 @@
     "group": "Wiki",
     "keys": "exact-scalar-domains try-an-exact-pairing rational-syntax run-the-conformance-example interchange",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-domains/"
+  },
+  {
+    "id": "wiki/Scalar-Extension.md",
+    "title": "Scalar extension and nonzero assumptions",
+    "summary": "An integer matrix can have a rational inverse. For example, the matrix with rows (3,1) and (1,1) has determinant 2. Its inverse has rows (1/2,−1/2) and (−1/2,3/2). The canonical inclusion ℤ → ℚ lets us…",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Scalar-Extension.md",
+    "group": "Wiki",
+    "keys": "scalar-extension-and-nonzero-assumptions start-with-a-scalar bind-an-integer-tensor check-a-two-sided-inverse scope-of-a-premise",
+    "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/scalar-extension/"
   },
   {
     "id": "wiki/Schedule-Order.md",

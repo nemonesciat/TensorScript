@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Scalar extension and nonzero assumptions](Scalar-Extension.md)
+
 [Exact scalar domains](Scalar-Domains.md) · [Mathematical conformance](Conformance.md) · [Exact witnesses and counterexamples](Finite-Evidence.md)
 
 [Predicting the order of gradient updates](Schedule-Order.md)

@@ -1,0 +1,17 @@
+domain Rat
+space V = 2
+symbol g : [V* V*] from Int
+symbol v : V
+assume symmetric(g,1,2)
+E : [V V] = tensor(0,1,-1,0)
+adj = E[^i,^k] E[^j,^l] g[_l,_k] -> ^i,^j
+twice = adj[^i,^j] g[_j,_i] -> Rat
+two = scalar(2)
+det = div(twice,two)
+assume nonzero(det)
+one = scalar(1)
+r = div(one,det)
+inverse = r[] adj[^i,^j] -> ^i,^j
+flat = g[_i,_j] v[^j] -> _i
+sharp = inverse[^i,^j] flat[_j] -> ^i
+prove sharp = v

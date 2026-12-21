@@ -531,22 +531,22 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`Op`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L6) · type
 - [`Wire`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L29) · type
 - [`Node`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L30) · type
-- [`Check`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L43) · type
-- [`Program`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L50) · type
-- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L56) · type
-- [`fail(line, reason)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L57) · function
-- [`literal(op)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L60) · function
-- [`axesOf(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L66) · function
-- [`ordered(axes)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L69) · function
-- [`sizesOf(p, n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L79) · function
-- [`kindOf({ upper, lower, axes })`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L86) · function
-- [`typeName({ upper, lower, axes })`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L90) · function
-- [`slotsOf(node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L94) · function
-- [`shape(spaces, slots)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L97) · function
-- [`dimensions(p, node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L111) · function
-- [`describe(p, node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L114) · function
-- [`same(a, b, line, operation)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L127) · function
-- [`infer(op, inputs, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L136) · function
+- [`Check`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L45) · type
+- [`Program`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L52) · type
+- [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L58) · type
+- [`fail(line, reason)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L59) · function
+- [`literal(op)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L62) · function
+- [`axesOf(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L68) · function
+- [`ordered(axes)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L71) · function
+- [`sizesOf(p, n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L81) · function
+- [`kindOf({ upper, lower, axes })`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L88) · function
+- [`typeName({ upper, lower, axes })`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L92) · function
+- [`slotsOf(node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L96) · function
+- [`shape(spaces, slots)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L99) · function
+- [`dimensions(p, node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L113) · function
+- [`describe(p, node)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L116) · function
+- [`same(a, b, line, operation)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L129) · function
+- [`infer(op, inputs, line)`](https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L138) · function
 
 ## language/wire.ts
 
@@ -628,7 +628,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 ## proofs/finite.ts
 
 - [`finiteEvidence(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/finite.ts#L13) · function
-- [`replayFiniteEvidence(source, report)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/finite.ts#L65) · function
+- [`replayFiniteEvidence(source, report)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/finite.ts#L77) · function
 
 ## proofs/lean-input.ts
 
@@ -651,7 +651,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## proofs/polynomial-lean.ts
 
-- [`polynomialLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/polynomial-lean.ts#L7) · function
+- [`polynomialLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/polynomial-lean.ts#L8) · function
 
 ## proofs/surgery.ts
 

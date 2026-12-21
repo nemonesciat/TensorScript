@@ -4,7 +4,7 @@ A declared space is a finite free module over the selected domain with a chosen 
 
 ## In this chapter
 
-[space](#space) · [domain](#domain) · [Rat](#rat) · [div](#div) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
+[space](#space) · [domain](#domain) · [fromInt](#fromint) · [nonzero](#nonzero) · [Rat](#rat) · [div](#div) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
 
 ## space
 
@@ -17,6 +17,18 @@ Declare one of up to 12 modules of rank 1 through 8. The rank fixes the number o
 `domain Rat`
 
 Declare the domain before spaces or calculations. The default is Int. See [Exact scalar domains](Scalar-Domains.md).
+
+## fromInt
+
+`x : V = fromInt(1,2)`
+
+Embed integer entries in a Rat program at a typed top-level input. See [Scalar extension](Scalar-Extension.md).
+
+## nonzero
+
+`assume nonzero(d)`
+
+Require a named rational scalar to be nonzero before division. See [Assumptions](Scalar-Extension.md).
 
 ## Rat
 

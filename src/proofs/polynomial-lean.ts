@@ -1,4 +1,5 @@
 import { scalarDomain, dimensions, literal, sizesOf, coordinates, type Node } from '../core.ts'
+import { algebra } from '../algebra.ts'
 import { polynomialProgram } from './conformance.ts'
 import { fail } from '../language/types.ts'
 
@@ -7,6 +8,8 @@ import { fail } from '../language/types.ts'
 export function polynomialLean(source: string) {
   const p = polynomialProgram(source)
   const domain = scalarDomain(p)
+  // Reject identically false premises before asking Lean for a conditional theorem.
+  if (p.nodes.some((n) => n.nonzeroLine)) algebra(p)
   const inputs: string[] = [],
     premises: string[] = [],
     lines = ['namespace TensorScriptPolynomial']
@@ -21,19 +24,23 @@ export function polynomialLean(source: string) {
   }
   function product(n: Node, offset: number) {
     const [a, b] = n.args.map((k) => expressions.get(k)!)
+    if (n.extension && literal(n.op)) return '((' + n.args[offset] + ' : Int) : Rat)'
     if (literal(n.op)) return '(' + n.args[offset] + ' : ' + domain + ')'
     if (n.op === 'symbol') {
       const id = '_x' + inputs.length
       if (inputs.length >= 100) fail(n.line, 'Use at most 100 symbolic components for Lean.')
       const tuple = coordinates(sizesOf(p, n), offset).map((i) => i + 1)
       lines.push('-- ' + id + ' = ' + n.name + '[' + tuple.join(',') + '] (line ' + n.line + ')')
-      inputs.push(id)
-      return id
+      inputs.push('(' + id + ' : ' + (n.extension ?? domain) + ')')
+      return n.extension ? '(' + id + ' : Rat)' : id
     }
     if (n.op === 'div') {
       const divisor = p.nodes.find((x) => x.name === n.args[1])!
-      if (!literal(divisor.op) || divisor.args[0] === '0')
-        fail(n.line, 'Lean polynomial export needs a nonzero literal divisor.')
+      if (!divisor.nonzeroLine && (!literal(divisor.op) || divisor.args[0] === '0'))
+        fail(
+          n.line,
+          'Lean polynomial export needs a nonzero literal divisor or assume nonzero on the divisor.',
+        )
       return '(' + a[0] + ' / ' + b[0] + ')'
     }
     if (n.op === 'copy' || n.op === 'asRow' || n.op === 'asColumn') return a[offset]
@@ -83,6 +90,10 @@ export function polynomialLean(source: string) {
       return term
     })
     expressions.set(n.name, entries)
+    if (n.nonzeroLine) {
+      lines.push('-- nonzero ' + n.name + ' (line ' + n.nonzeroLine + ')')
+      premises.push('(h' + premises.length + ' : ' + entries[0] + ' ≠ 0)')
+    }
     for (const { i, j, sign } of n.swaps ?? [])
       entries.forEach((x, k) => {
         const tuple = coordinates(shape, k)
@@ -101,7 +112,7 @@ export function polynomialLean(source: string) {
         )
       })
   }
-  const binders = '(' + inputs.join(' ') + ' : ' + domain + ') ' + premises.join(' ')
+  const binders = inputs.join(' ') + ' ' + premises.join(' ')
   for (const [index, c] of p.checks.entries()) {
     const left = expressions.get(c.left)!,
       right = expressions.get(c.right)

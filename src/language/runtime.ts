@@ -59,6 +59,8 @@ export function executeValidated(p: Program): Result {
       } else out = multiply(a, b, ...dimensions(p, node))
     }
     if (out.some(oversized)) fail(line, name + ' exceeds 256 digits per component.')
+    if (node.nonzeroLine && out[0] === 0n)
+      fail(node.nonzeroLine, 'Assumption failed: ' + name + ' must be nonzero.')
     memory.set(name, out)
   }
   const values = Object.fromEntries([...memory].map(([key, v]) => [key, v.map(String)]))

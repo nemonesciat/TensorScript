@@ -113,15 +113,61 @@ export function algebraAt(
       }
     return out
   }
-  const memory = new Map<string, Poly[]>()
-  function report(values: Poly[]) {
-    return values.map((p) => {
-      storage -= 1 + p.size
-      for (const [m, c] of p) storage -= m.length + String(c).length
-      if (storage < 0) fail(line, 'Symbolic output limit exceeded.')
-      return { terms: p.size, text: display(p) }
+  // A quotient retains its domain restrictions even if its numerator vanishes.
+  type Value = { num: Poly; den: Poly }
+  const lift = (num: Poly): Value => ({ num, den: unit })
+  const product = (a: Poly, b: Poly) =>
+    a === unit ? b : b === unit ? a : accumulate(new Map(), a, b)
+  function multiply(a: Value, b: Value): Value {
+    return { num: product(a.num, b.num), den: product(a.den, b.den) }
+  }
+  function add(a: Value, b: Value, sign = 1n): Value {
+    const same = a.den === b.den
+    const num = accumulate(new Map(), a.num, same ? unit : b.den)
+    accumulate(num, b.num, same ? unit : a.den, sign)
+    return { num, den: same ? a.den : product(a.den, b.den) }
+  }
+  // Fold into a private accumulator without recopying a growing polynomial.
+  function append(out: Value, term: Value): Value {
+    if (out.den === term.den) {
+      accumulate(out.num, term.num)
+      return out
+    }
+    return add(out, term)
+  }
+  function report(values: Value[]) {
+    return values.map(({ num, den }) => {
+      for (const p of den === unit ? [num] : [num, den]) {
+        storage -= 1 + p.size
+        for (const [m, c] of p) storage -= m.length + String(c).length
+        if (storage < 0) fail(line, 'Symbolic output limit exceeded.')
+      }
+      const text = display(num)
+      if (den === unit) return { terms: num.size, text }
+      return {
+        terms: num.size,
+        text: '(' + text + ') / (' + display(den) + ')',
+        numerator: text,
+        denominator: display(den),
+      }
     })
   }
+  function substitute(poly: Poly) {
+    let total: Exact = 0n
+    for (const [key, coefficient] of poly) {
+      let term = coefficient
+      if (key)
+        for (const factor of key.split('*')) {
+          const value = variables!.get(factor)
+          if (value === undefined) fail(line, 'Missing component ' + factor)
+          term = times(term, value)
+        }
+      total = plus(total, term)
+    }
+    return total
+  }
+  const memory = new Map<string, Value[]>()
+  let rationalFunctions = false
   const nodes = ir.nodes.map((n) => {
     line = n.line
     const {
@@ -134,47 +180,53 @@ export function algebraAt(
       symbol = components(n, n.shape, spend)
     const values = Array.from({ length: rows * cols }, (_, i) => {
       spend(1)
-      if (op === 'symbol') return symbol(i)
-      if (literal(op)) return constant(exact(n.inputs[i].value))
-      const out: Poly = new Map()
+      if (op === 'symbol') return lift(symbol(i))
+      if (literal(op)) return lift(constant(exact(n.inputs[i].value)))
+      let out = lift(new Map())
       if (wire) {
         for (const indices of offsets(wire, i)) {
           let term = inputs[0][indices[0]]
-          for (let j = 1; j < indices.length && term.size; j++)
-            term = accumulate(new Map(), term, inputs[j][indices[j]])
-          accumulate(out, term)
+          for (let j = 1; j < indices.length && term.num.size; j++)
+            term = multiply(term, inputs[j][indices[j]])
+          out = append(out, term)
         }
         return out
       }
       if (op === 'ord' || op === 'primePart')
         fail(line, 'Valuations are outside polynomial algebra.')
       if (op === 'div') {
-        if (b[0].size !== 1 || !b[0].has(''))
-          fail(line, 'Polynomial division needs a nonzero constant divisor.')
-        return accumulate(out, a[0], constant(divide(1n, b[0].get('')!, line)))
+        const { num, den } = b[0]
+        const divisor = ir.nodes.find((v) => v.name === n.args[1])!
+        if (!num.size) fail(line, 'Division by an identically zero expression.')
+        if (num.size === 1 && num.has(''))
+          return multiply(a[0], lift(product(den, constant(divide(1n, num.get('')!, line)))))
+        if (!divisor.nonzeroLine)
+          fail(
+            line,
+            'Use a nonzero constant divisor or declare assume nonzero(' +
+              divisor.name +
+              ') before division.',
+          )
+        rationalFunctions = true
+        return multiply(a[0], { num: den, den: num })
       }
       if (op === 'copy' || op === 'asRow' || op === 'asColumn') return a[i]
-      if (op === 'add' || op === 'sub')
-        return accumulate(accumulate(out, a[i]), b[i], unit, op === 'sub' ? -1n : 1n)
+      if (op === 'add' || op === 'sub') return add(a[i], b[i], op === 'sub' ? -1n : 1n)
       if (op === 'trace') {
-        for (let j = 0; j < a.length; j += Math.sqrt(a.length) + 1) accumulate(out, a[j])
-      } else for (const [j, k] of factors(i, cols, a.length / rows)) accumulate(out, a[j], b[k])
+        for (let j = 0; j < a.length; j += Math.sqrt(a.length) + 1) out = append(out, a[j])
+      } else
+        for (const [j, k] of factors(i, cols, a.length / rows))
+          out = append(out, multiply(a[j], b[k]))
       return out
     })
+    if (n.nonzeroLine && !values[0].num.size)
+      fail(n.nonzeroLine, 'Contradictory assumption: ' + n.name + ' is identically zero.')
     if (variables && visit)
-      values.forEach((poly, i) => {
-        let total: Exact = 0n
-        for (const [key, coefficient] of poly) {
-          let term = coefficient
-          if (key)
-            for (const factor of key.split('*')) {
-              const value = variables.get(factor)
-              if (value === undefined) fail(line, 'Missing component ' + factor)
-              term = times(term, value)
-            }
-          total = plus(total, term)
-        }
-        visit(n.name, i, total)
+      values.forEach(({ num, den }, i) => {
+        const v = divide(substitute(num), substitute(den), line)
+        if (n.nonzeroLine && v === 0n)
+          fail(n.nonzeroLine, 'Assumption failed: ' + n.name + ' must be nonzero.')
+        visit(n.name, i, v)
       })
     memory.set(n.name, values)
     return { name: n.name, components: report(values) }
@@ -185,15 +237,21 @@ export function algebraAt(
       line = c.line
       if (c.quantifier) fail(line, 'Use an unquantified polynomial equality.')
       const rhs = memory.get(c.right)
-      const residual = memory
-        .get(c.left)!
-        .map((p, i) => (rhs ? accumulate(accumulate(new Map(), p), rhs[i], unit, -1n) : p))
-      return { ...c, closed: residual.every((p) => !p.size), residual: report(residual) }
+      const residual = memory.get(c.left)!.map((v, i) => (rhs ? add(v, rhs[i], -1n) : v))
+      return { ...c, closed: residual.every((v) => !v.num.size), residual: report(residual) }
     })
   return {
-    domain: ir.domain + ' polynomials',
+    domain: rationalFunctions ? 'rational functions' : ir.domain + ' polynomials',
     spaces: ir.spaces,
-    assumptions: ir.nodes.flatMap((n) => (n.swaps ?? []).map((s) => ({ symbol: n.name, ...s }))),
+    extensions: ir.nodes
+      .filter((n) => n.extension)
+      .map((n) => ({ name: n.name, from: n.extension, to: 'Rat', line: n.line })),
+    assumptions: [
+      ...ir.nodes.flatMap((n) => (n.swaps ?? []).map((s) => ({ symbol: n.name, ...s }))),
+      ...ir.nodes
+        .filter((n) => n.nonzeroLine)
+        .map((n) => ({ kind: 'nonzero', name: n.name, line: n.nonzeroLine })),
+    ],
     nodes,
     checks,
   }

@@ -1,6 +1,8 @@
 Exact|Exact tensor algebra|language/types|pullback|A declared space is a finite free module over the selected domain with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with the final index changing fastest.
 space|space V = 2|Declare one of up to 12 modules of rank 1 through 8. The rank fixes the number of coordinates of each V slot. Without spaces the original language only supports triples, 3 × 3 matrices, apply, compose, add and sub.
 domain|domain Rat|Declare the domain before spaces or calculations. The default is Int. See [Exact scalar domains](Scalar-Domains.md).
+fromInt|x : V = fromInt(1,2)|Embed integer entries in a Rat program at a typed top-level input. See [Scalar extension](Scalar-Extension.md).
+nonzero|assume nonzero(d)|Require a named rational scalar to be nonzero before division. See [Assumptions](Scalar-Extension.md).
 Rat|q : Rat = scalar(2/3)|Exact rationals with reduced numerator and positive denominator in domain Rat.
 div|div(a,b)|Divide rational scalars. A zero divisor is an error. See [Exact scalar domains](Scalar-Domains.md) for symbolic restrictions.
 Int|n : Int = scalar(3)|The coefficient ring ℤ. A scalar has no slots. Storage limits still apply to intermediate integers.
@@ -44,8 +46,8 @@ exterior|exterior(A,_i,curvature(A,^p,_q,_j,_k))|Generate one summand of the cyc
 torsionFree|assume torsionFree(A)|Require symmetry in the two lower slots of the tangent connection and its partials.
 commuting|assume commuting(A)|Permit commuting second partial derivatives of connection coefficients.
 cyclic|assume cyclic(R,2,3,4)|In abstract mode, require the sum of three cyclic rotations to vanish. See Bianchi.
-assume|assume antisymmetric(F,1,2)|Declare symmetric or antisymmetric swaps before calculations. Slots are numbered from one and must agree in space and variance.
-symbol|symbol A, B : End(V)|Declare formal values including Int, V, V*, maps and ordered slot lists. See the Algebra page for component polynomials.
+assume|assume antisymmetric(F,1,2)|For scalar premises see [nonzero](Scalar-Extension.md). Declare symmetric or antisymmetric swaps before calculations. Slots are numbered from one and must agree in space and variance.
+symbol|symbol A, B : End(V)|Declare formal values including Int, V, V*, maps and ordered slot lists. Append from Int in domain Rat for an integer input. See [Scalar extension](Scalar-Extension.md).
 End|End(V)|Shorthand in a symbol declaration for a map from V to itself. For a concrete matrix use V -> V.
 expand|expand J|Distribute compositions over sums and differences to get signed words. Factor order is preserved. Composition is associative but generally noncommutative.
 simplify|simplify J|Collect equal ordered words with signed integer coefficients. Opposite occurrences cancel. This calculation uses the free associative algebra.
@@ -147,7 +149,7 @@ given|given forward : encoded <= initial ¦ Apply monotonicity|Assume a weak ine
 goal|goal encoded = initial|Ask whether the final relation follows. Equality requires both directions. Delete one premise to see which implication relies on it.
 Commands|Command line|cli.mjs|dimension|Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart declaration selects the polynomial evaluator for run and check.
 proof-path|proof-path examples/commuting.json|Find an adjacent-swap certificate of least height and then least area for two commuting matrix actions. See [Proof paths](Proof-Paths.md).
-conform|conform examples/conformance/duality.tsr examples/conformance/duality-input.tsr|Compare typed exact specialization with every polynomial component. See [Conformance](Conformance.md).
+conform|conform examples/conformance/duality.tsr examples/conformance/duality-input.tsr|Compare typed exact specialization with each polynomial or rational component. See [Conformance](Conformance.md).
 polynomial-lean|polynomial-lean examples/conformance/duality.tsr|Export general exact component obligations at the declared dimensions. See [Conformance](Conformance.md).
 evidence|evidence examples/logic.swap.tsr > report.json|Record exact finite checks. See [Finite evidence](Finite-Evidence.md).
 replay-evidence|replay-evidence examples/logic.swap.tsr report.json|Recompute and compare the entire report against the supplied source.

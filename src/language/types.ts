@@ -28,6 +28,8 @@ export type Op =
   | 'copy'
 export type Wire = { order: string[]; sizes: number[]; free: number; inputs: number[][] }
 export type Node = {
+  extension?: 'Int'
+  nonzeroLine?: number
   swaps?: { i: number; j: number; sign: 1 | -1; line: number }[]
   wire?: Wire
   name: string

@@ -55,6 +55,7 @@ export function emitComponents(p: Program) {
         lines.push('theorem nonzero' + i + ' : ' + divisor + ' ≠ 0 := by decide +kernel')
         return parent(0, 0) + ' / ' + divisor
       }
+      if (n.extension) return '((' + n.args[j] + ' : Int) : Rat)'
       if (literal(n.op)) return n.args[j]
       if (n.op === 'add' || n.op === 'sub')
         return parent(0, j) + (n.op === 'add' ? ' + ' : ' - ') + parent(1, j)
@@ -94,6 +95,8 @@ export function emitComponents(p: Program) {
       if (--budget < 0) throw Error('Split large calculations before exporting Lean.')
       lines.push('def n' + i + '_' + j + ' : ' + domain + ' := ' + expression(j))
     }
+    if (n.nonzeroLine)
+      lines.push('theorem assumption' + i + ' : n' + i + '_0 ≠ 0 := by decide +kernel')
   }
   for (const [i, h] of p.checks.entries()) {
     const [r, c] = dimensions(

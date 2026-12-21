@@ -94,6 +94,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [forms.hodge](Library-forms-hodge.md) · Library
 - [forms.wedge](Library-forms-wedge.md) · Library
 - [frame](Frames.md#frame) · Frames
+- [fromInt](Exact.md#fromint) · Exact
 - [gauge.curvature](Library-gauge-curvature.md) · Library
 - [gaussian](Frames.md#gaussian) · Frames
 - [generic](Definitions.md#generic) · Definitions
@@ -155,6 +156,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [neckpinch](Ricci-Flow.md) · Ricci-Flow
 - [neighborhood](Commands.md#neighborhood) · Commands
 - [newNotebook](Notebook.md) · Notebook
+- [nonzero](Exact.md#nonzero) · Exact
 - [norm2](Frames.md#norm2) · Frames
 - [observe](Discovery.md) · Discovery
 - [ord](Exact.md#ord) · Exact
