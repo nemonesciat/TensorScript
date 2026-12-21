@@ -46,6 +46,12 @@ Paper XXXV, draft 4, keeps the grid, bias and write direction fixed. A reference
 
 For binary arithmetic the smallest mixing block has four coordinates. The numerator of the reflection is twice the identity minus the all-ones matrix. `dyadicSize` checks its squared scale and `dyadicReturn` checks the first component after two applications. The remaining components follow by cyclic relabelling. `balancedReset` explains why adding the same exact shift to two coordinates erases the shift from the next difference. These algebraic checks do not certify the number-theoretic lower bound or the fault model.
 
+## A five-coordinate communication link
+
+Compose the four-axis reflection on positions 1–4 with a second on 2–5, rounding only after both. With the denominator four cleared, `overlapRow` computes row two and `overlapLast` computes row five. The other interior rows follow by permuting b, c and d. Scaling the untouched axis at each stage is essential.
+
+[Paper XXXVI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-4/) uses these coefficients to transmit a signed coordinate pulse in one orientation and suppress it in another. The identities verify two matrix rows. Quantization and the mesh cut require separate arguments. Compare [the exact experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/04-realizations/exchange.py).
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)

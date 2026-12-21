@@ -14,7 +14,7 @@
     "summary": "What changes when we round between two operations? Read a pair as 4x − 3y. Write a value z as (3z, 4z). Reading immediately after writing gives zero, so an exact centered update that uses only this readout…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Arithmetic-Realizations.md",
     "group": "Wiki",
-    "keys": "arithmetic-realizations revision-2-enforcing-the-whole-recurrent-graph revision-3-what-information-crossed-the-rounding-step programming-the-read-direction circuit-wiring-by-orientation routing-repair-and-the-radix",
+    "keys": "arithmetic-realizations revision-2-enforcing-the-whole-recurrent-graph revision-3-what-information-crossed-the-rounding-step programming-the-read-direction circuit-wiring-by-orientation routing-repair-and-the-radix a-five-coordinate-communication-link",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/arithmetic-realizations/"
   },
   {
@@ -2021,10 +2021,10 @@
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm",
     "summary": "Numerators for the two axes of a rational orthogonal frame.",
     "group": "Example",
-    "keys": "theorem Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias, wireNeutral, wireWrite, wireSwap, dyadicSize, dyadicReturn, balancedReset",
+    "keys": "theorem Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias, wireNeutral, wireWrite, wireSwap, dyadicSize, dyadicReturn, balancedReset, overlapRow, overlapLast",
     "code": true,
     "command": "node src/cli.mjs theorem examples/realization.thm",
-    "expected": "Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias, wireNeutral, wireWrite, wireSwap, dyadicSize, dyadicReturn, balancedReset",
+    "expected": "Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias, wireNeutral, wireWrite, wireSwap, dyadicSize, dyadicReturn, balancedReset, overlapRow, overlapLast",
     "url": "https://nemonesciat.github.io/TensorScript/examples/realization.thm/"
   },
   {

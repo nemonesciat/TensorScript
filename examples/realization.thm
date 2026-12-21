@@ -76,3 +76,14 @@ theorem dyadicReturn(a:R,b:R,c:R,d:R) : axis4(axis4(a,b,c,d),axis4(b,c,d,a),axis
 def balancedRead(x:R,y:R) = x-y
 theorem balancedReset(a:R,b:R,t:R) : balancedRead(a+t,b+t) = balancedRead(a,b)
   normalize
+
+# A height-four frame from two overlapping four-axis reflections.
+# Each step uses twice the matrix, including on the untouched axis.
+def doubleAxis(x:R) = x+x
+def overlap(a:R,b:R,c:R,d:R,e:R) = axis4(axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c),doubleAxis(e))
+theorem overlapRow(a:R,b:R,c:R,d:R,e:R) : overlap(a,b,c,d,e) = a+three(b)-c-d-doubleAxis(e)
+  normalize
+
+def lastAxis(a:R,b:R,c:R,d:R,e:R) = axis4(doubleAxis(e),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c))
+theorem overlapLast(a:R,b:R,c:R,d:R,e:R) : lastAxis(a,b,c,d,e) = three(a)+b+c+d+doubleAxis(e)
+  normalize

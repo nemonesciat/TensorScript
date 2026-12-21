@@ -170,4 +170,24 @@ theorem ts_balancedReset (v_a : R) (v_b : R) (v_t : R) :
 
 #print axioms ts_balancedReset
 
+def ts_doubleAxis (v_x : R) : R := (v_x + v_x)
+
+def ts_overlap (v_a : R) (v_b : R) (v_c : R) (v_d : R) (v_e : R) : R := (ts_axis4 (ts_axis4 v_b v_c v_d v_a) (ts_axis4 v_c v_d v_a v_b) (ts_axis4 v_d v_a v_b v_c) (ts_doubleAxis v_e))
+
+theorem ts_overlapRow (v_a : R) (v_b : R) (v_c : R) (v_d : R) (v_e : R) :
+    (ts_overlap v_a v_b v_c v_d v_e) = ((((v_a + (ts_three v_b)) - v_c) - v_d) - (ts_doubleAxis v_e)) := by
+  try simp only [ts_overlap, ts_axis4, ts_doubleAxis, ts_three]
+  all_goals grind
+
+#print axioms ts_overlapRow
+
+def ts_lastAxis (v_a : R) (v_b : R) (v_c : R) (v_d : R) (v_e : R) : R := (ts_axis4 (ts_doubleAxis v_e) (ts_axis4 v_b v_c v_d v_a) (ts_axis4 v_c v_d v_a v_b) (ts_axis4 v_d v_a v_b v_c))
+
+theorem ts_overlapLast (v_a : R) (v_b : R) (v_c : R) (v_d : R) (v_e : R) :
+    (ts_lastAxis v_a v_b v_c v_d v_e) = (((((ts_three v_a) + v_b) + v_c) + v_d) + (ts_doubleAxis v_e)) := by
+  try simp only [ts_lastAxis, ts_axis4, ts_doubleAxis, ts_three]
+  all_goals grind
+
+#print axioms ts_overlapLast
+
 end TensorScript.Equations
