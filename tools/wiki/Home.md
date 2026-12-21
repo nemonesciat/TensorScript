@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Diagram translator and equivalence](Diagram-Translator.md)
+
 [Additive maps and rank–nullity](Rank-Nullity.md)
 
 [Dimension-independent map laws and linear certificates](Linear-Certificates.md)

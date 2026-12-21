@@ -162,6 +162,7 @@ given|given forward : encoded <= initial ¦ Apply monotonicity|Assume a weak ine
 goal|goal encoded = initial|Ask whether the final relation follows. Equality requires both directions. Delete one premise to see which implication relies on it.
 Commands|Command line|cli.mjs|dimension|Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart declaration selects the polynomial evaluator for run and check.
 proof-path|proof-path examples/commuting.json|Find an adjacent-swap certificate of least height and then least area for two commuting matrix actions. See [Proof paths](Proof-Paths.md).
+diagram|diagram left.tsr right.tsr|Compare typed contraction diagrams or omit the second file to inspect the wiring. See [Diagram translator](Diagram-Translator.md).
 map-law|map-law frames.law inputs.tsr|Check dimension-independent paths, signed sums and rank–nullity. Omit the sample to save a replayable trace. See [Linear certificates](Linear-Certificates.md).
 replay-law|replay-law frames.law trace.json|Check each recorded adjacent cancellation against a declared left inverse.
 map-law-lean|map-law-lean frames.law trace.json|Export Lean proofs. Additive and dimension laws use Mathlib. The trace is optional.

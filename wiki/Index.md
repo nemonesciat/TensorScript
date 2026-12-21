@@ -65,6 +65,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [derive](Commands.md#derive) · Commands
 - [det](Exact.md#det) · Exact
 - [det](Frames.md#det) · Frames
+- [diagram](Commands.md#diagram) · Commands
 - [dim](Exact.md#dim) · Exact
 - [discover](Commands.md#discover) · Commands
 - [discover](Discovery.md) · Discovery

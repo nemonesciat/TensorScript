@@ -53,6 +53,19 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`covariantExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/covariant-examples.ts#L1) · value
 
+## diagram.ts
+
+- [`Factor`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L5) · type
+- [`Diagram`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L6) · type
+- [`signed(axis, id)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L7) · function
+- [`boundary(d)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L10) · function
+- [`expression(d)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L17) · function
+- [`source(d)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L28) · function
+- [`parseDiagram(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L74) · function
+- [`diagramLaw(left, right)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L78) · function
+- [`replayDiagram(left, right, perm)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L127) · function
+- [`compareDiagrams(left, right)`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L164) · function
+
 ## discovery.ts
 
 - [`Scan`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L3) · type
