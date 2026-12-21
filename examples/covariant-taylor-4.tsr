@@ -1,0 +1,8 @@
+covariantTaylor Hyperbolic(x,y)
+metric = 1/y^2; 0; 1/y^2
+path = t; 1
+slots = d
+field = 1; 0
+range = 2
+order = 4
+steps = 96

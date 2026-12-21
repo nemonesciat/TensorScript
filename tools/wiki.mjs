@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { abstractReason } from '../src/abstract.ts'
+import { isCovariantTaylor, covariantTaylor } from '../src/fields/covariant-taylor.ts'
 import { isInspection, inspectField } from '../src/fields/inspector.ts'
 import { isLocal, localStudy } from '../src/fields/local.ts'
 import { isTopology, topology } from '../src/fields/eversion.ts'
@@ -212,6 +213,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isCovariantTaylor(src)) {
+    mode = 'covariantTaylor'
+    caption = 'Covariant order ' + covariantTaylor(src).plan.order
   } else if (isInspection(src)) {
     mode = 'inspection'
     caption = inspectField(src).results.length + ' Taylor probes'

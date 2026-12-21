@@ -4,7 +4,7 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## run
 
@@ -35,6 +35,12 @@ Emit a replayable mathematical graph. Use .live for live networks.
 `metric examples/metric-chart-1.tsr`
 
 Derive metric compatibility, curvature and divergence exactly.
+
+## covariant-taylor
+
+`covariant-taylor examples/covariant-taylor-1.tsr`
+
+Transport tensors back to the path origin and compare covariant Taylor predictions.
 
 ## inspect
 
@@ -235,4 +241,4 @@ assert baseline = two
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.45.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.46.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

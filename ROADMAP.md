@@ -119,3 +119,7 @@ Extend the type system first with lists of named upper and lower slots, alternat
 ## Local Geometry Inspector
 
 [Inspect field components](wiki/Inspector.md) at up to four probes. Compare degree-zero through degree-six Taylor approximations on the same coordinate slice and inspect sampled errors.
+
+## Covariant Taylor comparisons
+
+[Covariant Taylor programs](wiki/Covariant-Taylor.md) compare fields in a shared tangent space, including two routes to one endpoint, through order six on positive definite surface charts.

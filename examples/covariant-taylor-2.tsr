@@ -1,0 +1,8 @@
+covariantTaylor Meridian(x,y)
+metric = 1; 0; sin(x)^2
+path = 0.6+t; 0
+slots = u
+field = 0; 1/sin(x)
+range = 1.8
+order = 4
+steps = 96

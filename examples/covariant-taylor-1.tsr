@@ -1,0 +1,9 @@
+covariantTaylor Latitude(x,y)
+metric = 1; 0; sin(x)^2
+path = pi/3; t
+slots = u
+field = 1; 0
+range = 3.141592653589793
+order = 4
+steps = 96
+detour = 0.45

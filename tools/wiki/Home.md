@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Covariant Taylor expansions and transport](Covariant-Taylor.md)
+
 [Local Geometry Inspector · Taylor comparisons](Inspector.md)
 
 [Intersections and local Jacobians](Neighborhoods.md)

@@ -8,7 +8,9 @@ import { isSpacetime, spacetimePlan } from './fields/spacetime.ts'
 import { isTopology, topologyPlan } from './fields/eversion.ts'
 import { isLocal, localPlan } from './fields/local.ts'
 import { isInspection, inspectionPlan } from './fields/inspector.ts'
+import { isCovariantTaylor, covariantPlan } from './fields/covariant-taylor.ts'
 type Mode =
+  | 'covariantTaylor'
   | 'inspection'
   | 'local'
   | 'topology'
@@ -42,24 +44,28 @@ export function tensorIR(p: Program) {
 
 export function mathIR(
   source: string,
-  mode: Mode = isInspection(source)
-    ? 'inspection'
-    : isLocal(source)
-      ? 'local'
-      : isTopology(source)
-        ? 'topology'
-        : isSpacetime(source)
-          ? 'spacetime'
-          : isMetricChart(source)
-            ? 'metric'
-            : isAbstract(source)
-              ? 'abstract'
-              : isFieldSource(source)
-                ? 'field'
-                : 'tensor',
+  mode: Mode = isCovariantTaylor(source)
+    ? 'covariantTaylor'
+    : isInspection(source)
+      ? 'inspection'
+      : isLocal(source)
+        ? 'local'
+        : isTopology(source)
+          ? 'topology'
+          : isSpacetime(source)
+            ? 'spacetime'
+            : isMetricChart(source)
+              ? 'metric'
+              : isAbstract(source)
+                ? 'abstract'
+                : isFieldSource(source)
+                  ? 'field'
+                  : 'tensor',
   clock = 0,
 ) {
   const base = { format, source }
+  if (mode === 'covariantTaylor')
+    return { ...base, mode, domain: 'Levi-Civita path', ...covariantPlan(source) }
   if (mode === 'inspection')
     return { ...base, mode, domain: 'Taylor slice', ...inspectionPlan(source) }
   if (mode === 'local') return { ...base, mode, domain: 'local differential', ...localPlan(source) }
@@ -125,6 +131,7 @@ export function readIR(raw: unknown) {
       'spacetime',
       'topology',
       'local',
+      'covariantTaylor',
       'inspection',
     ].includes(r.mode)
   )

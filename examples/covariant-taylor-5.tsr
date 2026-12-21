@@ -1,0 +1,8 @@
+covariantTaylor Polar(x,y)
+metric = 1; 0; x^2
+path = 1+t; t
+slots = ud
+field = 1; 0; 0; 1
+range = 2
+order = 4
+steps = 96

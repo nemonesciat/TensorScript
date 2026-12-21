@@ -1,0 +1,8 @@
+covariantTaylor Wave(x,y)
+metric = 1; 0; sin(x)^2
+path = pi/3; t
+slots = u
+field = cos(y); sin(y)
+range = 2
+order = 4
+steps = 96

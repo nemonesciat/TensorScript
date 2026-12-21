@@ -24,6 +24,12 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [connection-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/connection-2.tsr) | `abstract` | Closed under assumptions |
 | [connection-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/connection-3.tsr) | `abstract` | Closed under assumptions |
 | [connection-4.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/connection-4.tsr) | `abstract` | Closed under assumptions |
+| [covariant-taylor-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/covariant-taylor-1.tsr) | `covariantTaylor` | Covariant order 4 |
+| [covariant-taylor-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/covariant-taylor-2.tsr) | `covariantTaylor` | Covariant order 4 |
+| [covariant-taylor-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/covariant-taylor-3.tsr) | `covariantTaylor` | Covariant order 4 |
+| [covariant-taylor-4.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/covariant-taylor-4.tsr) | `covariantTaylor` | Covariant order 4 |
+| [covariant-taylor-5.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/covariant-taylor-5.tsr) | `covariantTaylor` | Covariant order 4 |
+| [covariant-taylor-6.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/covariant-taylor-6.tsr) | `covariantTaylor` | Covariant order 4 |
 | [curvature.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/curvature.tsr) | `run` | pass |
 | [diagram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/diagram.tsr) | `geometry` | 6 numerical nodes |
 | [dimension.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/dimension.tsr) | `run` | pass, pass |
@@ -114,4 +120,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.45.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.46.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

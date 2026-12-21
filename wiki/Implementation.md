@@ -44,6 +44,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`evaluate(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L157) · function
 - [`explain(program, name, index)`](https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L162) · function
 
+## covariant-examples.ts
+
+- [`covariantExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/covariant-examples.ts#L1) · value
+
 ## discovery.ts
 
 - [`Scan`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L3) · type
@@ -92,6 +96,13 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`pullback(target, chart)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L28) · function
 - [`reframe(value, map, reverse?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L71) · function
 - [`pairing(a, v)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L106) · function
+
+## fields/covariant-taylor.ts
+
+- [`isCovariantTaylor(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L7) · function
+- [`covariantPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L8) · function
+- [`covariantSource(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L60) · function
+- [`covariantTaylor(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L202) · function
 
 ## fields/delay.ts
 
@@ -333,9 +344,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L25) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L43) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L113) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L27) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L45) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L119) · function
 
 ## language/abstract.ts
 
@@ -537,4 +548,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.45.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.46.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
