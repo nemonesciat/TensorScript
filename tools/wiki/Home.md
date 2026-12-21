@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Dimension-independent map laws and linear certificates](Linear-Certificates.md)
+
 [Linear algebra and change of basis](Linear-Algebra.md)
 
 [Scalar extension and nonzero assumptions](Scalar-Extension.md)

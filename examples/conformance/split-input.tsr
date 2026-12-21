@@ -1,0 +1,8 @@
+domain Rat
+space V = 3
+space W = 2
+space U = 1
+R : V -> U = matrix(1,2,3)
+J : U -> V = matrix(1,0,0)
+Y : U -> W = matrix(2,4)
+L : W -> U = matrix(1/2,0)

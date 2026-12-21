@@ -135,9 +135,12 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [laplaceBeltrami](Frames.md#laplacebeltrami) · Frames
 - [laplacian](Charts.md#laplacian) · Charts
 - [lean](Commands.md#lean) · Commands
+- [leftInverse](Exact.md#leftinverse) · Exact
 - [leftLab](Live-Labs.md) · Live-Labs
 - [library](Commands.md#library) · Commands
 - [linear](Commands.md#linear) · Commands
+- [linear-certificate](Commands.md#linear-certificate) · Commands
+- [linear-lean](Commands.md#linear-lean) · Commands
 - [link-disks](Commands.md#link-disks) · Commands
 - [live](Commands.md#live) · Commands
 - [local](Commands.md#local) · Commands
@@ -146,6 +149,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [loopK](Frames.md#loopk) · Frames
 - [lower](Frames.md#lower) · Frames
 - [map](Exact.md#map) · Exact
+- [map-law](Commands.md#map-law) · Commands
+- [map-law-lean](Commands.md#map-law-lean) · Commands
 - [matrix](Exact.md#matrix) · Exact
 - [matrix](Charts.md#matrix) · Charts
 - [meanCurvature](Frames.md#meancurvature) · Frames
@@ -195,6 +200,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [reframe](Frames.md#reframe) · Frames
 - [reliefLab](Live-Labs.md) · Live-Labs
 - [replay-evidence](Commands.md#replay-evidence) · Commands
+- [replay-law](Commands.md#replay-law) · Commands
+- [replay-linear](Commands.md#replay-linear) · Commands
 - [representation.action](Library-representation-action.md) · Library
 - [representation.exterior](Library-representation-exterior.md) · Library
 - [representation.symmetric](Library-representation-symmetric.md) · Library

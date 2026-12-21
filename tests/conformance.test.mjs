@@ -1,3 +1,5 @@
+import { mapLaw, mapLawLean, replayMapLaw, specializeLaw } from '../src/proofs/map-laws.ts'
+import { linearCertificate, replayLinear, linearLean } from '../src/proofs/linear-certificate.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -181,5 +183,147 @@ test(
     lean(polynomialLean(commute), false)
     lean(emitLean(compile(conform(commute, maps).exact.source)), false)
     lean(polynomialLean(pairs[2].source.replace('assume symmetric(S,1,2)', '')), false)
+  },
+)
+
+const lawFile = (name) => readFileSync('examples/conformance/' + name + '.law', 'utf8')
+const system = (entries = '0,2,4,1,0,3') =>
+  'domain Rat\nspace V = 3\nspace W = 2\nA : V -> W = matrix(' + entries + ')\nb : W = vector(1,2)'
+const systems = [
+  system(),
+  system('0,2,4,0,2,4'),
+  system('0,0,0,0,0,0'),
+  system('1/3,2/5,-1,0,3/7,2'),
+  system().replace('V = 3', 'V = 2').replace('0,2,4,1,0,3', '0,2,1,0'),
+]
+for (const name of ['frames', 'split']) {
+  test(
+    name + ' replays dimension-free cancellations and checks a rectangular specialization',
+    () => {
+      const law = lawFile(name),
+        sample = file('conformance/' + name + '-input')
+      const { symbolic, exact } = specializeLaw(law, sample)
+      assert.ok(exact.passed && symbolic.closed)
+      assert.deepEqual(replayMapLaw(law, JSON.parse(JSON.stringify(symbolic))), symbolic)
+      symbolic.claims[0].left.word.push('invented')
+      assert.throws(() => replayMapLaw(law, symbolic), /trace/)
+      assert.throws(() => specializeLaw(law, sample.replace('1/2', '1/3')), /premise/)
+    },
+  )
+}
+test('law replay accepts a different valid cancellation order and rejects a wrong premise', () => {
+  const source = lawFile('frames')
+  const cert = mapLaw(source)
+  const side = cert.claims[1].left
+  assert.deepEqual(side.word, ['Q', 'R', 'A', 'P', 'L'])
+  side.steps = [
+    { position: 4, premise: 1 },
+    { position: 1, premise: 3 },
+  ]
+  assert.ok(replayMapLaw(source, cert).closed)
+  assert.match(mapLawLean(source, cert), /have e0 := h0 z/)
+  side.steps[0].premise = 2
+  assert.throws(() => replayMapLaw(source, cert), /trace/)
+})
+test('a retraction does not supply its converse, even if a square sample suggests it', () => {
+  const law =
+    'domain Rat\nspace U\nspace V\nsymbol P : U -> V\nsymbol L : V -> U\nassume leftInverse(L,P)\nQ = compose(P,L)\nI = identity(V)\nprove Q = I'
+  const sample =
+    'domain Rat\nspace U = 1\nspace V = 2\nP : U -> V = matrix(1,0)\nL : V -> U = matrix(1,0)'
+  const result = specializeLaw(law, sample)
+  assert.equal(result.symbolic.closed, false)
+  assert.equal(result.exact.passed, false)
+  assert.throws(() => mapLawLean(law), /open/)
+  assert.throws(() => mapLaw(law.replace('L,P', 'P,P')), /oppositely/)
+  assert.throws(() => mapLaw(law.replace('identity(V)', 'identity(U)')), /matching types/)
+  assert.throws(() => mapLaw(law.replace('identity(V)', 'matrix(1)')))
+  assert.equal(
+    specializeLaw(law, sample.replace('V = 2', 'V = 1').replaceAll('1,0', '1')).exact.passed,
+    true,
+  )
+})
+test('replay checks witnesses without choosing a particular elimination sequence', () => {
+  const source = system(),
+    cert = linearCertificate(source, 'A', 'b')
+  assert.ok(replayLinear(source, JSON.parse(JSON.stringify(cert))).equations > 20)
+  assert.throws(() => replayLinear(source + '\n', cert), /source/)
+  for (const key of ['kernel', 'image', 'rref', 'transform', 'inverseTransform']) {
+    const altered = structuredClone(cert)
+    altered.report[key][0][0] = '99'
+    assert.throws(() => replayLinear(source, altered), /certificate/)
+  }
+  for (const patch of [
+    { rank: 1 },
+    { nullity: 0 },
+    { pivots: [2, 1] },
+    { targetSpace: 'V' },
+    { solution: { status: 'unique', particular: ['2', '1/2', '0'] } },
+  ]) {
+    assert.throws(
+      () => replayLinear(source, { ...cert, report: { ...cert.report, ...patch } }),
+      /certificate/,
+    )
+  }
+  // A different particular solution in the same fiber is valid.
+  cert.report.solution.particular = ['-1', '-3/2', '1']
+  assert.ok(replayLinear(source, cert).equations)
+  const other = linearCertificate(systems[1], 'A', 'b')
+  other.report.solution.pairing = '0'
+  assert.throws(() => linearLean(systems[1], other), /pairing/)
+})
+test('rank witnesses specialize the abstract splitting law', () => {
+  for (const source of systems) {
+    const { report: r } = linearCertificate(source, 'A', 'b')
+    if (!r.rank) continue
+    const m = r.rref.length,
+      n = r.rref[0].length,
+      k = r.rank
+    const matrix = (label, rows) => label + ' = matrix(' + rows.flat().join(',') + ')'
+    const sample = [
+      'domain Rat',
+      'space V = ' + n,
+      'space W = ' + m,
+      'space U = ' + k,
+      matrix('R : V -> U', r.rref.slice(0, k)),
+      matrix(
+        'J : U -> V',
+        r.rref[0].map((_, i) => r.pivots.map((j) => Number(i + 1 === j))),
+      ),
+      matrix(
+        'Y : U -> W',
+        r.rref.map((_, i) => r.image.map((col) => col[i])),
+      ),
+      matrix('L : W -> U', r.transform.slice(0, k)),
+    ].join('\n')
+    const { exact, symbolic } = specializeLaw(lawFile('split'), sample)
+    assert.ok(exact.passed && symbolic.closed)
+    assert.deepEqual(evaluate(compile(exact.source)).values.A, evaluate(compile(source)).values.A)
+  }
+})
+test(
+  'Lean checks dimension-free laws, concrete fibers and rejected proof edits',
+  { skip: !process.env.LEAN_BIN },
+  () => {
+    lean(readFileSync('lean/SplitLinear.lean', 'utf8'), true)
+    for (const name of ['frames', 'split']) {
+      const law = lawFile(name)
+      lean(mapLawLean(law), true)
+      lean(
+        emitLean(compile(specializeLaw(law, file('conformance/' + name + '-input')).exact.source)),
+        true,
+      )
+    }
+    for (const s of systems) {
+      const text = linearLean(s, linearCertificate(s, 'A', 'b'))
+      assert.doesNotMatch(text, /\b(sorry|axiom|native_decide)\b/)
+      assert.match(text, /solutionDescription/)
+      lean(text, true)
+    }
+    const s = system()
+    const text = linearLean(s, linearCertificate(s, 'A', 'b'))
+    const bad = text.replace(/(theorem reduceRows_0 .* = )\([^\n]+? : Rat\)/, '$1(99 : Rat)')
+    assert.notEqual(text, bad)
+    lean(bad.replace(' = (99 : Rat)', ' ≠ (99 : Rat)'), true)
+    lean(bad.replace('by decide +kernel', 'by grind'), false)
   },
 )

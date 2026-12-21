@@ -1,0 +1,12 @@
+domain Rat
+space U = 2
+space V = 2
+space W = 3
+space X = 3
+P : U -> V = matrix(2,1,0,1)
+L : V -> U = matrix(1/2,-1/2,0,1)
+Q : X -> W = matrix(1,0,1,0,2,0,0,0,1)
+R : W -> X = matrix(1,0,-1,0,1/2,0,0,0,1)
+A : V -> W = matrix(1,2,3,4,5,6)
+x : V = vector(1,2)
+f : W* = covector(1,2,3)

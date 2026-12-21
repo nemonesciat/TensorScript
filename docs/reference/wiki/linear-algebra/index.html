@@ -63,6 +63,7 @@ A : V -&gt; W = matrix(0,2,4,1,0,3)
 b : W = vector(1,2)
 </code></pre>
 <p>Run <code>node src/cli.mjs linear system.tsr A b</code>. Omit b for the map alone. Rank is 2 and nullity is 1. Every solution has the form (2, 1/2, 0) + t(−3, −2, 1) for rational t. The report gives one-based pivot columns, an image basis from the original columns, a kernel basis and a row transformation E with EA equal to the reduced matrix. For inconsistent systems its witness w satisfies wA = 0 and wb ≠ 0. Row reduction works over ℚ. It does not solve integer lattice membership.</p>
+<h2 id="proof-certificates">Proof certificates</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/linear-certificates/">Replay the row and basis witnesses</a> or derive a projector identity on unsized spaces.</p>
 <h2 id="what-has-been-checked">What has been checked</h2><p>Run the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/conformance/">conformance suite</a> on the <a href="https://github.com/nemonesciat/TensorScript/tree/main/examples/conformance">examples</a>.</p>
 <pre><code class="language-sh">node src/cli.mjs conform examples/conformance/basis.tsr examples/conformance/basis-input.tsr
 node src/cli.mjs polynomial-lean examples/conformance/basis.tsr &gt; Basis.lean

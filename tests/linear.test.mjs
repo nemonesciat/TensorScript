@@ -1,3 +1,4 @@
+import { linearCertificate, replayLinear } from '../src/proofs/linear-certificate.ts'
 import { exact, plus, times } from '../src/language/scalars.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -115,7 +116,7 @@ test('seeded rectangular systems give replayable witnesses in all 64 shapes', ()
           'A : U -> V = matrix(' + A.flat() + ')',
           'b : V = vector(' + b + ')',
         ].join('\n')
-        const r = linearReport(source, 'A', 'b')
+        const { report: r } = replayLinear(source, linearCertificate(source, 'A', 'b'))
         assert.equal(r.rank + r.nullity, n)
         for (let i = 0; i < m; i++)
           for (let k = 0; k < n; k++)

@@ -1,5 +1,7 @@
 # TensorScript exact and symbolic language
 
+[Unsized map laws and proof certificates](wiki/Linear-Certificates.md) covers the .law fragment, directional inverse premises and independent replay of rational rank and solve witnesses.
+
 [Linear algebra, basis conventions and exact row reduction](wiki/Linear-Algebra.md) covers the new top-level operators with explicit Int and Rat domains.
 
 [Metric chart grammar, operations and exact evidence](wiki/Metric-Charts.md)

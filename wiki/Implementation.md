@@ -649,6 +649,19 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`leanInput(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/lean-input.ts#L3) · function
 
+## proofs/linear-certificate.ts
+
+- [`linearCertificate(source, name, rhs?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/linear-certificate.ts#L224) · function
+- [`replayLinear(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/linear-certificate.ts#L230) · function
+- [`linearLean(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/linear-certificate.ts#L234) · function
+
+## proofs/map-laws.ts
+
+- [`mapLaw(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L74) · function
+- [`replayMapLaw(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L106) · function
+- [`specializeLaw(source, sample)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L140) · function
+- [`mapLawLean(source, certificate?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L198) · function
+
 ## proofs/path-replay.ts
 
 - [`PathProblem`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/path-replay.ts#L2) · type

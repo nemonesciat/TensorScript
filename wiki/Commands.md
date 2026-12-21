@@ -4,13 +4,49 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[proof-path](#proof-path) · [linear](#linear) · [conform](#conform) · [polynomial-lean](#polynomial-lean) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[proof-path](#proof-path) · [map-law](#map-law) · [replay-law](#replay-law) · [map-law-lean](#map-law-lean) · [linear-certificate](#linear-certificate) · [replay-linear](#replay-linear) · [linear-lean](#linear-lean) · [linear](#linear) · [conform](#conform) · [polynomial-lean](#polynomial-lean) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## proof-path
 
 `proof-path examples/commuting.json`
 
 Find an adjacent-swap certificate of least height and then least area for two commuting matrix actions. See [Proof paths](Proof-Paths.md).
+
+## map-law
+
+`map-law frames.law inputs.tsr`
+
+Reduce dimension-independent map words. Omit the sample to save a replayable trace. See [Linear certificates](Linear-Certificates.md).
+
+## replay-law
+
+`replay-law frames.law trace.json`
+
+Check each recorded adjacent cancellation against a declared left inverse.
+
+## map-law-lean
+
+`map-law-lean frames.law trace.json`
+
+Export pointwise Lean proofs over arbitrary types. The trace is optional.
+
+## linear-certificate
+
+`linear-certificate system.tsr A b`
+
+Produce a source-bound rank, basis and optional solution certificate.
+
+## replay-linear
+
+`replay-linear system.tsr system.json`
+
+Check exact witnesses without repeating row reduction.
+
+## linear-lean
+
+`linear-lean system.tsr system.json`
+
+Validate the certificate and export exact equations and a general characterization of the concrete kernel and optional solution set.
 
 ## linear
 

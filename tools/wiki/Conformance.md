@@ -2,6 +2,8 @@
 
 Start with a law and a separate file of examples. TensorScript checks that each supplied tensor belongs to the declared spaces and satisfies the stated symmetries. It evaluates the example in exact integer or rational arithmetic, then substitutes those same components into the collected polynomials or rational functions. It compares every intermediate component, even when the final result is zero.
 
+[Dimension-independent conformance](Linear-Certificates.md) checks frame changes and generalized inverses as typed paths, rational specializations and Lean theorems. Matrix certificates add independent checks of rank witnesses and solution sets.
+
 [Linear algebra and basis changes](Linear-Algebra.md) adds four paired examples covering cofactors, kernel vectors, duality, adjoints, solves and trace.
 
 ## Try duality in unequal dimensions

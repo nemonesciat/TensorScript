@@ -2,6 +2,7 @@ Exact|Exact tensor algebra|language/types|pullback|A declared space is a finite 
 space|space V = 2|Declare one of up to 12 modules of rank 1 through 8. The rank fixes the number of coordinates of each V slot. Without spaces the original language only supports triples, 3 × 3 matrices, apply, compose, add and sub.
 domain|domain Rat|Declare the domain before spaces or calculations. The default is Int. See [Exact scalar domains](Scalar-Domains.md).
 fromInt|x : V = fromInt(1,2)|Embed integer entries in a Rat program at a typed top-level input. See [Scalar extension](Scalar-Extension.md).
+leftInverse|assume leftInverse(L,P)|In an unsized map law, permit cancellation of L after P. The reverse direction needs its own premise. See [Linear certificates](Linear-Certificates.md).
 invertible|assume invertible(A)|Require a nonzero coordinate determinant over Rat. See [Linear algebra](Linear-Algebra.md).
 det|d = det(A)|Compute a square coordinate determinant over Int or Rat.
 minor|m = minor(A,1 3,1 2)|Select distinct one-based rows and columns in the given order and compute their determinant.
@@ -159,6 +160,12 @@ given|given forward : encoded <= initial ¦ Apply monotonicity|Assume a weak ine
 goal|goal encoded = initial|Ask whether the final relation follows. Equality requires both directions. Delete one premise to see which implication relies on it.
 Commands|Command line|cli.mjs|dimension|Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart declaration selects the polynomial evaluator for run and check.
 proof-path|proof-path examples/commuting.json|Find an adjacent-swap certificate of least height and then least area for two commuting matrix actions. See [Proof paths](Proof-Paths.md).
+map-law|map-law frames.law inputs.tsr|Reduce dimension-independent map words. Omit the sample to save a replayable trace. See [Linear certificates](Linear-Certificates.md).
+replay-law|replay-law frames.law trace.json|Check each recorded adjacent cancellation against a declared left inverse.
+map-law-lean|map-law-lean frames.law trace.json|Export pointwise Lean proofs over arbitrary types. The trace is optional.
+linear-certificate|linear-certificate system.tsr A b|Produce a source-bound rank, basis and optional solution certificate.
+replay-linear|replay-linear system.tsr system.json|Check exact witnesses without repeating row reduction.
+linear-lean|linear-lean system.tsr system.json|Validate the certificate and export exact equations and a general characterization of the concrete kernel and optional solution set.
 linear|linear system.tsr A b|Compute exact rank, nullity, image, kernel and optional solution family over Rat. See [Linear algebra](Linear-Algebra.md).
 conform|conform examples/conformance/duality.tsr examples/conformance/duality-input.tsr|Compare typed exact specialization with each polynomial or rational component. See [Conformance](Conformance.md).
 polynomial-lean|polynomial-lean examples/conformance/duality.tsr|Export general exact component obligations at the declared dimensions. See [Conformance](Conformance.md).

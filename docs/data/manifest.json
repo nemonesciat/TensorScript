@@ -3,7 +3,7 @@
   "description": "Write tensor contractions in index notation, check symbolic identities and export selected goals to Lean 4. Explore TensorScript examples and search the language reference.",
   "site": "https://nemonesciat.github.io/TensorScript/",
   "repo": "https://github.com/nemonesciat/TensorScript",
-  "entries": 229,
+  "entries": 230,
   "catalogue": "https://nemonesciat.github.io/TensorScript/data/catalogue.json",
   "benchmark": "https://nemonesciat.github.io/TensorScript/data/benchmark.json",
   "related": [

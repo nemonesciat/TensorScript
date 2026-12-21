@@ -1,0 +1,22 @@
+domain Rat
+space V
+space W
+space U
+symbol R : V -> U
+symbol J : U -> V
+symbol Y : U -> W
+symbol L : W -> U
+assume leftInverse(R,J)
+assume leftInverse(L,Y)
+A = compose(Y,R)
+G = compose(J,L)
+P = compose(A,G)
+Q = compose(G,A)
+AGA = compose(P,A)
+GAG = compose(Q,G)
+PP = compose(P,P)
+QQ = compose(Q,Q)
+prove AGA = A
+prove GAG = G
+prove PP = P
+prove QQ = Q

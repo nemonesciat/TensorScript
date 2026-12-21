@@ -72,11 +72,11 @@
   {
     "query": "What commands can I run?",
     "id": "wiki/Commands.md",
-    "rank": 2,
+    "rank": 3,
     "top3": [
       "wiki/Examples.md",
-      "wiki/Commands.md",
-      "wiki/Discovery.md"
+      "wiki/Discovery.md",
+      "wiki/Commands.md"
     ]
   }
 ]

@@ -1,0 +1,27 @@
+domain Rat
+space U
+space V
+space W
+space X
+symbol P : U -> V
+symbol L : V -> U
+symbol Q : X -> W
+symbol R : W -> X
+symbol A : V -> W
+symbol x : V
+symbol f : W*
+assume leftInverse(P,L)
+assume leftInverse(L,P)
+assume leftInverse(Q,R)
+assume leftInverse(R,Q)
+B = compose(R,compose(A,P))
+y = apply(L,x)
+g = pull(f,Q)
+old = pair(f,apply(A,x))
+new = pair(g,apply(B,y))
+back = compose(Q,compose(B,L))
+project = compose(L,P)
+I = identity(U)
+prove old = new
+prove back = A
+prove project = I

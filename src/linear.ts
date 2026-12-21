@@ -19,20 +19,25 @@ export function linearReport(source: string, name: string, rhs?: string) {
     ...Array.from({ length: m }, (_, j) => (i === j ? 1n : 0n)),
     ...(b ? [exact(values[b.name][i])] : []),
   ])
+  // Track E⁻¹ by the corresponding inverse column operations.
+  const undo: Exact[][] = rows.map((row) => row.slice(n, n + m))
   const pivots: number[] = []
   for (let j = 0; j < n; j++) {
     const r = pivots.length
     const k = rows.findIndex((row, i) => i >= r && row[j] !== 0n)
     if (k < 0) continue
     ;[rows[r], rows[k]] = [rows[k], rows[r]]
+    for (const row of undo) [row[r], row[k]] = [row[k], row[r]]
     const pivot = rows[r][j]
+    for (const row of undo) row[r] = times(row[r], pivot)
     rows[r] = rows[r].map((x) => divide(x, pivot, a.line))
     for (let i = 0; i < m; i++) {
       if (i === r) continue
+      for (const row of undo) row[r] = plus(row[r], times(rows[i][j], row[i]))
       const factor = times(-1n, rows[i][j])
       rows[i] = rows[i].map((x, l) => plus(x, times(factor, rows[r][l])))
     }
-    if (rows.some((row) => row.some(oversized)))
+    if (rows.concat(undo).some((row) => row.some(oversized)))
       throw Error('Row reduction exceeds 256 digits per component.')
     pivots.push(j)
   }
@@ -70,6 +75,7 @@ export function linearReport(source: string, name: string, rhs?: string) {
     pivots: pivots.map((j) => j + 1),
     rref: rows.map((row) => row.slice(0, n).map(String)),
     transform,
+    inverseTransform: undo.map((row) => row.map(String)),
     kernel,
     image: pivots.map((j) => rows.map((_, i) => original[i * n + j])),
     solution,
