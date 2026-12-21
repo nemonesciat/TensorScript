@@ -160,3 +160,17 @@ theorem recoverPair(a:R,b:R,c:R,d:R) : (plusRead(a,b)+minusRead(a,b))*(plusRead(
 # Dimensionless radius-inertia product when the dilation has been cleared.
 theorem scaleBudget(x:R,k:R,s:R) : (x*s)*(s*k) = x*(s*s)*k
   normalize
+
+# Paper XL. With x the common weight of one oscillator step,
+# the writable one-axis denominator is (1-x)^2.
+# Specialize u to the unit. No commutativity is needed.
+def openSupport(u:R,x:R) = (u-x)*(u-x)
+theorem writableBalance(u:R,x:R) : openSupport(u,x)-u*x = u*u-u*x-x*u-u*x+x*x
+  normalize
+
+theorem ratioClear(u:R,x:R) : (u-x)*(u+x) = u*u+u*x-x*u-x*x
+  normalize
+
+# Adding one support mode to an occupied frame.
+theorem frameStep(r:R,u:R) : (r+u)*(r+u)-r*r = r*u+u*r+u*u
+  normalize

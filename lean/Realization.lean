@@ -331,4 +331,25 @@ theorem ts_scaleBudget (v_x : R) (v_k : R) (v_s : R) :
 
 #print axioms ts_scaleBudget
 
+def ts_openSupport (v_u : R) (v_x : R) : R := ((v_u - v_x) * (v_u - v_x))
+
+theorem ts_writableBalance (v_u : R) (v_x : R) :
+    ((ts_openSupport v_u v_x) - (v_u * v_x)) = (((((v_u * v_u) - (v_u * v_x)) - (v_x * v_u)) - (v_u * v_x)) + (v_x * v_x)) := by
+  try simp only [ts_openSupport]
+  all_goals grind
+
+#print axioms ts_writableBalance
+
+theorem ts_ratioClear (v_u : R) (v_x : R) :
+    ((v_u - v_x) * (v_u + v_x)) = ((((v_u * v_u) + (v_u * v_x)) - (v_x * v_u)) - (v_x * v_x)) := by
+  all_goals grind
+
+#print axioms ts_ratioClear
+
+theorem ts_frameStep (v_r : R) (v_u : R) :
+    (((v_r + v_u) * (v_r + v_u)) - (v_r * v_r)) = (((v_r * v_u) + (v_u * v_r)) + (v_u * v_u)) := by
+  all_goals grind
+
+#print axioms ts_frameStep
+
 end TensorScript.Equations

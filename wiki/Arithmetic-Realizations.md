@@ -91,6 +91,10 @@ A nonlinear field connecting two distinct vacua can move with energy E and momen
 
 [Paper XXXIX](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/) uses two instruments to recover an interaction and an angular metric. `recoverPair` checks the ordered product of two recovered baseline terms. The continuum moment argument and coordinate calibration are separate hypotheses.
 
+## Charging the support
+
+[Paper XL](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf) represents r supporting directions by r orthogonal occupied oscillator modes. The odd levels sum to r². `frameStep` checks the marginal increase. For one direction and equal prices, a fixed support leaves one geometric series of excitations. A writable support allows two. `writableBalance` clears the denominator of the resulting balance equation, and `ratioClear` factors the two-step denominator. These ordered polynomial checks use u as a parameter, specialized to the identity for scalar formulas. The choice of a positive root and the information bounds require the order and analytic arguments in the paper.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)

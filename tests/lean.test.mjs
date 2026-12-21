@@ -263,6 +263,9 @@ test('arithmetic realization readout and leakage', () => {
   assert.throws(() =>
     theoremProgram(proof.report.source.replace('a*c+a*c+a*c+a*c', 'a*c+a*c+a*c+c*a')),
   )
+  assert.throws(() =>
+    theoremProgram(proof.report.source.replace('u*u-u*x-x*u-u*x+x*x', 'u*u-u*x-x*u+x*x')),
+  )
   assert.equal(proof.lean, loadProof('lean/Realization.lean'))
   assert.throws(() =>
     theoremProgram(proof.report.source.replace('portB(e:R,o:R) = e-o', 'portB(e:R,o:R) = e+o')),
