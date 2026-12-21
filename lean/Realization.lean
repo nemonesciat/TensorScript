@@ -314,4 +314,21 @@ theorem ts_probeBaseline (v_f : R) (v_t : R) :
 
 #print axioms ts_probeBaseline
 
+def ts_plusRead (v_a : R) (v_b : R) : R := (v_a + v_b)
+
+def ts_minusRead (v_a : R) (v_b : R) : R := (v_a - v_b)
+
+theorem ts_recoverPair (v_a : R) (v_b : R) (v_c : R) (v_d : R) :
+    (((ts_plusRead v_a v_b) + (ts_minusRead v_a v_b)) * ((ts_plusRead v_c v_d) + (ts_minusRead v_c v_d))) = ((((v_a * v_c) + (v_a * v_c)) + (v_a * v_c)) + (v_a * v_c)) := by
+  try simp only [ts_plusRead, ts_minusRead]
+  all_goals grind
+
+#print axioms ts_recoverPair
+
+theorem ts_scaleBudget (v_x : R) (v_k : R) (v_s : R) :
+    ((v_x * v_s) * (v_s * v_k)) = ((v_x * (v_s * v_s)) * v_k) := by
+  all_goals grind
+
+#print axioms ts_scaleBudget
+
 end TensorScript.Equations

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>realization.thm · TensorScript</title><meta name="description" content="Numerators for the two axes of a rational orthogonal frame."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/realization.thm/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"realization.thm","url":"https://nemonesciat.github.io/TensorScript/examples/realization.thm/","description":"Numerators for the two axes of a rational orthogonal frame.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / theorem</div><h1>realization.thm</h1>
  <p class="lead">Numerators for the two axes of a rational orthogonal frame.</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
- <pre><code>node src/cli.mjs theorem examples/realization.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias, wireNeutral, wireWrite, wireSwap, dyadicSize, dyadicReturn, balancedReset, overlapRow, overlapLast, recoverParity, updateParity, undoShear, evenReturn, oddReturn, portBalance, scaleSquare, quietPair, residualPair, endpointPrice, splitCharge, boostCurvature, orderedRest, probeContrast, probeBaseline</p>
+ <pre><code>node src/cli.mjs theorem examples/realization.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias, wireNeutral, wireWrite, wireSwap, dyadicSize, dyadicReturn, balancedReset, overlapRow, overlapLast, recoverParity, updateParity, undoShear, evenReturn, oddReturn, portBalance, scaleSquare, quietPair, residualPair, endpointPrice, splitCharge, boostCurvature, orderedRest, probeContrast, probeBaseline, recoverPair, scaleBudget</p>
  <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
  <h2>Program</h2><pre><code># Numerators for the two axes of a rational orthogonal frame.
 def three(x:R) = x+x+x
@@ -153,6 +153,16 @@ theorem probeContrast(f:R,t:R) : probeSum(f,t)-probeSum(f,0-t) = t*f+t*f
   normalize
 
 theorem probeBaseline(f:R,t:R) : probeSum(f,t)+probeSum(f,0-t) = f+f
+  normalize
+
+# Paired readings of interaction and angular response, in fixed coordinates.
+def plusRead(a:R,b:R) = a+b
+def minusRead(a:R,b:R) = a-b
+theorem recoverPair(a:R,b:R,c:R,d:R) : (plusRead(a,b)+minusRead(a,b))*(plusRead(c,d)+minusRead(c,d)) = a*c+a*c+a*c+a*c
+  normalize
+
+# Dimensionless radius-inertia product when the dilation has been cleared.
+theorem scaleBudget(x:R,k:R,s:R) : (x*s)*(s*k) = x*(s*s)*k
   normalize
 </code></pre>
  <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#theorem">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

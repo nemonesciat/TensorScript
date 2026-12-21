@@ -84,3 +84,9 @@ Both checks work with ordered products. They do not assume the field equations o
 A nonlinear field connecting two distinct vacua can move with energy E and momentum P satisfying E² − P² = M² in units with wave speed one. The ordered product in `orderedRest` also contains PE − EP. It cancels for scalar energy and momentum. The identity alone cannot establish the existence of the moving field.
 
 [Paper XXXIX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf) probes an unknown angular metric f by changing the known interaction. Two complementary weights 1 ± t give readings whose sum isolates the baseline and whose difference isolates the weighted term. `probeBaseline` and `probeContrast` check the integrands with ordered products. Continuum recovery requires a separating family of calibrated probes.
+
+## Which scale belongs to the record?
+
+[Paper XXXVIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) bounds the product of mean square radius and mean translational inertia for records read with bounded error. Dilating the shapes scales one by the square of the dilation and divides the other by it. `scaleBudget` checks the associative regrouping in the cleared product. Interpreting a scale as a central invertible scalar requires additional assumptions.
+
+[Paper XXXIX](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/) uses two instruments to recover an interaction and an angular metric. `recoverPair` checks the ordered product of two recovered baseline terms. The continuum moment argument and coordinate calibration are separate hypotheses.

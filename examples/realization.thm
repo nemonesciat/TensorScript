@@ -150,3 +150,13 @@ theorem probeContrast(f:R,t:R) : probeSum(f,t)-probeSum(f,0-t) = t*f+t*f
 
 theorem probeBaseline(f:R,t:R) : probeSum(f,t)+probeSum(f,0-t) = f+f
   normalize
+
+# Paired readings of interaction and angular response, in fixed coordinates.
+def plusRead(a:R,b:R) = a+b
+def minusRead(a:R,b:R) = a-b
+theorem recoverPair(a:R,b:R,c:R,d:R) : (plusRead(a,b)+minusRead(a,b))*(plusRead(c,d)+minusRead(c,d)) = a*c+a*c+a*c+a*c
+  normalize
+
+# Dimensionless radius-inertia product when the dilation has been cleared.
+theorem scaleBudget(x:R,k:R,s:R) : (x*s)*(s*k) = x*(s*s)*k
+  normalize
