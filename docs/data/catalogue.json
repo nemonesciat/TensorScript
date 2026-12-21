@@ -50,7 +50,7 @@
     "summary": "Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Commands.md",
     "group": "Wiki",
-    "keys": "command-line in-this-chapter proof-path proof-replay run check debug ir metric wires world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
+    "keys": "command-line in-this-chapter proof-path proof-replay run check debug ir metric wires world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime bianchi bianchi-lean abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/commands/"
   },
   {
@@ -135,6 +135,15 @@
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/film/"
   },
   {
+    "id": "wiki/First-Bianchi.md",
+    "title": "First Bianchi from one geometric assumption",
+    "summary": "Why do three curvature measurements cancel? In a coordinate frame, torsion freedom makes two slots of the connection interchangeable. The same interchange explains six cancellations. Three involve…",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/First-Bianchi.md",
+    "group": "Wiki",
+    "keys": "first-bianchi-from-one-geometric-assumption state-the-theorem follow-one-pair reuse-the-argument why-symmetry-at-one-point-fails verify-independently",
+    "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/first-bianchi/"
+  },
+  {
     "id": "wiki/Frames.md",
     "title": "Real frames and metric geometry",
     "summary": "A frame gives coordinates and orientation. Its metric supplies lengths and the Levi-Civita connection. The evaluator propagates first and second derivatives of formulas at a point by the chain rule.…",
@@ -185,7 +194,7 @@
     "summary": "These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Implementation.md",
     "group": "Wiki",
-    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests discoveryts dissectionts fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelocalts languageparserts languageproductsts languageruntimets languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants livets metric-examplests neighborhood-examplests notebookts proofsboundsts proofscanvas-examplests proofscanvasts proofsexamplests proofslean-inputts proofspath-replayts proofspath-searchts proofssurgeryts recurrentts spacetime-examplests sweepts symbolicts",
+    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests discoveryts dissectionts fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelocalts languageparserts languageproductsts languageruntimets languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants livets metric-examplests neighborhood-examplests notebookts proofsbianchits proofsboundsts proofscanvas-examplests proofscanvasts proofsexamplests proofslean-inputts proofspath-replayts proofspath-searchts proofssurgeryts recurrentts spacetime-examplests sweepts symbolicts",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/"
   },
   {
@@ -761,7 +770,7 @@
     "summary": "TensorScript is strongest when it can show exactly where an index, sign or assumption enters a calculation. The first release worth demonstrating as a prover should let someone else reproduce that…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/PROVER.md",
     "group": "Guide",
-    "keys": "what-would-make-tensorscript-a-useful-proving-language what-works-today priorities-for-the-next-release tensor-space-integration",
+    "keys": "what-would-make-tensorscript-a-useful-proving-language first-milestone-reached what-works-today priorities-for-the-next-release tensor-space-integration",
     "url": "https://nemonesciat.github.io/TensorScript/reference/prover/"
   },
   {

@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Bianchi from one geometric assumption · TensorScript</title><meta name="description" content="Why do three curvature measurements cancel? In a coordinate frame, torsion freedom makes two slots of the connection interchangeable. The same interchange explains six cancellations. Three involve…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/first-bianchi/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"First Bianchi from one geometric assumption","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/first-bianchi/","description":"Why do three curvature measurements cancel? In a coordinate frame, torsion freedom makes two slots of the connection interchangeable. The same interchange explains six cancellations. Three involve…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/First-Bianchi.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="first-bianchi-from-one-geometric-assumption">First Bianchi from one geometric assumption</h1><p><a href="https://nemonesciat.github.io/TensorScript/examples/connection-1.tsr/">TensorScript source</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/FirstBianchi.lean">Standalone Lean proof</a> · <a href="https://nemonesciat.github.io/TensorScript/data/first-bianchi.json">Twelve terms as JSON</a> · <a href="https://nemonesciat.github.io/Tensor-Space/">Tensor Space</a></p>
+<p>Why do three curvature measurements cancel? In a coordinate frame, torsion freedom makes two slots of the connection interchangeable. The same interchange explains six cancellations. Three involve derivatives and three involve products.</p>
+<h2 id="state-the-theorem">State the theorem</h2><pre><code class="language-text">abstract V
+connection A : V over V
+assume torsionFree(A)
+Rbcd = curvature(A,^a,_b,_c,_d)
+Rcdb = curvature(A,^a,_c,_d,_b)
+Rdbc = curvature(A,^a,_d,_b,_c)
+prove Rbcd + Rcdb + Rdbc = zero
+</code></pre>
+<p>Here A(a,b,c) is the component along direction a of the covariant derivative of basis vector b in direction c. It is a function of the chart point. The hypothesis means A(a,b,c) = A(a,c,b) throughout the chart. The theorem needs no metric, no commutation of mixed partials and no assumption about curvature itself.</p>
+<h2 id="follow-one-pair">Follow one pair</h2><p>Write D(c) for differentiation in direction c. Suppress the chart point. TensorScript expands the first row as</p>
+<pre><code>  D(c) A(a,b,d)                   [Rbcd.1]
+- D(d) A(a,b,c)                   [Rbcd.2]
++ sum_m A(a,m,c) A(m,b,d)         [Rbcd.3]
+- sum_m A(a,m,d) A(m,b,c)         [Rbcd.4]
+</code></pre>
+<p>The second term of the last row is −D(c) A(a,d,b). The functions inside D(c) agree by torsion freedom. Applying the same operator to equal functions gives equal results. This cancels the first term above. The same swap in the second factor of the product works separately for every m.</p>
+<table>
+<thead>
+<tr>
+<th>Positive term</th>
+<th>Negative partner</th>
+<th>Lean lemma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rbcd.1</td>
+<td>Rdbc.2</td>
+<td>partialSym</td>
+</tr>
+<tr>
+<td>Rbcd.3</td>
+<td>Rdbc.4</td>
+<td>productSym</td>
+</tr>
+<tr>
+<td>Rcdb.1</td>
+<td>Rbcd.2</td>
+<td>partialSym</td>
+</tr>
+<tr>
+<td>Rcdb.3</td>
+<td>Rbcd.4</td>
+<td>productSym</td>
+</tr>
+<tr>
+<td>Rdbc.1</td>
+<td>Rcdb.2</td>
+<td>partialSym</td>
+</tr>
+<tr>
+<td>Rdbc.3</td>
+<td>Rcdb.4</td>
+<td>productSym</td>
+</tr>
+</tbody></table>
+<h2 id="reuse-the-argument">Reuse the argument</h2><p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/Bianchi.lean">Lean library</a> gives a shorter proof as well. Combine the positive derivative and positive product into F(b,c,d). By <code>blockSym</code>, F is unchanged on swapping b and d. By <code>splitCurvature</code>, curvature is F(b,c,d) − F(b,d,c). The lemma <code>cyclicDifference</code> proves that the cyclic sum vanishes for <strong>any</strong> F with that outer symmetry. It can be reused independently of connections.</p>
+<p>Lean quantifies over a commutative coefficient ring, an index type, a point type, a list of contraction indices and operators on scalar fields. For ordinary coordinate curvature choose a list enumerating the basis once and genuine partial derivatives. The algebra works even for arbitrary operators on fields. This is a full proof of the coordinate formula. It does not construct a manifold or establish the formula from a manifold library.</p>
+<h2 id="why-symmetry-at-one-point-fails">Why symmetry at one point fails</h2><p>In three coordinates numbered 0, 1, 2, set A(0,0,2) equal to coordinate 1 and all other components to zero. At the origin all coefficients vanish. Their derivatives need not vanish. The cyclic sum for (a,b,c,d) = (0,0,1,2) is <strong>1</strong>. Lean checks this example with forward differences, which agree with the derivatives of these linear functions. See <code>Boundary.symmetricAtOrigin</code> and <code>Boundary.cyclicAtOrigin</code>.</p>
+<h2 id="verify-independently">Verify independently</h2><p>Use Node 24 and Lean 4.24.0. From the checkout, run</p>
+<pre><code class="language-sh">npm ci
+node src/cli.mjs bianchi examples/connection-1.tsr
+node src/cli.mjs bianchi-lean examples/connection-1.tsr &gt; Check.lean
+lean Check.lean
+</code></pre>
+<p>With just Lean and its standard library, run <code>lean lean/FirstBianchi.lean</code> on the saved standalone artifact. Compare the embedded source with the program above. The two printed axiom reports use only propext, Classical.choice and Quot.sound.</p>
+<p>Lean renders the restricted three-row statement back to the normalized source, verifies the actual twelve-term expansion by definitional equality, proves each pairing and replays the cancellation. The final theorem is <code>TensorScript.Bianchi.Exported.checked</code>. The general theorem <code>TensorScript.Bianchi.firstBianchi</code> also proves the result by the shorter argument.</p>
+<p>The dedicated exporter accepts this exact layout with consistent renaming of indices and row names. It preserves A and V and reserves m0 for contraction. It does not certify the full parser or other programs accepted by <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">abstract-lean</a>. Tensor Space can use the JSON term IDs to highlight partners. An edited program requires a fresh check.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/First-Bianchi.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

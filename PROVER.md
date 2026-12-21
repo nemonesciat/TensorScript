@@ -2,6 +2,10 @@
 
 TensorScript is strongest when it can show exactly where an index, sign or assumption enters a calculation. The first release worth demonstrating as a prover should let someone else reproduce that explanation, change a premise and see precisely what breaks.
 
+## First milestone reached
+
+[First Bianchi](wiki/First-Bianchi.md) now has a dedicated certificate for the three-row coordinate fragment. Lean checks the source rendering, the expansion, the six pairings and the theorem. The generic abstract exporter below still has its original boundary. The next test is reuse in a second geometric theorem and a general typed lemma interface.
+
 ## What works today
 
 From a checkout with Node 24, run `npm ci` once. Try these examples in order.

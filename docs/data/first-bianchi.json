@@ -1,0 +1,376 @@
+{
+  "format": "tensorscript/bianchi/1",
+  "source": "abstract V\nconnection A : V over V\nassume torsionFree(A)\nRbcd = curvature(A,^a,_b,_c,_d)\nRcdb = curvature(A,^a,_c,_d,_b)\nRdbc = curvature(A,^a,_d,_b,_c)\nprove Rbcd + Rcdb + Rdbc = zero",
+  "indices": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "names": [
+    "Rbcd",
+    "Rcdb",
+    "Rdbc"
+  ],
+  "assumptions": [
+    {
+      "line": 3,
+      "rule": "torsionFree(A)",
+      "scope": "field"
+    }
+  ],
+  "terms": [
+    {
+      "id": "Rbcd.1",
+      "line": 4,
+      "sign": 1,
+      "factors": [
+        {
+          "name": "dA",
+          "indices": [
+            "^a",
+            "_b",
+            "_d",
+            "_c"
+          ]
+        }
+      ],
+      "lemma": "partialSym",
+      "slots": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ]
+    },
+    {
+      "id": "Rbcd.2",
+      "line": 4,
+      "sign": -1,
+      "factors": [
+        {
+          "name": "dA",
+          "indices": [
+            "^a",
+            "_b",
+            "_c",
+            "_d"
+          ]
+        }
+      ],
+      "lemma": "partialSym",
+      "slots": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "Rbcd.3",
+      "line": 4,
+      "sign": 1,
+      "factors": [
+        {
+          "name": "A",
+          "indices": [
+            "^a",
+            "_m0",
+            "_c"
+          ]
+        },
+        {
+          "name": "A",
+          "indices": [
+            "^m0",
+            "_b",
+            "_d"
+          ]
+        }
+      ],
+      "lemma": "productSym",
+      "slots": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ]
+    },
+    {
+      "id": "Rbcd.4",
+      "line": 4,
+      "sign": -1,
+      "factors": [
+        {
+          "name": "A",
+          "indices": [
+            "^a",
+            "_m0",
+            "_d"
+          ]
+        },
+        {
+          "name": "A",
+          "indices": [
+            "^m0",
+            "_b",
+            "_c"
+          ]
+        }
+      ],
+      "lemma": "productSym",
+      "slots": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "Rcdb.1",
+      "line": 5,
+      "sign": 1,
+      "factors": [
+        {
+          "name": "dA",
+          "indices": [
+            "^a",
+            "_c",
+            "_b",
+            "_d"
+          ]
+        }
+      ],
+      "lemma": "partialSym",
+      "slots": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "Rcdb.2",
+      "line": 5,
+      "sign": -1,
+      "factors": [
+        {
+          "name": "dA",
+          "indices": [
+            "^a",
+            "_c",
+            "_d",
+            "_b"
+          ]
+        }
+      ],
+      "lemma": "partialSym",
+      "slots": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ]
+    },
+    {
+      "id": "Rcdb.3",
+      "line": 5,
+      "sign": 1,
+      "factors": [
+        {
+          "name": "A",
+          "indices": [
+            "^a",
+            "_m0",
+            "_d"
+          ]
+        },
+        {
+          "name": "A",
+          "indices": [
+            "^m0",
+            "_c",
+            "_b"
+          ]
+        }
+      ],
+      "lemma": "productSym",
+      "slots": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "Rcdb.4",
+      "line": 5,
+      "sign": -1,
+      "factors": [
+        {
+          "name": "A",
+          "indices": [
+            "^a",
+            "_m0",
+            "_b"
+          ]
+        },
+        {
+          "name": "A",
+          "indices": [
+            "^m0",
+            "_c",
+            "_d"
+          ]
+        }
+      ],
+      "lemma": "productSym",
+      "slots": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ]
+    },
+    {
+      "id": "Rdbc.1",
+      "line": 6,
+      "sign": 1,
+      "factors": [
+        {
+          "name": "dA",
+          "indices": [
+            "^a",
+            "_d",
+            "_c",
+            "_b"
+          ]
+        }
+      ],
+      "lemma": "partialSym",
+      "slots": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": "Rdbc.2",
+      "line": 6,
+      "sign": -1,
+      "factors": [
+        {
+          "name": "dA",
+          "indices": [
+            "^a",
+            "_d",
+            "_b",
+            "_c"
+          ]
+        }
+      ],
+      "lemma": "partialSym",
+      "slots": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "Rdbc.3",
+      "line": 6,
+      "sign": 1,
+      "factors": [
+        {
+          "name": "A",
+          "indices": [
+            "^a",
+            "_m0",
+            "_b"
+          ]
+        },
+        {
+          "name": "A",
+          "indices": [
+            "^m0",
+            "_d",
+            "_c"
+          ]
+        }
+      ],
+      "lemma": "productSym",
+      "slots": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": "Rdbc.4",
+      "line": 6,
+      "sign": -1,
+      "factors": [
+        {
+          "name": "A",
+          "indices": [
+            "^a",
+            "_m0",
+            "_c"
+          ]
+        },
+        {
+          "name": "A",
+          "indices": [
+            "^m0",
+            "_d",
+            "_b"
+          ]
+        }
+      ],
+      "lemma": "productSym",
+      "slots": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "positive": "Rbcd.1",
+      "negative": "Rdbc.2",
+      "lemma": "partialSym"
+    },
+    {
+      "positive": "Rbcd.3",
+      "negative": "Rdbc.4",
+      "lemma": "productSym"
+    },
+    {
+      "positive": "Rcdb.1",
+      "negative": "Rbcd.2",
+      "lemma": "partialSym"
+    },
+    {
+      "positive": "Rcdb.3",
+      "negative": "Rbcd.4",
+      "lemma": "productSym"
+    },
+    {
+      "positive": "Rdbc.1",
+      "negative": "Rcdb.2",
+      "lemma": "partialSym"
+    },
+    {
+      "positive": "Rdbc.3",
+      "negative": "Rcdb.4",
+      "lemma": "productSym"
+    }
+  ],
+  "evidence": "symbolic",
+  "leanTheorem": "TensorScript.Bianchi.Exported.checked"
+}

@@ -1,3 +1,4 @@
+import { bianchiProof } from '../src/proofs/bianchi.ts'
 import fs from 'node:fs'
 import ts from 'typescript'
 import { compile, evaluate } from '../src/core.ts'
@@ -128,6 +129,10 @@ for (const [name, page] of pages) {
   for (const block of page.matchAll(/```live\n([\s\S]*?)\n```/g)) live(block[1], 0)
   if (writers.has(name)) continue // Example files are checked by domain below.
   for (const block of page.matchAll(/```text\n([\s\S]*?)\n```/g)) {
+    if (name === 'First-Bianchi') {
+      bianchiProof(block[1])
+      continue
+    }
     if (isGluing(block[1])) {
       glueFields(block[1])
       continue

@@ -1,3 +1,4 @@
+import {bianchiProof,bianchiLean} from '../../src/proofs/bianchi.ts'
 import {wireOperations} from '../../src/fields/wires.ts'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -67,3 +68,7 @@ library(true,entries,front,'Write tensor contractions in index notation, check s
  ['Does (A + B)x equal Ax + Bx?', 'examples/distribute.tsr'],['How do I use live labs?','wiki/Live-Labs.md'],['What commands can I run?','wiki/Commands.md']])
 
 fs.writeFileSync('docs/data/wire-operations.json',JSON.stringify(wireOperations(),null,2)+'\n')
+
+const chart=read('examples/connection-1.tsr')
+if(bianchiLean(chart,read('lean/Bianchi.lean').replaceAll('\r\n','\n'))!==read('lean/FirstBianchi.lean').replaceAll('\r\n','\n')) throw Error('Regenerate the Bianchi certificate')
+fs.writeFileSync('docs/data/first-bianchi.json',JSON.stringify(bianchiProof(chart),null,2)+'\n')

@@ -1,3 +1,4 @@
+import { bianchiProof, bianchiLean } from '../src/proofs/bianchi.ts'
 import { domains } from '../src/language/domains.ts'
 import { exampleFor } from '../src/language/imports.ts'
 import { readFileSync } from 'node:fs'
@@ -96,5 +97,51 @@ test(
   () => {
     const r = spawnSync(process.env.LEAN_BIN, ['lean/ProofPath.lean'], { encoding: 'utf8' })
     assert.equal(r.status, 0, r.stdout + r.stderr)
+  },
+)
+
+const loadProof = (f) => readFileSync(f, 'utf8').replaceAll('\r\n', '\n')
+const chart = loadProof('examples/connection-1.tsr')
+const core = loadProof('lean/Bianchi.lean')
+const certificate = loadProof('lean/FirstBianchi.lean')
+const renamed = chart.replaceAll('_b', '_i').replaceAll('Rbcd', 'First')
+test('Bianchi pairs partition the expansion and reproduce the standalone certificate', () => {
+  const proof = bianchiProof(chart)
+  assert.equal(proof.terms.length, 12)
+  assert.deepEqual(
+    proof.pairs.flatMap((p) => [p.positive, p.negative]).sort(),
+    proof.terms.map((t) => t.id).sort(),
+  )
+  assert.equal(proof.pairs.filter((p) => p.lemma === 'productSym').length, 3)
+  assert.equal(bianchiLean(chart, core), certificate)
+  assert.equal(bianchiProof(renamed).indices[1], 'i')
+  for (const invalid of [
+    chart.replace('assume torsionFree(A)', ''),
+    chart.replace(' + ', ' - '),
+    chart.replace('_c,_d', '_d,_c'),
+    chart.replace('prove', 'assume commuting(A)\nprove'),
+    chart.replaceAll('_b', '_m0'),
+  ])
+    assert.throws(() => bianchiLean(invalid, core))
+})
+
+test(
+  'Lean independently accepts the cyclic proof and rejects changed source and signs',
+  { skip: !process.env.LEAN_BIN },
+  () => {
+    const check = (input) =>
+      spawnSync(process.env.LEAN_BIN, ['--stdin'], { input, encoding: 'utf8' })
+    for (const s of [certificate, bianchiLean(renamed, core)]) {
+      const result = check(s)
+      assert.equal(result.status, 0, result.stdout + result.stderr)
+      assert.match(result.stdout, /Exported.checked.*depends on axioms/)
+      assert.doesNotMatch(result.stdout, /sorryAx|native_decide/)
+    }
+    const bad = certificate
+      .replace('prove Rbcd +', 'prove Rbcd -')
+      .replace(' x -\n    Δ', ' x +\n    Δ')
+    const result = check(bad)
+    assert.equal(result.status, 1, result.stdout)
+    assert.ok((result.stdout.match(/error:/g) || []).length >= 2, result.stdout)
   },
 )

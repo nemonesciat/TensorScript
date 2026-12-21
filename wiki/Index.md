@@ -22,6 +22,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [assert](Definitions.md#assert) · Definitions
 - [assert](Charts.md#assert) · Charts
 - [assume](Definitions.md#assume) · Definitions
+- [bianchi](Commands.md#bianchi) · Commands
+- [bianchi-lean](Commands.md#bianchi-lean) · Commands
 - [bounds](Commands.md#bounds) · Commands
 - [bounds-lean](Commands.md#bounds-lean) · Commands
 - [category.square](Library-category-square.md) · Library

@@ -2,7 +2,7 @@
 
 [TensorScript home and interactive proof](https://nemonesciat.github.io/TensorScript/) · [Search the reference](https://nemonesciat.github.io/TensorScript/#catalogue) · [First example](https://nemonesciat.github.io/TensorScript/examples/distribute.tsr/) · [JSON catalogue](https://nemonesciat.github.io/TensorScript/data/catalogue.json) · [Tensor Space experiments](https://nemonesciat.github.io/Tensor-Space/explore/) · [ATG questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/)
 
-[Prover review and development priorities](PROVER.md) · [Search and replay a proof](wiki/Proof-Paths.md) · [Guided language and proof roadmap](ROADMAP.md)
+[First Bianchi proof](https://nemonesciat.github.io/TensorScript/reference/wiki/first-bianchi/) · [Standalone Lean certificate](lean/FirstBianchi.lean) · [Prover review and development priorities](PROVER.md) · [Search and replay a proof](wiki/Proof-Paths.md) · [Guided language and proof roadmap](ROADMAP.md)
 
 [Symbolic metric charts and Einstein divergence · 0.41](wiki/Metric-Charts.md)
 

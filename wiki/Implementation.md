@@ -576,6 +576,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`MetricRun`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L102) · type
 - [`metricCsv(runs)`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L103) · function
 
+## proofs/bianchi.ts
+
+- [`bianchiProof(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bianchi.ts#L5) · function
+- [`bianchiLean(source, core)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bianchi.ts#L101) · function
+
 ## proofs/bounds.ts
 
 - [`ProofMap`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L6) · type

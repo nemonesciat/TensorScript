@@ -1,3 +1,4 @@
+import { bianchiProof, bianchiLean } from './proofs/bianchi.ts'
 import { searchPath } from './proofs/path-search.ts'
 import { replayPath } from './proofs/path-replay.ts'
 import { isGluing, glueFields } from './fields/gluing.ts'
@@ -39,7 +40,7 @@ import { worldResults } from './fields/world.ts'
 import { diskCurvature } from './fields/disk-curvature.ts'
 import { tensorViews } from './fields/views.ts'
 const usage =
-  'tsr proof-path <problem.json>\ntsr proof-replay <certificate.json> [problem.json]\ntsr wires <wires.json>\ntsr world <world.json>\ntsr disk-curvature <file.tsr>\ntsr views <file.tsr>\ntsr ports <file.tsr>\ntsr link-disks <provider.tsr> <receiver.tsr>\ntsr glue-fields <file.tsr>\ntsr geodesic-atlas <file.tsr>\ntsr neighborhood <file.tsr>\ntsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr bianchi <file.tsr>\ntsr bianchi-lean <file.tsr>\ntsr proof-path <problem.json>\ntsr proof-replay <certificate.json> [problem.json]\ntsr wires <wires.json>\ntsr world <world.json>\ntsr disk-curvature <file.tsr>\ntsr views <file.tsr>\ntsr ports <file.tsr>\ntsr link-disks <provider.tsr> <receiver.tsr>\ntsr glue-fields <file.tsr>\ntsr geodesic-atlas <file.tsr>\ntsr neighborhood <file.tsr>\ntsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -79,6 +80,11 @@ function main([command, path, focus, ...rest]) {
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   let raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'bianchi') return console.log(JSON.stringify(bianchiProof(raw), null, 2))
+  if (command === 'bianchi-lean')
+    return process.stdout.write(
+      bianchiLean(raw, readFileSync(new URL('../lean/Bianchi.lean', import.meta.url), 'utf8')),
+    )
   if (command === 'proof-path')
     return console.log(JSON.stringify(searchPath(JSON.parse(raw)), null, 2))
   if (command === 'proof-replay') {
