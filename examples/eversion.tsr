@@ -1,0 +1,4 @@
+topology InsideOut
+surface = eversion(0.5)
+point = probe(90,24.469800520702194)
+v = tangent(1,0.5)

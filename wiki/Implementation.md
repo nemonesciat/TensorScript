@@ -131,6 +131,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`metricStep(t, marks, state, controls)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L15) · function
 - [`sharedStep(arrivals, marks, state, controls, weights)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L65) · function
 
+## fields/eversion.ts
+
+- [`eversionStage(time)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L13) · function
+- [`Point`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L40) · type
+- [`eversionPoint(stage, longitude, latitude)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L45) · function
+- [`eversionProbe(stage, lon, lat, a?, b?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L77) · function
+- [`isTopology(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L116) · function
+- [`topologyPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L117) · function
+- [`topology(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L146) · function
+
 ## fields/exterior.ts
 
 - [`exterior(op, vars, a, b?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/exterior.ts#L22) · function
@@ -297,9 +307,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L13) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L31) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L90) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L14) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L32) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L95) · function
 
 ## language/abstract.ts
 
@@ -501,4 +511,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.42.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.43.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Topology · sphere eversion](Topology.md)
+
 [Spacetime · light cones and geodesics](Spacetime.md)
 
 [Metric-compatible symbolic geometry](Metric-Charts.md)
@@ -85,4 +87,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.42.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.43.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

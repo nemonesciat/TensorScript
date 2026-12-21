@@ -167,3 +167,7 @@ Each route has its own denominator. Left and Right are multiplied by the other d
 ## Static spherical spacetimes
 
 [Spacetime programs](wiki/Spacetime.md) derive mixed Einstein components from F(r) and trace light or massive particles in a static region. Run `tsr spacetime examples/spacetime-1.tsr`. The IR stores exact expressions and launch data. Trajectories are numerical.
+
+## Sphere eversion
+
+[Topology programs](wiki/Topology.md) follow a material point on an immersed sphere, measure its induced metric with Gram operators and push a vector and its tensor square into ambient coordinates.

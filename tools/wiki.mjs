@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { abstractReason } from '../src/abstract.ts'
+import { isTopology, topology } from '../src/fields/eversion.ts'
 import { isSpacetime, spacetime } from '../src/fields/spacetime.ts'
 import { isMetricChart, metricGeometry } from '../src/fields/metric-chart.ts'
 import { isAbstract } from '../src/language/abstract.ts'
@@ -209,6 +210,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isTopology(src)) {
+    mode = 'topology'
+    caption = 'Area ratio ' + topology(src).area.toPrecision(5)
   } else if (isSpacetime(src)) {
     mode = 'spacetime'
     caption = spacetime(src).symbolic.vacuum ? 'Vacuum identity' : 'Radial curvature'
