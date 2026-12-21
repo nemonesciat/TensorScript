@@ -16,6 +16,38 @@ const signatures: Record<WireOp, [Kind, Kind, Kind]> = {
   plus: ['map', 'map', 'map'],
   minus: ['map', 'map', 'map'],
 }
+const descriptions: Record<WireOp, [string, string, string]> = {
+  apply: ['Apply map', 'Transform a vector by a linear map.', 'apply(M, v)'],
+  compose: ['Compose maps', 'Apply the right map first, then the left map.', 'compose(M, N)'],
+  bind: [
+    'Bind first input',
+    'Fix the first argument of a bilinear map to obtain a linear map.',
+    'bind(T, v)',
+  ],
+  add: ['Add vectors', 'Add two vectors component by component.', 'add(v, w)'],
+  plus: ['Add maps', 'Add two linear maps component by component.', 'plus(M, N)'],
+  minus: ['Subtract maps', 'Subtract the right map from the left map.', 'minus(M, N)'],
+}
+// Return fresh metadata so clients cannot mutate the evaluator's signatures.
+export function wireOperations() {
+  return {
+    format: 'tensorscript/wire-operations/1' as const,
+    operations: (Object.keys(signatures) as WireOp[]).map((key) => {
+      const [a, b, output] = signatures[key]
+      const [displayName, description, example] = descriptions[key]
+      return {
+        key,
+        displayName,
+        inputs: [a, b] as [Kind, Kind],
+        output,
+        frame: 'euclidean3' as const,
+        description,
+        example,
+        evidence: 'numerical' as const,
+      }
+    }),
+  }
+}
 export const isWireOp = (key: string): key is WireOp => Object.hasOwn(signatures, key)
 export function wirePlan(
   from: Pick<WorldTensor, 'name' | 'kind'>,

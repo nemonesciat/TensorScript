@@ -26,6 +26,7 @@ export function library(isScript,entries,hero,description,tests){
  const pages=new Set(isScript?[]:[base,base+'lessons.html'])
  const style=fs.readFileSync('tools/pages/style.css','utf8')
  save('library.css',style)
+ if(isScript)save('proof-demo.js',fs.readFileSync('tools/pages/proof-demo.js','utf8'))
  save('library.js',fs.readFileSync('tools/pages/rank.cjs','utf8')+'\n'+fs.readFileSync('tools/pages/search.js','utf8'))
  function render(p,title,summary,body,record){
    if(pages.has(url(p)))throw Error('Duplicate URL '+p)
@@ -33,7 +34,7 @@ export function library(isScript,entries,hero,description,tests){
    const graph={'@context':'https://schema.org','@type':record?(record.code?'SoftwareSourceCode':'LearningResource'):'CollectionPage',name:title,url:url(p),description:summary,isPartOf:{'@type':'WebSite',name,url:base}}
    if(record){graph.about=record.group;graph.isBasedOn=record.source}
    save(p+'index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+(p?'':google)+
-    '<title>'+esc(title)+' · '+name+'</title><meta name="description" content="'+esc(summary)+'"><link rel="canonical" href="'+url(p)+'"><link rel="stylesheet" href="'+base+'library.css"><link rel="alternate" type="application/json" href="'+base+'data/catalogue.json"><script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>'+
+    '<title>'+(!record&&isScript?name+' · '+esc(title):esc(title)+' · '+name)+'</title><meta name="description" content="'+esc(summary)+'"><link rel="canonical" href="'+url(p)+'"><link rel="stylesheet" href="'+base+'library.css"><link rel="alternate" type="application/json" href="'+base+'data/catalogue.json"><script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>'+
     (record?'':'<script defer src="'+base+'library.js"></script>')+'</head><body class="'+(isScript?'script':'space')+'"><header><a class="brand" href="'+base+'"><b>◈</b>'+name+'</a><nav>'+nav+'</nav></header><main>'+body+
     '</main><footer>'+link(base+'data/catalogue.json','JSON catalogue')+link(base+'data/benchmark.json','Search benchmark')+link(repo+'/wiki','Project wiki')+link('https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki','Research wiki')+link(base+'llms.txt','Agent guide')+'</footer></body></html>\n')
  }
@@ -44,7 +45,7 @@ export function library(isScript,entries,hero,description,tests){
    return {...e,url:url(route)}
  })
  const item=e=>'<a class="item" data-group="'+esc(e.group)+'" data-keys="'+esc(e.keys)+'" href="'+e.url+'"><span class="tag">'+esc(e.group)+'</span> <span><strong>'+esc(e.title)+'</strong> <small>'+esc(e.summary)+'</small></span> <span>↗</span></a>'
- render(index,isScript?'Language, proof and example reference':'Guided tensor experiments',description,hero+'<h2 id="catalogue">'+records.length+' '+(isScript?'reference entries':'guided experiments')+'</h2>'+selector+'<div id="items">'+records.map(item).join('')+'</div>')
+ render(index,isScript?'Tensor programming language for symbolic calculations and Lean proofs':'Guided tensor experiments',description,hero+'<h2 id="catalogue">'+records.length+' '+(isScript?'reference entries':'guided experiments')+'</h2>'+selector+'<div id="items">'+records.map(item).join('')+'</div>')
  const score=rank(records.map(e=>[e.group,e.title,e.summary,e.keys].join(' ')))
  const benchmark=tests.map(([query,id])=>{
    if(!records.some(r=>r.id===id))throw Error('Unknown benchmark target '+id)

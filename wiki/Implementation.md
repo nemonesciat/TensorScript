@@ -409,10 +409,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`WireOp`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L4) · type
 - [`WireStep`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L5) · type
 - [`WireProgram`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L6) · type
-- [`isWireOp(key)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L19) · function
-- [`wirePlan(from, to)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L20) · function
-- [`wireValues(op, a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L43) · function
-- [`runWires(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L60) · function
+- [`wireOperations()`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L32) · function
+- [`isWireOp(key)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L51) · function
+- [`wirePlan(from, to)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L52) · function
+- [`wireValues(op, a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L75) · function
+- [`runWires(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/wires.ts#L92) · function
 
 ## fields/world.ts
 
@@ -604,6 +605,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 ## proofs/lean-input.ts
 
 - [`leanInput(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/lean-input.ts#L3) · function
+
+## proofs/path-replay.ts
+
+- [`PathProblem`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/path-replay.ts#L2) · type
+- [`problem(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/path-replay.ts#L3) · function
+- [`replayPath(input, expected?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/path-replay.ts#L59) · function
+
+## proofs/path-search.ts
+
+- [`searchPath(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/path-search.ts#L3) · function
 
 ## proofs/surgery.ts
 

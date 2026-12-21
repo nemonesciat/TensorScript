@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What would make TensorScript a useful proving language? · TensorScript</title><meta name="description" content="TensorScript is strongest when it can show exactly where an index, sign or assumption enters a calculation. The first release worth demonstrating as a prover should let someone else reproduce that…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/prover/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What would make TensorScript a useful proving language?","url":"https://nemonesciat.github.io/TensorScript/reference/prover/","description":"TensorScript is strongest when it can show exactly where an index, sign or assumption enters a calculation. The first release worth demonstrating as a prover should let someone else reproduce that…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Guide","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/PROVER.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Guide / TensorScript</div><h1 id="what-would-make-tensorscript-a-useful-proving-language">What would make TensorScript a useful proving language?</h1><p>TensorScript is strongest when it can show exactly where an index, sign or assumption enters a calculation. The first release worth demonstrating as a prover should let someone else reproduce that explanation, change a premise and see precisely what breaks.</p>
+<h2 id="what-works-today">What works today</h2><p>From a checkout with Node 24, run <code>npm ci</code> once. Try these examples in order.</p>
+<table>
+<thead>
+<tr>
+<th>Command after <code>node src/cli.mjs</code></th>
+<th>Evidence</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>algebra examples/algebra-1.tsr</code></td>
+<td>Zero residual for the contraction of an antisymmetric and a symmetric tensor</td>
+<td>Integer polynomials in dimension three, subject to the declared symmetries</td>
+</tr>
+<tr>
+<td><code>abstract examples/connection-1.tsr</code></td>
+<td>Cancellation of the cyclic curvature sum</td>
+<td>Component expansion in the specified model</td>
+</tr>
+<tr>
+<td><code>abstract-lean examples/connection-1.tsr</code></td>
+<td>Emits a Lean implication with component hypotheses</td>
+<td>Check the output with Lean. The validity of the translation and the geometric origin of the assumptions remain separate obligations.</td>
+</tr>
+<tr>
+<td><code>proof-replay examples/commuting-witness.json examples/commuting.json</code></td>
+<td>Checks each step and both costs against the supplied problem</td>
+<td>Replay establishes feasibility. <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/ProofPath.lean">The Lean proof</a> separately establishes optimality for this instance.</td>
+</tr>
+</tbody></table>
+<p>Read the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/proof-paths/">proof path experiment</a> for the budget definition. The graph has 20 vertices. At budget one, six are reachable and the target is outside that set. At budget two a path reaches the target in seven swaps. That separates the existence of an equality from the cost of deriving it with a chosen set of rules.</p>
+<h2 id="priorities-for-the-next-release">Priorities for the next release</h2><ol>
+<li><strong>Make one theorem portable.</strong> Start with the first Bianchi identity. Give it a stable name, typed binders, domain, dimension, slot order and explicit torsion hypothesis. Bundle the source, elaborated goal, assumptions with source locations, steps, checker version and Lean statement. A clean checkout should reproduce the result with one command.</li>
+<li><strong>Check the meaning of the exported statement.</strong> Define the relevant connection and curvature components once in Lean and derive the expanded premises from those definitions. Check the translation against that specification. A changed index, dropped hypothesis or swapped sign must fail or be justified by a new derivation. Report which premise is still open. Reject placeholders and audit the axioms used.</li>
+<li><strong>Make proofs reusable.</strong> Apply a named lemma under a contraction and show how its slots and hypotheses were instantiated. Require capture-free renaming and preserve the distinction between a vector space and its dual. Test transport across two bases and rejection across unrelated spaces of equal dimension.</li>
+<li><strong>Let researchers inspect failures.</strong> Pair a successful proof with a failing variant. For a concrete refutation show the input and unequal components. If the checker merely runs out of rules, report an unresolved goal. A nonzero residual alone need not refute a claim under additional assumptions.</li>
+</ol>
+<p>The release test is a second author who can reproduce the Bianchi proof, identify every assumption and reuse a lemma in another calculation without reading the TypeScript evaluator. Defer broader proof search until that test passes.</p>
+<h2 id="tensor-space-integration">Tensor Space integration</h2><p>Import <code>wireOperations()</code> from <code>src/fields/wires.ts</code> or read the <a href="https://nemonesciat.github.io/TensorScript/data/wire-operations.json">operations JSON</a>. The format is <code>tensorscript/wire-operations/1</code>. Match the selected object&#39;s frame and kind to an ordered input slot. Preserve the other slot even when the two kinds agree. Composition applies the right map first. Bilinear inputs require <code>bindAxis</code> equal to 1, 2 or 3 for the Cartesian view. The bind operation itself uses the supplied vector. Use <code>runWires</code> to validate the completed program.</p>
+<p>Each operation supplies a stable key, display name, ordered inputs, output, frame, description, example and evidence status. All six operate numerically in the Cartesian frame <code>euclidean3</code>. The existing <code>tensorscript/wires/1</code> format is unchanged. A successful wire evaluation supplies a numerical observation. A proof needs separate evidence.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/PROVER.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

@@ -164,6 +164,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [project](Frames.md#project) · Frames
 - [proof](Commands.md#proof) · Commands
 - [proof-lean](Commands.md#proof-lean) · Commands
+- [proof-path](Commands.md#proof-path) · Commands
+- [proof-replay](Commands.md#proof-replay) · Commands
 - [prove](Definitions.md#prove) · Definitions
 - [pull](Exact.md#pull) · Exact
 - [pullback](Frames.md#pullback) · Frames

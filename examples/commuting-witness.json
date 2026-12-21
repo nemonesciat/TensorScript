@@ -1,0 +1,20 @@
+{
+  "schema": "tensorscript/adjacent-path/1",
+  "problem": {
+    "start": "AABABB",
+    "target": "BBABAA",
+    "modulus": 5
+  },
+  "words": [
+    "AABABB",
+    "ABAABB",
+    "BAAABB",
+    "BAABAB",
+    "BABAAB",
+    "BBAAAB",
+    "BBAABA",
+    "BBABAA"
+  ],
+  "height": 2,
+  "area": 7
+}

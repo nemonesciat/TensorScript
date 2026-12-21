@@ -1,0 +1,83 @@
+{
+  "format": "tensorscript/wire-operations/1",
+  "operations": [
+    {
+      "key": "apply",
+      "displayName": "Apply map",
+      "inputs": [
+        "map",
+        "vector"
+      ],
+      "output": "vector",
+      "frame": "euclidean3",
+      "description": "Transform a vector by a linear map.",
+      "example": "apply(M, v)",
+      "evidence": "numerical"
+    },
+    {
+      "key": "compose",
+      "displayName": "Compose maps",
+      "inputs": [
+        "map",
+        "map"
+      ],
+      "output": "map",
+      "frame": "euclidean3",
+      "description": "Apply the right map first, then the left map.",
+      "example": "compose(M, N)",
+      "evidence": "numerical"
+    },
+    {
+      "key": "bind",
+      "displayName": "Bind first input",
+      "inputs": [
+        "bilinear",
+        "vector"
+      ],
+      "output": "map",
+      "frame": "euclidean3",
+      "description": "Fix the first argument of a bilinear map to obtain a linear map.",
+      "example": "bind(T, v)",
+      "evidence": "numerical"
+    },
+    {
+      "key": "add",
+      "displayName": "Add vectors",
+      "inputs": [
+        "vector",
+        "vector"
+      ],
+      "output": "vector",
+      "frame": "euclidean3",
+      "description": "Add two vectors component by component.",
+      "example": "add(v, w)",
+      "evidence": "numerical"
+    },
+    {
+      "key": "plus",
+      "displayName": "Add maps",
+      "inputs": [
+        "map",
+        "map"
+      ],
+      "output": "map",
+      "frame": "euclidean3",
+      "description": "Add two linear maps component by component.",
+      "example": "plus(M, N)",
+      "evidence": "numerical"
+    },
+    {
+      "key": "minus",
+      "displayName": "Subtract maps",
+      "inputs": [
+        "map",
+        "map"
+      ],
+      "output": "map",
+      "frame": "euclidean3",
+      "description": "Subtract the right map from the left map.",
+      "example": "minus(M, N)",
+      "evidence": "numerical"
+    }
+  ]
+}

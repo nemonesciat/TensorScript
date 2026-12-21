@@ -1,5 +1,8 @@
 # TensorScript development contract
 
+**Implemented experiments** · [Operation metadata and prover review](PROVER.md) covers the six numerical wire operations in L1. [Proof paths](wiki/Proof-Paths.md) gives a finite rewrite search, independent replay and one Lean optimality proof. The general roadmap remains open.
+
+
 ## Guided roadmap · mathematical objects, constructions and evidence
 
 **Baseline** · TensorScript 0.49-dev, Tensor Space 0.92-dev. Follow this sequence together with the [studio roadmap](https://github.com/nemonesciat/Tensor-Space/blob/main/ROADMAP.md). The items below are design targets. Existing domain-specific programs, CLI commands and v1 IR remain supported during migration. Older notes follow for historical context.

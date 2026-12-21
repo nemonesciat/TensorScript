@@ -1,3 +1,4 @@
+import {wireOperations} from '../../src/fields/wires.ts'
 import fs from 'node:fs'
 import path from 'node:path'
 import {marked} from 'marked'
@@ -59,12 +60,10 @@ for(const [,name,cmd,expected] of examples){
  <a href="${script}reference/wiki/commands/#${command}">Command reference</a>${foot(file)}</article>`
  entries.push({id:file,route:links.get(file),title:name,source:source(file),summary,group:'Example',keys:command+' '+expected,code:true,command:cli,expected,body})
 }
-const hero=`<div class="hero"><div><div class="eyebrow">TensorScript / Language reference</div><h1>Follow a tensor calculation</h1>
-<p class="lead">Trace an index, run an example or inspect the assumptions behind a Lean export.</p>
-<div class="links"><a class="cta" href="${script}examples/distribute.tsr/">First example →</a><a href="${script}reference/wiki/notation/">Notation</a><a href="${script}reference/wiki/commands/">CLI</a></div></div>
-<div class="panel"><div class="eyebrow">Distributivity / distribute.tsr</div><pre><code>${esc(read('examples/distribute.tsr').trim())}</code></pre><a href="${script}reference/docs/lean/">Check this identity in Lean ↗</a></div></div>
-<div class="links"><a href="${script}reference/wiki/library/">Operator library</a><a href="${repo}/blob/main/paper/TensorScript.pdf">White paper</a><a href="${script}reference/wiki/proof-canvas/">Proof canvas</a><a href="${research}questions/">Mathematical questions</a></div>`
-library(true,entries,hero,'TensorScript reference for exact tensor calculations, symbolic geometry, reproducible examples and Lean proof export.',[
+import {front} from './front.mjs'
+library(true,entries,front,'Write tensor contractions in index notation, check symbolic identities and export selected goals to Lean 4. Explore TensorScript examples and search the language reference.',[
  ['How do I contract Ricci curvature?', 'wiki/Library-geometry-ricci.md'],['A first proof in Lean','docs/LEAN.md'],['How do I use the proof canvas?','wiki/Proof-Canvas.md'],
  ['What is a covariant Taylor expansion?','wiki/Covariant-Taylor.md'],['How can I glue tensor fields?', 'wiki/Tensor-Gluing.md'],
  ['Does (A + B)x equal Ax + Bx?', 'examples/distribute.tsr'],['How do I use live labs?','wiki/Live-Labs.md'],['What commands can I run?','wiki/Commands.md']])
+
+fs.writeFileSync('docs/data/wire-operations.json',JSON.stringify(wireOperations(),null,2)+'\n')

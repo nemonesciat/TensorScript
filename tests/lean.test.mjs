@@ -89,3 +89,12 @@ test('distribute export matches the example', () => {
       read('lean/' + file + '.lean'),
     )
 })
+
+test(
+  'Lean checks the optimal rewrite path and its two lower bounds',
+  { skip: !process.env.LEAN_BIN },
+  () => {
+    const r = spawnSync(process.env.LEAN_BIN, ['lean/ProofPath.lean'], { encoding: 'utf8' })
+    assert.equal(r.status, 0, r.stdout + r.stderr)
+  },
+)
