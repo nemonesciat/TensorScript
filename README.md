@@ -1,5 +1,7 @@
 # TensorScript
 
+[Guided language and proof roadmap](ROADMAP.md)
+
 [Symbolic metric charts and Einstein divergence · 0.41](wiki/Metric-Charts.md)
 
 [Automatic covariant differentiation and conditional Lean export · 0.40](wiki/Connections.md)

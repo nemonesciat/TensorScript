@@ -1,5 +1,74 @@
 # TensorScript development contract
 
+## Guided roadmap · mathematical objects, constructions and evidence
+
+**Baseline** · TensorScript 0.49-dev, Tensor Space 0.92-dev. Follow this sequence together with the [studio roadmap](https://github.com/nemonesciat/Tensor-Space/blob/main/ROADMAP.md). The items below are design targets. Existing domain-specific programs, CLI commands and v1 IR remain supported during migration. Older notes follow for historical context.
+
+### L1 · A shared type contract for studio objects
+
+Start alongside S1. The current [IR](src/ir.ts) distinguishes several mathematical modes. Keep their parsers and introduce typed inputs and outputs at their boundaries. TensorScript owns mathematical validity and evaluation. Tensor Space owns object identity, layout, editing and scheduling.
+
+- [ ] Describe each value by kind, scalar domain, named spaces, dimensions, variance, basis, chart, metric or connection if required, units, exactness and assumptions. Record which fields apply to each kind.
+- [ ] Implement the first shared types for disk geometry, a field on a chart, a value at a point, a sampled array with labeled axes and an evidence record. Preserve the base point when sampling a field.
+- [ ] Specify explicit operations to restrict, sample, change frame, project, sweep and compare. Distinguish a reversible coordinate conversion from a lossy projection or a numerical approximation. Report the offending port, expected type, supplied type and a possible remedy.
+- [ ] Round-trip source and versioned IR. Reject altered metadata. Keep witness references and source spans through elaboration. Make source edits and graphical edits converge on one validated program.
+
+**Exit test** · Reuse Atlas geometry in Gluing. Reject an attempt to use a single point tensor as a whole field. Reject equally sized indices from unrelated named spaces. A rejected edit preserves the last valid program. The same source evaluates in the CLI and the pinned studio build.
+
+### L2 · Preserve the construction before simplification
+
+Use the [mathematical integrity rules](MATHEMATICAL_INTEGRITY.md) for every result. Keep four questions distinct.
+
+| Question | Proposed record | What to check |
+| --- | --- | --- |
+| What does this expression denote? | Typed expression, domain and hypotheses | Equality by a specified method in that domain |
+| How was it obtained? | Ordered trace of typed operations with source references | Endpoints, revisions, premises and intermediate values |
+| Can one execution be changed into another? | Local rewrite witness, pictured as a square | Matching boundary, rule ID, substitutions and side conditions |
+| How are two rewrite scripts related? | Explicit higher witness, pictured as a cube | Matching faces and an allowed coherence rule |
+
+Preserve the submitted trace before normalization. Store the reduced expression and the transformation that produced it separately. Record proof-relevant witnesses as inspectable data. Distinguish equality, equivalence, a coordinate isomorphism, homotopy and parallel transport. For example, two routes between the same points can produce different transport around curvature. A closed loop alone licenses no identity rewrite.
+
+**Exit test** · Replay the gluing example. H = (1 − z²)I − P gives a local algebraic rewrite. Copying A to C changes the input. Blending constructs another field. The checker must distinguish all three even if one probe gives identical values. A camera operation never appears as a mathematical inference.
+
+### L3 · ATG proof-path benchmark
+
+Implement a small independent replayer before general proof search. Start with a 2 × 2 identity matrix T. Set A(T) = diag(2,1) T and B(T) = T diag(1,2). Their left and right actions commute. A word with i copies of A and j of B sends I to diag(2ⁱ,2ʲ). Keep the words even when they denote the same composite.
+
+For a chosen modulus m count a collision at each nonempty proper prefix where 2ⁱ and 2ʲ agree modulo m. Permit only adjacent swaps AB ↔ BA. Track three quantities separately.
+
+- **Path cost** counts collisions on one word.
+- **Proof area** counts swaps in one rewrite script.
+- **Proof height** is the largest path cost across the initial, intermediate and final words.
+
+For three copies of each letter enumerate all 20 words. Compare AABABB with BBABAA at modulus 5. Both cost zero. At budgets 0, 1 and 2 the start reaches 2, 6 and 20 words respectively. The target first becomes reachable at 2, in seven swaps. Replay supplies an upper bound. Exhausting smaller budgets and breadth-first distances supplies the minimality argument for this finite graph. Regression cases include modulus 3 with no zero-cost words and modulus 9 with two zero-cost components at this size. Keep those finite claims separate from a theorem for all n.
+
+Then add an independent commuting C, for example scalar multiplication by 3. Compare ABC → BAC → BCA → CBA with ABC → ACB → CAB → CBA. Display their squares on the cube of subsets. Require a checked coherence witness before identifying the scripts. Do not infer coherence from endpoint equality.
+
+**Exit test** · Reject a nonadjacent swap, a false budget and a forged minimum. Replay the same witness in the CLI and Proof Canvas. Report legitimate alternate scripts separately. The associated [ATG proposal](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof) and [reference enumerator](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/applied-atg/path_cost.py) are research context. Keep the fixture self-contained.
+
+### L4 · Small checker and formal bridge
+
+- [ ] Specify a versioned witness format with rule identifiers, input hashes, types, hypotheses, intermediate boundaries, proof obligations and expense measures. Develop an independent checker with a small documented trust boundary. Let search and visualization propose steps.
+- [ ] Separate reproducible numerical observations, exact instances, exhaustive checks, symbolic derivations, conditional statements and independently checked propositions. Track evidence at claim level. Invalidate dependent claims on semantic edits.
+- [ ] Start Lean integration with the matrix interchange lemma and concrete trace replay. Keep computational witnesses in data types. Use propositions for what the checker establishes. Archive the declaration, imports, hypotheses, checker version and outcome. Present unproved translations and numerical geometry assumptions explicitly.
+- [ ] Compare source semantics, IR and evaluation on a small conformance suite. Make unsupported statements fail visibly. A verified lemma does not certify the entire UI, parser, numerical solver or compiler.
+
+**Design influences.** Homotopy type theory motivates treating paths and higher identifications as meaningful objects. The square and cube above are finite combinatorial models. They do not implement a cubical type theory or assume univalence. [Rattle](https://github.com/anthropics/rattle) motivates explicit contracts and clarity about the scope of verification. [AnTT](https://github.com/anthropics/rattle/blob/main/antt/README.md) supplies a concrete Cartesian cubical example. Both are research previews. Keep them as design references. A future experiment with a cubical backend needs its own semantics, checker and comparison against existing examples.
+
+### L5 · Expressive mathematics and independent use
+
+Build named modules, stable packages, reusable generic definitions and precise diagnostics. Extend arbitrary-rank symbolic contractions, signed permutations, multi-term symmetries, differential forms, bundles, connections, quotient and boundary maps. Use the contracted Bianchi identity as a running example. Track the metric, connection, conventions and every hypothesis through the derivation. Test a broken premise.
+
+Expand the domain library in stages. Cover exact rationals and complex values, certified intervals, sparse and batched computations, contractions with cost estimates, and explicit numerical error policies. Add transforms, variational calculus and spectral methods with their domain and boundary assumptions. Establish a reference evaluator and benchmarks before optimizing CPU or GPU code. Require explicit consent in the program for floating-point reassociation.
+
+### L6 · Release contract
+
+Publish a language specification, conformance suite, formatter, editor diagnostics, debugging traces, documented Python and Julia interchange and portable package manifests. Update the whitepaper and wiki against the same runnable examples. A reader must be able to reproduce a research result headlessly, inspect all assumptions, change a premise and find the first invalid step. Keep speculative research labeled separately from shipped language features.
+
+---
+
+## Historical plans and implementation notes
+
 0.41 derives and checks Einstein divergence for polynomial chart metrics. Next extend the rational domain, simplify common polynomial factors and certify the symbolic translation.
 
 0.40 generates local curvature, product derivatives and cyclic Bianchi summands. Lean checks the conditional integer cancellation. Future work includes checked expansion, nested derivatives, metric compatibility and coordinated changes of frame.
