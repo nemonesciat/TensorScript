@@ -100,3 +100,18 @@ theorem updateParity(a:R,b:R,u:R,v:R) : parityPair(a*u,b*v) - parityPair(a,b)*pa
 def shearSignal(a:R,b:R,t:R) = a+t*b
 theorem undoShear(a:R,b:R,t:R) : shearSignal(a,b,t)-t*b = a
   normalize
+
+# Parallel paths. e and o sum the even and odd half-wave amplitudes.
+def portA(e:R,o:R) = e+o
+def portB(e:R,o:R) = e-o
+theorem evenReturn(e:R,o:R) : portA(e,o)+portB(e,o) = e+e
+  normalize
+
+theorem oddReturn(e:R,o:R) : portA(e,o)-portB(e,o) = o+o
+  normalize
+
+theorem portBalance(e:R,o:R) : portA(e,o)*portA(e,o)+portB(e,o)*portB(e,o) = e*e+e*e+o*o+o*o
+  normalize
+
+theorem scaleSquare(x:R,y:R) : (x-y)*(x-y) = x*x-x*y-y*x+y*y
+  normalize

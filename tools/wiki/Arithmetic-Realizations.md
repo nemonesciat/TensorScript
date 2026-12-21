@@ -57,3 +57,9 @@ Compose the four-axis reflection on positions 1–4 with a second on 2–5, roun
 For signs a and b, two coordinates a and ab recover b by multiplication because a² = 1. The unconditional identity `recoverParity` leaves the residual a²b − b visible. `updateParity` isolates the commutator a(ub − bu)v, which vanishes for ordinary sign changes. `undoShear` recovers a after adding a multiple of b, so invertibility alone does not select angles.
 
 [Paper XXXVII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-2/) distinguishes the state count from the dimension of a linear readout. These symbolic equations and their Lean exports check algebra, not training convergence or the optimal error bound.
+
+## Internal transport on parallel paths
+
+For standing sine waves vanishing at both ends, let e and o sum amplitudes on paths containing even and odd numbers of half waves. The two derivative constraints, up to signs and a common factor, are e + o and e − o. Adding and subtracting recover twice each sum. Deducing e = o = 0 from zero outputs requires that doubling be injective. This fails in characteristic two.
+
+`portBalance` keeps both product orders in the expansion. Over the reals it relates the squared boundary residual to the squared sums. `scaleSquare` displays both cross terms before commuting scalars. [Paper XXXVIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) uses these identities in a scalar wave model. The program does not establish wave confinement, the prime bound or a particle model.

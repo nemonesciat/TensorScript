@@ -215,4 +215,35 @@ theorem ts_undoShear (v_a : R) (v_b : R) (v_t : R) :
 
 #print axioms ts_undoShear
 
+def ts_portA (v_e : R) (v_o : R) : R := (v_e + v_o)
+
+def ts_portB (v_e : R) (v_o : R) : R := (v_e - v_o)
+
+theorem ts_evenReturn (v_e : R) (v_o : R) :
+    ((ts_portA v_e v_o) + (ts_portB v_e v_o)) = (v_e + v_e) := by
+  try simp only [ts_portA, ts_portB]
+  all_goals grind
+
+#print axioms ts_evenReturn
+
+theorem ts_oddReturn (v_e : R) (v_o : R) :
+    ((ts_portA v_e v_o) - (ts_portB v_e v_o)) = (v_o + v_o) := by
+  try simp only [ts_portA, ts_portB]
+  all_goals grind
+
+#print axioms ts_oddReturn
+
+theorem ts_portBalance (v_e : R) (v_o : R) :
+    (((ts_portA v_e v_o) * (ts_portA v_e v_o)) + ((ts_portB v_e v_o) * (ts_portB v_e v_o))) = ((((v_e * v_e) + (v_e * v_e)) + (v_o * v_o)) + (v_o * v_o)) := by
+  try simp only [ts_portA, ts_portB]
+  all_goals grind
+
+#print axioms ts_portBalance
+
+theorem ts_scaleSquare (v_x : R) (v_y : R) :
+    ((v_x - v_y) * (v_x - v_y)) = ((((v_x * v_x) - (v_x * v_y)) - (v_y * v_x)) + (v_y * v_y)) := by
+  all_goals grind
+
+#print axioms ts_scaleSquare
+
 end TensorScript.Equations
