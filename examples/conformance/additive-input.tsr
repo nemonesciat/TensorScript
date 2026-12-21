@@ -1,0 +1,8 @@
+domain Rat
+space V = 3
+space W = 2
+A : V -> W = matrix(1,2,4,1,1,3)
+B : V -> W = matrix(1,0,0,0,1,0)
+x : V = vector(1/2,2,3)
+y : V = vector(-1,1,0)
+f : W* = covector(3,-2)

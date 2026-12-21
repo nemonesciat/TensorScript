@@ -604,6 +604,12 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`MetricRun`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L102) · type
 - [`metricCsv(runs)`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L103) · function
 
+## proofs/additive-laws.ts
+
+- [`DimensionClaim`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/additive-laws.ts#L3) · type
+- [`additiveLaw(source, p, premises, dimensions)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/additive-laws.ts#L10) · function
+- [`additiveLean(p, premises, dimensions)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/additive-laws.ts#L87) · function
+
 ## proofs/bianchi.ts
 
 - [`bianchiProof(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bianchi.ts#L5) · function
@@ -654,13 +660,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`linearCertificate(source, name, rhs?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/linear-certificate.ts#L224) · function
 - [`replayLinear(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/linear-certificate.ts#L230) · function
 - [`linearLean(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/linear-certificate.ts#L234) · function
+- [`rankLeanInstance(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/linear-certificate.ts#L240) · function
 
 ## proofs/map-laws.ts
 
-- [`mapLaw(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L74) · function
-- [`replayMapLaw(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L106) · function
-- [`specializeLaw(source, sample)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L140) · function
-- [`mapLawLean(source, certificate?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L198) · function
+- [`mapLaw(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L103) · function
+- [`replayMapLaw(source, certificate)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L136) · function
+- [`specializeLaw(source, sample)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L182) · function
+- [`mapLawLean(source, certificate?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/map-laws.ts#L271) · function
 
 ## proofs/path-replay.ts
 

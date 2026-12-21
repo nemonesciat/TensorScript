@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Additive maps and rank–nullity · TensorScript</title><meta name="description" content="A linear map A from V to W can lose information. The vectors it sends to zero form its kernel. The outputs it can reach form its image. For finite-dimensional V, their dimensions add up to the dimension of…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/rank-nullity/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Additive maps and rank–nullity","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/rank-nullity/","description":"A linear map A from V to W can lose information. The vectors it sends to zero form its kernel. The outputs it can reach form its image. For finite-dimensional V, their dimensions add up to the dimension of…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Rank-Nullity.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="additive-maps-and-ranknullity">Additive maps and rank–nullity</h1><p>A linear map A from V to W can lose information. The vectors it sends to zero form its kernel. The outputs it can reach form its image. For finite-dimensional V, their dimensions add up to the dimension of V.</p>
+<h2 id="state-the-theorem-without-choosing-dimensions">State the theorem without choosing dimensions</h2><p>Save as rank.law.</p>
+<pre><code class="language-tsr">domain Rat
+space V
+space W
+symbol A : V -&gt; W
+prove rank(A) + nullity(A) = dim(V)
+</code></pre>
+<p>The two occurrences of A must refer to the same map. V must be its source, even when a particular sample has equally many rows and columns. This form is a theorem request in a .law file. It does not introduce rank or nullity as general scalar functions in a .tsr expression.</p>
+<p>The symbolic trace uses two facts.</p>
+<ol>
+<li>Two vectors have the same image exactly when they differ by a vector in the kernel. The induced map from V / ker A to the image is a linear isomorphism. Replace rank(A) by dim(V / ker A).</li>
+<li>The dimension of a quotient plus the dimension of the subspace equals the dimension of the original space. Apply this with the subspace ker A.</li>
+</ol>
+<p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/mathlib/RankNullity.lean">Lean development</a> proves this over a division ring with only the source finite-dimensional. The generated law uses a field and Mathlib linear maps. The Rat header selects rational numerical examples. Neither general proof assumes a particular matrix size, injectivity, surjectivity or a chosen basis.</p>
+<h2 id="try-a-concrete-map">Try a concrete map</h2><p>Save as sample.tsr.</p>
+<pre><code class="language-text">domain Rat
+space V = 3
+space W = 2
+A : V -&gt; W = matrix(1/2,1,3,1,2,6)
+</code></pre>
+<p>The second row is twice the first. Every column lies on the line through (1/2, 1). Two independent vectors in the kernel are (−2, 1, 0) and (−6, 0, 1). The output reports rank 1 and nullity 2, adding to 3.</p>
+<pre><code class="language-sh">node src/cli.mjs map-law rank.law sample.tsr
+node src/cli.mjs map-law rank.law &gt; trace.json
+node src/cli.mjs replay-law rank.law trace.json
+node src/cli.mjs map-law-lean rank.law trace.json &gt; General.lean
+node src/cli.mjs linear-certificate sample.tsr A &gt; matrix.json
+node src/cli.mjs replay-linear sample.tsr matrix.json
+node src/cli.mjs rank-lean sample.tsr matrix.json &gt; Instance.lean
+</code></pre>
+<p>The first command returns symbolic.ranks for the theorem steps and exact.ranks for the sample. Each numerical record includes a <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/linear-certificates/">linear certificate</a>. For a derived map, use the specialized exact.source with its matching certificate. Replay requires the exact source text.</p>
+<p>The concrete Lean proof checks A = YR, RJ = I and LY = I from the rational entries. Here R is the nonzero block of reduced rows, J selects pivot coordinates, Y contains the pivot columns of A and L takes the corresponding rows of the row transformation. The first inverse equation makes R surjective. The second makes Y injective. Thus the image has the dimension of the intermediate space. Rank–nullity gives the kernel dimension. This also works when the intermediate space has dimension zero.</p>
+<h2 id="what-changes-when-maps-can-be-added">What changes when maps can be added?</h2><p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/additive.law">additive example</a> expands f((A − B)(x + y)) into four signed pairings. Both expressions give 37 on the <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/additive-input.tsr">sample</a>. The <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/complement.law">complement example</a> starts from LP = I. For Q = PL and C = I − Q, it proves C² = C, QC = CQ = 0 and C + Q = I. These are complementary projections. No inner product or orthogonality is assumed.</p>
+<pre><code class="language-sh">node src/cli.mjs map-law examples/conformance/additive.law examples/conformance/additive-input.tsr
+node src/cli.mjs map-law examples/conformance/complement.law examples/conformance/complement-input.tsr
+</code></pre>
+<p>Use add and sub on values with identical ordered slots. A right-hand zero in a proof inherits the type of the left side. TensorScript distributes over sums, keeps path order, cancels adjacent declared inverses and collects signed occurrences. AB and BA remain distinct. The trace records the original words, cancellation steps and residual coefficients. An open residual means the implemented rules did not close the equality.</p>
+<p>The additive-law/1 format uses deterministic replay of the full signed expansion. The older map-law/1 format still accepts alternative cancellation orders for composition-only proofs. Additive expansion is bounded to 512 occurrences per node, 128 factors per path and a shared work budget. Concrete samples retain the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/linear-algebra/">exact language limits</a>.</p>
+<h2 id="check-the-generated-files">Check the generated files</h2><p>Run from a checkout with Node 24, Elan and the pinned Lean 4.24.0 toolchain. The first cache download can take time. These commands assume the files above are in the repository root.</p>
+<pre><code class="language-sh">cd lean/mathlib
+lake exe cache get Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Matrix.ToLin Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.Tactic.Abel
+lake env lean RankNullity.lean
+lake env lean ../../General.lean
+lake env lean ../../Instance.lean
+</code></pre>
+<p>The map-law-lean exporter translates the original expressions into Lean. It does not assume the symbolic normal form is correct. The rank-lean exporter validates the rational witness before writing its theorem. Check each file with Lean before treating it as certified. The translation and elimination implementations remain outside the proof. Very large expressions can exceed resource limits. Composition-only laws and the linear-lean component exporter continue to use standard Lean.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Rank-Nullity.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

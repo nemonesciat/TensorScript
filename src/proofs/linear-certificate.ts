@@ -234,3 +234,55 @@ export function replayLinear(source: string, certificate: unknown) {
 export function linearLean(source: string, certificate: unknown) {
   return verify(source, certificate, true).lean
 }
+
+// Append this instance to lean/mathlib/RankNullity.lean. The kernel checks
+// the three factor identities from the actual entries, including empty factors.
+export function rankLeanInstance(source: string, certificate: unknown) {
+  const { report: r } = replayLinear(source, certificate)
+  const k = r.image.length,
+    m = r.rref.length,
+    n = r.rref[0].length
+  const data = evaluate(compile(source)).values[r.name]
+  function matrixDef(
+    name: string,
+    rows: number,
+    cols: number,
+    entry: (i: number, j: number) => string,
+  ) {
+    const literal =
+      rows * cols === 0
+        ? '0'
+        : 'Matrix.of ![' +
+          indices(rows)
+            .map(
+              (i) =>
+                '![' +
+                indices(cols)
+                  .map((j) => entry(i, j))
+                  .join(', ') +
+                ']',
+            )
+            .join(', ') +
+          ']'
+    return 'def ' + name + ' : Matrix (Fin ' + rows + ') (Fin ' + cols + ') ℚ := ' + literal
+  }
+  return [
+    'namespace TensorScriptInstance',
+    '-- ' + r.name + ' from ' + r.sourceSpace + ' to ' + r.targetSpace,
+    matrixDef('A', m, n, (i, j) => data[i * n + j]),
+    matrixDef('R', k, n, (i, j) => r.rref[i][j]),
+    matrixDef('J', n, k, (i, j) => unit(i + 1, r.pivots[j])),
+    matrixDef('Y', m, k, (i, j) => r.image[j][i]),
+    matrixDef('L', k, m, (i, j) => r.transform[i][j]),
+    'set_option maxRecDepth 4000',
+    'set_option maxHeartbeats 2000000',
+    'theorem dimensions : Module.finrank ℚ (LinearMap.range A.mulVecLin) = ' +
+      k +
+      ' ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = ' +
+      r.kernel.length +
+      ' :=',
+    '  TensorScript.matrixDimensions A R J Y L (by decide +kernel) (by decide +kernel) (by decide +kernel)',
+    'end TensorScriptInstance',
+    '',
+  ].join('\n')
+}

@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Additive maps and rank–nullity](Rank-Nullity.md)
+
 [Dimension-independent map laws and linear certificates](Linear-Certificates.md)
 
 [Linear algebra and change of basis](Linear-Algebra.md)

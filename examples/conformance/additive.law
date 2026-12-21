@@ -1,0 +1,14 @@
+domain Rat
+space V
+space W
+symbol A,B : V -> W
+symbol x,y : V
+symbol f : W*
+D = sub(A,B)
+u = add(x,y)
+left = pair(f,apply(D,u))
+g = pull(f,A)
+h = pull(f,B)
+right = sub(add(pair(g,x),pair(g,y)),add(pair(h,x),pair(h,y)))
+prove left = right
+prove rank(D) + nullity(D) = dim(V)

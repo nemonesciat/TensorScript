@@ -4,7 +4,7 @@ A declared space is a finite free module over the selected domain with a chosen 
 
 ## In this chapter
 
-[space](#space) · [domain](#domain) · [fromInt](#fromint) · [leftInverse](#leftinverse) · [invertible](#invertible) · [det](#det) · [minor](#minor) · [adjugate](#adjugate) · [inverse](#inverse) · [solve](#solve) · [rebase](#rebase) · [flat](#flat) · [sharp](#sharp) · [adjoint](#adjoint) · [nonzero](#nonzero) · [Rat](#rat) · [div](#div) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
+[space](#space) · [domain](#domain) · [fromInt](#fromint) · [rank](#rank) · [nullity](#nullity) · [leftInverse](#leftinverse) · [invertible](#invertible) · [det](#det) · [minor](#minor) · [adjugate](#adjugate) · [inverse](#inverse) · [solve](#solve) · [rebase](#rebase) · [flat](#flat) · [sharp](#sharp) · [adjoint](#adjoint) · [nonzero](#nonzero) · [Rat](#rat) · [div](#div) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
 
 ## space
 
@@ -23,6 +23,18 @@ Declare the domain before spaces or calculations. The default is Int. See [Exact
 `x : V = fromInt(1,2)`
 
 Embed integer entries in a Rat program at a typed top-level input. See [Scalar extension](Scalar-Extension.md).
+
+## rank
+
+`prove rank(A) + nullity(A) = dim(V)`
+
+In an unsized law, rank is the dimension of the image. See [Rank–nullity](Rank-Nullity.md).
+
+## nullity
+
+`nullity(A)`
+
+Dimension of the kernel in a rank–nullity law. Use the linear command to compute it for a rational matrix.
 
 ## leftInverse
 

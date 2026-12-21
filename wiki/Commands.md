@@ -4,7 +4,7 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[proof-path](#proof-path) · [map-law](#map-law) · [replay-law](#replay-law) · [map-law-lean](#map-law-lean) · [linear-certificate](#linear-certificate) · [replay-linear](#replay-linear) · [linear-lean](#linear-lean) · [linear](#linear) · [conform](#conform) · [polynomial-lean](#polynomial-lean) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[proof-path](#proof-path) · [map-law](#map-law) · [replay-law](#replay-law) · [map-law-lean](#map-law-lean) · [linear-certificate](#linear-certificate) · [replay-linear](#replay-linear) · [rank-lean](#rank-lean) · [linear-lean](#linear-lean) · [linear](#linear) · [conform](#conform) · [polynomial-lean](#polynomial-lean) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## proof-path
 
@@ -16,7 +16,7 @@ Find an adjacent-swap certificate of least height and then least area for two co
 
 `map-law frames.law inputs.tsr`
 
-Reduce dimension-independent map words. Omit the sample to save a replayable trace. See [Linear certificates](Linear-Certificates.md).
+Check dimension-independent paths, signed sums and rank–nullity. Omit the sample to save a replayable trace. See [Linear certificates](Linear-Certificates.md).
 
 ## replay-law
 
@@ -28,7 +28,7 @@ Check each recorded adjacent cancellation against a declared left inverse.
 
 `map-law-lean frames.law trace.json`
 
-Export pointwise Lean proofs over arbitrary types. The trace is optional.
+Export Lean proofs. Additive and dimension laws use Mathlib. The trace is optional.
 
 ## linear-certificate
 
@@ -41,6 +41,12 @@ Produce a source-bound rank, basis and optional solution certificate.
 `replay-linear system.tsr system.json`
 
 Check exact witnesses without repeating row reduction.
+
+## rank-lean
+
+`rank-lean sample.tsr matrix.json`
+
+Validate a linear certificate, then emit a Mathlib proof of both dimensions for its matrix. See [Rank–nullity](Rank-Nullity.md).
 
 ## linear-lean
 

@@ -1,0 +1,18 @@
+domain Rat
+space U
+space V
+symbol P : U -> V
+symbol L : V -> U
+assume leftInverse(L,P)
+I = identity(V)
+Q = compose(P,L)
+C = sub(I,Q)
+CC = compose(C,C)
+QC = compose(Q,C)
+CQ = compose(C,Q)
+total = add(C,Q)
+prove CC = C
+prove QC = zero
+prove CQ = zero
+prove total = I
+prove rank(C) + nullity(C) = dim(V)

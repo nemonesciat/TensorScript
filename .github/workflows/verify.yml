@@ -37,3 +37,7 @@ jobs:
             node src/cli.mjs abstract-lean "examples/connection-$i.tsr" > "/tmp/Connection$i.lean"
             lean "/tmp/Connection$i.lean"
           done
+      - name: Check additive laws and rank certificates with pinned Mathlib
+        run: |
+          (cd lean/mathlib && lake exe cache get Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Matrix.ToLin Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.Tactic.Abel)
+          TENSORSCRIPT_MATHLIB=lake node --test --test-name-pattern Mathlib tests/conformance.test.mjs

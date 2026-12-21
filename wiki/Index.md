@@ -171,6 +171,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [newNotebook](Notebook.md) · Notebook
 - [nonzero](Exact.md#nonzero) · Exact
 - [norm2](Frames.md#norm2) · Frames
+- [nullity](Exact.md#nullity) · Exact
 - [observe](Discovery.md) · Discovery
 - [ord](Exact.md#ord) · Exact
 - [outer](Exact.md#outer) · Exact
@@ -194,6 +195,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [pullback](Frames.md#pullback) · Frames
 - [raise](Frames.md#raise) · Frames
 - [raiseLab](Live-Labs.md) · Live-Labs
+- [rank](Exact.md#rank) · Exact
+- [rank-lean](Commands.md#rank-lean) · Commands
 - [readNotebook](Notebook.md) · Notebook
 - [rebase](Exact.md#rebase) · Exact
 - [refineScan](Discovery.md) · Discovery

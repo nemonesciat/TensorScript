@@ -1,5 +1,7 @@
 # TensorScript exact and symbolic language
 
+[Additive maps and rank–nullity](wiki/Rank-Nullity.md) extends .law files with signed map expressions and the checked form `prove rank(A) + nullity(A) = dim(V)`.
+
 [Unsized map laws and proof certificates](wiki/Linear-Certificates.md) covers the .law fragment, directional inverse premises and independent replay of rational rank and solve witnesses.
 
 [Linear algebra, basis conventions and exact row reduction](wiki/Linear-Algebra.md) covers the new top-level operators with explicit Int and Rat domains.

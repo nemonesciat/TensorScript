@@ -1,5 +1,10 @@
 import { mapLaw, mapLawLean, replayMapLaw, specializeLaw } from '../src/proofs/map-laws.ts'
-import { linearCertificate, replayLinear, linearLean } from '../src/proofs/linear-certificate.ts'
+import {
+  rankLeanInstance,
+  linearCertificate,
+  replayLinear,
+  linearLean,
+} from '../src/proofs/linear-certificate.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -305,6 +310,10 @@ test(
   { skip: !process.env.LEAN_BIN },
   () => {
     lean(readFileSync('lean/SplitLinear.lean', 'utf8'), true)
+    for (const name of ['additive', 'complement']) {
+      const { exact } = specializeLaw(lawFile(name), file('conformance/' + name + '-input'))
+      lean(emitLean(compile(exact.source)), true)
+    }
     for (const name of ['frames', 'split']) {
       const law = lawFile(name)
       lean(mapLawLean(law), true)
@@ -325,5 +334,129 @@ test(
     assert.notEqual(text, bad)
     lean(bad.replace(' = (99 : Rat)', ' ≠ (99 : Rat)'), true)
     lean(bad.replace('by decide +kernel', 'by grind'), false)
+  },
+)
+
+const dimensionLaw =
+  'domain Rat\nspace V\nspace W\nsymbol A : V -> W\nprove rank(A) + nullity(A) = dim(V)'
+const dimensionSamples = [
+  'domain Rat\nspace V = 2\nspace W = 3\nA : V -> W = matrix(1,0,0,1,2,3)',
+  'domain Rat\nspace V = 2\nspace W = 3\nA : V -> W = matrix(0,0,0,0,0,0)',
+  'domain Rat\nspace V = 3\nspace W = 2\nA : V -> W = matrix(1/2,1,3,1,2,6)',
+]
+for (const name of ['additive', 'complement']) {
+  test(name + ' agrees on signed paths, exact assertions and replayed dimensions', () => {
+    const source = lawFile(name),
+      sample = file('conformance/' + name + '-input')
+    const { symbolic, exact } = specializeLaw(source, sample)
+    assert.ok(exact.passed && symbolic.closed)
+    assert.deepEqual(replayMapLaw(source, JSON.parse(JSON.stringify(symbolic))), symbolic)
+    assert.ok(symbolic.claims.every((c) => c.residual.length === 0))
+    const [r] = exact.ranks
+    assert.deepEqual([r.rank, r.nullity, r.dimension], [2, 1, 3])
+    assert.equal(replayLinear(exact.source, r.certificate).report.rank, 2)
+    if (name === 'additive') {
+      assert.deepEqual(evaluate(compile(exact.source)).values.left, ['37'])
+      assert.equal(symbolic.claims[0].terms.length, 8)
+    } else assert.ok(symbolic.claims[0].terms.some((t) => t.steps.length))
+    symbolic.claims[0].terms[0].sign *= -1
+    assert.throws(() => replayMapLaw(source, symbolic), /trace/)
+  })
+}
+test('rank-nullity uses the source and handles injective, zero and deficient maps', () => {
+  for (const [i, sample] of dimensionSamples.entries()) {
+    const { symbolic, exact } = specializeLaw(dimensionLaw, sample)
+    const r = exact.ranks[0]
+    assert.deepEqual(
+      [r.rank, r.nullity],
+      [
+        [2, 0],
+        [0, 2],
+        [1, 2],
+      ][i],
+    )
+    assert.ok(r.passed)
+    assert.match(rankLeanInstance(exact.source, r.certificate), /TensorScript.matrixDimensions/)
+    symbolic.ranks[0].steps.pop()
+    assert.throws(() => replayMapLaw(dimensionLaw, symbolic), /trace/)
+  }
+  assert.throws(() => mapLaw(dimensionLaw.replace('dim(V)', 'dim(W)')), /source space/)
+  assert.throws(() => mapLaw(dimensionLaw.replace('nullity(A)', 'nullity(B)')), /same map/)
+  assert.throws(() => mapLaw(dimensionLaw.replace('V -> W', 'V')), /earlier map/)
+})
+test('noncommuting words survive distribution and a false sign fails the sample', () => {
+  const commute =
+    'domain Rat\nspace V\nsymbol A,B : End(V)\nC = sub(compose(A,B),compose(B,A))\nprove C = zero'
+  assert.equal(mapLaw(commute).claims[0].residual.length, 2)
+  const wrong = lawFile('additive').replace('sub(A,B)', 'add(A,B)')
+  const result = specializeLaw(wrong, file('conformance/additive-input'))
+  assert.equal(result.symbolic.closed, false)
+  assert.equal(result.exact.passed, false)
+  assert.throws(() => mapLawLean(wrong), /open/)
+  assert.throws(
+    () =>
+      mapLaw(
+        commute
+          .replace(
+            'prove C = zero',
+            Array.from(
+              { length: 10 },
+              (_, i) => 'T' + (i + 1) + ' = add(T' + i + ',T' + i + ')',
+            ).join('\n') + '\nprove T10 = zero',
+          )
+          .replaceAll('T0', 'C'),
+      ),
+    /expansion limit/,
+  )
+})
+
+test(
+  'Mathlib checks original additive identities, rank-nullity and instantiated rank certificates',
+  { skip: !process.env.TENSORSCRIPT_MATHLIB },
+  () => {
+    // Batch imports so the dependency graph loads once per run.
+    const units = [readFileSync('lean/mathlib/RankNullity.lean', 'utf8')]
+    for (const name of ['additive', 'complement']) {
+      const source = lawFile(name),
+        { symbolic, exact } = specializeLaw(source, file('conformance/' + name + '-input'))
+      units.push(
+        mapLawLean(source, symbolic),
+        rankLeanInstance(exact.source, exact.ranks[0].certificate),
+      )
+    }
+    units.push(mapLawLean(dimensionLaw))
+    for (const sample of dimensionSamples) {
+      const { exact } = specializeLaw(dimensionLaw, sample)
+      units.push(rankLeanInstance(exact.source, exact.ranks[0].certificate))
+    }
+    const imports = new Set(),
+      bodies = units.map((s, i) => {
+        const body = s.replace(/^import .+$/gm, (line) => {
+          imports.add(line)
+          return ''
+        })
+        return i ? 'namespace Check' + i + '\n' + body + '\nend Check' + i : body
+      })
+    const input = [...imports, ...bodies].join('\n')
+    assert.doesNotMatch(input, /\b(sorry|axiom|native_decide)\b/)
+    const lake = process.env.TENSORSCRIPT_MATHLIB === 'lake'
+    const result = spawnSync(
+      lake ? 'lake' : process.env.LEAN_BIN,
+      lake ? ['env', 'lean', '--stdin'] : ['--stdin'],
+      {
+        input,
+        encoding: 'utf8',
+        timeout: 240000,
+        cwd: 'lean/mathlib',
+        windowsHide: true,
+      },
+    )
+    if (result.error) throw result.error
+    const log = result.stdout + result.stderr
+    assert.equal(
+      result.status,
+      0,
+      log.slice(Math.max(0, log.indexOf('error') - 100), Math.max(0, log.indexOf('error')) + 2000),
+    )
   },
 )
