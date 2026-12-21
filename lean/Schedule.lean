@@ -51,4 +51,19 @@ theorem ts_tailChange (v_r : R) (v_t : R) (v_g : R) (v_m : R) (v_x : R) (v_z : R
 
 #print axioms ts_tailChange
 
+def ts_carried (v_a : R) (v_e : R) (v_p : R) (v_h : R) : R := (((v_a * v_e) + v_p) - v_h)
+
+theorem ts_corrected (v_a : R) (v_e : R) (v_p : R) (v_h : R) :
+    ((ts_carried v_a v_e v_p v_h) + v_h) = (((v_a * (v_e + v_p)) + v_p) - (v_a * v_p)) := by
+  try simp only [ts_carried]
+  all_goals grind
+
+#print axioms ts_corrected
+
+theorem ts_frameDrift (v_a : R) (v_b : R) (v_u : R) (v_x : R) (v_y : R) (v_m : R) (v_n : R) :
+    (((v_b * v_y) + v_n) - (v_u * ((v_a * v_x) + v_m))) = ((((v_b * (v_y - (v_u * v_x))) + (((v_b * v_u) - (v_u * v_a)) * v_x)) + v_n) - (v_u * v_m)) := by
+  all_goals grind
+
+#print axioms ts_frameDrift
+
 end TensorScript.Equations

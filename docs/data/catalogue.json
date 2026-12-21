@@ -554,7 +554,7 @@
     "summary": "For affine steps w ↦ aw + b and w ↦ cw + d, applying the first and then the second, minus doing the reverse, gives",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Schedule-Order.md",
     "group": "Wiki",
-    "keys": "predicting-the-order-of-gradient-updates what-changes-when-two-examples-trade-places predicting-a-whole-pass replay",
+    "keys": "predicting-the-order-of-gradient-updates what-changes-when-two-examples-trade-places predicting-a-whole-pass replay what-changes-with-the-arithmetic-frame",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/schedule-order/"
   },
   {
@@ -2111,10 +2111,10 @@
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/examples/schedule.thm",
     "summary": "Order, curvature and the residual of a discounted predictor",
     "group": "Example",
-    "keys": "theorem Symbolically checked equations · swap, tailChange",
+    "keys": "theorem Symbolically checked equations · swap, tailChange, corrected, frameDrift",
     "code": true,
     "command": "node src/cli.mjs theorem examples/schedule.thm",
-    "expected": "Symbolically checked equations · swap, tailChange",
+    "expected": "Symbolically checked equations · swap, tailChange, corrected, frameDrift",
     "url": "https://nemonesciat.github.io/TensorScript/examples/schedule.thm/"
   },
   {

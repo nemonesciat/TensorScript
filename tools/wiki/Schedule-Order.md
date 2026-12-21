@@ -36,3 +36,11 @@ lean Check.lean
 Lean checks the generated equalities. Whether the resulting score predicts the best order is an empirical question. The ATG companion gives a conditional certificate for a separated winner. No such separation was assumed in the reported tests.
 
 Related work on [Lie-bracket prediction](https://proceedings.mlr.press/v306/sweeney26a.html) and [gradient balancing](https://arxiv.org/abs/2205.10733) precedes this example.
+
+## What changes with the arithmetic frame?
+
+The frameDrift theorem splits disagreement into inherited error, the failure of the linear maps to intertwine, and the fresh rounding discrepancy. Translations are included in m and n. Even when bu = ua and translations match, rounding in two frames can create different local errors. The corrected theorem tracks error feedback with one saved residual. Its direct contribution becomes p − ap in the corrected state.
+
+[Paper XXXIV experiments](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization/representation) · [Lean integer witness](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Orientation.lean)
+
+The formal algebra takes perturbations as inputs. The separate Lean example implements nearest rounding by integer division and proves strict reversal of the preferred order.

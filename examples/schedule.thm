@@ -23,3 +23,12 @@ theorem tailChange(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : (next(r,t,g,m,x) - (base(r
   use twoStep(r,t,g,m,x,z,u,v)
   use -oneStep(r,t,g,m,x,z,u)
   sum
+
+# Residual feedback. p is the stored remainder and h is its replacement.
+def carried(a:R,e:R,p:R,h:R) = a*e+p-h
+theorem corrected(a:R,e:R,p:R,h:R) : carried(a,e,p,h)+h = a*(e+p)+p-a*p
+  normalize
+
+# Drift between conjugate trajectories with local errors m and n.
+theorem frameDrift(a:R,b:R,u:R,x:R,y:R,m:R,n:R) : (b*y+n)-u*(a*x+m) = b*(y-u*x)+(b*u-u*a)*x+n-u*m
+  normalize

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>schedule.thm · TensorScript</title><meta name="description" content="Order, curvature and the residual of a discounted predictor"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/schedule.thm/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"schedule.thm","url":"https://nemonesciat.github.io/TensorScript/examples/schedule.thm/","description":"Order, curvature and the residual of a discounted predictor","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/schedule.thm"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / theorem</div><h1>schedule.thm</h1>
  <p class="lead">Order, curvature and the residual of a discounted predictor</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
- <pre><code>node src/cli.mjs theorem examples/schedule.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · swap, tailChange</p>
+ <pre><code>node src/cli.mjs theorem examples/schedule.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · swap, tailChange, corrected, frameDrift</p>
  <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
  <h2>Program</h2><pre><code># Order, curvature and the residual of a discounted predictor
 def step(a:R,b:R,w:R) = a*w+b
@@ -27,5 +27,14 @@ theorem tailChange(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : (next(r,t,g,m,x) - (base(r
   use twoStep(r,t,g,m,x,z,u,v)
   use -oneStep(r,t,g,m,x,z,u)
   sum
+
+# Residual feedback. p is the stored remainder and h is its replacement.
+def carried(a:R,e:R,p:R,h:R) = a*e+p-h
+theorem corrected(a:R,e:R,p:R,h:R) : carried(a,e,p,h)+h = a*(e+p)+p-a*p
+  normalize
+
+# Drift between conjugate trajectories with local errors m and n.
+theorem frameDrift(a:R,b:R,u:R,x:R,y:R,m:R,n:R) : (b*y+n)-u*(a*x+m) = b*(y-u*x)+(b*u-u*a)*x+n-u*m
+  normalize
 </code></pre>
  <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#theorem">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/schedule.thm">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

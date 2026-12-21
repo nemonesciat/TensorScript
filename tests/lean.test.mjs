@@ -237,6 +237,8 @@ test(
 test('affine order and residual identities match the standalone artifact', () => {
   const proof = theoremProgram(loadProof('examples/schedule.thm'))
   assert.equal(proof.lean, loadProof('lean/Schedule.lean'))
+  assert.throws(() => theoremProgram(proof.report.source.replace('b*u-u*a', 'u*a-b*u')))
+  assert.throws(() => theoremProgram(proof.report.source.replace('p-a*p', 'p-p*a')))
   assert.throws(() => theoremProgram(proof.report.source.replace('c*a-a*c', 'a*c-c*a')))
   assert.throws(() => theoremProgram(proof.report.source.replace('t*u + m', 'u*t + m')))
 })
