@@ -39,3 +39,9 @@ Paper XXXV, draft 4, keeps the grid, bias and write direction fixed. A reference
 [Paper XXXV, Theorem 16](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-16/) uses four coordinates per signal slot. The read is x − y − p − q. Writing the same increment to x and y preserves the exact read. Two quarter controls cancel the half-unit bias. After rounding only the first bit remains. A sparse reflection pairs a spare read direction with a source slot. A NAND gate reads two such slots.
 
 `wireNeutral` and `wireWrite` certify cancellation. `wireSwap` checks the scaled scalar swap identity after reduction to the two directions. Orthogonality, threshold margins and circuit simulation require the separate geometric and integer arguments. See the [compiler](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/04-realizations/wire_frame.py).
+
+## Routing, repair and the radix
+
+[Paper XXXV](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-20/) distinguishes the spatial mesh from coordinates stored at a site. [Paper XXXVI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/) asks when a radix permits an orthogonal change that alters the recurrent graph.
+
+For binary arithmetic the smallest mixing block has four coordinates. The numerator of the reflection is twice the identity minus the all-ones matrix. `dyadicSize` checks its squared scale and `dyadicReturn` checks the first component after two applications. The remaining components follow by cyclic relabelling. `balancedReset` explains why adding the same exact shift to two coordinates erases the shift from the next difference. These algebraic checks do not certify the number-theoretic lower bound or the fault model.

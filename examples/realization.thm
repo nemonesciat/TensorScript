@@ -63,3 +63,16 @@ theorem wireWrite(t:R,x:R,y:R,p:R,q:R) : wireRead(x+t,y+t,p,q) = wireRead(x,y,p,
 def swapScaled(x:R,y:R) = four(x)-(four(x)-four(y))
 theorem wireSwap(x:R,y:R) : swapScaled(x,y) = four(y)
   normalize
+
+# Twice the four-axis dyadic reflection, in cyclic order.
+def axis4(a:R,b:R,c:R,d:R) = a-b-c-d
+def size4(a:R,b:R,c:R,d:R) = a*a+b*b+c*c+d*d
+theorem dyadicSize(a:R,b:R,c:R,d:R) : size4(axis4(a,b,c,d),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c)) = four(size4(a,b,c,d))
+  normalize
+
+theorem dyadicReturn(a:R,b:R,c:R,d:R) : axis4(axis4(a,b,c,d),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c)) = four(a)
+  normalize
+
+def balancedRead(x:R,y:R) = x-y
+theorem balancedReset(a:R,b:R,t:R) : balancedRead(a+t,b+t) = balancedRead(a,b)
+  normalize

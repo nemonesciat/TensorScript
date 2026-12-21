@@ -143,4 +143,31 @@ theorem ts_wireSwap (v_x : R) (v_y : R) :
 
 #print axioms ts_wireSwap
 
+def ts_axis4 (v_a : R) (v_b : R) (v_c : R) (v_d : R) : R := (((v_a - v_b) - v_c) - v_d)
+
+def ts_size4 (v_a : R) (v_b : R) (v_c : R) (v_d : R) : R := ((((v_a * v_a) + (v_b * v_b)) + (v_c * v_c)) + (v_d * v_d))
+
+theorem ts_dyadicSize (v_a : R) (v_b : R) (v_c : R) (v_d : R) :
+    (ts_size4 (ts_axis4 v_a v_b v_c v_d) (ts_axis4 v_b v_c v_d v_a) (ts_axis4 v_c v_d v_a v_b) (ts_axis4 v_d v_a v_b v_c)) = (ts_four (ts_size4 v_a v_b v_c v_d)) := by
+  try simp only [ts_size4, ts_axis4, ts_four]
+  all_goals grind
+
+#print axioms ts_dyadicSize
+
+theorem ts_dyadicReturn (v_a : R) (v_b : R) (v_c : R) (v_d : R) :
+    (ts_axis4 (ts_axis4 v_a v_b v_c v_d) (ts_axis4 v_b v_c v_d v_a) (ts_axis4 v_c v_d v_a v_b) (ts_axis4 v_d v_a v_b v_c)) = (ts_four v_a) := by
+  try simp only [ts_axis4, ts_four]
+  all_goals grind
+
+#print axioms ts_dyadicReturn
+
+def ts_balancedRead (v_x : R) (v_y : R) : R := (v_x - v_y)
+
+theorem ts_balancedReset (v_a : R) (v_b : R) (v_t : R) :
+    (ts_balancedRead (v_a + v_t) (v_b + v_t)) = (ts_balancedRead v_a v_b) := by
+  try simp only [ts_balancedRead]
+  all_goals grind
+
+#print axioms ts_balancedReset
+
 end TensorScript.Equations
