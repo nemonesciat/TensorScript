@@ -1,5 +1,7 @@
 # TensorScript exact and symbolic language
 
+[Metric chart grammar, operations and exact evidence](wiki/Metric-Charts.md)
+
 [Connection syntax and derivative rules](wiki/Connections.md)
 
 [Abstract indices, signed permutations and cyclic relations](wiki/Bianchi.md)

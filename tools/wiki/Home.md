@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Metric-compatible symbolic geometry](Metric-Charts.md)
+
 [Automatic covariant differentiation](Connections.md)
 
 [Abstract indices and the Bianchi identities](Bianchi.md)

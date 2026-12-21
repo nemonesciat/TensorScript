@@ -1,0 +1,4 @@
+metricChart Warp(x,y,z)
+g = metric(Warp; 1,0,0, 0,1+x^4,1, 0,1,1)
+G = einstein(g)
+prove divergence(G) = zero

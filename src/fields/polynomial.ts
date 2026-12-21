@@ -15,17 +15,17 @@ function exponent(key: number, axis: number) {
 }
 
 function degree(key: number) {
-  return exponent(key, 0) + exponent(key, 1) + exponent(key, 2)
+  return exponent(key, 0) + exponent(key, 1) + exponent(key, 2) + exponent(key, 3)
 }
 
-function checkVars(vars: string[]) {
+function checkVars(vars: string[], limit = 3) {
   if (
     vars.length < 1 ||
-    vars.length > 3 ||
+    vars.length > limit ||
     new Set(vars).size !== vars.length ||
     vars.some((v) => !/^[A-Za-z]\w{0,31}$/.test(v))
   )
-    throw Error('Use one to three distinct coordinate names.')
+    throw Error('Use distinct valid coordinate names within the chart dimension limit.')
 }
 
 function checkSize(p: Poly, size: number) {
@@ -70,6 +70,10 @@ export function partial(p: Poly, axis: number): Poly {
 
 export function parsePoly(text: string, vars: string[]): Poly {
   checkVars(vars)
+  return parseMetricPoly(text, vars)
+}
+export function parseMetricPoly(text: string, vars: string[]): Poly {
+  checkVars(vars, 4)
   if (text.length > 32768) throw Error('Polynomial exceeds 32768 characters.')
   const tokens = text.match(/[A-Za-z]\w*|\d+|\S/g) ?? []
   if (tokens.length > 4096) throw Error('Polynomial exceeds 4096 tokens.')
@@ -151,7 +155,7 @@ export function parsePoly(text: string, vars: string[]): Poly {
 }
 
 export function formatPoly(p: Poly, vars: string[]) {
-  checkVars(vars)
+  checkVars(vars, 4)
   checkSize(p, vars.length)
   const entries = [...p.terms].sort(([a], [b]) => degree(b) - degree(a) || a - b)
   return (
@@ -206,4 +210,37 @@ export function multiplyPoly(a: Poly, b: Poly): Poly {
       collect(terms, i + j, x * y)
     }
   return { dimension, terms }
+}
+
+// Cancel common scalar and coordinate monomials for display. The chart
+// restriction det g != 0 is retained independently of any cancellation.
+export function fractionText(a: Poly, b: Poly, vars: string[]) {
+  if (isZero(b)) throw Error('Zero denominator.')
+  if (isZero(a)) return '0'
+  if (a.terms.size === b.terms.size && [...a.terms].every(([k, c]) => b.terms.get(k) === c))
+    return '1'
+  const gcd = (x: bigint, y: bigint): bigint => (y ? gcd(y, x % y) : x < 0n ? -x : x)
+  const entries = [...a.terms, ...b.terms]
+  const shift = vars.reduce(
+    (s, _, i) => s + base ** i * Math.min(...entries.map(([key]) => exponent(key, i))),
+    0,
+  )
+  const leading = [...b.terms].sort(([i], [j]) => degree(j) - degree(i) || i - j)[0][1]
+  const common = entries.reduce((v, [, c]) => gcd(v, c), 0n) * (leading < 0n ? -1n : 1n)
+  const simplify = (p: Poly) =>
+    formatPoly(
+      {
+        dimension: p.dimension,
+        terms: new Map([...p.terms].map(([k, c]) => [k - shift, c / common])),
+      },
+      vars,
+    )
+  const num = simplify(a),
+    den = simplify(b)
+  if (den === '1') return num
+  return (
+    (a.terms.size > 1 ? '(' + num + ')' : num) +
+    '/' +
+    (b.terms.size > 1 || den.includes('*') ? '(' + den + ')' : den)
+  )
 }

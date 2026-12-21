@@ -53,6 +53,10 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [logic.swap.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/logic.swap.tsr) | `run` | pass |
 | [memory-angle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/memory-angle.tsr) | `run` | pass, pass, pass |
 | [metric-calculus.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-calculus.tsr) | `geometry` | 13 numerical nodes |
+| [metric-chart-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-chart-1.tsr) | `metric` | Zero divergence on metric domain |
+| [metric-chart-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-chart-2.tsr) | `metric` | Zero divergence on metric domain |
+| [metric-chart-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-chart-3.tsr) | `metric` | Zero divergence on metric domain |
+| [metric-chart-4.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-chart-4.tsr) | `metric` | Zero divergence on metric domain |
 | [metric-direction.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-direction.tsr) | `geometry` | 7 numerical nodes |
 | [metric-hyperbolic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-hyperbolic.tsr) | `geometry` | 8 numerical nodes |
 | [metric-isotropic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-isotropic.tsr) | `geometry` | 5 numerical nodes |
@@ -98,4 +102,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.40.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.41.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

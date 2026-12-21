@@ -1,0 +1,4 @@
+metricChart Patch(u,v)
+g = metric(Patch; 1,0, 0,u^4)
+G = einstein(g)
+prove divergence(G) = zero

@@ -1,0 +1,4 @@
+metricChart Polar(r,a,z)
+g = metric(Polar; 1,0,0, 0,r^2,0, 0,0,1)
+G = einstein(g)
+prove divergence(G) = zero

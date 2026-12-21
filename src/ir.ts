@@ -3,7 +3,8 @@ import { compileFields, isFieldSource } from './fields/calculus.ts'
 import { live } from './live.ts'
 
 import { parseAbstract, isAbstract } from './language/abstract.ts'
-type Mode = 'abstract' | 'tensor' | 'field' | 'live'
+import { metricGeometry, isMetricChart } from './fields/metric-chart.ts'
+type Mode = 'metric' | 'abstract' | 'tensor' | 'field' | 'live'
 const format = 'tensorscript/math-ir/1' as const
 const ref = (value: string) => ({ kind: 'reference' as const, value })
 
@@ -28,10 +29,18 @@ export function tensorIR(p: Program) {
 
 export function mathIR(
   source: string,
-  mode: Mode = isAbstract(source) ? 'abstract' : isFieldSource(source) ? 'field' : 'tensor',
+  mode: Mode = isMetricChart(source)
+    ? 'metric'
+    : isAbstract(source)
+      ? 'abstract'
+      : isFieldSource(source)
+        ? 'field'
+        : 'tensor',
   clock = 0,
 ) {
   const base = { format, source }
+  if (mode === 'metric')
+    return { ...base, mode, domain: 'rational functions', ...metricGeometry(source) }
   if (mode === 'abstract')
     return { ...base, mode, domain: 'characteristic zero', ...parseAbstract(source) }
   if (mode === 'tensor') return { ...base, ...tensorIR(compile(source)) }
@@ -79,7 +88,7 @@ export function readIR(raw: unknown) {
     !r ||
     r.format !== format ||
     typeof r.source !== 'string' ||
-    !['tensor', 'field', 'live', 'abstract'].includes(r.mode)
+    !['tensor', 'field', 'live', 'abstract', 'metric'].includes(r.mode)
   )
     throw Error('Expected TensorScript math IR v1.')
   const fresh = mathIR(r.source, r.mode, r.mode === 'live' ? r.t : 0)

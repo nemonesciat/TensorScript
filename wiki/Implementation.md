@@ -192,6 +192,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`determinant(entries, n)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L5) · function
 - [`gram(g, vectors)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L17) · function
 
+## fields/metric-chart.ts
+
+- [`isMetricChart(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/metric-chart.ts#L13) · function
+- [`metricGeometry(source, point?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/metric-chart.ts#L43) · function
+
 ## fields/paths.ts
 
 - [`UV`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L3) · type
@@ -208,10 +213,12 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`isZero(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L56) · function
 - [`partial(p, axis)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L60) · function
 - [`parsePoly(text, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L71) · function
-- [`formatPoly(p, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L153) · function
-- [`at(p, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L174) · function
-- [`exactAt(p, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L187) · function
-- [`multiplyPoly(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L199) · function
+- [`parseMetricPoly(text, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L75) · function
+- [`formatPoly(p, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L157) · function
+- [`at(p, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L178) · function
+- [`exactAt(p, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L191) · function
+- [`multiplyPoly(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L203) · function
+- [`fractionText(a, b, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L217) · function
 
 ## fields/relief.ts
 
@@ -278,9 +285,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L11) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L29) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L76) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L12) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L30) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L85) · function
 
 ## language/abstract.ts
 
@@ -408,6 +415,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L33) · function
 
+## metric-examples.ts
+
+- [`metricExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/metric-examples.ts#L1) · value
+
 ## notebook.ts
 
 - [`Trial`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L5) · type
@@ -474,4 +485,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.40.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.41.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

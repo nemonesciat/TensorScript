@@ -62,6 +62,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [discover](Discovery.md) · Discovery
 - [div](Charts.md#div) · Charts
 - [div](Frames.md#div) · Frames
+- [divergence](Frames.md#divergence) · Frames
 - [dual.pullback](Library-dual-pullback.md) · Library
 - [einstein](Frames.md#einstein) · Frames
 - [end](Definitions.md#end) · Definitions
@@ -128,9 +129,11 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [meanCurvature](Frames.md#meancurvature) · Frames
 - [measure](Bounds.md#measure) · Bounds
 - [metric](Frames.md#metric) · Frames
+- [metric](Commands.md#metric) · Commands
 - [metric.flat](Library-metric-flat.md) · Library
 - [metric.inner](Library-metric-inner.md) · Library
 - [metric.sharp](Library-metric-sharp.md) · Library
+- [metricChart](Frames.md#metricchart) · Frames
 - [metricCsv](Notebook.md) · Notebook
 - [metricLab](Live-Labs.md) · Live-Labs
 - [metricStep](Frames.md#metricstep) · Frames
@@ -220,4 +223,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.40.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.41.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

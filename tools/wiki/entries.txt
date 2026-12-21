@@ -76,6 +76,8 @@ Frames|Real frames and metric geometry|fields/geometry|metric-calculus|A frame g
 frame|frame Sphere(theta,phi) +|Declare two to four coordinates. The final + or − sign sets orientation. The metric entries, separately, determine signature. Use the ASCII minus sign in source.
 tensor|tensor(V V*; Pa; 1,2,3,4)|List primal and dual slots, a unit label or 1, then row-major finite entries. The example uses a two-axis frame. Up to eight slots and 16,384 entries are supported.
 unit|tensor(V; m; 3,4)|A unit is a single label for the whole array. Matching labels are required for addition. There is no automatic scale conversion or general unit algebra.
+metricChart|metricChart M(x,y,z)|Start a symbolic polynomial metric chart. See Metric-Charts for the exact four-line program.
+divergence|prove divergence(G) = zero|Check the covariant divergence of the mixed target by exact polynomial cancellation on the regular chart.
 metric|g = metric(Sphere; 1.2,0; 1,0,0,sin(theta)^2)|Define a symmetric nondegenerate covariant metric at a coordinate point. Without the point section evaluation starts at zero, which may be a singular coordinate choice.
 inverse|inverse(g)|Invert the dimensionless symmetric metric to get two upper slots. Degenerate input has no inverse.
 raise|raise(T,g,1)|Contract the inverse metric into a lower slot. The one-based slot number and frame must match.
@@ -145,6 +147,7 @@ run|run examples/stokes.tsr|Print computed fields and the numerical comparison. 
 check|check examples/pullback.tsr|Test assertions without printing all intermediate arrays. A successful run with no assertions only establishes successful processing.
 debug|debug examples/nested-jacobi.tsr J|Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
 ir|ir examples/ricci.tsr|Emit a replayable mathematical graph. Use .live for live networks.
+metric|metric examples/metric-chart-1.tsr|Derive metric compatibility, curvature and divergence exactly.
 abstract-lean|abstract-lean examples/connection-2.tsr|Export the conditional integer cancellation for Lean checking.
 abstract|abstract V|Declare a space without fixing its dimension. Run abstract examples/bianchi-1.tsr for an exact reduction.
 algebra|algebra examples/algebra-1.tsr|Normalize integer component polynomials under signed swaps. Inspect every residual.

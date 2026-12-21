@@ -4,7 +4,7 @@ A frame gives coordinates and orientation. Its metric supplies lengths and the L
 
 ## In this chapter
 
-[frame](#frame) · [tensor](#tensor) · [unit](#unit) · [metric](#metric) · [inverse](#inverse) · [raise](#raise) · [lower](#lower) · [contract](#contract) · [add](#add) · [sub](#sub) · [project](#project) · [inner](#inner) · [norm2](#norm2) · [gram](#gram) · [gramdet](#gramdet) · [det](#det) · [scalarfield](#scalarfield) · [vectorfield](#vectorfield) · [d](#d) · [grad](#grad) · [hessian](#hessian) · [laplaceBeltrami](#laplacebeltrami) · [covariant](#covariant) · [div](#div) · [connection](#connection) · [riemann](#riemann) · [weyl](#weyl) · [einstein](#einstein) · [sheetAt](#sheetat) · [advanceAt](#advanceat) · [sharedStep](#sharedstep) · [metricStep](#metricstep) · [resumeAt](#resumeat) · [wireAt](#wireat) · [crossEdge](#crossedge) · [seamAt](#seamat) · [vertex3](#vertex3) · [sculpt](#sculpt) · [height](#height) · [secondForm](#secondform) · [shapeOperator](#shapeoperator) · [meanCurvature](#meancurvature) · [painted](#painted) · [stitch](#stitch) · [compose2](#compose2) · [along](#along) · [loopAngle](#loopangle) · [tangentArea](#tangentarea) · [loopK](#loopk) · [gaussian](#gaussian) · [transport](#transport) · [holonomy](#holonomy) · [reframe](#reframe) · [unframe](#unframe) · [pair](#pair) · [jacobian](#jacobian) · [pullback](#pullback) · [transformConnection](#transformconnection) · [transformRiemann](#transformriemann) · [pi](#pi) · [sin](#sin) · [cos](#cos) · [exp](#exp)
+[frame](#frame) · [tensor](#tensor) · [unit](#unit) · [metricChart](#metricchart) · [divergence](#divergence) · [metric](#metric) · [inverse](#inverse) · [raise](#raise) · [lower](#lower) · [contract](#contract) · [add](#add) · [sub](#sub) · [project](#project) · [inner](#inner) · [norm2](#norm2) · [gram](#gram) · [gramdet](#gramdet) · [det](#det) · [scalarfield](#scalarfield) · [vectorfield](#vectorfield) · [d](#d) · [grad](#grad) · [hessian](#hessian) · [laplaceBeltrami](#laplacebeltrami) · [covariant](#covariant) · [div](#div) · [connection](#connection) · [riemann](#riemann) · [weyl](#weyl) · [einstein](#einstein) · [sheetAt](#sheetat) · [advanceAt](#advanceat) · [sharedStep](#sharedstep) · [metricStep](#metricstep) · [resumeAt](#resumeat) · [wireAt](#wireat) · [crossEdge](#crossedge) · [seamAt](#seamat) · [vertex3](#vertex3) · [sculpt](#sculpt) · [height](#height) · [secondForm](#secondform) · [shapeOperator](#shapeoperator) · [meanCurvature](#meancurvature) · [painted](#painted) · [stitch](#stitch) · [compose2](#compose2) · [along](#along) · [loopAngle](#loopangle) · [tangentArea](#tangentarea) · [loopK](#loopk) · [gaussian](#gaussian) · [transport](#transport) · [holonomy](#holonomy) · [reframe](#reframe) · [unframe](#unframe) · [pair](#pair) · [jacobian](#jacobian) · [pullback](#pullback) · [transformConnection](#transformconnection) · [transformRiemann](#transformriemann) · [pi](#pi) · [sin](#sin) · [cos](#cos) · [exp](#exp)
 
 ## frame
 
@@ -23,6 +23,18 @@ List primal and dual slots, a unit label or 1, then row-major finite entries. Th
 `tensor(V; m; 3,4)`
 
 A unit is a single label for the whole array. Matching labels are required for addition. There is no automatic scale conversion or general unit algebra.
+
+## metricChart
+
+`metricChart M(x,y,z)`
+
+Start a symbolic polynomial metric chart. See Metric-Charts for the exact four-line program.
+
+## divergence
+
+`prove divergence(G) = zero`
+
+Check the covariant divergence of the mixed target by exact polynomial cancellation on the regular chart.
 
 ## metric
 
@@ -409,4 +421,4 @@ source = div(X)
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.40.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.41.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

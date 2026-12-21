@@ -1,5 +1,7 @@
 # TensorScript development contract
 
+0.41 derives and checks Einstein divergence for polynomial chart metrics. Next extend the rational domain, simplify common polynomial factors and certify the symbolic translation.
+
 0.40 generates local curvature, product derivatives and cyclic Bianchi summands. Lean checks the conditional integer cancellation. Future work includes checked expansion, nested derivatives, metric compatibility and coordinated changes of frame.
 
 0.39 implements bounded abstract index reductions and cyclic relations. Next connect covariant derivative expansion to checked definitions and export elimination steps for independent verification.

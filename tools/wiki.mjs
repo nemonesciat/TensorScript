@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { abstractReason } from '../src/abstract.ts'
+import { isMetricChart, metricGeometry } from '../src/fields/metric-chart.ts'
 import { isAbstract } from '../src/language/abstract.ts'
 import { compileFields, isFieldSource } from '../src/fields/calculus.ts'
 import { readCanvas, traceCanvas } from '../src/proofs/canvas.ts'
@@ -207,6 +208,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isMetricChart(src)) {
+    mode = 'metric'
+    caption = metricGeometry(src).closed ? 'Zero divergence on metric domain' : 'Open'
   } else if (isAbstract(src)) {
     mode = 'abstract'
     caption = abstractReason(src).closed ? 'Closed under assumptions' : 'Open'

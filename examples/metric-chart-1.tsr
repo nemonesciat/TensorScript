@@ -1,0 +1,4 @@
+metricChart Cosmos(t,x,y,z)
+g = metric(Cosmos; -1,0,0,0, 0,t^2,0,0, 0,0,t^2,0, 0,0,0,t^2)
+G = einstein(g)
+prove divergence(G) = zero
