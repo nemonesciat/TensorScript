@@ -16,3 +16,15 @@ theorem orthogonal(x:R,y:R) : readout(x,y)*readout(x,y)+companion(x,y)*companion
 # In the original frame rounding can introduce fresh readout.
 theorem leakage(z:R,e:R,h:R) : readout(three(z)+e,four(z)+h) = readout(e,h)
   normalize
+
+# A score with a bias survives but cannot retain the previous input.
+def score(a:R,x:R,y:R,b:R) = a*readout(x,y)+b
+theorem constantSecond(a:R,z:R,b:R) : score(a,three(z),four(z),b) = b
+  normalize
+
+theorem decodedScore(a:R,x:R,b:R) : score(a,x,x,b) = a*x+b
+  normalize
+
+# The next exact read depends only on rounding discrepancy and the bias.
+theorem errorChannel(a:R,z:R,e:R,h:R,b:R) : score(a,three(z)+e,four(z)+h,b) = a*readout(e,h)+b
+  normalize

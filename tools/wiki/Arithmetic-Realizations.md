@@ -15,3 +15,9 @@ lean Check.lean
 ~~~
 
 See also [Schedule order](Schedule-Order.md).
+
+## Revision 2 · Enforcing the whole recurrent graph
+
+With offsets, constantSecond leaves a bias but no input dependence. The errorChannel theorem says exactly how a write error reenters the next score. Rounding occurs before the cancellation. It preserves a decision about the sign of the write. It cannot recover an already erased state.
+
+For a threshold controller, one reset bit suffices to funnel every finite grid trajectory into the intended code. Empty inputs choose a default. Multiple active labels raise the bit. A raised bit forces the default on the next step. [ATG.Entire](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Entire.lean) verifies the Boolean controller. The lattice trapping argument and the unbounded-tape construction are written proofs in the paper.

@@ -253,6 +253,9 @@ test('arithmetic realization readout and leakage', () => {
   const proof = theoremProgram(loadProof('examples/realization.thm'))
   assert.equal(proof.lean, loadProof('lean/Realization.lean'))
   assert.throws(() =>
+    theoremProgram(proof.report.source.replace('a*readout(e,h)+b', 'a*readout(h,e)+b')),
+  )
+  assert.throws(() =>
     theoremProgram(proof.report.source.replace('= readout(e,h)', '= readout(h,e)')),
   )
 })

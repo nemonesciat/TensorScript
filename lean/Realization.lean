@@ -52,4 +52,27 @@ theorem ts_leakage (v_z : R) (v_e : R) (v_h : R) :
 
 #print axioms ts_leakage
 
+def ts_score (v_a : R) (v_x : R) (v_y : R) (v_b : R) : R := ((v_a * (ts_readout v_x v_y)) + v_b)
+
+theorem ts_constantSecond (v_a : R) (v_z : R) (v_b : R) :
+    (ts_score v_a (ts_three v_z) (ts_four v_z) v_b) = v_b := by
+  try simp only [ts_score, ts_readout, ts_four, ts_three]
+  all_goals grind
+
+#print axioms ts_constantSecond
+
+theorem ts_decodedScore (v_a : R) (v_x : R) (v_b : R) :
+    (ts_score v_a v_x v_x v_b) = ((v_a * v_x) + v_b) := by
+  try simp only [ts_score, ts_readout, ts_four, ts_three]
+  all_goals grind
+
+#print axioms ts_decodedScore
+
+theorem ts_errorChannel (v_a : R) (v_z : R) (v_e : R) (v_h : R) (v_b : R) :
+    (ts_score v_a ((ts_three v_z) + v_e) ((ts_four v_z) + v_h) v_b) = ((v_a * (ts_readout v_e v_h)) + v_b) := by
+  try simp only [ts_score, ts_readout, ts_four, ts_three]
+  all_goals grind
+
+#print axioms ts_errorChannel
+
 end TensorScript.Equations
