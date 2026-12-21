@@ -100,4 +100,22 @@ theorem ts_errorDifference (v_a : R) (v_x : R) (v_y : R) (v_b : R) (v_e : R) (v_
 
 #print axioms ts_errorDifference
 
+def ts_referenceScore (v_x : R) (v_y : R) (v_z : R) : R := ((v_x + (ts_delta v_x v_y)) + (ts_delta v_y v_z))
+
+theorem ts_fixedReference (v_x : R) (v_y : R) (v_z : R) :
+    (ts_referenceScore v_x v_y v_z) = v_z := by
+  try simp only [ts_referenceScore, ts_delta]
+  all_goals grind
+
+#print axioms ts_fixedReference
+
+def ts_pivotCorrection (v_x : R) (v_a : R) (v_b : R) (v_t : R) (v_s : R) : R := ((v_x - v_x) - ((v_x + (v_a * v_t)) + (v_b * v_s)))
+
+theorem ts_neutralBias (v_x : R) (v_a : R) (v_b : R) (v_t : R) (v_s : R) :
+    (((v_x + (v_a * v_t)) + (v_b * v_s)) + (ts_pivotCorrection v_x v_a v_b v_t v_s)) = (v_x - v_x) := by
+  try simp only [ts_pivotCorrection]
+  all_goals grind
+
+#print axioms ts_neutralBias
+
 end TensorScript.Equations

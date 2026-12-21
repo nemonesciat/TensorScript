@@ -41,3 +41,12 @@ theorem errorFactor(a:R,x:R,b:R,e:R) : affineStep(a,affineStep(a,x,b)+e,b) = a*a
 
 theorem errorDifference(a:R,x:R,y:R,b:R,e:R,h:R) : affineStep(a,affineStep(a,x,b)+e,b)-affineStep(a,affineStep(a,y,b)+h,b) = a*a*(x-y)+a*(e-h)
   normalize
+
+# Always-on reference and a dormant bias correction coordinate.
+def referenceScore(x:R,y:R,z:R) = x+delta(x,y)+delta(y,z)
+theorem fixedReference(x:R,y:R,z:R) : referenceScore(x,y,z) = z
+  normalize
+
+def pivotCorrection(x:R,a:R,b:R,t:R,s:R) = x-x-(x+a*t+b*s)
+theorem neutralBias(x:R,a:R,b:R,t:R,s:R) : x+a*t+b*s+pivotCorrection(x,a,b,t,s) = x-x
+  normalize

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>realization.thm · TensorScript</title><meta name="description" content="Numerators for the two axes of a rational orthogonal frame."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/realization.thm/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"realization.thm","url":"https://nemonesciat.github.io/TensorScript/examples/realization.thm/","description":"Numerators for the two axes of a rational orthogonal frame.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / theorem</div><h1>realization.thm</h1>
  <p class="lead">Numerators for the two axes of a rational orthogonal frame.</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
- <pre><code>node src/cli.mjs theorem examples/realization.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference</p>
+ <pre><code>node src/cli.mjs theorem examples/realization.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias</p>
  <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
  <h2>Program</h2><pre><code># Numerators for the two axes of a rational orthogonal frame.
 def three(x:R) = x+x+x
@@ -44,6 +44,15 @@ theorem errorFactor(a:R,x:R,b:R,e:R) : affineStep(a,affineStep(a,x,b)+e,b) = a*a
   normalize
 
 theorem errorDifference(a:R,x:R,y:R,b:R,e:R,h:R) : affineStep(a,affineStep(a,x,b)+e,b)-affineStep(a,affineStep(a,y,b)+h,b) = a*a*(x-y)+a*(e-h)
+  normalize
+
+# Always-on reference and a dormant bias correction coordinate.
+def referenceScore(x:R,y:R,z:R) = x+delta(x,y)+delta(y,z)
+theorem fixedReference(x:R,y:R,z:R) : referenceScore(x,y,z) = z
+  normalize
+
+def pivotCorrection(x:R,a:R,b:R,t:R,s:R) = x-x-(x+a*t+b*s)
+theorem neutralBias(x:R,a:R,b:R,t:R,s:R) : x+a*t+b*s+pivotCorrection(x,a,b,t,s) = x-x
   normalize
 </code></pre>
  <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#theorem">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

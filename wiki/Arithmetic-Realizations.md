@@ -28,6 +28,12 @@ For F(x) = Ax+b write e(x) = Q(F(x))−F(x). The errorFactor and errorDifference
 
 The telescope identity is the local step of a rank-one construction. Label state j by j leading ones followed by zeros. Use successive differences of a prescribed transition table as the weights of a scalar readout. The prefix sum plus the initial value recovers the desired label. A bank of thresholds writes it back in the same code. [ATG.RankOneOrder](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RankOneOrder.lean) checks the finite prefix calculation, time iteration, integer threshold and error injectivity. The paper proves when a change of frame and grid origin implements this scheme with a fixed linear tensor.
 
+## Programming the read direction
+
+Paper XXXV, draft 4, keeps the grid, bias and write direction fixed. A reference bit supplies the first table entry. Each successive prefix bit adds an adjacent difference. A control coordinate rounds to zero on the code but contributes to the exact bias pairing. The correction here denotes its entire weighted contribution.
+
+`fixedReference` and `neutralBias` check the three-entry read and cancellation in the ring language. The latter preserves multiplication order. Neither proves a rounding inequality, an orthogonal realization or a program count. See the [construction and proofs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/visibility).
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
