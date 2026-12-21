@@ -5,8 +5,8 @@
     "rank": 1,
     "top3": [
       "wiki/Library-geometry-ricci.md",
-      "wiki/Studio-Views.md",
-      "wiki/Library-gauge-curvature.md"
+      "wiki/Library-gauge-curvature.md",
+      "wiki/Studio-Views.md"
     ]
   },
   {
@@ -72,10 +72,10 @@
   {
     "query": "What commands can I run?",
     "id": "wiki/Commands.md",
-    "rank": 1,
+    "rank": 2,
     "top3": [
-      "wiki/Commands.md",
       "wiki/Examples.md",
+      "wiki/Commands.md",
       "wiki/Discovery.md"
     ]
   }
