@@ -193,3 +193,5 @@ Each route has its own denominator. Left and Right are multiplied by the other d
 [Tensor gluing](wiki/Tensor-Gluing.md) compares polynomial endomorphism fields across open chart overlaps and constructs smooth blends on their union.
 
 [Shared geometry ports](wiki/Shared-Geometry.md) type and replay the disk link between Geodesic Atlas and Tensor Gluing.
+
+[Studio view contracts](wiki/Studio-Views.md) preserve named slots and component indices when selecting a display.

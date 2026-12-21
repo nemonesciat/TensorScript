@@ -392,6 +392,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`tidalHistory(field, velocity, duration, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L54) · function
 - [`frozenCloud(ric, direction, duration)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L135) · function
 
+## fields/views.ts
+
+- [`ViewShape`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L4) · type
+- [`viewPlan(shape, count)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L11) · function
+- [`tensorViews(t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L46) · function
+- [`readTensorViews(t, raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L70) · function
+- [`componentPlane(shape, data, prefix)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L76) · function
+
 ## gluing-examples.ts
 
 - [`gluingExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/gluing-examples.ts#L1) · value
@@ -606,4 +614,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.50.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.51.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

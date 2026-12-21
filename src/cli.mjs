@@ -32,8 +32,9 @@ import { workbench } from './bridge.ts'
 import { emitLean } from './lean.ts'
 
 import { geometryIR, linkDisks } from './fields/ports.ts'
+import { tensorViews } from './fields/views.ts'
 const usage =
-  'tsr ports <file.tsr>\ntsr link-disks <provider.tsr> <receiver.tsr>\ntsr glue-fields <file.tsr>\ntsr geodesic-atlas <file.tsr>\ntsr neighborhood <file.tsr>\ntsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr views <file.tsr>\ntsr ports <file.tsr>\ntsr link-disks <provider.tsr> <receiver.tsr>\ntsr glue-fields <file.tsr>\ntsr geodesic-atlas <file.tsr>\ntsr neighborhood <file.tsr>\ntsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -71,6 +72,14 @@ function main([command, path, focus, ...rest]) {
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   let raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'views')
+    return console.log(
+      JSON.stringify(
+        geometry(raw).nodes.map((n) => ({ name: n.name, ...tensorViews(n) })),
+        null,
+        2,
+      ),
+    )
   if (command === 'ports') return console.log(JSON.stringify(geometryIR(raw), null, 2))
   if (command === 'link-disks') {
     if (statSync(focus).size > 131072) throw Error('Receiver exceeds 128 KiB.')

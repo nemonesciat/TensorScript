@@ -219,3 +219,5 @@ Original software is available under the [MIT License](LICENSE), copyright © 20
 [Tensor gluing](wiki/Tensor-Gluing.md) compares polynomial endomorphism fields across open chart overlaps and constructs smooth blends on their union.
 
 [Shared geometry ports](wiki/Shared-Geometry.md) type and replay the disk link between Geodesic Atlas and Tensor Gluing.
+
+[Studio view contracts](wiki/Studio-Views.md) preserve named slots and component indices when selecting a display.
