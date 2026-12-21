@@ -246,4 +246,29 @@ theorem ts_scaleSquare (v_x : R) (v_y : R) :
 
 #print axioms ts_scaleSquare
 
+def ts_afterTurn (v_a : R) (v_b : R) : R := (v_b - v_a)
+
+def ts_vibration (v_u : R) (v_v : R) : R := ((v_u * v_u) + (v_v * v_v))
+
+theorem ts_quietPair (v_a : R) :
+    (ts_afterTurn v_a v_a) = (0 : R) := by
+  try simp only [ts_afterTurn]
+  all_goals grind
+
+#print axioms ts_quietPair
+
+theorem ts_residualPair (v_a : R) (v_b : R) :
+    ((ts_afterTurn v_a v_b) * (ts_afterTurn v_a v_b)) = ((((v_b * v_b) - (v_b * v_a)) - (v_a * v_b)) + (v_a * v_a)) := by
+  try simp only [ts_afterTurn]
+  all_goals grind
+
+#print axioms ts_residualPair
+
+theorem ts_endpointPrice (v_x : R) (v_y : R) :
+    (ts_vibration (v_x + v_x) (v_y - v_y)) = ((((v_x * v_x) + (v_x * v_x)) + (v_x * v_x)) + (v_x * v_x)) := by
+  try simp only [ts_vibration]
+  all_goals grind
+
+#print axioms ts_endpointPrice
+
 end TensorScript.Equations

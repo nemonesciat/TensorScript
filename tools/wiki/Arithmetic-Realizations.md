@@ -63,3 +63,9 @@ For signs a and b, two coordinates a and ab recover b by multiplication because 
 For standing sine waves vanishing at both ends, let e and o sum amplitudes on paths containing even and odd numbers of half waves. The two derivative constraints, up to signs and a common factor, are e + o and e − o. Adding and subtracting recover twice each sum. Deducing e = o = 0 from zero outputs requires that doubling be injective. This fails in characteristic two.
 
 `portBalance` keeps both product orders in the expansion. Over the reals it relates the squared boundary residual to the squared sums. `scaleSquare` displays both cross terms before commuting scalars. [Paper XXXVIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) uses these identities in a scalar wave model. The program does not establish wave confinement, the prime bound or a particle model.
+
+## Can a measurement leave the bond at rest?
+
+A two-site field drives a harmonic bond. Removing charge a moves its equilibrium by a/2. After half a period the displacement has reversed, so a second removal b leaves displacement (b − a)/2 and zero velocity. For equal removals the bond is at its new equilibrium. Charge is still lost.
+
+In [the readout theorem](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-9/), twice the displacement and velocity form a plane vector. Its squared length divided by eight gives the excess energy. `quietPair` and `residualPair` check the half-turn algebra. `endpointPrice` checks how two equal contributions (x,y) and (x,−y) cancel perpendicular to the middle of the observation window. The dynamics, noise assumptions and optimality proof are in the manuscript.

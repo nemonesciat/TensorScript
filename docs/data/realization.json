@@ -1,6 +1,6 @@
 {
   "format": "tensorscript/equations/1",
-  "source": "# Numerators for the two axes of a rational orthogonal frame.\ndef three(x:R) = x+x+x\ndef four(x:R) = x+x+x+x\ndef readout(x:R,y:R) = four(x)-three(y)\ndef companion(x:R,y:R) = three(x)+four(y)\n\ntheorem vanish(z:R) : readout(three(z),four(z)) = z-z\n  normalize\n\ntheorem duplicate(x:R) : readout(x,x) = x\n  normalize\n\ntheorem orthogonal(x:R,y:R) : readout(x,y)*readout(x,y)+companion(x,y)*companion(x,y) = four(four(x*x+y*y))+three(three(x*x+y*y))\n  normalize\n\n# In the original frame rounding can introduce fresh readout.\ntheorem leakage(z:R,e:R,h:R) : readout(three(z)+e,four(z)+h) = readout(e,h)\n  normalize\n\n# A score with a bias survives but cannot retain the previous input.\ndef score(a:R,x:R,y:R,b:R) = a*readout(x,y)+b\ntheorem constantSecond(a:R,z:R,b:R) : score(a,three(z),four(z),b) = b\n  normalize\n\ntheorem decodedScore(a:R,x:R,b:R) : score(a,x,x,b) = a*x+b\n  normalize\n\n# The next exact read depends only on rounding discrepancy and the bias.\ntheorem errorChannel(a:R,z:R,e:R,h:R,b:R) : score(a,three(z)+e,four(z)+h,b) = a*readout(e,h)+b\n  normalize\n\n# Prefix scores and the two-step projected error identity.\ndef delta(x:R,y:R) = y-x\ntheorem telescope(x:R,y:R,z:R) : delta(x,y)+delta(y,z) = delta(x,z)\n  normalize\n\n# Apply the affine update to an already rounded state.\ndef affineStep(a:R,x:R,b:R) = a*x+b\ntheorem errorFactor(a:R,x:R,b:R,e:R) : affineStep(a,affineStep(a,x,b)+e,b) = a*a*x + (a*b+b) + a*e\n  normalize\n\ntheorem errorDifference(a:R,x:R,y:R,b:R,e:R,h:R) : affineStep(a,affineStep(a,x,b)+e,b)-affineStep(a,affineStep(a,y,b)+h,b) = a*a*(x-y)+a*(e-h)\n  normalize\n\n# Always-on reference and a dormant bias correction coordinate.\ndef referenceScore(x:R,y:R,z:R) = x+delta(x,y)+delta(y,z)\ntheorem fixedReference(x:R,y:R,z:R) : referenceScore(x,y,z) = z\n  normalize\n\ndef pivotCorrection(x:R,a:R,b:R,t:R,s:R) = x-x-(x+a*t+b*s)\ntheorem neutralBias(x:R,a:R,b:R,t:R,s:R) : x+a*t+b*s+pivotCorrection(x,a,b,t,s) = x-x\n  normalize\n\n# Active pair and two quarter-bias controls. q is one quarter.\ndef wireRead(x:R,y:R,p:R,q:R) = x-y-p-q\ntheorem wireNeutral(t:R,q:R) : wireRead(t+q+q,t,q,q) = q-q\n  normalize\n\ntheorem wireWrite(t:R,x:R,y:R,p:R,q:R) : wireRead(x+t,y+t,p,q) = wireRead(x,y,p,q)\n  normalize\n\n# A scaled reflection acts on the two orthogonal wire directions.\ndef swapScaled(x:R,y:R) = four(x)-(four(x)-four(y))\ntheorem wireSwap(x:R,y:R) : swapScaled(x,y) = four(y)\n  normalize\n\n# Twice the four-axis dyadic reflection, in cyclic order.\ndef axis4(a:R,b:R,c:R,d:R) = a-b-c-d\ndef size4(a:R,b:R,c:R,d:R) = a*a+b*b+c*c+d*d\ntheorem dyadicSize(a:R,b:R,c:R,d:R) : size4(axis4(a,b,c,d),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c)) = four(size4(a,b,c,d))\n  normalize\n\ntheorem dyadicReturn(a:R,b:R,c:R,d:R) : axis4(axis4(a,b,c,d),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c)) = four(a)\n  normalize\n\ndef balancedRead(x:R,y:R) = x-y\ntheorem balancedReset(a:R,b:R,t:R) : balancedRead(a+t,b+t) = balancedRead(a,b)\n  normalize\n\n# A height-four frame from two overlapping four-axis reflections.\n# Each step uses twice the matrix, including on the untouched axis.\ndef doubleAxis(x:R) = x+x\ndef overlap(a:R,b:R,c:R,d:R,e:R) = axis4(axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c),doubleAxis(e))\ntheorem overlapRow(a:R,b:R,c:R,d:R,e:R) : overlap(a,b,c,d,e) = a+three(b)-c-d-doubleAxis(e)\n  normalize\n\ndef lastAxis(a:R,b:R,c:R,d:R,e:R) = axis4(doubleAxis(e),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c))\ntheorem overlapLast(a:R,b:R,c:R,d:R,e:R) : lastAxis(a,b,c,d,e) = three(a)+b+c+d+doubleAxis(e)\n  normalize\n\n# Two signs recover a third parity. The residual makes the hypothesis explicit.\ndef parityPair(a:R,b:R) = a*b\ntheorem recoverParity(a:R,b:R) : parityPair(a,parityPair(a,b))-b = a*a*b-b\n  normalize\n\ntheorem updateParity(a:R,b:R,u:R,v:R) : parityPair(a*u,b*v) - parityPair(a,b)*parityPair(u,v) = a*(u*b-b*u)*v\n  normalize\n\n# A shear and its inverse need not preserve angles.\ndef shearSignal(a:R,b:R,t:R) = a+t*b\ntheorem undoShear(a:R,b:R,t:R) : shearSignal(a,b,t)-t*b = a\n  normalize\n\n# Parallel paths. e and o sum the even and odd half-wave amplitudes.\ndef portA(e:R,o:R) = e+o\ndef portB(e:R,o:R) = e-o\ntheorem evenReturn(e:R,o:R) : portA(e,o)+portB(e,o) = e+e\n  normalize\n\ntheorem oddReturn(e:R,o:R) : portA(e,o)-portB(e,o) = o+o\n  normalize\n\ntheorem portBalance(e:R,o:R) : portA(e,o)*portA(e,o)+portB(e,o)*portB(e,o) = e*e+e*e+o*o+o*o\n  normalize\n\ntheorem scaleSquare(x:R,y:R) : (x-y)*(x-y) = x*x-x*y-y*x+y*y\n  normalize\n",
+  "source": "# Numerators for the two axes of a rational orthogonal frame.\ndef three(x:R) = x+x+x\ndef four(x:R) = x+x+x+x\ndef readout(x:R,y:R) = four(x)-three(y)\ndef companion(x:R,y:R) = three(x)+four(y)\n\ntheorem vanish(z:R) : readout(three(z),four(z)) = z-z\n  normalize\n\ntheorem duplicate(x:R) : readout(x,x) = x\n  normalize\n\ntheorem orthogonal(x:R,y:R) : readout(x,y)*readout(x,y)+companion(x,y)*companion(x,y) = four(four(x*x+y*y))+three(three(x*x+y*y))\n  normalize\n\n# In the original frame rounding can introduce fresh readout.\ntheorem leakage(z:R,e:R,h:R) : readout(three(z)+e,four(z)+h) = readout(e,h)\n  normalize\n\n# A score with a bias survives but cannot retain the previous input.\ndef score(a:R,x:R,y:R,b:R) = a*readout(x,y)+b\ntheorem constantSecond(a:R,z:R,b:R) : score(a,three(z),four(z),b) = b\n  normalize\n\ntheorem decodedScore(a:R,x:R,b:R) : score(a,x,x,b) = a*x+b\n  normalize\n\n# The next exact read depends only on rounding discrepancy and the bias.\ntheorem errorChannel(a:R,z:R,e:R,h:R,b:R) : score(a,three(z)+e,four(z)+h,b) = a*readout(e,h)+b\n  normalize\n\n# Prefix scores and the two-step projected error identity.\ndef delta(x:R,y:R) = y-x\ntheorem telescope(x:R,y:R,z:R) : delta(x,y)+delta(y,z) = delta(x,z)\n  normalize\n\n# Apply the affine update to an already rounded state.\ndef affineStep(a:R,x:R,b:R) = a*x+b\ntheorem errorFactor(a:R,x:R,b:R,e:R) : affineStep(a,affineStep(a,x,b)+e,b) = a*a*x + (a*b+b) + a*e\n  normalize\n\ntheorem errorDifference(a:R,x:R,y:R,b:R,e:R,h:R) : affineStep(a,affineStep(a,x,b)+e,b)-affineStep(a,affineStep(a,y,b)+h,b) = a*a*(x-y)+a*(e-h)\n  normalize\n\n# Always-on reference and a dormant bias correction coordinate.\ndef referenceScore(x:R,y:R,z:R) = x+delta(x,y)+delta(y,z)\ntheorem fixedReference(x:R,y:R,z:R) : referenceScore(x,y,z) = z\n  normalize\n\ndef pivotCorrection(x:R,a:R,b:R,t:R,s:R) = x-x-(x+a*t+b*s)\ntheorem neutralBias(x:R,a:R,b:R,t:R,s:R) : x+a*t+b*s+pivotCorrection(x,a,b,t,s) = x-x\n  normalize\n\n# Active pair and two quarter-bias controls. q is one quarter.\ndef wireRead(x:R,y:R,p:R,q:R) = x-y-p-q\ntheorem wireNeutral(t:R,q:R) : wireRead(t+q+q,t,q,q) = q-q\n  normalize\n\ntheorem wireWrite(t:R,x:R,y:R,p:R,q:R) : wireRead(x+t,y+t,p,q) = wireRead(x,y,p,q)\n  normalize\n\n# A scaled reflection acts on the two orthogonal wire directions.\ndef swapScaled(x:R,y:R) = four(x)-(four(x)-four(y))\ntheorem wireSwap(x:R,y:R) : swapScaled(x,y) = four(y)\n  normalize\n\n# Twice the four-axis dyadic reflection, in cyclic order.\ndef axis4(a:R,b:R,c:R,d:R) = a-b-c-d\ndef size4(a:R,b:R,c:R,d:R) = a*a+b*b+c*c+d*d\ntheorem dyadicSize(a:R,b:R,c:R,d:R) : size4(axis4(a,b,c,d),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c)) = four(size4(a,b,c,d))\n  normalize\n\ntheorem dyadicReturn(a:R,b:R,c:R,d:R) : axis4(axis4(a,b,c,d),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c)) = four(a)\n  normalize\n\ndef balancedRead(x:R,y:R) = x-y\ntheorem balancedReset(a:R,b:R,t:R) : balancedRead(a+t,b+t) = balancedRead(a,b)\n  normalize\n\n# A height-four frame from two overlapping four-axis reflections.\n# Each step uses twice the matrix, including on the untouched axis.\ndef doubleAxis(x:R) = x+x\ndef overlap(a:R,b:R,c:R,d:R,e:R) = axis4(axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c),doubleAxis(e))\ntheorem overlapRow(a:R,b:R,c:R,d:R,e:R) : overlap(a,b,c,d,e) = a+three(b)-c-d-doubleAxis(e)\n  normalize\n\ndef lastAxis(a:R,b:R,c:R,d:R,e:R) = axis4(doubleAxis(e),axis4(b,c,d,a),axis4(c,d,a,b),axis4(d,a,b,c))\ntheorem overlapLast(a:R,b:R,c:R,d:R,e:R) : lastAxis(a,b,c,d,e) = three(a)+b+c+d+doubleAxis(e)\n  normalize\n\n# Two signs recover a third parity. The residual makes the hypothesis explicit.\ndef parityPair(a:R,b:R) = a*b\ntheorem recoverParity(a:R,b:R) : parityPair(a,parityPair(a,b))-b = a*a*b-b\n  normalize\n\ntheorem updateParity(a:R,b:R,u:R,v:R) : parityPair(a*u,b*v) - parityPair(a,b)*parityPair(u,v) = a*(u*b-b*u)*v\n  normalize\n\n# A shear and its inverse need not preserve angles.\ndef shearSignal(a:R,b:R,t:R) = a+t*b\ntheorem undoShear(a:R,b:R,t:R) : shearSignal(a,b,t)-t*b = a\n  normalize\n\n# Parallel paths. e and o sum the even and odd half-wave amplitudes.\ndef portA(e:R,o:R) = e+o\ndef portB(e:R,o:R) = e-o\ntheorem evenReturn(e:R,o:R) : portA(e,o)+portB(e,o) = e+e\n  normalize\n\ntheorem oddReturn(e:R,o:R) : portA(e,o)-portB(e,o) = o+o\n  normalize\n\ntheorem portBalance(e:R,o:R) : portA(e,o)*portA(e,o)+portB(e,o)*portB(e,o) = e*e+e*e+o*o+o*o\n  normalize\n\ntheorem scaleSquare(x:R,y:R) : (x-y)*(x-y) = x*x-x*y-y*x+y*y\n  normalize\n\n# Signed displacement after two extractions separated by a half turn.\ndef afterTurn(a:R,b:R) = b-a\ndef vibration(u:R,v:R) = u*u+v*v\ntheorem quietPair(a:R) : afterTurn(a,a) = 0\n  normalize\n\ntheorem residualPair(a:R,b:R) : afterTurn(a,b)*afterTurn(a,b) = b*b-b*a-a*b+a*a\n  normalize\n\ntheorem endpointPrice(x:R,y:R) : vibration(x+x,y-y) = x*x+x*x+x*x+x*x\n  normalize\n",
   "proof": [
     {
       "kind": "theorem",
@@ -325,6 +325,42 @@
       ],
       "uses": [],
       "goal": "(x-y)*(x-y) = x*x-x*y-y*x+y*y"
+    },
+    {
+      "kind": "theorem",
+      "name": "quietPair",
+      "line": 122,
+      "rule": "normalize",
+      "terms": 2,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "afterTurn(a,a) = 0"
+    },
+    {
+      "kind": "theorem",
+      "name": "residualPair",
+      "line": 125,
+      "rule": "normalize",
+      "terms": 8,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "afterTurn(a,b)*afterTurn(a,b) = b*b-b*a-a*b+a*a"
+    },
+    {
+      "kind": "theorem",
+      "name": "endpointPrice",
+      "line": 128,
+      "rule": "normalize",
+      "terms": 12,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "vibration(x+x,y-y) = x*x+x*x+x*x+x*x"
     }
   ],
   "targets": [
@@ -570,11 +606,38 @@
       "totalTerms": 8,
       "peakTerms": 8,
       "applications": 0
+    },
+    {
+      "name": "quietPair",
+      "dependencies": [
+        "quietPair"
+      ],
+      "totalTerms": 2,
+      "peakTerms": 2,
+      "applications": 0
+    },
+    {
+      "name": "residualPair",
+      "dependencies": [
+        "residualPair"
+      ],
+      "totalTerms": 8,
+      "peakTerms": 8,
+      "applications": 0
+    },
+    {
+      "name": "endpointPrice",
+      "dependencies": [
+        "endpointPrice"
+      ],
+      "totalTerms": 12,
+      "peakTerms": 12,
+      "applications": 0
     }
   ],
   "evidence": "symbolic",
   "cost": {
-    "totalTerms": 566,
+    "totalTerms": 588,
     "peakTerms": 148,
     "applications": 0
   }

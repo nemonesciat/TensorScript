@@ -115,3 +115,15 @@ theorem portBalance(e:R,o:R) : portA(e,o)*portA(e,o)+portB(e,o)*portB(e,o) = e*e
 
 theorem scaleSquare(x:R,y:R) : (x-y)*(x-y) = x*x-x*y-y*x+y*y
   normalize
+
+# Signed displacement after two extractions separated by a half turn.
+def afterTurn(a:R,b:R) = b-a
+def vibration(u:R,v:R) = u*u+v*v
+theorem quietPair(a:R) : afterTurn(a,a) = 0
+  normalize
+
+theorem residualPair(a:R,b:R) : afterTurn(a,b)*afterTurn(a,b) = b*b-b*a-a*b+a*a
+  normalize
+
+theorem endpointPrice(x:R,y:R) : vibration(x+x,y-y) = x*x+x*x+x*x+x*x
+  normalize

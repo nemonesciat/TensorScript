@@ -251,6 +251,11 @@ test('Lean checks affine swaps and both residuals', { skip: !process.env.LEAN_BI
 
 test('arithmetic realization readout and leakage', () => {
   const proof = theoremProgram(loadProof('examples/realization.thm'))
+  assert.throws(() =>
+    theoremProgram(
+      proof.report.source.replace('afterTurn(a:R,b:R) = b-a', 'afterTurn(a:R,b:R) = b+a'),
+    ),
+  )
   assert.equal(proof.lean, loadProof('lean/Realization.lean'))
   assert.throws(() =>
     theoremProgram(proof.report.source.replace('portB(e:R,o:R) = e-o', 'portB(e:R,o:R) = e+o')),
