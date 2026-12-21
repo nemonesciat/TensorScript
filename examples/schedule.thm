@@ -1,0 +1,25 @@
+# Order, curvature and the residual of a discounted predictor
+def step(a:R,b:R,w:R) = a*w+b
+def act(a:R,b:R,x:R) = a*x+b*x
+
+# Here a and c already contain the step size and identity.
+theorem swap(a:R,b:R,c:R,d:R,w:R) : step(c,d,step(a,b,w)) - step(a,b,step(c,d,w)) = (c*a-a*c)*w + c*b-b + d-a*d
+  normalize
+
+# r is the reference update, t the deviation, g the centered forcing.
+# m is the missing mean forcing at the frozen anchor.
+def next(r:R,t:R,g:R,m:R,x:R) = act(r,t,x)+g+m
+def base(r:R,g:R,z:R) = r*z+g
+def insert(r:R,t:R,z:R,u:R) = r*u+t*z
+
+lemma oneStep(r:R,t:R,g:R,m:R,x:R,z:R,u:R) : next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u)) = act(r,t,x-z-u) + t*u + m
+  normalize
+
+lemma twoStep(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v)) = act(r,t,x-z-u-v) + t*v + m
+  normalize
+
+# No commutativity is required in this formal update algebra.
+theorem tailChange(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : (next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v))) - (next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u))) = act(r,t,x-z-u-v) + t*v + m - (act(r,t,x-z-u) + t*u + m)
+  use twoStep(r,t,g,m,x,z,u,v)
+  use -oneStep(r,t,g,m,x,z,u)
+  sum

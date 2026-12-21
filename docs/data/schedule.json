@@ -1,0 +1,170 @@
+{
+  "format": "tensorscript/equations/1",
+  "source": "# Order, curvature and the residual of a discounted predictor\ndef step(a:R,b:R,w:R) = a*w+b\ndef act(a:R,b:R,x:R) = a*x+b*x\n\n# Here a and c already contain the step size and identity.\ntheorem swap(a:R,b:R,c:R,d:R,w:R) : step(c,d,step(a,b,w)) - step(a,b,step(c,d,w)) = (c*a-a*c)*w + c*b-b + d-a*d\n  normalize\n\n# r is the reference update, t the deviation, g the centered forcing.\n# m is the missing mean forcing at the frozen anchor.\ndef next(r:R,t:R,g:R,m:R,x:R) = act(r,t,x)+g+m\ndef base(r:R,g:R,z:R) = r*z+g\ndef insert(r:R,t:R,z:R,u:R) = r*u+t*z\n\nlemma oneStep(r:R,t:R,g:R,m:R,x:R,z:R,u:R) : next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u)) = act(r,t,x-z-u) + t*u + m\n  normalize\n\nlemma twoStep(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v)) = act(r,t,x-z-u-v) + t*v + m\n  normalize\n\n# No commutativity is required in this formal update algebra.\ntheorem tailChange(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : (next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v))) - (next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u))) = act(r,t,x-z-u-v) + t*v + m - (act(r,t,x-z-u) + t*u + m)\n  use twoStep(r,t,g,m,x,z,u,v)\n  use -oneStep(r,t,g,m,x,z,u)\n  sum\n",
+  "proof": [
+    {
+      "kind": "theorem",
+      "name": "swap",
+      "line": 6,
+      "rule": "normalize",
+      "terms": 12,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "step(c,d,step(a,b,w)) - step(a,b,step(c,d,w)) = (c*a-a*c)*w + c*b-b + d-a*d"
+    },
+    {
+      "kind": "lemma",
+      "name": "oneStep",
+      "line": 15,
+      "rule": "normalize",
+      "terms": 16,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u)) = act(r,t,x-z-u) + t*u + m"
+    },
+    {
+      "kind": "lemma",
+      "name": "twoStep",
+      "line": 18,
+      "rule": "normalize",
+      "terms": 20,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v)) = act(r,t,x-z-u-v) + t*v + m"
+    },
+    {
+      "kind": "theorem",
+      "name": "tailChange",
+      "line": 22,
+      "rule": "sum",
+      "terms": 26,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [
+        {
+          "name": "twoStep",
+          "args": [
+            {
+              "op": "r",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "g",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "m",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "u",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "v",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "oneStep",
+          "args": [
+            {
+              "op": "r",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "t",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "g",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "m",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "u",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": true
+        }
+      ],
+      "goal": "(next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v))) - (next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u))) = act(r,t,x-z-u-v) + t*v + m - (act(r,t,x-z-u) + t*u + m)"
+    }
+  ],
+  "targets": [
+    {
+      "name": "swap",
+      "dependencies": [
+        "swap"
+      ],
+      "totalTerms": 12,
+      "peakTerms": 12,
+      "applications": 0
+    },
+    {
+      "name": "tailChange",
+      "dependencies": [
+        "oneStep",
+        "twoStep",
+        "tailChange"
+      ],
+      "totalTerms": 62,
+      "peakTerms": 26,
+      "applications": 2
+    }
+  ],
+  "evidence": "symbolic",
+  "cost": {
+    "totalTerms": 74,
+    "peakTerms": 26,
+    "applications": 2
+  }
+}

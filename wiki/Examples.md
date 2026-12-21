@@ -109,6 +109,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [ribbon.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ribbon.tsr) | `geometry` | 9 numerical nodes |
 | [ricci-flow.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci-flow.tsr) | `geometry` | 20 numerical nodes |
 | [ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci.tsr) | `run` | pass |
+| [schedule.thm](https://github.com/nemonesciat/TensorScript/blob/main/examples/schedule.thm) | `theorem` | Symbolically checked equations · swap, tailChange |
 | [sculpt.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/sculpt.tsr) | `geometry` | 8 numerical nodes |
 | [second-bianchi-direct.thm](https://github.com/nemonesciat/TensorScript/blob/main/examples/second-bianchi-direct.thm) | `theorem` | Symbolically checked equations · secondBianchi |
 | [second-bianchi.thm](https://github.com/nemonesciat/TensorScript/blob/main/examples/second-bianchi.thm) | `theorem` | Symbolically checked equations · defect, secondBianchi, probe |

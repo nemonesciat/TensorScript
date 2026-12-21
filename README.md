@@ -2,7 +2,7 @@
 
 [TensorScript home and interactive proof](https://nemonesciat.github.io/TensorScript/) · [Search the reference](https://nemonesciat.github.io/TensorScript/#catalogue) · [First example](https://nemonesciat.github.io/TensorScript/examples/distribute.tsr/) · [JSON catalogue](https://nemonesciat.github.io/TensorScript/data/catalogue.json) · [Tensor Space experiments](https://nemonesciat.github.io/Tensor-Space/explore/) · [ATG questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/)
 
-[Reconstruct laws from perturbations](wiki/Reconstruction.md) · [Compare measurement designs](https://nemonesciat.github.io/TensorScript/#mask-study)
+[Gradient update order and Lean certificate](wiki/Schedule-Order.md) · [Reconstruct laws from perturbations](wiki/Reconstruction.md) · [Compare measurement designs](https://nemonesciat.github.io/TensorScript/#mask-study)
 
 [Typed theorem language](wiki/Theorem-Language.md) · [Second Bianchi and the commutator probe](wiki/Second-Bianchi.md) · [Standalone modular proof](lean/SecondBianchi.lean)
 

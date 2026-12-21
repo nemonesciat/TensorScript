@@ -549,6 +549,15 @@
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/ricci-flow/"
   },
   {
+    "id": "wiki/Schedule-Order.md",
+    "title": "Predicting the order of gradient updates",
+    "summary": "For affine steps w ↦ aw + b and w ↦ cw + d, applying the first and then the second, minus doing the reverse, gives",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Schedule-Order.md",
+    "group": "Wiki",
+    "keys": "predicting-the-order-of-gradient-updates what-changes-when-two-examples-trade-places predicting-a-whole-pass replay",
+    "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/schedule-order/"
+  },
+  {
     "id": "wiki/Sculptor.md",
     "title": "Geometric surface sculptor",
     "summary": "h=(1-u^2)^3(1-v^2)^3\\sum_{i,j=0}^4 c_{ij}B_i((u+1)/2)B_j((v+1)/2).",
@@ -2095,6 +2104,18 @@
     "command": "node src/cli.mjs run examples/ricci.tsr",
     "expected": "pass",
     "url": "https://nemonesciat.github.io/TensorScript/examples/ricci.tsr/"
+  },
+  {
+    "id": "examples/schedule.thm",
+    "title": "schedule.thm",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/examples/schedule.thm",
+    "summary": "Order, curvature and the residual of a discounted predictor",
+    "group": "Example",
+    "keys": "theorem Symbolically checked equations · swap, tailChange",
+    "code": true,
+    "command": "node src/cli.mjs theorem examples/schedule.thm",
+    "expected": "Symbolically checked equations · swap, tailChange",
+    "url": "https://nemonesciat.github.io/TensorScript/examples/schedule.thm/"
   },
   {
     "id": "examples/sculpt.tsr",

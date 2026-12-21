@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>schedule.thm · TensorScript</title><meta name="description" content="Order, curvature and the residual of a discounted predictor"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/schedule.thm/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"schedule.thm","url":"https://nemonesciat.github.io/TensorScript/examples/schedule.thm/","description":"Order, curvature and the residual of a discounted predictor","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/schedule.thm"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / theorem</div><h1>schedule.thm</h1>
+ <p class="lead">Order, curvature and the residual of a discounted predictor</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
+ <pre><code>node src/cli.mjs theorem examples/schedule.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · swap, tailChange</p>
+ <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
+ <h2>Program</h2><pre><code># Order, curvature and the residual of a discounted predictor
+def step(a:R,b:R,w:R) = a*w+b
+def act(a:R,b:R,x:R) = a*x+b*x
+
+# Here a and c already contain the step size and identity.
+theorem swap(a:R,b:R,c:R,d:R,w:R) : step(c,d,step(a,b,w)) - step(a,b,step(c,d,w)) = (c*a-a*c)*w + c*b-b + d-a*d
+  normalize
+
+# r is the reference update, t the deviation, g the centered forcing.
+# m is the missing mean forcing at the frozen anchor.
+def next(r:R,t:R,g:R,m:R,x:R) = act(r,t,x)+g+m
+def base(r:R,g:R,z:R) = r*z+g
+def insert(r:R,t:R,z:R,u:R) = r*u+t*z
+
+lemma oneStep(r:R,t:R,g:R,m:R,x:R,z:R,u:R) : next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u)) = act(r,t,x-z-u) + t*u + m
+  normalize
+
+lemma twoStep(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v)) = act(r,t,x-z-u-v) + t*v + m
+  normalize
+
+# No commutativity is required in this formal update algebra.
+theorem tailChange(r:R,t:R,g:R,m:R,x:R,z:R,u:R,v:R) : (next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u) + insert(r,t,u,v))) - (next(r,t,g,m,x) - (base(r,g,z) + insert(r,t,z,u))) = act(r,t,x-z-u-v) + t*v + m - (act(r,t,x-z-u) + t*u + m)
+  use twoStep(r,t,g,m,x,z,u,v)
+  use -oneStep(r,t,g,m,x,z,u)
+  sum
+</code></pre>
+ <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#theorem">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/schedule.thm">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

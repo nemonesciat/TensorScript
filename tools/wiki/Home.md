@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Predicting the order of gradient updates](Schedule-Order.md)
+
 [Recovering laws from perturbations](Reconstruction.md)
 
 [Write a theorem](Theorem-Language.md) · [Second Bianchi, commutators and proof costs](Second-Bianchi.md)

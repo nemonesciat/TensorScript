@@ -233,3 +233,16 @@ test(
     }
   },
 )
+
+test('affine order and residual identities match the standalone artifact', () => {
+  const proof = theoremProgram(loadProof('examples/schedule.thm'))
+  assert.equal(proof.lean, loadProof('lean/Schedule.lean'))
+  assert.throws(() => theoremProgram(proof.report.source.replace('c*a-a*c', 'a*c-c*a')))
+  assert.throws(() => theoremProgram(proof.report.source.replace('t*u + m', 'u*t + m')))
+})
+
+test('Lean checks affine swaps and both residuals', { skip: !process.env.LEAN_BIN }, () => {
+  const r = spawnSync(process.env.LEAN_BIN, ['lean/Schedule.lean'], { encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+  assert.doesNotMatch(r.stdout, /sorryAx|native_decide/)
+})
