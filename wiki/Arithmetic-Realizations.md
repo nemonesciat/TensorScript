@@ -1,6 +1,6 @@
 # Arithmetic realizations
 
-[Program](https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm) · [Generated Lean](https://github.com/nemonesciat/TensorScript/blob/main/lean/Realization.lean) · [Paper XXXV](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf) · [Finite simulation in Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Realization.lean)
+[Program](https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm) · [Generated Lean](https://github.com/nemonesciat/TensorScript/blob/main/lean/Realization.lean) · [Paper XXXV](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf) · [Finite simulation in Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean)
 
 What changes when we round between two operations? Read a pair as 4x − 3y. Write a value z as (3z, 4z). Reading immediately after writing gives zero, so an exact centered update that uses only this readout and writes in this form loses all information by step two.
 
