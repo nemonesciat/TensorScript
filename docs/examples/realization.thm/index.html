@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>realization.thm · TensorScript</title><meta name="description" content="Numerators for the two axes of a rational orthogonal frame."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/realization.thm/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"realization.thm","url":"https://nemonesciat.github.io/TensorScript/examples/realization.thm/","description":"Numerators for the two axes of a rational orthogonal frame.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / theorem</div><h1>realization.thm</h1>
+ <p class="lead">Numerators for the two axes of a rational orthogonal frame.</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
+ <pre><code>node src/cli.mjs theorem examples/realization.thm</code></pre><p>Expected in the example atlas · Symbolically checked equations · vanish, duplicate, orthogonal, leakage</p>
+ <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
+ <h2>Program</h2><pre><code># Numerators for the two axes of a rational orthogonal frame.
+def three(x:R) = x+x+x
+def four(x:R) = x+x+x+x
+def readout(x:R,y:R) = four(x)-three(y)
+def companion(x:R,y:R) = three(x)+four(y)
+
+theorem vanish(z:R) : readout(three(z),four(z)) = z-z
+  normalize
+
+theorem duplicate(x:R) : readout(x,x) = x
+  normalize
+
+theorem orthogonal(x:R,y:R) : readout(x,y)*readout(x,y)+companion(x,y)*companion(x,y) = four(four(x*x+y*y))+three(three(x*x+y*y))
+  normalize
+
+# In the original frame rounding can introduce fresh readout.
+theorem leakage(z:R,e:R,h:R) : readout(three(z)+e,four(z)+h) = readout(e,h)
+  normalize
+</code></pre>
+ <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#theorem">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

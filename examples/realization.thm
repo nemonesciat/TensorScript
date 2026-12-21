@@ -1,0 +1,18 @@
+# Numerators for the two axes of a rational orthogonal frame.
+def three(x:R) = x+x+x
+def four(x:R) = x+x+x+x
+def readout(x:R,y:R) = four(x)-three(y)
+def companion(x:R,y:R) = three(x)+four(y)
+
+theorem vanish(z:R) : readout(three(z),four(z)) = z-z
+  normalize
+
+theorem duplicate(x:R) : readout(x,x) = x
+  normalize
+
+theorem orthogonal(x:R,y:R) : readout(x,y)*readout(x,y)+companion(x,y)*companion(x,y) = four(four(x*x+y*y))+three(three(x*x+y*y))
+  normalize
+
+# In the original frame rounding can introduce fresh readout.
+theorem leakage(z:R,e:R,h:R) : readout(three(z)+e,four(z)+h) = readout(e,h)
+  normalize

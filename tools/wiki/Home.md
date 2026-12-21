@@ -110,3 +110,5 @@ This reference follows the source revision in the same checkout. The displayed d
 [Mathematical proof canvas and Lean export](Proof-Canvas.md)
 
 [Live laboratory nodes and connected simulations](Live-Labs.md)
+
+[Arithmetic realizations](Arithmetic-Realizations.md)

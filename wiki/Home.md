@@ -111,6 +111,8 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Live laboratory nodes and connected simulations](Live-Labs.md)
 
+[Arithmetic realizations](Arithmetic-Realizations.md)
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)

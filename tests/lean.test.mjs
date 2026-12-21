@@ -248,3 +248,16 @@ test('Lean checks affine swaps and both residuals', { skip: !process.env.LEAN_BI
   assert.equal(r.status, 0, r.stdout + r.stderr)
   assert.doesNotMatch(r.stdout, /sorryAx|native_decide/)
 })
+
+test('arithmetic realization readout and leakage', () => {
+  const proof = theoremProgram(loadProof('examples/realization.thm'))
+  assert.equal(proof.lean, loadProof('lean/Realization.lean'))
+  assert.throws(() =>
+    theoremProgram(proof.report.source.replace('= readout(e,h)', '= readout(h,e)')),
+  )
+})
+test('Lean checks realization formulas', { skip: !process.env.LEAN_BIN }, () => {
+  const r = spawnSync(process.env.LEAN_BIN, ['lean/Realization.lean'], { encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+  assert.doesNotMatch(r.stdout, /sorryAx|native_decide/)
+})

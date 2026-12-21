@@ -9,6 +9,15 @@
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/algebra/"
   },
   {
+    "id": "wiki/Arithmetic-Realizations.md",
+    "title": "Arithmetic realizations",
+    "summary": "What changes when we round between two operations? Read a pair as 4x − 3y. Write a value z as (3z, 4z). Reading immediately after writing gives zero, so an exact centered update that uses only this readout…",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Arithmetic-Realizations.md",
+    "group": "Wiki",
+    "keys": "arithmetic-realizations",
+    "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/arithmetic-realizations/"
+  },
+  {
     "id": "wiki/Atlas.md",
     "title": "Manifold construction studio",
     "summary": "Each tile is a copy of $[-1,1]^2$ with coordinates $(u,v)$. East and west fix $u$ and use $t=v$. North and south fix $v$ and use $t=u$. Identify two open edges by $t' = s t$ with $s=1$ or $-1$. Unpaired…",
@@ -1996,6 +2005,18 @@
     "command": "node src/cli.mjs bounds examples/rank.bounds",
     "expected": "Conditional goal follows",
     "url": "https://nemonesciat.github.io/TensorScript/examples/rank.bounds/"
+  },
+  {
+    "id": "examples/realization.thm",
+    "title": "realization.thm",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm",
+    "summary": "Numerators for the two axes of a rational orthogonal frame.",
+    "group": "Example",
+    "keys": "theorem Symbolically checked equations · vanish, duplicate, orthogonal, leakage",
+    "code": true,
+    "command": "node src/cli.mjs theorem examples/realization.thm",
+    "expected": "Symbolically checked equations · vanish, duplicate, orthogonal, leakage",
+    "url": "https://nemonesciat.github.io/TensorScript/examples/realization.thm/"
   },
   {
     "id": "examples/reconstruction.thm",

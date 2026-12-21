@@ -1,0 +1,98 @@
+{
+  "format": "tensorscript/equations/1",
+  "source": "# Numerators for the two axes of a rational orthogonal frame.\ndef three(x:R) = x+x+x\ndef four(x:R) = x+x+x+x\ndef readout(x:R,y:R) = four(x)-three(y)\ndef companion(x:R,y:R) = three(x)+four(y)\n\ntheorem vanish(z:R) : readout(three(z),four(z)) = z-z\n  normalize\n\ntheorem duplicate(x:R) : readout(x,x) = x\n  normalize\n\ntheorem orthogonal(x:R,y:R) : readout(x,y)*readout(x,y)+companion(x,y)*companion(x,y) = four(four(x*x+y*y))+three(three(x*x+y*y))\n  normalize\n\n# In the original frame rounding can introduce fresh readout.\ntheorem leakage(z:R,e:R,h:R) : readout(three(z)+e,four(z)+h) = readout(e,h)\n  normalize\n",
+  "proof": [
+    {
+      "kind": "theorem",
+      "name": "vanish",
+      "line": 7,
+      "rule": "normalize",
+      "terms": 26,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "readout(three(z),four(z)) = z-z"
+    },
+    {
+      "kind": "theorem",
+      "name": "duplicate",
+      "line": 10,
+      "rule": "normalize",
+      "terms": 8,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "readout(x,x) = x"
+    },
+    {
+      "kind": "theorem",
+      "name": "orthogonal",
+      "line": 13,
+      "rule": "normalize",
+      "terms": 148,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "readout(x,y)*readout(x,y)+companion(x,y)*companion(x,y) = four(four(x*x+y*y))+three(three(x*x+y*y))"
+    },
+    {
+      "kind": "theorem",
+      "name": "leakage",
+      "line": 17,
+      "rule": "normalize",
+      "terms": 38,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "readout(three(z)+e,four(z)+h) = readout(e,h)"
+    }
+  ],
+  "targets": [
+    {
+      "name": "vanish",
+      "dependencies": [
+        "vanish"
+      ],
+      "totalTerms": 26,
+      "peakTerms": 26,
+      "applications": 0
+    },
+    {
+      "name": "duplicate",
+      "dependencies": [
+        "duplicate"
+      ],
+      "totalTerms": 8,
+      "peakTerms": 8,
+      "applications": 0
+    },
+    {
+      "name": "orthogonal",
+      "dependencies": [
+        "orthogonal"
+      ],
+      "totalTerms": 148,
+      "peakTerms": 148,
+      "applications": 0
+    },
+    {
+      "name": "leakage",
+      "dependencies": [
+        "leakage"
+      ],
+      "totalTerms": 38,
+      "peakTerms": 38,
+      "applications": 0
+    }
+  ],
+  "evidence": "symbolic",
+  "cost": {
+    "totalTerms": 220,
+    "peakTerms": 148,
+    "applications": 0
+  }
+}
