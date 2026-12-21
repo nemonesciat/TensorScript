@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Exact witnesses and counterexamples](Finite-Evidence.md)
+
 [Predicting the order of gradient updates](Schedule-Order.md)
 
 [Recovering laws from perturbations](Reconstruction.md)

@@ -607,6 +607,11 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`maps`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/examples.ts#L1) · value
 
+## proofs/finite.ts
+
+- [`finiteEvidence(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/finite.ts#L4) · function
+- [`replayFiniteEvidence(source, report)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/finite.ts#L56) · function
+
 ## proofs/lean-input.ts
 
 - [`leanInput(text)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/lean-input.ts#L3) · function

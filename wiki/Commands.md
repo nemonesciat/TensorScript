@@ -4,13 +4,25 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[proof-path](#proof-path) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[proof-path](#proof-path) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## proof-path
 
 `proof-path examples/commuting.json`
 
 Find an adjacent-swap certificate of least height and then least area for two commuting matrix actions. See [Proof paths](Proof-Paths.md).
+
+## evidence
+
+`evidence examples/logic.swap.tsr > report.json`
+
+Record exact finite checks. See [Finite evidence](Finite-Evidence.md).
+
+## replay-evidence
+
+`replay-evidence examples/logic.swap.tsr report.json`
+
+Recompute and compare the entire report against the supplied source.
 
 ## proof-replay
 

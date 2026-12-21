@@ -70,6 +70,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [dual.pullback](Library-dual-pullback.md) · Library
 - [einstein](Frames.md#einstein) · Frames
 - [end](Definitions.md#end) · Definitions
+- [evidence](Commands.md#evidence) · Commands
 - [exists](Definitions.md#exists) · Definitions
 - [exp](Frames.md#exp) · Frames
 - [expand](Definitions.md#expand) · Definitions
@@ -177,6 +178,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [refineScan](Discovery.md) · Discovery
 - [reframe](Frames.md#reframe) · Frames
 - [reliefLab](Live-Labs.md) · Live-Labs
+- [replay-evidence](Commands.md#replay-evidence) · Commands
 - [representation.action](Library-representation-action.md) · Library
 - [representation.exterior](Library-representation-exterior.md) · Library
 - [representation.symmetric](Library-representation-symmetric.md) · Library

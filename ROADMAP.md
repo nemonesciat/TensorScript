@@ -1,5 +1,7 @@
 # TensorScript development contract
 
+**Finite evidence** · [Replay integer assertions](wiki/Finite-Evidence.md) with ordered slots, exact values and one-based coordinates. Next, check agreement between finite evaluation, symbolic substitution and Lean export on a common corpus.
+
 **Implemented experiments** · [Operation metadata and prover review](PROVER.md) covers the six numerical wire operations in L1. [Proof paths](wiki/Proof-Paths.md) gives a finite rewrite search, independent replay and one Lean optimality proof. The general roadmap remains open.
 
 
