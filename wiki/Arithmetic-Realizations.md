@@ -79,6 +79,12 @@ A moving pulse can remember which way its internal phase winds. [Paper XXXVIII](
 
 Both checks work with ordered products. They do not assume the field equations or prove the existence of a pulse. The continuum argument and the exact barrier require the manuscript hypotheses.
 
+## Massless waves and inertial probes
+
+A nonlinear field connecting two distinct vacua can move with energy E and momentum P satisfying E² − P² = M² in units with wave speed one. The ordered product in `orderedRest` also contains PE − EP. It cancels for scalar energy and momentum. The identity alone cannot establish the existence of the moving field.
+
+[Paper XXXIX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf) probes an unknown angular metric f by changing the known interaction. Two complementary weights 1 ± t give readings whose sum isolates the baseline and whose difference isolates the weighted term. `probeBaseline` and `probeContrast` check the integrands with ordered products. Continuum recovery requires a separating family of calibrated probes.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)

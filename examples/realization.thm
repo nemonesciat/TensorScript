@@ -137,3 +137,16 @@ theorem splitCharge(a:R,b:R) : (a+b)*(a+b)*(a+b)-a*a*a-b*b*b = mixedCube(a,b)
 def twiceEnergy(h:R,p:R) = h+p*p
 theorem boostCurvature(h:R,p:R,d:R) : twiceEnergy(h,p+d)+twiceEnergy(h,p-d)-twiceEnergy(h,p)-twiceEnergy(h,p) = d*d+d*d
   normalize
+
+# Rest and moving energies. Opposite product orders are kept separate.
+def restFactor(e:R,p:R) = (e+p)*(e-p)
+theorem orderedRest(e:R,p:R) : restFactor(e,p) = e*e-p*p+p*e-e*p
+  normalize
+
+# Even and odd contributions of two complementary inertia probes.
+def probeSum(f:R,t:R) = f+t*f
+theorem probeContrast(f:R,t:R) : probeSum(f,t)-probeSum(f,0-t) = t*f+t*f
+  normalize
+
+theorem probeBaseline(f:R,t:R) : probeSum(f,t)+probeSum(f,0-t) = f+f
+  normalize

@@ -289,4 +289,29 @@ theorem ts_boostCurvature (v_h : R) (v_p : R) (v_d : R) :
 
 #print axioms ts_boostCurvature
 
+def ts_restFactor (v_e : R) (v_p : R) : R := ((v_e + v_p) * (v_e - v_p))
+
+theorem ts_orderedRest (v_e : R) (v_p : R) :
+    (ts_restFactor v_e v_p) = ((((v_e * v_e) - (v_p * v_p)) + (v_p * v_e)) - (v_e * v_p)) := by
+  try simp only [ts_restFactor]
+  all_goals grind
+
+#print axioms ts_orderedRest
+
+def ts_probeSum (v_f : R) (v_t : R) : R := (v_f + (v_t * v_f))
+
+theorem ts_probeContrast (v_f : R) (v_t : R) :
+    ((ts_probeSum v_f v_t) - (ts_probeSum v_f ((0 : R) - v_t))) = ((v_t * v_f) + (v_t * v_f)) := by
+  try simp only [ts_probeSum]
+  all_goals grind
+
+#print axioms ts_probeContrast
+
+theorem ts_probeBaseline (v_f : R) (v_t : R) :
+    ((ts_probeSum v_f v_t) + (ts_probeSum v_f ((0 : R) - v_t))) = (v_f + v_f) := by
+  try simp only [ts_probeSum]
+  all_goals grind
+
+#print axioms ts_probeBaseline
+
 end TensorScript.Equations
