@@ -61,6 +61,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [dim](Exact.md#dim) · Exact
 - [discover](Commands.md#discover) · Commands
 - [discover](Discovery.md) · Discovery
+- [disk-curvature](Commands.md#disk-curvature) · Commands
 - [div](Charts.md#div) · Charts
 - [div](Frames.md#div) · Frames
 - [divergence](Frames.md#divergence) · Frames
@@ -234,4 +235,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.51.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.52.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

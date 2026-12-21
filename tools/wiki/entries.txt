@@ -148,6 +148,7 @@ check|check examples/pullback.tsr|Test assertions without printing all intermedi
 debug|debug examples/nested-jacobi.tsr J|Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
 ir|ir examples/ricci.tsr|Emit a replayable mathematical graph. Use .live for live networks.
 metric|metric examples/metric-chart-1.tsr|Derive metric compatibility, curvature and divergence exactly.
+disk-curvature|disk-curvature examples/geodesic-atlas-1.tsr|Sample a new conformal metric on Atlas or Gluing disks. See Studio Views.
 views|views examples/typed-slots.tsr|Inspect ordered tensor slots, component planes and geometric requirements.
 ports|ports examples/geodesic-atlas-1.tsr|Inspect typed geometry ports and the source that defines them.
 link-disks|link-disks examples/geodesic-atlas-1.tsr examples/glue-fields-1.tsr|Print receiver source with the provider disk geometry.

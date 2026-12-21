@@ -195,3 +195,11 @@ Each route has its own denominator. Left and Right are multiplied by the other d
 [Shared geometry ports](wiki/Shared-Geometry.md) type and replay the disk link between Geodesic Atlas and Tensor Gluing.
 
 [Studio view contracts](wiki/Studio-Views.md) preserve named slots and component indices when selecting a display.
+
+## Disk curvature in the Geometry layout
+
+[Open Geometry](https://nemonesciat.github.io/Tensor-Space/workshop-095.html#geometryStudio). Atlas and Gluing use their last applied programs. Link disks explicitly to share centers and radius. Each program retains its own tensor. Results distinguish a point comparison from regional compatibility. The Curvature editor builds an auxiliary metric from the **Atlas** disks only. Its strength changes the displayed field without rewriting the atlas or changing the metric used by either lab.
+
+Run `tsr disk-curvature examples/geodesic-atlas-1.tsr` or provide a glue-fields program. The default strength is 0.6. The API `diskCurvature(source,strength)` accepts −2 through 2 and returns `sample([x,y])` and `grid(width)` for 4–128 columns. The grid samples cell centers west to east in rows from north to south. Angles are in radians.
+
+For disk radius r, set f = strength × (r/π) × mean(h). On the unit sphere each h is the dot product with the unit center direction. On the flat square torus use (cos(x−a) + cos(y−b))/2 for center (a,b). These smooth modes satisfy Δh = −2h on the sphere and Δh = −h on the torus. For the new metric exp(2f)g the area factor is exp(2f), Gaussian curvature is exp(−2f)(K₀−Δf), and scalar curvature is twice that value. At strength zero K₀ is one on the unit sphere and zero on the torus. Grid sums require the reference area element as well as the area factor. The numerical integral test checks consistency with Gauss–Bonnet.

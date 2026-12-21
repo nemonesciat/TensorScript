@@ -140,6 +140,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`directional(terms, x, y)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L31) · function
 - [`coefficients(terms)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L73) · function
 
+## fields/disk-curvature.ts
+
+- [`diskCurvature(source, strength?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/disk-curvature.ts#L5) · function
+
 ## fields/dynamics.ts
 
 - [`Evolution`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L5) · type
@@ -614,4 +618,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.51.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.52.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
