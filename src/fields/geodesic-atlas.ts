@@ -91,15 +91,13 @@ const residual = (a: number[], b: number[]) => Math.max(...a.map((x, i) => Math.
 export function chartDistance(surface: AtlasPlan['surface'], [x, y]: number[], [u, v]: number[]) {
   return surface === 'torus'
     ? Math.hypot(wrapAngle(x - u), wrapAngle(y - v))
-    : 2 *
-        Math.asin(
-          Math.sqrt(
-            Math.min(
-              1,
-              Math.sin((y - v) / 2) ** 2 + Math.cos(y) * Math.cos(v) * Math.sin((x - u) / 2) ** 2,
-            ),
-          ),
-        )
+    : Math.atan2(
+        Math.hypot(
+          Math.cos(v) * Math.sin(u - x),
+          Math.cos(y) * Math.sin(v) - Math.sin(y) * Math.cos(v) * Math.cos(u - x),
+        ),
+        Math.sin(y) * Math.sin(v) + Math.cos(y) * Math.cos(v) * Math.cos(u - x),
+      )
 }
 // Columns of d exp in the same orthonormal frame at the probe.
 // Radial derivative has length one, transverse derivative has length sin(r)/r.

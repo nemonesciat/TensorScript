@@ -1,0 +1,11 @@
+glueFields Equator
+surface = sphere
+A = -1,-0.35
+B = 0,0.85
+C = 1,-0.35
+radius = 1.65
+fieldA = I:1 R:0,1 P:1
+fieldB = I:2,0,-1 R:0,1 H:-1
+fieldC = I:1,0,2 R:0,1 P:1
+mode = strict
+grid = 80

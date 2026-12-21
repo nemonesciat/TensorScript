@@ -148,6 +148,7 @@ check|check examples/pullback.tsr|Test assertions without printing all intermedi
 debug|debug examples/nested-jacobi.tsr J|Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
 ir|ir examples/ricci.tsr|Emit a replayable mathematical graph. Use .live for live networks.
 metric|metric examples/metric-chart-1.tsr|Derive metric compatibility, curvature and divergence exactly.
+glue-fields|glue-fields examples/glue-fields-1.tsr|Compare polynomial tensor fields across all normal disk overlaps.
 geodesic-atlas|geodesic-atlas examples/geodesic-atlas-1.tsr|Resolve chart transitions and mixed tensor components at a common probe.
 neighborhood|neighborhood examples/neighborhood-1.tsr|Sample a geodesic fan, locate candidate conjugate points and compare local Jacobi expansions.
 covariant-taylor|covariant-taylor examples/covariant-taylor-1.tsr|Transport tensors back to the path origin and compare covariant Taylor predictions.

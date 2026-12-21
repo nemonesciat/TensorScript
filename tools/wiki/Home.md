@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Tensor gluing on overlapping regions](Tensor-Gluing.md)
+
 [Geodesic atlas and cut loci](Geodesic-Atlas.md)
 
 [Geodesic neighborhoods and reconstruction](Geodesic-Neighborhoods.md)

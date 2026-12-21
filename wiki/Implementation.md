@@ -188,12 +188,22 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`atlasSource(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L18) · function
 - [`atlasPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L30) · function
 - [`chartDistance(surface, [x, y], [u, v])`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L91) · function
-- [`geodesicAtlas(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L144) · function
+- [`geodesicAtlas(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L142) · function
 
 ## fields/geometry.ts
 
 - [`Result`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L23) · type
 - [`geometry(source, probe?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L43) · function
+
+## fields/gluing.ts
+
+- [`isGluing(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L9) · function
+- [`reduceField(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L13) · function
+- [`gluingPlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L35) · function
+- [`gluingSource(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L76) · function
+- [`gluingProbe(p, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L92) · function
+- [`glueFields(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L120) · function
+- [`resolvedField(run, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L190) · function
 
 ## fields/holonomy.ts
 
@@ -373,11 +383,15 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`tidalHistory(field, velocity, duration, steps?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L54) · function
 - [`frozenCloud(ric, direction, duration)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L135) · function
 
+## gluing-examples.ts
+
+- [`gluingExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/gluing-examples.ts#L1) · value
+
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L31) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L49) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L131) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L33) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L51) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L139) · function
 
 ## language/abstract.ts
 
@@ -583,4 +597,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.48.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.49.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

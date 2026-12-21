@@ -50,6 +50,9 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [geodesic-atlas-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geodesic-atlas-3.tsr) | `geodesicAtlas` | Unresolved or conflicting |
 | [geometry.pullMetric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.pullMetric.tsr) | `run` | pass, pass |
 | [geometry.ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geometry.ricci.tsr) | `run` | pass |
+| [glue-fields-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/glue-fields-1.tsr) | `glueFields` | conflict on chart overlaps |
+| [glue-fields-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/glue-fields-2.tsr) | `glueFields` | compatible on chart overlaps |
+| [glue-fields-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/glue-fields-3.tsr) | `glueFields` | conflict on chart overlaps |
 | [gluing.proof](https://github.com/nemonesciat/TensorScript/blob/main/examples/gluing.proof) | `proof` | open · 1 open inputs |
 | [gram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/gram.tsr) | `geometry` | 10 numerical nodes |
 | [inspect-mixed.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/inspect-mixed.tsr) | `inspection` | 2 Taylor probes |
@@ -130,4 +133,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.48.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.49.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

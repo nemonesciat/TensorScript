@@ -213,3 +213,5 @@ Original software is available under the [MIT License](LICENSE), copyright © 20
 [Neighborhood programs](wiki/Geodesic-Neighborhoods.md) reconstruct angular separation and normal-coordinate metric coefficients from a metric jet at one center. Compare through degree seven with independently traced geodesics.
 
 [Geodesic atlas programs](wiki/Geodesic-Atlas.md) compose normal chart transitions, check a mixed tensor at one point and locate competing shortest paths on the unit sphere and flat torus.
+
+[Tensor gluing](wiki/Tensor-Gluing.md) compares polynomial endomorphism fields across open chart overlaps and constructs smooth blends on their union.

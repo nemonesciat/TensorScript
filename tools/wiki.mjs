@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { abstractReason } from '../src/abstract.ts'
+import { isGluing, glueFields } from '../src/fields/gluing.ts'
 import { isGeodesicAtlas, geodesicAtlas } from '../src/fields/geodesic-atlas.ts'
 import { isNeighborhood, neighborhood } from '../src/fields/neighborhood.ts'
 import { isCovariantTaylor, covariantTaylor } from '../src/fields/covariant-taylor.ts'
@@ -127,6 +128,10 @@ for (const [name, page] of pages) {
   for (const block of page.matchAll(/```live\n([\s\S]*?)\n```/g)) live(block[1], 0)
   if (writers.has(name)) continue // Example files are checked by domain below.
   for (const block of page.matchAll(/```text\n([\s\S]*?)\n```/g)) {
+    if (isGluing(block[1])) {
+      glueFields(block[1])
+      continue
+    }
     if (isGeodesicAtlas(block[1])) {
       geodesicAtlas(block[1])
       continue
@@ -219,6 +224,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isGluing(src)) {
+    mode = 'glueFields'
+    caption = glueFields(src).status + ' on chart overlaps'
   } else if (isGeodesicAtlas(src)) {
     mode = 'geodesicAtlas'
     caption = geodesicAtlas(src).result?.compatible
