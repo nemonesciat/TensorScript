@@ -21,3 +21,9 @@ See also [Schedule order](Schedule-Order.md).
 With offsets, constantSecond leaves a bias but no input dependence. The errorChannel theorem says exactly how a write error reenters the next score. Rounding occurs before the cancellation. It preserves a decision about the sign of the write. It cannot recover an already erased state.
 
 For a threshold controller, one reset bit suffices to funnel every finite grid trajectory into the intended code. Empty inputs choose a default. Multiple active labels raise the bit. A raised bit forces the default on the next step. [ATG.Entire](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Entire.lean) verifies the Boolean controller. The lattice trapping argument and the unbounded-tape construction are written proofs in the paper.
+
+## Revision 3 · What information crossed the rounding step?
+
+For F(x) = Ax+b write e(x) = Q(F(x))−F(x). The errorFactor and errorDifference theorems expand the next pre-rounding value. When A² = 0 the only input-dependent term left is Ae(x). On periodic states even this projected error must be injective, since two rounded steps permute those states. Losing any two of their distinctions would merge their successors.
+
+The telescope identity is the local step of a rank-one construction. Label state j by j leading ones followed by zeros. Use successive differences of a prescribed transition table as the weights of a scalar readout. The prefix sum plus the initial value recovers the desired label. A bank of thresholds writes it back in the same code. [ATG.RankOneOrder](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RankOneOrder.lean) checks the finite prefix calculation, time iteration, integer threshold and error injectivity. The paper proves when a change of frame and grid origin implements this scheme with a fixed linear tensor.

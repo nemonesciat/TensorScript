@@ -75,4 +75,29 @@ theorem ts_errorChannel (v_a : R) (v_z : R) (v_e : R) (v_h : R) (v_b : R) :
 
 #print axioms ts_errorChannel
 
+def ts_delta (v_x : R) (v_y : R) : R := (v_y - v_x)
+
+theorem ts_telescope (v_x : R) (v_y : R) (v_z : R) :
+    ((ts_delta v_x v_y) + (ts_delta v_y v_z)) = (ts_delta v_x v_z) := by
+  try simp only [ts_delta]
+  all_goals grind
+
+#print axioms ts_telescope
+
+def ts_affineStep (v_a : R) (v_x : R) (v_b : R) : R := ((v_a * v_x) + v_b)
+
+theorem ts_errorFactor (v_a : R) (v_x : R) (v_b : R) (v_e : R) :
+    (ts_affineStep v_a ((ts_affineStep v_a v_x v_b) + v_e) v_b) = ((((v_a * v_a) * v_x) + ((v_a * v_b) + v_b)) + (v_a * v_e)) := by
+  try simp only [ts_affineStep]
+  all_goals grind
+
+#print axioms ts_errorFactor
+
+theorem ts_errorDifference (v_a : R) (v_x : R) (v_y : R) (v_b : R) (v_e : R) (v_h : R) :
+    ((ts_affineStep v_a ((ts_affineStep v_a v_x v_b) + v_e) v_b) - (ts_affineStep v_a ((ts_affineStep v_a v_y v_b) + v_h) v_b)) = (((v_a * v_a) * (v_x - v_y)) + (v_a * (v_e - v_h))) := by
+  try simp only [ts_affineStep]
+  all_goals grind
+
+#print axioms ts_errorDifference
+
 end TensorScript.Equations

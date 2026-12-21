@@ -28,3 +28,16 @@ theorem decodedScore(a:R,x:R,b:R) : score(a,x,x,b) = a*x+b
 # The next exact read depends only on rounding discrepancy and the bias.
 theorem errorChannel(a:R,z:R,e:R,h:R,b:R) : score(a,three(z)+e,four(z)+h,b) = a*readout(e,h)+b
   normalize
+
+# Prefix scores and the two-step projected error identity.
+def delta(x:R,y:R) = y-x
+theorem telescope(x:R,y:R,z:R) : delta(x,y)+delta(y,z) = delta(x,z)
+  normalize
+
+# Apply the affine update to an already rounded state.
+def affineStep(a:R,x:R,b:R) = a*x+b
+theorem errorFactor(a:R,x:R,b:R,e:R) : affineStep(a,affineStep(a,x,b)+e,b) = a*a*x + (a*b+b) + a*e
+  normalize
+
+theorem errorDifference(a:R,x:R,y:R,b:R,e:R,h:R) : affineStep(a,affineStep(a,x,b)+e,b)-affineStep(a,affineStep(a,y,b)+h,b) = a*a*(x-y)+a*(e-h)
+  normalize
