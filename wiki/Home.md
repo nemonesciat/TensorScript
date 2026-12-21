@@ -2,6 +2,8 @@
 
 [Guided language and proof roadmap](https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md) · [Studio roadmap](https://github.com/nemonesciat/Tensor-Space/blob/main/ROADMAP.md)
 
+[Shared geometry and typed ports](Shared-Geometry.md)
+
 [Tensor gluing on overlapping regions](Tensor-Gluing.md)
 
 [Geodesic atlas and cut loci](Geodesic-Atlas.md)
@@ -101,4 +103,4 @@ This reference follows the source revision in the same checkout. The displayed d
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.49.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.50.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

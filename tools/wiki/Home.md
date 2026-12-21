@@ -2,6 +2,8 @@
 
 [Guided language and proof roadmap](https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md) · [Studio roadmap](https://github.com/nemonesciat/Tensor-Space/blob/main/ROADMAP.md)
 
+[Shared geometry and typed ports](Shared-Geometry.md)
+
 [Tensor gluing on overlapping regions](Tensor-Gluing.md)
 
 [Geodesic atlas and cut loci](Geodesic-Atlas.md)

@@ -4,7 +4,7 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## run
 
@@ -35,6 +35,18 @@ Emit a replayable mathematical graph. Use .live for live networks.
 `metric examples/metric-chart-1.tsr`
 
 Derive metric compatibility, curvature and divergence exactly.
+
+## ports
+
+`ports examples/geodesic-atlas-1.tsr`
+
+Inspect typed geometry ports and the source that defines them.
+
+## link-disks
+
+`link-disks examples/geodesic-atlas-1.tsr examples/glue-fields-1.tsr`
+
+Print receiver source with the provider disk geometry.
 
 ## glue-fields
 
@@ -259,4 +271,4 @@ assert baseline = two
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.49.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.50.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

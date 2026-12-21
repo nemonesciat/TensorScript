@@ -217,3 +217,5 @@ Original software is available under the [MIT License](LICENSE), copyright © 20
 [Geodesic atlas programs](wiki/Geodesic-Atlas.md) compose normal chart transitions, check a mixed tensor at one point and locate competing shortest paths on the unit sphere and flat torus.
 
 [Tensor gluing](wiki/Tensor-Gluing.md) compares polynomial endomorphism fields across open chart overlaps and constructs smooth blends on their union.
+
+[Shared geometry ports](wiki/Shared-Geometry.md) type and replay the disk link between Geodesic Atlas and Tensor Gluing.

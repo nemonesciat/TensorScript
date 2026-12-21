@@ -122,6 +122,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [lean](Commands.md#lean) · Commands
 - [leftLab](Live-Labs.md) · Live-Labs
 - [library](Commands.md#library) · Commands
+- [link-disks](Commands.md#link-disks) · Commands
 - [live](Commands.md#live) · Commands
 - [local](Commands.md#local) · Commands
 - [logic.swap](Library-logic-swap.md) · Library
@@ -157,6 +158,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [partial](Charts.md#partial) · Charts
 - [pi](Frames.md#pi) · Frames
 - [polynomial](Charts.md#polynomial) · Charts
+- [ports](Commands.md#ports) · Commands
 - [primePart](Exact.md#primepart) · Exact
 - [project](Frames.md#project) · Frames
 - [proof](Commands.md#proof) · Commands
@@ -231,4 +233,4 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.49.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.50.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

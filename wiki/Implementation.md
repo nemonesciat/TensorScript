@@ -303,6 +303,15 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`multiplyPoly(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L203) · function
 - [`fractionText(a, b, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L217) · function
 
+## fields/ports.ts
+
+- [`GeometryPort`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L6) · type
+- [`requirePort(name, expected, actual)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L18) · function
+- [`geometryIR(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L74) · function
+- [`readGeometryIR(value)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L111) · function
+- [`linkDisks(provider, receiver)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L119) · function
+- [`sampleSection(source, point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L127) · function
+
 ## fields/radial.ts
 
 - [`radialAlgebra(formula, formal?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/radial.ts#L49) · function
@@ -597,4 +606,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.49.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.50.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
