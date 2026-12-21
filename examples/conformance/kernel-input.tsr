@@ -1,0 +1,4 @@
+domain Rat
+space V = 3
+space W = 2
+A : V -> W = matrix(0,2,4,1,0,3)

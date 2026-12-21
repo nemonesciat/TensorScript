@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Linear algebra and change of basis](Linear-Algebra.md)
+
 [Scalar extension and nonzero assumptions](Scalar-Extension.md)
 
 [Exact scalar domains](Scalar-Domains.md) · [Mathematical conformance](Conformance.md) · [Exact witnesses and counterexamples](Finite-Evidence.md)

@@ -1,4 +1,5 @@
 import { scalarDomain } from './language/scalars.ts'
+import { isMinor, leanMinors } from './language/minors.ts'
 import { local } from './language/local.ts'
 import { executeValidated } from './language/runtime.ts'
 import { dimensions, literal, type Program, typeName } from './language/types.ts'
@@ -20,11 +21,23 @@ export function emitComponents(p: Program) {
     'namespace TensorScript',
     '-- Concrete ' + domain + ' components in row-major order.',
   ]
+  let chars = 120000
   let budget = 12000
   for (const [i, n] of p.nodes.entries()) {
     const [r, c] = dimensions(p, n)
     const parent = (k: number, j: number) => names.get(n.args[k]) + '_' + j
+    const expanded = isMinor(n.op)
+      ? leanMinors(
+          p,
+          n,
+          values[n.args[0]].map((_, k) => parent(0, k)),
+          (size) => {
+            if ((chars -= size) < 0) throw Error('Split the Lean expansion.')
+          },
+        )
+      : undefined
     function expression(j: number) {
+      if (expanded) return expanded[j]
       if (n.op === 'ord' || n.op === 'primePart') {
         const x = parent(0, 0),
           prime = parent(1, 0)

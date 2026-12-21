@@ -1,0 +1,7 @@
+domain Rat
+space U = 2
+space V = 2
+P : U -> V = matrix(2,1,0,3)
+A : V -> V = matrix(1,2,-3,4)
+x : V = vector(1,2)
+f : V* = covector(3,-1)

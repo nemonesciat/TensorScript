@@ -7,13 +7,23 @@ import { conform } from '../src/proofs/conformance.ts'
 import { polynomialLean } from '../src/proofs/polynomial-lean.ts'
 import { emitLean } from '../src/lean.ts'
 const file = (name) => readFileSync('examples/' + name + '.tsr', 'utf8')
-const pairs = ['duality', 'jacobi', 'swap', 'ricci', 'rational', 'inverse', 'metric-dual'].map(
-  (name) => ({
-    name,
-    source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
-    sample: file('conformance/' + name + '-input'),
-  }),
-)
+const pairs = [
+  'duality',
+  'jacobi',
+  'swap',
+  'ricci',
+  'rational',
+  'inverse',
+  'metric-dual',
+  'basis',
+  'cofactors',
+  'linear',
+  'kernel',
+].map((name) => ({
+  name,
+  source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
+  sample: file('conformance/' + name + '-input'),
+}))
 const commute =
   'space V = 2\nsymbol A,B : End(V)\nAB = compose(A,B)\nBA = compose(B,A)\nprove AB = BA'
 const maps = 'space V = 2\nA : V -> V = matrix(1,2,0,1)\nB : V -> V = matrix(1,0,3,1)'
@@ -31,6 +41,10 @@ for (const { name, source, sample } of pairs) {
         rational: 27,
         inverse: 40,
         'metric-dual': 27,
+        basis: 49,
+        cofactors: 48,
+        linear: 67,
+        kernel: 35,
       }[name],
     )
     assert.ok(r.claims.every((c) => c.closed && c.holds))
@@ -49,6 +63,11 @@ for (const { name, source, sample } of pairs) {
         assert.deepEqual(values.flat, ['5/3', '-1/6'])
         assert.deepEqual(values.sharp, ['1/2', '2/3'])
       }
+    }
+    if (name === 'kernel') {
+      const v = evaluate(compile(r.exact.source)).values
+      assert.deepEqual(v.k, ['6', '4', '-2'])
+      assert.deepEqual(v.z, ['0', '0'])
     }
     if (name === 'rational') {
       const values = evaluate(compile(r.exact.source)).values

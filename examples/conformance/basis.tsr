@@ -1,0 +1,17 @@
+domain Rat
+space U = 2
+space V = 2
+symbol P : U -> V
+symbol A : End(V)
+symbol x : V
+symbol f : V*
+assume invertible(P)
+y = rebase(x,P)
+g = rebase(f,P)
+before = pair(f,x)
+after = pair(g,y)
+B = rebase(A,P)
+s = trace(A)
+t = trace(B)
+prove after = before
+prove s = t

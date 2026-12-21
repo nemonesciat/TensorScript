@@ -12,12 +12,14 @@ import { readProgram, literal, coordinates, type Program, type Node } from './co
 import { tensorIR } from './ir.ts'
 import { offsets } from './language/wire.ts'
 import { factors } from './language/runtime.ts'
+import { isMinor, minors } from './language/minors.ts'
 import { fail } from './language/types.ts'
 
 export function usesAlgebra(p: Program) {
   return (
     p.nodes.some((n) => n.op === 'symbol') &&
-    (scalarDomain(p) === 'Rat' || p.nodes.some((n) => n.kind !== 'map' || n.wire || n.swaps))
+    (scalarDomain(p) === 'Rat' ||
+      p.nodes.some((n) => isMinor(n.op) || n.kind !== 'map' || n.wire || n.swaps))
   )
 }
 
@@ -178,47 +180,57 @@ export function algebraAt(
     const inputs = n.inputs.map((a) => memory.get(a.value)!)
     const [a, b] = inputs,
       symbol = components(n, n.shape, spend)
-    const values = Array.from({ length: rows * cols }, (_, i) => {
-      spend(1)
-      if (op === 'symbol') return lift(symbol(i))
-      if (literal(op)) return lift(constant(exact(n.inputs[i].value)))
-      let out = lift(new Map())
-      if (wire) {
-        for (const indices of offsets(wire, i)) {
-          let term = inputs[0][indices[0]]
-          for (let j = 1; j < indices.length && term.num.size; j++)
-            term = multiply(term, inputs[j][indices[j]])
-          out = append(out, term)
-        }
-        return out
-      }
-      if (op === 'ord' || op === 'primePart')
-        fail(line, 'Valuations are outside polynomial algebra.')
-      if (op === 'div') {
-        const { num, den } = b[0]
-        const divisor = ir.nodes.find((v) => v.name === n.args[1])!
-        if (!num.size) fail(line, 'Division by an identically zero expression.')
-        if (num.size === 1 && num.has(''))
-          return multiply(a[0], lift(product(den, constant(divide(1n, num.get('')!, line)))))
-        if (!divisor.nonzeroLine)
-          fail(
-            line,
-            'Use a nonzero constant divisor or declare assume nonzero(' +
-              divisor.name +
-              ') before division.',
-          )
-        rationalFunctions = true
-        return multiply(a[0], { num: den, den: num })
-      }
-      if (op === 'copy' || op === 'asRow' || op === 'asColumn') return a[i]
-      if (op === 'add' || op === 'sub') return add(a[i], b[i], op === 'sub' ? -1n : 1n)
-      if (op === 'trace') {
-        for (let j = 0; j < a.length; j += Math.sqrt(a.length) + 1) out = append(out, a[j])
-      } else
-        for (const [j, k] of factors(i, cols, a.length / rows))
-          out = append(out, multiply(a[j], b[k]))
-      return out
-    })
+    const values = isMinor(op)
+      ? minors<Value>(
+          n,
+          a,
+          ir.nodes.find((v) => v.name === n.args[0])!.matrixShape,
+          lift(unit),
+          (x) => multiply(lift(constant(-1n)), x),
+          multiply,
+          add,
+        )
+      : Array.from({ length: rows * cols }, (_, i) => {
+          spend(1)
+          if (op === 'symbol') return lift(symbol(i))
+          if (literal(op)) return lift(constant(exact(n.inputs[i].value)))
+          let out = lift(new Map())
+          if (wire) {
+            for (const indices of offsets(wire, i)) {
+              let term = inputs[0][indices[0]]
+              for (let j = 1; j < indices.length && term.num.size; j++)
+                term = multiply(term, inputs[j][indices[j]])
+              out = append(out, term)
+            }
+            return out
+          }
+          if (op === 'ord' || op === 'primePart')
+            fail(line, 'Valuations are outside polynomial algebra.')
+          if (op === 'div') {
+            const { num, den } = b[0]
+            const divisor = ir.nodes.find((v) => v.name === n.args[1])!
+            if (!num.size) fail(line, 'Division by an identically zero expression.')
+            if (num.size === 1 && num.has(''))
+              return multiply(a[0], lift(product(den, constant(divide(1n, num.get('')!, line)))))
+            if (!divisor.nonzeroLine)
+              fail(
+                line,
+                'Use a nonzero constant divisor or declare assume nonzero(' +
+                  divisor.name +
+                  ') before division.',
+              )
+            rationalFunctions = true
+            return multiply(a[0], { num: den, den: num })
+          }
+          if (op === 'copy' || op === 'asRow' || op === 'asColumn') return a[i]
+          if (op === 'add' || op === 'sub') return add(a[i], b[i], op === 'sub' ? -1n : 1n)
+          if (op === 'trace') {
+            for (let j = 0; j < a.length; j += Math.sqrt(a.length) + 1) out = append(out, a[j])
+          } else
+            for (const [j, k] of factors(i, cols, a.length / rows))
+              out = append(out, multiply(a[j], b[k]))
+          return out
+        })
     if (n.nonzeroLine && !values[0].num.size)
       fail(n.nonzeroLine, 'Contradictory assumption: ' + n.name + ' is identically zero.')
     if (variables && visit)

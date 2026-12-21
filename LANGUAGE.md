@@ -1,5 +1,7 @@
 # TensorScript exact and symbolic language
 
+[Linear algebra, basis conventions and exact row reduction](wiki/Linear-Algebra.md) covers the new top-level operators with explicit Int and Rat domains.
+
 [Metric chart grammar, operations and exact evidence](wiki/Metric-Charts.md)
 
 [Connection syntax and derivative rules](wiki/Connections.md)

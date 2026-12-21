@@ -1,3 +1,4 @@
+import { isMinor, minors } from './minors.ts'
 import { local } from './local.ts'
 import { offsets } from './wire.ts'
 import { dimensions, fail, literal, type Program, type Result } from './types.ts'
@@ -45,7 +46,20 @@ export function executeValidated(p: Program): Result {
       })
     } else {
       const [a, b] = args.map((s) => memory.get(s)!)
-      if (op === 'ord' || op === 'primePart')
+      if (isMinor(op))
+        out = minors<Exact>(
+          node,
+          a,
+          dimensions(
+            p,
+            p.nodes.find((v) => v.name === args[0])!,
+          ),
+          1n,
+          (x) => times(-1n, x),
+          times,
+          plus,
+        )
+      else if (op === 'ord' || op === 'primePart')
         out = [local(numerator(a[0]), numerator(b[0]), line)[op]]
       else if (op === 'div') out = [divide(a[0], b[0], line)]
       else if (op === 'copy' || op === 'asRow' || op === 'asColumn') out = a.slice()

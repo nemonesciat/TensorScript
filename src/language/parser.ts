@@ -1,3 +1,4 @@
+import { assumeInvertible } from './linear.ts'
 import { Products } from './products.ts'
 import { plan } from './wire.ts'
 import { resolveImport } from './imports.ts'
@@ -131,6 +132,13 @@ export function compile(source: string): Program {
           ...(extended ? { extension: 'Int' as const } : {}),
         })
       }
+      return
+    }
+    const invertible = /^assume\s+invertible\(\s*(\w+)\s*\)$/.exec(text)
+    if (invertible) {
+      if (current || checks.length || domain !== 'Rat')
+        fail(line, 'Declare invertibility in domain Rat before claims.')
+      assumeInvertible(invertible[1], global, spaces, line)
       return
     }
     const nonzero = /^assume\s+nonzero\(\s*(\w+)\s*\)$/.exec(text)
@@ -297,6 +305,7 @@ export function compile(source: string): Program {
       return
     }
     const expanded = lowerExpression(expr, name, expected, {
+      topLevel: !current && !origin,
       domain,
       names,
       functions,

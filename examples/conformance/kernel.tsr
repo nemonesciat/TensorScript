@@ -1,0 +1,17 @@
+domain Rat
+space V = 3
+space W = 2
+symbol A : V -> W
+a = minor(A,1 2,2 3)
+b = minor(A,1 2,1 3)
+c = minor(A,1 2,1 2)
+assume nonzero(c)
+e : V = vector(1,0,0)
+f : V = vector(0,1,0)
+g : V = vector(0,0,1)
+u = a[] e[^i] -> ^i
+v = b[] f[^i] -> ^i
+w = c[] g[^i] -> ^i
+k = add(sub(u,v),w)
+z = apply(A,k)
+prove z = zero

@@ -1,0 +1,20 @@
+domain Rat
+space V = 2
+space W = 2
+symbol A : V -> W
+symbol b : W
+symbol g : [V* V*]
+symbol h : [W* W*]
+assume invertible(A)
+assume invertible(g)
+assume invertible(h)
+x = solve(A,b)
+y = apply(A,x)
+D = adjoint(A,g,h)
+left = g[_i,_j] D[^j,_k] -> _i,_k
+right = A[^l,_i] h[_l,_k] -> _i,_k
+f = flat(h,b)
+z = sharp(h,f)
+prove y = b
+prove left = right
+prove z = b

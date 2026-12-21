@@ -1,0 +1,12 @@
+domain Int
+space V = 3
+symbol A : End(V)
+I = identity(V)
+d = det(A)
+B = adjugate(A)
+left = compose(A,B)
+right = d[] I[^i,_j] -> ^i,_j
+m = minor(A,1 2,1 2)
+n = minor(B,3,3)
+prove left = right
+prove m = n

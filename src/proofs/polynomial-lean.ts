@@ -1,6 +1,7 @@
 import { scalarDomain, dimensions, literal, sizesOf, coordinates, type Node } from '../core.ts'
 import { algebra } from '../algebra.ts'
 import { polynomialProgram } from './conformance.ts'
+import { isMinor, leanMinors } from '../language/minors.ts'
 import { fail } from '../language/types.ts'
 
 // Expand the original graph independently of polynomial normalization.
@@ -84,11 +85,13 @@ export function polynomialLean(source: string) {
   }
   for (const n of p.nodes) {
     const shape = sizesOf(p, n)
-    const entries = Array.from({ length: shape.reduce((a, b) => a * b, 1) }, (_, i) => {
-      const term = product(n, i)
-      charge(term.length)
-      return term
-    })
+    const entries = isMinor(n.op)
+      ? leanMinors(p, n, expressions.get(n.args[0])!, charge)
+      : Array.from({ length: shape.reduce((a, b) => a * b, 1) }, (_, i) => {
+          const term = product(n, i)
+          charge(term.length)
+          return term
+        })
     expressions.set(n.name, entries)
     if (n.nonzeroLine) {
       lines.push('-- nonzero ' + n.name + ' (line ' + n.nonzeroLine + ')')

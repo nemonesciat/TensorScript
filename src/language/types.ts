@@ -4,6 +4,9 @@ export type Space = { name: string; dimension: number; line: number }
 export type Slots = { axes?: string[]; upper: string | null; lower: string | null }
 export type Kind = 'tensor' | 'map' | 'vector' | 'covector' | 'scalar'
 export type Op =
+  | 'det'
+  | 'minor'
+  | 'adjugate'
   | 'symbol'
   | 'tensor'
   | 'wire'
@@ -28,6 +31,7 @@ export type Op =
   | 'copy'
 export type Wire = { order: string[]; sizes: number[]; free: number; inputs: number[][] }
 export type Node = {
+  selection?: { rows: number[]; cols: number[] }
   extension?: 'Int'
   nonzeroLine?: number
   swaps?: { i: number; j: number; sign: 1 | -1; line: number }[]

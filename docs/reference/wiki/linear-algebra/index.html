@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear algebra and change of basis · TensorScript</title><meta name="description" content="A change of basis changes the numbers printed for a tensor. To check what survives, transport both a vector and a functional, then evaluate their…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/linear-algebra/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Linear algebra and change of basis","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/linear-algebra/","description":"A change of basis changes the numbers printed for a tensor. To check what survives, transport both a vector and a functional, then evaluate their…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Linear-Algebra.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="linear-algebra-and-change-of-basis">Linear algebra and change of basis</h1><p>A change of basis changes the numbers printed for a tensor. To check what survives, transport both a vector and a functional, then evaluate their pairing.</p>
+<h2 id="one-vector-two-coordinate-systems">One vector, two coordinate systems</h2><p>The columns of P give the new basis U in old coordinates V. Thus x = P y. In the new coordinates the vector is y = P⁻¹x and the row of coefficients of f is g = fP.</p>
+<pre><code class="language-text">domain Rat
+space U = 2
+space V = 2
+P : U -&gt; V = matrix(2,1,0,3)
+x : V = vector(1,2)
+f : V* = covector(3,-1)
+y : U = rebase(x,P)
+g : U* = rebase(f,P)
+before = pair(f,x)
+after = pair(g,y)
+assert after = before
+</code></pre>
+<p>The vector becomes (1/6, 2/3) and the functional becomes (6, 0). Both pairings give 1. Distinct space names help the checker catch a pairing of new and old components.</p>
+<p>For A from V to W and Q from Z to W, <code>rebase(A,P,Q)</code> returns Q⁻¹AP from U to Z. For an endomorphism use one map P to obtain P⁻¹AP. A covariant form becomes PᵀgP. Higher ranks follow the same rule on every original slot. Give one square basis map per old space to change. Unmentioned slots keep their coordinates. A repeated old space takes the same map in every occurrence. Self-maps are allowed but the type alone then cannot distinguish frames.</p>
+<h2 id="exact-operators">Exact operators</h2><p>Use an explicit domain and top-level calculations. Calls may nest. The existing limits of 1 through 8 coordinates per space, 40 expanded definitions and bounded symbolic work still apply. Give each symbolic inverse or basis map a guard before use. Either write <code>assume invertible(P)</code> or define <code>d = det(P)</code> and write <code>assume nonzero(d)</code>. Both produce a nonzero determinant premise. Concrete calculations check the determinant automatically. A singular basis fails even for a lower slot.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>det(A)</td>
+<td>Coordinate determinant of a square two-slot array over Int or Rat. For an endomorphism, similarity preserves the determinant. For a covariant form it scales by det(P)².</td>
+</tr>
+<tr>
+<td>minor(A,2 1,1 3)</td>
+<td>Determinant using rows 2, 1 and columns 1, 3 in that order. Indices are one-based and distinct within each list. Rectangular arrays are allowed.</td>
+</tr>
+<tr>
+<td>adjugate(A)</td>
+<td>Transposed signed cofactors, including the empty determinant 1 in dimension one. Reverses and dualizes the slots. Defined at singular matrices.</td>
+</tr>
+<tr>
+<td>inverse(A)</td>
+<td>Adjugate divided by determinant over Rat.</td>
+</tr>
+<tr>
+<td>solve(A,b)</td>
+<td>Unique solution of Ax = b for an invertible square map over Rat.</td>
+</tr>
+<tr>
+<td>flat(g,x)</td>
+<td>Contract the second lower slot of a bilinear form with x over Int or Rat.</td>
+</tr>
+<tr>
+<td>sharp(g,f)</td>
+<td>Apply the inverse form to f over Rat.</td>
+</tr>
+<tr>
+<td>adjoint(A,g,h)</td>
+<td>G⁻¹AᵀH over Rat, with nondegenerate forms on the source and target respectively. The defining equation is G D = AᵀH. Symmetry and positive definiteness are not inferred.</td>
+</tr>
+</tbody></table>
+<h2 id="rectangular-systems">Rectangular systems</h2><p>Save this as system.tsr.</p>
+<pre><code class="language-text">domain Rat
+space V = 3
+space W = 2
+A : V -&gt; W = matrix(0,2,4,1,0,3)
+b : W = vector(1,2)
+</code></pre>
+<p>Run <code>node src/cli.mjs linear system.tsr A b</code>. Omit b for the map alone. Rank is 2 and nullity is 1. Every solution has the form (2, 1/2, 0) + t(−3, −2, 1) for rational t. The report gives one-based pivot columns, an image basis from the original columns, a kernel basis and a row transformation E with EA equal to the reduced matrix. For inconsistent systems its witness w satisfies wA = 0 and wb ≠ 0. Row reduction works over ℚ. It does not solve integer lattice membership.</p>
+<h2 id="what-has-been-checked">What has been checked</h2><p>Run the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/conformance/">conformance suite</a> on the <a href="https://github.com/nemonesciat/TensorScript/tree/main/examples/conformance">examples</a>.</p>
+<pre><code class="language-sh">node src/cli.mjs conform examples/conformance/basis.tsr examples/conformance/basis-input.tsr
+node src/cli.mjs polynomial-lean examples/conformance/basis.tsr &gt; Basis.lean
+lean Basis.lean
+</code></pre>
+<p>The basis example checks the pairing and trace for arbitrary components in dimension two. The cofactors example checks A adj(A) = det(A) I in dimension three. The linear example checks solving, the adjoint equation and raising after lowering. The kernel example checks that the signed maximal minors of a 2 × 3 map give a vector annihilated by the map. Its nonzero minor premise ensures that vector is nonzero.</p>
+<p>Lean checks expanded component equations at the declared dimensions and the corresponding concrete instances. The row reduction implementation and the translator remain outside these proofs. Symbolic size limits or a failed proof tactic can prevent certification even for valid equations.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Linear-Algebra.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

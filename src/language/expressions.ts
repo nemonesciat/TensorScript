@@ -1,3 +1,4 @@
+import { linearBinding } from './linear.ts'
 import { explicit, specialize, generate, mentions, substitute } from './generics.ts'
 import {
   fail,
@@ -18,6 +19,7 @@ import { instantiate, type Binding, type Scope, type Template } from './function
 
 import { rationalLiteral } from './scalars.ts'
 type Context = {
+  topLevel: boolean
   domain?: 'Rat' | 'Int'
   params: string[]
   names: Scope
@@ -109,6 +111,11 @@ export function lowerExpression(
         instantiate(instance, args, names, name, line, expected)
         return
       }
+      if (
+        context.topLevel &&
+        linearBinding(name, call[1], keys, argument, expected, names, spaces, context.domain, line)
+      )
+        return
       const found = operations.find((s) => s === call[1])
       if (!found) fail(line, 'Unknown operation ' + call[1] + '.')
       if (!context.domain && !spaces.length && !legacyOps.includes(found))

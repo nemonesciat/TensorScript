@@ -9,6 +9,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [abstract-lean](Commands.md#abstract-lean) · Commands
 - [add](Exact.md#add) · Exact
 - [add](Frames.md#add) · Frames
+- [adjoint](Exact.md#adjoint) · Exact
+- [adjugate](Exact.md#adjugate) · Exact
 - [advanceAt](Frames.md#advanceat) · Frames
 - [algebra](Commands.md#algebra) · Commands
 - [algebra.commutator](Library-algebra-commutator.md) · Library
@@ -61,6 +63,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [delayScalar](Live-Labs.md) · Live-Labs
 - [delayVector](Live-Labs.md) · Live-Labs
 - [derive](Commands.md#derive) · Commands
+- [det](Exact.md#det) · Exact
 - [det](Frames.md#det) · Frames
 - [dim](Exact.md#dim) · Exact
 - [discover](Commands.md#discover) · Commands
@@ -80,6 +83,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [expand](Definitions.md#expand) · Definitions
 - [exterior](Definitions.md#exterior) · Definitions
 - [feedbackLab](Live-Labs.md) · Live-Labs
+- [flat](Exact.md#flat) · Exact
 - [flat](Charts.md#flat) · Charts
 - [flow](Commands.md#flow) · Commands
 - [flow-lean](Commands.md#flow-lean) · Commands
@@ -121,7 +125,9 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [import-lean](Commands.md#import-lean) · Commands
 - [inner](Frames.md#inner) · Frames
 - [inspect](Commands.md#inspect) · Commands
+- [inverse](Exact.md#inverse) · Exact
 - [inverse](Frames.md#inverse) · Frames
+- [invertible](Exact.md#invertible) · Exact
 - [ir](Commands.md#ir) · Commands
 - [jacobian](Charts.md#jacobian) · Charts
 - [jacobian](Frames.md#jacobian) · Frames
@@ -131,6 +137,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [lean](Commands.md#lean) · Commands
 - [leftLab](Live-Labs.md) · Live-Labs
 - [library](Commands.md#library) · Commands
+- [linear](Commands.md#linear) · Commands
 - [link-disks](Commands.md#link-disks) · Commands
 - [live](Commands.md#live) · Commands
 - [local](Commands.md#local) · Commands
@@ -152,6 +159,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [metricCsv](Notebook.md) · Notebook
 - [metricLab](Live-Labs.md) · Live-Labs
 - [metricStep](Frames.md#metricstep) · Frames
+- [minor](Exact.md#minor) · Exact
 - [mul](Exact.md#mul) · Exact
 - [neckpinch](Ricci-Flow.md) · Ricci-Flow
 - [neighborhood](Commands.md#neighborhood) · Commands
@@ -182,6 +190,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [raise](Frames.md#raise) · Frames
 - [raiseLab](Live-Labs.md) · Live-Labs
 - [readNotebook](Notebook.md) · Notebook
+- [rebase](Exact.md#rebase) · Exact
 - [refineScan](Discovery.md) · Discovery
 - [reframe](Frames.md#reframe) · Frames
 - [reliefLab](Live-Labs.md) · Live-Labs
@@ -204,10 +213,12 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [secondForm](Frames.md#secondform) · Frames
 - [shapeOperator](Frames.md#shapeoperator) · Frames
 - [sharedStep](Frames.md#sharedstep) · Frames
+- [sharp](Exact.md#sharp) · Exact
 - [sharp](Charts.md#sharp) · Charts
 - [sheetAt](Frames.md#sheetat) · Frames
 - [simplify](Definitions.md#simplify) · Definitions
 - [sin](Frames.md#sin) · Frames
+- [solve](Exact.md#solve) · Exact
 - [source](Commands.md#source) · Commands
 - [space](Exact.md#space) · Exact
 - [spacetime](Commands.md#spacetime) · Commands

@@ -2,6 +2,8 @@
 
 Start with a law and a separate file of examples. TensorScript checks that each supplied tensor belongs to the declared spaces and satisfies the stated symmetries. It evaluates the example in exact integer or rational arithmetic, then substitutes those same components into the collected polynomials or rational functions. It compares every intermediate component, even when the final result is zero.
 
+[Linear algebra and basis changes](Linear-Algebra.md) adds four paired examples covering cofactors, kernel vectors, duality, adjoints, solves and trace.
+
 ## Try duality in unequal dimensions
 
 Take A from V to W, a vector x in V and a covector f on W. The equation f(Ax) = (A* f)(x) needs no metric. Here V has dimension two and W has dimension three. The [law](https://github.com/nemonesciat/TensorScript/blob/main/examples/conformance/duality.tsr) also compares indexed application with apply and checks tr(AB) = tr(BA). The two traces use different spaces.

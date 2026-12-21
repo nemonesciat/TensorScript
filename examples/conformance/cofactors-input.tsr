@@ -1,0 +1,3 @@
+domain Int
+space V = 3
+A : V -> V = matrix(2,3,4,5,1,2,0,3,-2)

@@ -4,7 +4,7 @@ A declared space is a finite free module over the selected domain with a chosen 
 
 ## In this chapter
 
-[space](#space) · [domain](#domain) · [fromInt](#fromint) · [nonzero](#nonzero) · [Rat](#rat) · [div](#div) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
+[space](#space) · [domain](#domain) · [fromInt](#fromint) · [invertible](#invertible) · [det](#det) · [minor](#minor) · [adjugate](#adjugate) · [inverse](#inverse) · [solve](#solve) · [rebase](#rebase) · [flat](#flat) · [sharp](#sharp) · [adjoint](#adjoint) · [nonzero](#nonzero) · [Rat](#rat) · [div](#div) · [Int](#int) · [scalar](#scalar) · [vector](#vector) · [covector](#covector) · [map](#map) · [matrix](#matrix) · [tensor](#tensor) · [identity](#identity) · [dim](#dim) · [add](#add) · [sub](#sub) · [mul](#mul) · [apply](#apply) · [compose](#compose) · [pair](#pair) · [pull](#pull) · [outer](#outer) · [trace](#trace) · [asRow](#asrow) · [asColumn](#ascolumn) · [ord](#ord) · [primePart](#primepart) · [wire](#wire) · [copy](#copy)
 
 ## space
 
@@ -23,6 +23,66 @@ Declare the domain before spaces or calculations. The default is Int. See [Exact
 `x : V = fromInt(1,2)`
 
 Embed integer entries in a Rat program at a typed top-level input. See [Scalar extension](Scalar-Extension.md).
+
+## invertible
+
+`assume invertible(A)`
+
+Require a nonzero coordinate determinant over Rat. See [Linear algebra](Linear-Algebra.md).
+
+## det
+
+`d = det(A)`
+
+Compute a square coordinate determinant over Int or Rat.
+
+## minor
+
+`m = minor(A,1 3,1 2)`
+
+Select distinct one-based rows and columns in the given order and compute their determinant.
+
+## adjugate
+
+`B = adjugate(A)`
+
+Transpose signed cofactors of a square tensor. This remains defined at singular inputs.
+
+## inverse
+
+`B = inverse(A)`
+
+Invert a square tensor over Rat by guarded division. Reverse and dualize the two slots.
+
+## solve
+
+`x = solve(A,b)`
+
+Solve Ax = b for an invertible square map over Rat. Use the linear command for general systems.
+
+## rebase
+
+`B = rebase(A,P,Q)`
+
+Change coordinates on all corresponding slots. Basis columns give the new frame in old coordinates. See [Linear algebra](Linear-Algebra.md).
+
+## flat
+
+`f = flat(g,x)`
+
+Lower a vector by contracting the second slot of a covariant bilinear form.
+
+## sharp
+
+`x = sharp(g,f)`
+
+Raise a covector using the guarded inverse bilinear form over Rat.
+
+## adjoint
+
+`D = adjoint(A,g,h)`
+
+Use nondegenerate source and target forms to solve gD = Aᵀh over Rat.
 
 ## nonzero
 

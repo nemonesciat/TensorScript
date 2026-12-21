@@ -42,6 +42,8 @@ export function workbench(input: Program): string {
   const p = readProgram(input),
     { values } = evaluate(p),
     names = new Map<string, string>()
+  if (p.nodes.some((n) => ['det', 'minor', 'adjugate'].includes(n.op)))
+    throw Error('Minors require the exact evaluator.')
   if (p.format === 'tensorscript/4' && p.domain === 'Rat')
     throw Error('Rational programs require the exact evaluator.')
   if (p.nodes.some((n) => n.op === 'ord' || n.op === 'primePart'))
