@@ -220,6 +220,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`multiplyPoly(a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L203) · function
 - [`fractionText(a, b, vars)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L217) · function
 
+## fields/radial.ts
+
+- [`radialAlgebra(formula, formal?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/radial.ts#L49) · function
+
 ## fields/relief.ts
 
 - [`Pin`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L3) · type
@@ -257,6 +261,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`contract(t, left, right)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L98) · function
 - [`lineProjection(x, u, g)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L120) · function
 
+## fields/spacetime.ts
+
+- [`isSpacetime(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L3) · function
+- [`spacetimePlan(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L11) · function
+- [`metricAt(formula, mass, r)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L43) · function
+- [`radialCone(f, ingoing)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L56) · function
+- [`spacetime(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L70) · function
+
 ## fields/square.ts
 
 - [`square(point)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/square.ts#L1) · function
@@ -285,9 +297,9 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## ir.ts
 
-- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L12) · function
-- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L30) · function
-- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L85) · function
+- [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L13) · function
+- [`mathIR(source, mode?, clock?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L31) · function
+- [`readIR(raw)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L90) · function
 
 ## language/abstract.ts
 
@@ -469,6 +481,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function
 - [`replay(source, links, ticks)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L38) · function
 
+## spacetime-examples.ts
+
+- [`spacetimeExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/spacetime-examples.ts#L1) · value
+
 ## sweep.ts
 
 - [`sweep(source, space, target)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sweep.ts#L5) · function
@@ -485,4 +501,4 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.41.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.42.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

@@ -86,6 +86,13 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci.tsr) | `run` | pass |
 | [sculpt.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/sculpt.tsr) | `geometry` | 8 numerical nodes |
 | [shared.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/shared.tsr) | `geometry` | 15 numerical nodes |
+| [spacetime-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-1.tsr) | `spacetime` | Vacuum identity |
+| [spacetime-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-2.tsr) | `spacetime` | Vacuum identity |
+| [spacetime-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-3.tsr) | `spacetime` | Vacuum identity |
+| [spacetime-4.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-4.tsr) | `spacetime` | Vacuum identity |
+| [spacetime-5.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-5.tsr) | `spacetime` | Vacuum identity |
+| [spacetime-6.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-6.tsr) | `spacetime` | Radial curvature |
+| [spacetime-7.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-7.tsr) | `spacetime` | Radial curvature |
 | [stitched.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/stitched.tsr) | `geometry` | 15 numerical nodes |
 | [stokes.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/stokes.tsr) | `run` | 10 polynomial fields and numerical integration |
 | [surgery.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/surgery.tsr) | `flow` | 103 frames |
@@ -102,4 +109,4 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
 
-TensorScript 0.41.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)
+TensorScript 0.42.0-dev.0 · [Maintain this reference](https://github.com/nemonesciat/TensorScript/blob/main/CONTRIBUTING.md)

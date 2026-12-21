@@ -187,3 +187,7 @@ Original software is available under the [MIT License](LICENSE), copyright © 20
 [Geodesic deviation along a metric field](TIDES.md)
 
 [Metric sculpting and geodesic bundles](RELIEF.md)
+
+## Static spherical spacetimes
+
+[Spacetime programs](wiki/Spacetime.md) derive mixed Einstein components from F(r) and trace light or massive particles in a static region. Run `tsr spacetime examples/spacetime-1.tsr`. The IR stores exact expressions and launch data. Trajectories are numerical.

@@ -1,0 +1,5 @@
+spacetime PhotonOrbit
+F = 1-2*M/r
+mass = 1
+launch = light(3,90)
+trace = geodesic(20,1000)

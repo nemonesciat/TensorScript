@@ -4,7 +4,8 @@ import { live } from './live.ts'
 
 import { parseAbstract, isAbstract } from './language/abstract.ts'
 import { metricGeometry, isMetricChart } from './fields/metric-chart.ts'
-type Mode = 'metric' | 'abstract' | 'tensor' | 'field' | 'live'
+import { isSpacetime, spacetimePlan } from './fields/spacetime.ts'
+type Mode = 'spacetime' | 'metric' | 'abstract' | 'tensor' | 'field' | 'live'
 const format = 'tensorscript/math-ir/1' as const
 const ref = (value: string) => ({ kind: 'reference' as const, value })
 
@@ -29,16 +30,20 @@ export function tensorIR(p: Program) {
 
 export function mathIR(
   source: string,
-  mode: Mode = isMetricChart(source)
-    ? 'metric'
-    : isAbstract(source)
-      ? 'abstract'
-      : isFieldSource(source)
-        ? 'field'
-        : 'tensor',
+  mode: Mode = isSpacetime(source)
+    ? 'spacetime'
+    : isMetricChart(source)
+      ? 'metric'
+      : isAbstract(source)
+        ? 'abstract'
+        : isFieldSource(source)
+          ? 'field'
+          : 'tensor',
   clock = 0,
 ) {
   const base = { format, source }
+  if (mode === 'spacetime')
+    return { ...base, mode, domain: 'static spherical', ...spacetimePlan(source) }
   if (mode === 'metric')
     return { ...base, mode, domain: 'rational functions', ...metricGeometry(source) }
   if (mode === 'abstract')
@@ -88,7 +93,7 @@ export function readIR(raw: unknown) {
     !r ||
     r.format !== format ||
     typeof r.source !== 'string' ||
-    !['tensor', 'field', 'live', 'abstract', 'metric'].includes(r.mode)
+    !['tensor', 'field', 'live', 'abstract', 'metric', 'spacetime'].includes(r.mode)
   )
     throw Error('Expected TensorScript math IR v1.')
   const fresh = mathIR(r.source, r.mode, r.mode === 'live' ? r.t : 0)

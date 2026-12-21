@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Spacetime · light cones and geodesics](Spacetime.md)
+
 [Metric-compatible symbolic geometry](Metric-Charts.md)
 
 [Automatic covariant differentiation](Connections.md)

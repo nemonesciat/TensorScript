@@ -5,6 +5,7 @@ import { operations } from '../src/language/syntax.ts'
 import { library } from '../src/language/catalog.ts'
 import { exampleFor, definition } from '../src/language/imports.ts'
 import { abstractReason } from '../src/abstract.ts'
+import { isSpacetime, spacetime } from '../src/fields/spacetime.ts'
 import { isMetricChart, metricGeometry } from '../src/fields/metric-chart.ts'
 import { isAbstract } from '../src/language/abstract.ts'
 import { compileFields, isFieldSource } from '../src/fields/calculus.ts'
@@ -208,6 +209,9 @@ for (const f of fs
   } else if (first.startsWith('frame ')) {
     mode = 'geometry'
     caption = geometry(src).nodes.length + ' numerical nodes'
+  } else if (isSpacetime(src)) {
+    mode = 'spacetime'
+    caption = spacetime(src).symbolic.vacuum ? 'Vacuum identity' : 'Radial curvature'
   } else if (isMetricChart(src)) {
     mode = 'metric'
     caption = metricGeometry(src).closed ? 'Zero divergence on metric domain' : 'Open'

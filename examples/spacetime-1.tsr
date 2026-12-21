@@ -1,0 +1,5 @@
+spacetime Deflection
+F = 1-2*M/r
+mass = 1
+launch = light(12,150)
+trace = geodesic(42,1000)

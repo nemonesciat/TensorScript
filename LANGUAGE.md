@@ -163,3 +163,7 @@ The portable dissectionSource(sizes, components, slot, direction) function emits
 In 0.11.2, [projection order](examples/projection-order.tsr) runs two products of slot projections on the same tensor. The compareRoutes function in src/dissection.ts takes sizes, integer entries, and two ordered lists of steps with slot, direction and part (along or across). The empty list acts as identity. Use at most 16 steps total and at least one, within compiler limits.
 
 Each route has its own denominator. Left and Right are multiplied by the other denominator, so the actual difference is Gap divided by dA dB. A failed assertion supplies a counterexample at the first unequal row-major component. A passing equality checks the supplied tensor only. It does not show operator equality on all tensors.
+
+## Static spherical spacetimes
+
+[Spacetime programs](wiki/Spacetime.md) derive mixed Einstein components from F(r) and trace light or massive particles in a static region. Run `tsr spacetime examples/spacetime-1.tsr`. The IR stores exact expressions and launch data. Trajectories are numerical.

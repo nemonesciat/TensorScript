@@ -148,6 +148,7 @@ check|check examples/pullback.tsr|Test assertions without printing all intermedi
 debug|debug examples/nested-jacobi.tsr J|Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.
 ir|ir examples/ricci.tsr|Emit a replayable mathematical graph. Use .live for live networks.
 metric|metric examples/metric-chart-1.tsr|Derive metric compatibility, curvature and divergence exactly.
+spacetime|spacetime examples/spacetime-1.tsr|Derive static spherical curvature and optionally trace an equatorial geodesic.
 abstract-lean|abstract-lean examples/connection-2.tsr|Export the conditional integer cancellation for Lean checking.
 abstract|abstract V|Declare a space without fixing its dimension. Run abstract examples/bianchi-1.tsr for an exact reduction.
 algebra|algebra examples/algebra-1.tsr|Normalize integer component polynomials under signed swaps. Inspect every residual.

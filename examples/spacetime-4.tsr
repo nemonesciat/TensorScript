@@ -1,0 +1,5 @@
+spacetime MassiveOrbit
+F = 1-2*M/r
+mass = 1
+launch = massive(8,90,0.4082482904638631)
+trace = geodesic(120,1000)

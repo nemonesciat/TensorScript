@@ -103,3 +103,7 @@ Continue visual and research development alongside the language. Each milestone 
 ## From components to fields
 
 Extend the type system first with lists of named upper and lower slots, alternating blocks and basis changes. Then add coordinate charts and derivative data with explicit units and domains. Distinguish supplied components, exact differentiation and numerical approximations. Connections need their own transformation law. Use one contraction graph for index notation, diagrams and numerical evaluation. Compare results across charts and require explicit assumptions for each theorem.
+
+## Static spherical spacetimes
+
+[Spacetime programs](wiki/Spacetime.md) derive mixed Einstein components from F(r) and trace light or massive particles in a static region. Run `tsr spacetime examples/spacetime-1.tsr`. The IR stores exact expressions and launch data. Trajectories are numerical.
