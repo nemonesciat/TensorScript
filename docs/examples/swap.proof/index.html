@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>swap.proof · TensorScript</title><meta name="description" content="Use proof · conditional · 0 open inputs"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/swap.proof/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"swap.proof","url":"https://nemonesciat.github.io/TensorScript/examples/swap.proof/","description":"Use proof · conditional · 0 open inputs","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/swap.proof"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / proof</div><h1>swap.proof</h1>
+ <p class="lead">Use proof · conditional · 0 open inputs</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
+ <pre><code>node src/cli.mjs proof examples/swap.proof</code></pre><p>Expected in the example atlas · conditional · 0 open inputs</p>
+ <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
+ <h2>Program</h2><pre><code>given both : P &amp; Q | Start from a conjunction
+first p : P, Q
+second q : P, Q
+pair swap : Q, P
+goal flipped : Q &amp; P
+link both -&gt; p.1
+link both -&gt; q.1
+link q -&gt; swap.1
+link p -&gt; swap.2
+link swap -&gt; flipped.1
+</code></pre>
+ <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#proof">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/swap.proof">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

@@ -1,0 +1,527 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Implementation directory · TensorScript</title><meta name="description" content="These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Implementation directory","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/","description":"These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Implementation.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="implementation-directory">Implementation directory</h1><p>These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">language index</a>. Follow a symbol to its declaration. The <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/execution/">execution guide</a> explains the public workflow.</p>
+<h2 id="abstract-leants">abstract-lean.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/abstract-lean.ts#L5"><code>abstractLean(source)</code></a> · function</li>
+</ul>
+<h2 id="abstractts">abstract.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/abstract.ts#L53"><code>abstractReason(source)</code></a> · function</li>
+</ul>
+<h2 id="algebra-examplests">algebra-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/algebra-examples.ts#L1"><code>algebraExamples</code></a> · value</li>
+</ul>
+<h2 id="algebrats">algebra.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L7"><code>usesAlgebra(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L71"><code>algebra(program)</code></a> · function</li>
+</ul>
+<h2 id="atlas-examplests">atlas-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/atlas-examples.ts#L1"><code>atlasExamples</code></a> · value</li>
+</ul>
+<h2 id="bianchits">bianchi.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/bianchi.ts#L1"><code>bianchiExamples</code></a> · value</li>
+</ul>
+<h2 id="bridgets">bridge.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L4"><code>example</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L15"><code>pullbackExample</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L41"><code>workbench(input)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L113"><code>functionExample</code></a> · value</li>
+</ul>
+<h2 id="connection-examplests">connection-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/connection-examples.ts#L1"><code>connectionExamples</code></a> · value</li>
+</ul>
+<h2 id="corets">core.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L31"><code>matches(expected, actual)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L51"><code>callLabel(frame)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L55"><code>location(n)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L64"><code>readProgram(value)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L139"><code>print(program)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L157"><code>evaluate(program)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/core.ts#L162"><code>explain(program, name, index)</code></a> · function</li>
+</ul>
+<h2 id="covariant-examplests">covariant-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/covariant-examples.ts#L1"><code>covariantExamples</code></a> · value</li>
+</ul>
+<h2 id="discoveryts">discovery.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L3"><code>Scan</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L13"><code>rankExample</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L23"><code>Reading</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L25"><code>Observation</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L35"><code>Sample</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L36"><code>checkScan(raw)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L64"><code>parameterSource(s, x)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L99"><code>observe({ value: a, shape }, tol)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L180"><code>refineScan(input, index, between?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L194"><code>discover(input, evaluate?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L232"><code>scanCsv(rows)</code></a> · function</li>
+</ul>
+<h2 id="dissectionts">dissection.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L41"><code>dissectionSource(sizes, components, slot, direction)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L81"><code>ProjectionStep</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L85"><code>compareRoutes(sizes, components, a, b)</code></a> · function</li>
+</ul>
+<h2 id="fieldsatlasts">fields/atlas.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L6"><code>Stamp</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L7"><code>edges</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L8"><code>Edge</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L10"><code>boundary(edge, t)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L17"><code>seam(from, to, end, start, exit, entry, sign)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L51"><code>compose2(after, before)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L66"><code>paintScale([u, v], stamps)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L76"><code>painted(frame, point, stamps)</code></a> · function</li>
+</ul>
+<h2 id="fieldscalculusts">fields/calculus.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L16"><code>FieldProgram</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L73"><code>isFieldSource(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L76"><code>compileFields(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L227"><code>sampleField(program, name, point, h)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L270"><code>fieldReport(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L273"><code>fieldSource(report)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L280"><code>patchSampler(program)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/calculus.ts#L289"><code>filmSampler(program)</code></a> · function</li>
+</ul>
+<h2 id="fieldschartsts">fields/charts.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L6"><code>transition(source, target, expressions)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L28"><code>pullback(target, chart)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L71"><code>reframe(value, map, reverse?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/charts.ts#L106"><code>pairing(a, v)</code></a> · function</li>
+</ul>
+<h2 id="fieldscovariant-taylorts">fields/covariant-taylor.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L7"><code>isCovariantTaylor(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L8"><code>covariantPlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L60"><code>covariantSource(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/covariant-taylor.ts#L202"><code>covariantTaylor(source)</code></a> · function</li>
+</ul>
+<h2 id="fieldsdelayts">fields/delay.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L2"><code>ticks</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L3"><code>tickAt(t)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L4"><code>clockAt(k)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L5"><code>delayed(op)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L6"><code>ReadDelay</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L9"><code>replay(source, t, frame)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L41"><code>inducedMetric(v, gain)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/delay.ts#L48"><code>raiseMetric(g, a)</code></a> · function</li>
+</ul>
+<h2 id="fieldsdiagramts">fields/diagram.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L7"><code>Site</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L8"><code>Arrival</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L9"><code>Located</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L53"><code>wireSeries(field, source, to, steps)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L69"><code>wireTransport(field, from, to, steps)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/diagram.ts#L195"><code>vertex(field, site, op, args, steps, spend)</code></a> · function</li>
+</ul>
+<h2 id="fieldsdifferentialts">fields/differential.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/differential.ts#L6"><code>scalarDerivatives(f, inverse, gamma)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/differential.ts#L15"><code>fieldSample(field, m, formulas, scalar)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/differential.ts#L51"><code>divergence(derivative)</code></a> · function</li>
+</ul>
+<h2 id="fieldsdirectionts">fields/direction.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L30"><code>Term</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L31"><code>directional(terms, x, y)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/direction.ts#L73"><code>coefficients(terms)</code></a> · function</li>
+</ul>
+<h2 id="fieldsdisk-curvaturets">fields/disk-curvature.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/disk-curvature.ts#L5"><code>diskCurvature(source, strength?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsdynamicsts">fields/dynamics.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L5"><code>Evolution</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L15"><code>metricStep(t, marks, state, controls)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/dynamics.ts#L65"><code>sharedStep(arrivals, marks, state, controls, weights)</code></a> · function</li>
+</ul>
+<h2 id="fieldseversionts">fields/eversion.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L13"><code>eversionStage(time)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L40"><code>Point</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L45"><code>eversionPoint(stage, longitude, latitude)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L77"><code>eversionProbe(stage, lon, lat, a?, b?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L116"><code>isTopology(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L117"><code>topologyPlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/eversion.ts#L146"><code>topology(source)</code></a> · function</li>
+</ul>
+<h2 id="fieldsexteriorts">fields/exterior.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/exterior.ts#L22"><code>exterior(op, vars, a, b?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsfeedbackts">fields/feedback.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L1"><code>tau</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L2"><code>delta(t, x, y, b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L4"><code>step({ t, x, y }, b?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L11"><code>arc(a, b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L15"><code>fiber(t, word, b?, N?, sweeps?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L43"><code>slice(t, b, depth)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L49"><code>compare(a, b, k, base)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L57"><code>State</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L59"><code>inspectStep(state, b?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/feedback.ts#L77"><code>sampledLift(template, { t, x, y }, b)</code></a> · function</li>
+</ul>
+<h2 id="fieldsflowts">fields/flow.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L3"><code>Profile</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L10"><code>flow(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L104"><code>surgery(f)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/flow.ts#L117"><code>capRadius(b, k, angle)</code></a> · function</li>
+</ul>
+<h2 id="fieldsgeodesic-atlasts">fields/geodesic-atlas.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L6"><code>wrapAngle(a)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L7"><code>AtlasPlan</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L17"><code>isGeodesicAtlas(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L18"><code>atlasSource(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L30"><code>atlasPlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L91"><code>chartDistance(surface, [x, y], [u, v])</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geodesic-atlas.ts#L142"><code>geodesicAtlas(source)</code></a> · function</li>
+</ul>
+<h2 id="fieldsgeometryts">fields/geometry.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L23"><code>Result</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts#L43"><code>geometry(source, probe?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsgluingts">fields/gluing.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L9"><code>isGluing(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L13"><code>reduceField(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L35"><code>gluingPlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L76"><code>gluingSource(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L92"><code>gluingProbe(p, point)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L120"><code>glueFields(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/gluing.ts#L190"><code>resolvedField(run, point)</code></a> · function</li>
+</ul>
+<h2 id="fieldsholonomyts">fields/holonomy.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L5"><code>product2([a, b, c, d], [e, f, g, h])</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L20"><code>parallelPath(field, length, steps)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L36"><code>integratePath(field, segments, steps, curve)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/holonomy.ts#L103"><code>loopTransport(field, period, sign, steps, laps?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsinspectorts">fields/inspector.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/inspector.ts#L2"><code>isInspection(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/inspector.ts#L10"><code>inspectionPlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/inspector.ts#L63"><code>inspectionSource(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/inspector.ts#L75"><code>inspectField(source)</code></a> · function</li>
+</ul>
+<h2 id="fieldsintersectionsts">fields/intersections.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/intersections.ts#L4"><code>Crossing</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/intersections.ts#L11"><code>intersections(time, steps?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsjetsts">fields/jets.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/jets.ts#L2"><code>Jet</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/jets.ts#L3"><code>jet(formula, vars, point)</code></a> · function</li>
+</ul>
+<h2 id="fieldslivets">fields/live.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L7"><code>LiveKind</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L61"><code>labs</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/live.ts#L146"><code>liveExamples</code></a> · value</li>
+</ul>
+<h2 id="fieldslocalts">fields/local.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L5"><code>isLocal(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L12"><code>localPlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L42"><code>patch(center, u, v, r, at)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L89"><code>surfacePatch(time, lon, lat, r)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L105"><code>fieldPatch(formula, x, y, r)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/local.ts#L116"><code>localStudy(source)</code></a> · function</li>
+</ul>
+<h2 id="fieldsmanifoldts">fields/manifold.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L5"><code>manifold(frame, formulas, point)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L8"><code>metricJets(field, point)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L17"><code>modelAt(field, point?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L98"><code>MetricField</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L172"><code>geodesic(field, velocity, vector, duration, steps?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/manifold.ts#L181"><code>parallelLoop(field, vector, radius, steps?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsmeasurets">fields/measure.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L5"><code>determinant(entries, n)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/measure.ts#L17"><code>gram(g, vectors)</code></a> · function</li>
+</ul>
+<h2 id="fieldsmetric-chartts">fields/metric-chart.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/metric-chart.ts#L13"><code>isMetricChart(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/metric-chart.ts#L43"><code>metricGeometry(source, point?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsneighborhoodts">fields/neighborhood.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L5"><code>isNeighborhood(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L6"><code>neighborhoodPlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L61"><code>neighborhoodSource(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L87"><code>sphereFrame([x, y])</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L146"><code>exponential(p, [x, y])</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L158"><code>logarithm(p, target)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L208"><code>predict(coefficients, r, order)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L212"><code>normalMetric(angle, r, j)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/neighborhood.ts#L218"><code>neighborhood(source)</code></a> · function</li>
+</ul>
+<h2 id="fieldsnormal-jetsts">fields/normal-jets.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/normal-jets.ts#L6"><code>normalJets(field)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/normal-jets.ts#L83"><code>jacobiSeries(curvature)</code></a> · function</li>
+</ul>
+<h2 id="fieldspathsts">fields/paths.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L3"><code>UV</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L4"><code>cubic(points, i, t)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L15"><code>along(field, points, steps)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L37"><code>loopReading(run)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/paths.ts#L67"><code>gaussian(field)</code></a> · function</li>
+</ul>
+<h2 id="fieldspolynomialts">fields/polynomial.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L8"><code>Poly</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L50"><code>plus(a, b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L53"><code>minus(a, b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L56"><code>isZero(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L60"><code>partial(p, axis)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L71"><code>parsePoly(text, vars)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L75"><code>parseMetricPoly(text, vars)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L157"><code>formatPoly(p, vars)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L178"><code>at(p, point)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L191"><code>exactAt(p, point)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L203"><code>multiplyPoly(a, b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/polynomial.ts#L217"><code>fractionText(a, b, vars)</code></a> · function</li>
+</ul>
+<h2 id="fieldsportsts">fields/ports.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L6"><code>GeometryPort</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L18"><code>requirePort(name, expected, actual)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L74"><code>geometryIR(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L111"><code>readGeometryIR(value)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L119"><code>linkDisks(provider, receiver)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/ports.ts#L127"><code>sampleSection(source, point)</code></a> · function</li>
+</ul>
+<h2 id="fieldsradialts">fields/radial.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/radial.ts#L49"><code>radialAlgebra(formula, formal?)</code></a> · function</li>
+</ul>
+<h2 id="fieldsreliefts">fields/relief.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L3"><code>Pin</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L11"><code>travel</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L12"><code>launchX</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/relief.ts#L14"><code>relief(pins)</code></a> · function</li>
+</ul>
+<h2 id="fieldsroutedts">fields/routed.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L12"><code>sheetAt(site, signature, unit, entries)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L31"><code>carry(t, site, Q)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L52"><code>seamAt(t, site, Q)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/routed.ts#L64"><code>sheetOperation(op, values)</code></a> · function</li>
+</ul>
+<h2 id="fieldssculptts">fields/sculpt.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L6"><code>basis(x)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L24"><code>validateShape(h)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L28"><code>surfaceSample(h, point)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L33"><code>evaluateShape(h, u, v)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/sculpt.ts#L75"><code>graphJets(heights, point)</code></a> · function</li>
+</ul>
+<h2 id="fieldsslotsts">fields/slots.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L2"><code>Frame</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L3"><code>Slot</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L4"><code>Tensor</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L5"><code>slotName(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L8"><code>sameFrame(a, b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L15"><code>tensor(slots, data, unit?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L22"><code>compatible(a, b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L32"><code>inverseMatrix(data, n)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L59"><code>inverseMetric(g)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L75"><code>changeIndex(t, g, index, raise)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L98"><code>contract(t, left, right)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/slots.ts#L120"><code>lineProjection(x, u, g)</code></a> · function</li>
+</ul>
+<h2 id="fieldsspacetimets">fields/spacetime.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L3"><code>isSpacetime(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L11"><code>spacetimePlan(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L43"><code>metricAt(formula, mass, r)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L56"><code>radialCone(f, ingoing)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/spacetime.ts#L70"><code>spacetime(source)</code></a> · function</li>
+</ul>
+<h2 id="fieldssquarets">fields/square.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/square.ts#L1"><code>square(point)</code></a> · function</li>
+</ul>
+<h2 id="fieldsstokests">fields/stokes.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L2"><code>Point</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L3"><code>Patch</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L13"><code>patch(body)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L29"><code>lift([x, y], b)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L32"><code>pulled(alpha, beta, bend, p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/stokes.ts#L42"><code>integrate(alpha, beta, { vertices, bend, steps: n })</code></a> · function</li>
+</ul>
+<h2 id="fieldssurfacets">fields/surface.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L4"><code>surfaceSpec(body)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L21"><code>immersion(spec, u, v)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L26"><code>surfaceProbe(spec, vars, alpha, beta)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L59"><code>SurfaceSample</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/surface.ts#L60"><code>integrateSurface(spec, probe)</code></a> · function</li>
+</ul>
+<h2 id="fieldstaylorts">fields/taylor.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/taylor.ts#L5"><code>series(order, axes)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/taylor.ts#L66"><code>compileComponent(text, vars)</code></a> · function</li>
+</ul>
+<h2 id="fieldstidests">fields/tides.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L54"><code>tidalHistory(field, velocity, duration, steps?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/tides.ts#L135"><code>frozenCloud(ric, direction, duration)</code></a> · function</li>
+</ul>
+<h2 id="fieldsviewsts">fields/views.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L4"><code>ViewShape</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L11"><code>viewPlan(shape, count)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L46"><code>tensorViews(t)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L70"><code>readTensorViews(t, raw)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/views.ts#L76"><code>componentPlane(shape, data, prefix)</code></a> · function</li>
+</ul>
+<h2 id="gluing-examplests">gluing-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/gluing-examples.ts#L1"><code>gluingExamples</code></a> · value</li>
+</ul>
+<h2 id="irts">ir.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L33"><code>tensorIR(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L51"><code>mathIR(source, mode?, clock?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L139"><code>readIR(raw)</code></a> · function</li>
+</ul>
+<h2 id="languageabstractts">language/abstract.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L5"><code>Factor</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L6"><code>Rule</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L8"><code>isAbstract(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/abstract.ts#L10"><code>parseAbstract(source)</code></a> · function</li>
+</ul>
+<h2 id="languagecatalogts">language/catalog.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts#L3"><code>Entry</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts#L14"><code>library</code></a> · value</li>
+</ul>
+<h2 id="languageconnectionts">language/connection.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/connection.ts#L15"><code>expandConnection(source)</code></a> · function</li>
+</ul>
+<h2 id="languagedomainsts">language/domains.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/domains.ts#L3"><code>domains</code></a> · value</li>
+</ul>
+<h2 id="languageexpressionsts">language/expressions.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/expressions.ts#L52"><code>lowerExpression(expr, name, expected, context)</code></a> · function</li>
+</ul>
+<h2 id="languagefunctionsts">language/functions.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L5"><code>Scope</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L6"><code>Binding</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L7"><code>Template</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L18"><code>header(text, line, spaces)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L41"><code>parameters(params, line, spaces)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/functions.ts#L58"><code>instantiate(fn, args, dest, name, line, expected?)</code></a> · function</li>
+</ul>
+<h2 id="languagegenericsts">language/generics.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L18"><code>formals(raw, spaces, line)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L34"><code>mentions(slots, params)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L39"><code>substitute(slots, bindings)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L48"><code>explicit(fn, raw, spaces, line)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L62"><code>matchInputs(fn, args, bindings, line)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L99"><code>specialize(fn, args, bindings, spaces, line)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/generics.ts#L147"><code>generate(kind, space, spaces, line)</code></a> · function</li>
+</ul>
+<h2 id="languageimportsts">language/imports.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L4"><code>parameters(entry)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L8"><code>definition(entry, slots?, name?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L14"><code>exampleFor(entry)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/imports.ts#L24"><code>resolveImport(text, spaces, line)</code></a> · function</li>
+</ul>
+<h2 id="languageindicests">language/indices.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/indices.ts#L4"><code>indexed(text, line, lookup)</code></a> · function</li>
+</ul>
+<h2 id="languagelocalts">language/local.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/local.ts#L3"><code>local(x, p, line)</code></a> · function</li>
+</ul>
+<h2 id="languageparserts">language/parser.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/parser.ts#L20"><code>compile(source)</code></a> · function</li>
+</ul>
+<h2 id="languageproductsts">language/products.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/products.ts#L8"><code>Products</code></a> · value</li>
+</ul>
+<h2 id="languageruntimets">language/runtime.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/runtime.ts#L8"><code>factors(index, cols, inner)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/runtime.ts#L22"><code>executeValidated(p)</code></a> · function</li>
+</ul>
+<h2 id="languagesyntaxts">language/syntax.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L2"><code>legacyOps</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L3"><code>operations</code></a> · value</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L23"><code>checkName(name, line)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/syntax.ts#L31"><code>annotation(text, line, spaces)</code></a> · function</li>
+</ul>
+<h2 id="languagetypests">language/types.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L3"><code>Space</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L4"><code>Slots</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L5"><code>Kind</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L6"><code>Op</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L28"><code>Wire</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L29"><code>Node</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L42"><code>Check</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L49"><code>Program</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L54"><code>Result</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L55"><code>fail(line, reason)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L58"><code>literal(op)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L64"><code>axesOf(s)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L67"><code>ordered(axes)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L77"><code>sizesOf(p, n)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L84"><code>kindOf({ upper, lower, axes })</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L88"><code>typeName({ upper, lower, axes })</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L92"><code>slotsOf(node)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L95"><code>shape(spaces, slots)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L109"><code>dimensions(p, node)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L112"><code>describe(p, node)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L119"><code>same(a, b, line, operation)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/types.ts#L128"><code>infer(op, inputs, line)</code></a> · function</li>
+</ul>
+<h2 id="languagewirets">language/wire.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L5"><code>plan(text, line, spaces, lookup)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L76"><code>checkWork(sizes, inputs, line)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L80"><code>coordinates(sizes, offset)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/wire.ts#L89"><code>offsets(w, index)</code></a> · function</li>
+</ul>
+<h2 id="lean-componentsts">lean-components.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/lean-components.ts#L14"><code>emitComponents(p)</code></a> · function</li>
+</ul>
+<h2 id="lean-namedts">lean-named.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/lean-named.ts#L74"><code>emitNamed(p)</code></a> · function</li>
+</ul>
+<h2 id="leants">lean.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/lean.ts#L42"><code>emitLean(program)</code></a> · function</li>
+</ul>
+<h2 id="livets">live.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L33"><code>live(source, t)</code></a> · function</li>
+</ul>
+<h2 id="metric-examplests">metric-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/metric-examples.ts#L1"><code>metricExamples</code></a> · value</li>
+</ul>
+<h2 id="neighborhood-examplests">neighborhood-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/neighborhood-examples.ts#L1"><code>neighborhoodExamples</code></a> · value</li>
+</ul>
+<h2 id="notebookts">notebook.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L5"><code>Trial</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L6"><code>Notebook</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L12"><code>newNotebook()</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L45"><code>readNotebook(input)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L68"><code>compareMetrics(input)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L102"><code>MetricRun</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L103"><code>metricCsv(runs)</code></a> · function</li>
+</ul>
+<h2 id="proofsboundsts">proofs/bounds.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L6"><code>ProofMap</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L8"><code>parseMap(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L55"><code>analyze(source, disabled?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bounds.ts#L87"><code>conditionalLean(source, disabled?)</code></a> · function</li>
+</ul>
+<h2 id="proofscanvas-examplests">proofs/canvas-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas-examples.ts#L1"><code>proofExamples</code></a> · value</li>
+</ul>
+<h2 id="proofscanvasts">proofs/canvas.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L2"><code>Step</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L3"><code>Link</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L4"><code>Canvas</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L75"><code>readCanvas(source)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L102"><code>printCanvas(g)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L131"><code>traceCanvas(g, focus?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L176"><code>connectCanvas(g, to, slot, from?)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts#L183"><code>canvasLean(source)</code></a> · function</li>
+</ul>
+<h2 id="proofsexamplests">proofs/examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/examples.ts#L1"><code>maps</code></a> · value</li>
+</ul>
+<h2 id="proofslean-inputts">proofs/lean-input.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/lean-input.ts#L3"><code>leanInput(text)</code></a> · function</li>
+</ul>
+<h2 id="proofssurgeryts">proofs/surgery.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/surgery.ts#L20"><code>surgeryTrace(run)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/surgery.ts#L77"><code>surgeryLean(run)</code></a> · function</li>
+</ul>
+<h2 id="recurrentts">recurrent.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5"><code>advance(source, links)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L38"><code>replay(source, links, ticks)</code></a> · function</li>
+</ul>
+<h2 id="spacetime-examplests">spacetime-examples.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/spacetime-examples.ts#L1"><code>spacetimeExamples</code></a> · value</li>
+</ul>
+<h2 id="sweepts">sweep.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/sweep.ts#L5"><code>sweep(source, space, target)</code></a> · function</li>
+</ul>
+<h2 id="symbolicts">symbolic.ts</h2><ul>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L4"><code>Term</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L5"><code>Derivation</code></a> · type</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L15"><code>symbolic(p)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L36"><code>derive(input)</code></a> · function</li>
+<li><a href="https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L96"><code>normalText(d)</code></a> · function</li>
+</ul>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Implementation.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

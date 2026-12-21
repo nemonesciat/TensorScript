@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>forms.wedge · Wedge of two one-forms · TensorScript</title><meta name="description" content="Evaluate an alternating two-form on a pair of vectors. No metric is required."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-wedge/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"forms.wedge · Wedge of two one-forms","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-wedge/","description":"Evaluate an alternating two-form on a pair of vectors. No metric is required.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Operator","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-forms-wedge.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Operator / TensorScript</div><h1 id="formswedge-wedge-of-two-one-forms">forms.wedge · Wedge of two one-forms</h1><p>(α ∧ β)(x,y) = α(x)β(y) − α(y)β(x)</p>
+<h2 id="assumptions">Assumptions</h2><p>Evaluate an alternating two-form on a pair of vectors. No metric is required.</p>
+<h2 id="definition">Definition</h2><p>The following expansion uses V and, where needed, W as space names. Choose the corresponding declarations in your program.</p>
+<pre><code class="language-text">def wedge(alpha : V*, beta : V*, x : V, y : V) : Int
+  ax = pair(alpha,x)
+  ay = pair(alpha,y)
+  bx = pair(beta,x)
+  by = pair(beta,y)
+  direct = mul(ax,by)
+  crossed = mul(ay,bx)
+  return sub(direct,crossed)
+end
+</code></pre>
+<h2 id="runnable-example">Runnable example</h2><pre><code class="language-text">space V = 2
+import forms.wedge(V)
+a : V* = covector(1,0)
+b : V* = covector(0,1)
+x : V = vector(2,1)
+y : V = vector(1,3)
+area = wedge(a,b,x,y)
+expected = scalar(5)
+assert area = expected
+</code></pre>
+<h2 id="computed-result">Computed result</h2><p>Top-level values in row-major order</p>
+<pre><code class="language-text">a = [1, 0]
+b = [0, 1]
+x = [2, 1]
+y = [1, 3]
+area = [5]
+expected = [5]
+</code></pre>
+<p>One example check passed. This evaluates the displayed inputs only.</p>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Library index</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts">Offline definition</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/#import">Import rules</a></p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-forms-wedge.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

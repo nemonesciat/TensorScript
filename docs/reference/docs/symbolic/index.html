@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ordered symbolic mathematics · TensorScript</title><meta name="description" content="Start with Jacobi or the product rule. In Tensor Space, choose Workbench → Labs → TensorScript → Symbolic Jacobi. Select a term to trace its origins, then cancel opposite products or play the derivation.…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/docs/symbolic/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Ordered symbolic mathematics","url":"https://nemonesciat.github.io/TensorScript/reference/docs/symbolic/","description":"Start with Jacobi or the product rule. In Tensor Space, choose Workbench → Labs → TensorScript → Symbolic Jacobi. Select a term to trace its origins, then cancel opposite products or play the derivation.…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Language","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/docs/SYMBOLIC.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Language / TensorScript</div><h1 id="ordered-symbolic-mathematics">Ordered symbolic mathematics</h1><p>Start with <a href="https://nemonesciat.github.io/TensorScript/examples/symbolic-jacobi.tsr/">Jacobi</a> or the <a href="https://nemonesciat.github.io/TensorScript/examples/symbolic-leibniz.tsr/">product rule</a>. In Tensor Space, choose Workbench → Labs → TensorScript → Symbolic Jacobi. Select a term to trace its origins, then cancel opposite products or play the derivation. Change the bracket from subtraction to addition and run again. What still cancels?</p>
+<h2 id="why-the-arrows-close">Why the arrows close</h2><p>For any linear maps A, B and C from a module to itself, define [A,B] = AB − BA. Products act from right to left. Associativity lets us omit parentheses, but order still matters.</p>
+<table>
+<thead>
+<tr>
+<th>Summand</th>
+<th>First</th>
+<th>Second</th>
+<th>Third</th>
+<th>Fourth</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[A,[B,C]]</td>
+<td>+ABC</td>
+<td>−ACB</td>
+<td>−BCA</td>
+<td>+CBA</td>
+</tr>
+<tr>
+<td>[B,[C,A]]</td>
+<td>+BCA</td>
+<td>−BAC</td>
+<td>−CAB</td>
+<td>+ACB</td>
+</tr>
+<tr>
+<td>[C,[A,B]]</td>
+<td>+CAB</td>
+<td>−CBA</td>
+<td>−ABC</td>
+<td>+BAC</td>
+</tr>
+</tbody></table>
+<p>Each ordered word appears exactly twice with opposite signs. For example, the first term of row one cancels the third of row three. The sum is the zero map. This uses distributivity and associativity, so the calculation is independent of the chosen basis or dimension.</p>
+<h2 id="evidence-and-limits">Evidence and limits</h2><p>A formal symbol denotes a linear map with a declared domain and codomain. The checker treats different names as independent and preserves repeated names. Composition concatenates ordered words. The identity contributes the empty word. Addition and subtraction combine signed lists. For equality, subtract the right side and collect equal words. A zero residual derives the identity under these laws. A remaining word leaves the goal open. Special relations and dimension-specific identities can require other methods.</p>
+<p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/jacobi.lean">independent Lean proof</a> checks Jacobi on any integer module for three maps preserving differences. Run <code>lean lean/jacobi.lean</code> with Lean 4.24. It covers the stated commutator identity only. It does not certify the normalizer or changes to your program. Numerical execution, component export and Lean generation require concrete inputs.</p>
+<h2 id="machine-interface">Machine interface</h2><p>Run <code>node src/cli.mjs check examples/symbolic-jacobi.tsr</code> for a readable trace or replace check with derive for JSON. Pair indices are zero-based positions in the terms array. Each term has a sign, a word of symbol names and a path listing contributing graph nodes. Resolve node names against the typed graph from the json command for source lines and call frames. Reloading a graph recompiles its source. The derivation is recomputed. An open proof request returns exit status 1.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/docs/SYMBOLIC.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

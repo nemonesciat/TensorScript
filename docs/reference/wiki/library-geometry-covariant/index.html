@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>geometry.covariant · Covariant derivative · TensorScript</title><meta name="description" content="Supply the ordinary derivative and one connection matrix in the same frame. Try cancellation for a parallel vector."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-covariant/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"geometry.covariant · Covariant derivative","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-covariant/","description":"Supply the ordinary derivative and one connection matrix in the same frame. Try cancellation for a parallel vector.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Operator","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-geometry-covariant.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Operator / TensorScript</div><h1 id="geometrycovariant-covariant-derivative">geometry.covariant · Covariant derivative</h1><p>∇ᵢ v = ∂ᵢ v + Γᵢ v</p>
+<h2 id="assumptions">Assumptions</h2><p>Supply the ordinary derivative and one connection matrix in the same frame. Try cancellation for a parallel vector.</p>
+<h2 id="definition">Definition</h2><p>The following expansion uses V and, where needed, W as space names. Choose the corresponding declarations in your program.</p>
+<pre><code class="language-text">def covariant(Gamma : V -&gt; V, v : V, dv : V) : V
+  correction = apply(Gamma,v)
+  return add(dv,correction)
+end
+</code></pre>
+<h2 id="runnable-example">Runnable example</h2><pre><code class="language-text">space V = 2
+import geometry.covariant(V)
+Gamma : V -&gt; V = matrix(0,-1,1,0)
+v : V = vector(2,3)
+dv : V = vector(3,-2)
+change = covariant(Gamma,v,dv)
+zero : V = vector(0,0)
+assert change = zero
+</code></pre>
+<h2 id="computed-result">Computed result</h2><p>Top-level values in row-major order</p>
+<pre><code class="language-text">Gamma = [0, -1, 1, 0]
+v = [2, 3]
+dv = [3, -2]
+change = [0, 0]
+zero = [0, 0]
+</code></pre>
+<p>One example check passed. This evaluates the displayed inputs only.</p>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Library index</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts">Offline definition</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/#import">Import rules</a></p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-geometry-covariant.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

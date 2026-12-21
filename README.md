@@ -1,5 +1,7 @@
 # TensorScript
 
+[Search the language reference](https://nemonesciat.github.io/TensorScript/) · [First example](https://nemonesciat.github.io/TensorScript/examples/distribute.tsr/) · [JSON catalogue](https://nemonesciat.github.io/TensorScript/data/catalogue.json) · [Tensor Space experiments](https://nemonesciat.github.io/Tensor-Space/explore/) · [ATG questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/)
+
 [Guided language and proof roadmap](ROADMAP.md)
 
 [Symbolic metric charts and Einstein divergence · 0.41](wiki/Metric-Charts.md)
@@ -221,3 +223,7 @@ Original software is available under the [MIT License](LICENSE), copyright © 20
 [Shared geometry ports](wiki/Shared-Geometry.md) type and replay the disk link between Geodesic Atlas and Tensor Gluing.
 
 [Studio view contracts](wiki/Studio-Views.md) preserve named slots and component indices when selecting a display.
+
+## Publishing the reference
+
+With Node 24 and npm ci, run `npm run pages` after updating the guides or example atlas. Review the generated files under `docs/` and commit them with their sources. GitHub Pages serves this directory from main. Preserve the public Search Console token in `tools/pages/verification.json`. The [retrieval benchmark](https://nemonesciat.github.io/TensorScript/data/benchmark.json) records the rank of a selected destination for eight editorial queries within this library. External indexing is separate.

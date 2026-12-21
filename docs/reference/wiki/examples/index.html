@@ -1,0 +1,634 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Example atlas · TensorScript</title><meta name="description" content="Use Node 24 from the repository root. Replace the command and file in node src/cli.mjs run examples/pullback.tsr. A failed check can be useful as a…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Example atlas","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/examples/","description":"Use Node 24 from the repository root. Replace the command and file in node src/cli.mjs run examples/pullback.tsr. A failed check can be useful as a…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Examples.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="example-atlas">Example atlas</h1><p>Use Node 24 from the repository root. Replace the command and file in <code>node src/cli.mjs run examples/pullback.tsr</code>. A failed check can be useful as a counterexample.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Command</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/algebra-1.tsr/">algebra-1.tsr</a></td>
+<td><code>algebra</code></td>
+<td>1 polynomial checks</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/algebra-2.tsr/">algebra-2.tsr</a></td>
+<td><code>algebra</code></td>
+<td>1 polynomial checks</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/algebra-3.tsr/">algebra-3.tsr</a></td>
+<td><code>algebra</code></td>
+<td>1 polynomial checks</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/arithmetic.localpart.tsr/">arithmetic.localPart.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/arithmetic.replication.tsr/">arithmetic.replication.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/arithmetic.valuation.tsr/">arithmetic.valuation.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/atlas-network.tsr/">atlas-network.tsr</a></td>
+<td><code>geometry</code></td>
+<td>8 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/atlas.tsr/">atlas.tsr</a></td>
+<td><code>geometry</code></td>
+<td>14 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/bianchi-1.tsr/">bianchi-1.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/bianchi-2.tsr/">bianchi-2.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/bianchi-3.tsr/">bianchi-3.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/bianchi-4.tsr/">bianchi-4.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/category.square.tsr/">category.square.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/category.tensorsquare.tsr/">category.tensorSquare.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/change-order.tsr/">change-order.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/composition.proof/">composition.proof</a></td>
+<td><code>proof</code></td>
+<td>conditional · 0 open inputs</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/connection-1.tsr/">connection-1.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/connection-2.tsr/">connection-2.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/connection-3.tsr/">connection-3.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/connection-4.tsr/">connection-4.tsr</a></td>
+<td><code>abstract</code></td>
+<td>Closed under assumptions</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-1.tsr/">covariant-taylor-1.tsr</a></td>
+<td><code>covariantTaylor</code></td>
+<td>Covariant order 4</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-2.tsr/">covariant-taylor-2.tsr</a></td>
+<td><code>covariantTaylor</code></td>
+<td>Covariant order 4</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-3.tsr/">covariant-taylor-3.tsr</a></td>
+<td><code>covariantTaylor</code></td>
+<td>Covariant order 4</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-4.tsr/">covariant-taylor-4.tsr</a></td>
+<td><code>covariantTaylor</code></td>
+<td>Covariant order 4</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-5.tsr/">covariant-taylor-5.tsr</a></td>
+<td><code>covariantTaylor</code></td>
+<td>Covariant order 4</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-6.tsr/">covariant-taylor-6.tsr</a></td>
+<td><code>covariantTaylor</code></td>
+<td>Covariant order 4</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/curvature.tsr/">curvature.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/diagram.tsr/">diagram.tsr</a></td>
+<td><code>geometry</code></td>
+<td>6 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/dimension.tsr/">dimension.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/dissect.tsr/">dissect.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass, pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/distribute.tsr/">distribute.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/dual-composition.tsr/">dual-composition.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/dynamic.tsr/">dynamic.tsr</a></td>
+<td><code>geometry</code></td>
+<td>11 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/einstein.tsr/">einstein.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/eversion.tsr/">eversion.tsr</a></td>
+<td><code>topology</code></td>
+<td>Area ratio 254.85</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/field-flow.tsr/">field-flow.tsr</a></td>
+<td><code>run</code></td>
+<td>5 polynomial fields</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/field-forms.tsr/">field-forms.tsr</a></td>
+<td><code>run</code></td>
+<td>3 polynomial fields</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/field-hessian.tsr/">field-hessian.tsr</a></td>
+<td><code>run</code></td>
+<td>7 polynomial fields</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/field-metric.tsr/">field-metric.tsr</a></td>
+<td><code>run</code></td>
+<td>7 polynomial fields</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/film.tsr/">film.tsr</a></td>
+<td><code>run</code></td>
+<td>3 polynomial fields and numerical integration</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/functions.tsr/">functions.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/geodesic-atlas-1.tsr/">geodesic-atlas-1.tsr</a></td>
+<td><code>geodesicAtlas</code></td>
+<td>Compatible at the probe</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/geodesic-atlas-2.tsr/">geodesic-atlas-2.tsr</a></td>
+<td><code>geodesicAtlas</code></td>
+<td>Compatible at the probe</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/geodesic-atlas-3.tsr/">geodesic-atlas-3.tsr</a></td>
+<td><code>geodesicAtlas</code></td>
+<td>Unresolved or conflicting</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/geometry.pullmetric.tsr/">geometry.pullMetric.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/geometry.ricci.tsr/">geometry.ricci.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/glue-fields-1.tsr/">glue-fields-1.tsr</a></td>
+<td><code>glueFields</code></td>
+<td>conflict on chart overlaps</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/glue-fields-2.tsr/">glue-fields-2.tsr</a></td>
+<td><code>glueFields</code></td>
+<td>compatible on chart overlaps</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/glue-fields-3.tsr/">glue-fields-3.tsr</a></td>
+<td><code>glueFields</code></td>
+<td>conflict on chart overlaps</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/gluing.proof/">gluing.proof</a></td>
+<td><code>proof</code></td>
+<td>open · 1 open inputs</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/gram.tsr/">gram.tsr</a></td>
+<td><code>geometry</code></td>
+<td>10 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/inspect-mixed.tsr/">inspect-mixed.tsr</a></td>
+<td><code>inspection</code></td>
+<td>2 Taylor probes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/inspect-wave.tsr/">inspect-wave.tsr</a></td>
+<td><code>inspection</code></td>
+<td>3 Taylor probes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/jacobi.tsr/">jacobi.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/lattice-cost.tsr/">lattice-cost.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass, pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/livecaps.live/">liveCaps.live</a></td>
+<td><code>live</code></td>
+<td>7 live nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/liveflow.live/">liveFlow.live</a></td>
+<td><code>live</code></td>
+<td>6 live nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/livelag.live/">liveLag.live</a></td>
+<td><code>live</code></td>
+<td>9 live nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/liveloop.live/">liveLoop.live</a></td>
+<td><code>live</code></td>
+<td>7 live nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/liverelief.live/">liveRelief.live</a></td>
+<td><code>live</code></td>
+<td>5 live nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/living-atlas.tsr/">living-atlas.tsr</a></td>
+<td><code>geometry</code></td>
+<td>10 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/local-crossing.tsr/">local-crossing.tsr</a></td>
+<td><code>local</code></td>
+<td>Jacobian rank 2</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/local-fold.tsr/">local-fold.tsr</a></td>
+<td><code>local</code></td>
+<td>Jacobian rank 1</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/logic.swap.tsr/">logic.swap.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/memory-angle.tsr/">memory-angle.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-calculus.tsr/">metric-calculus.tsr</a></td>
+<td><code>geometry</code></td>
+<td>13 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-chart-1.tsr/">metric-chart-1.tsr</a></td>
+<td><code>metric</code></td>
+<td>Zero divergence on metric domain</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-chart-2.tsr/">metric-chart-2.tsr</a></td>
+<td><code>metric</code></td>
+<td>Zero divergence on metric domain</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-chart-3.tsr/">metric-chart-3.tsr</a></td>
+<td><code>metric</code></td>
+<td>Zero divergence on metric domain</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-chart-4.tsr/">metric-chart-4.tsr</a></td>
+<td><code>metric</code></td>
+<td>Zero divergence on metric domain</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-direction.tsr/">metric-direction.tsr</a></td>
+<td><code>geometry</code></td>
+<td>7 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-hyperbolic.tsr/">metric-hyperbolic.tsr</a></td>
+<td><code>geometry</code></td>
+<td>8 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-isotropic.tsr/">metric-isotropic.tsr</a></td>
+<td><code>geometry</code></td>
+<td>5 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-mixed.tsr/">metric-mixed.tsr</a></td>
+<td><code>geometry</code></td>
+<td>5 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-overlap.tsr/">metric-overlap.tsr</a></td>
+<td><code>geometry</code></td>
+<td>10 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-polar.tsr/">metric-polar.tsr</a></td>
+<td><code>geometry</code></td>
+<td>8 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-product.tsr/">metric-product.tsr</a></td>
+<td><code>geometry</code></td>
+<td>9 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-relief.tsr/">metric-relief.tsr</a></td>
+<td><code>geometry</code></td>
+<td>7 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-round.tsr/">metric-round.tsr</a></td>
+<td><code>geometry</code></td>
+<td>8 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric-schwarzschild.tsr/">metric-schwarzschild.tsr</a></td>
+<td><code>geometry</code></td>
+<td>9 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric.tsr/">metric.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/mobius.tsr/">mobius.tsr</a></td>
+<td><code>geometry</code></td>
+<td>11 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neck.tsr/">neck.tsr</a></td>
+<td><code>flow</code></td>
+<td>103 frames</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neighborhood-1.tsr/">neighborhood-1.tsr</a></td>
+<td><code>neighborhood</code></td>
+<td>32 geodesic rays</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neighborhood-2.tsr/">neighborhood-2.tsr</a></td>
+<td><code>neighborhood</code></td>
+<td>32 geodesic rays</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neighborhood-3.tsr/">neighborhood-3.tsr</a></td>
+<td><code>neighborhood</code></td>
+<td>32 geodesic rays</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neighborhood-4.tsr/">neighborhood-4.tsr</a></td>
+<td><code>neighborhood</code></td>
+<td>32 geodesic rays</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neighborhood-5.tsr/">neighborhood-5.tsr</a></td>
+<td><code>neighborhood</code></td>
+<td>32 geodesic rays</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neighborhood-6.tsr/">neighborhood-6.tsr</a></td>
+<td><code>neighborhood</code></td>
+<td>32 geodesic rays</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/neighborhood-7.tsr/">neighborhood-7.tsr</a></td>
+<td><code>neighborhood</code></td>
+<td>32 geodesic rays</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/nested-jacobi.tsr/">nested-jacobi.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/path.tsr/">path.tsr</a></td>
+<td><code>geometry</code></td>
+<td>9 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/probe.tsr/">probe.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/projection-order.tsr/">projection-order.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/pullback.tsr/">pullback.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/rank.bounds/">rank.bounds</a></td>
+<td><code>bounds</code></td>
+<td>Conditional goal follows</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/recurrent.tsr/">recurrent.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/replication.bounds/">replication.bounds</a></td>
+<td><code>bounds</code></td>
+<td>Conditional goal follows</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/representation.action.tsr/">representation.action.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/representation.exterior.tsr/">representation.exterior.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/representation.symmetric.tsr/">representation.symmetric.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/ribbon.tsr/">ribbon.tsr</a></td>
+<td><code>geometry</code></td>
+<td>9 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/ricci-flow.tsr/">ricci-flow.tsr</a></td>
+<td><code>geometry</code></td>
+<td>20 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/ricci.tsr/">ricci.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/sculpt.tsr/">sculpt.tsr</a></td>
+<td><code>geometry</code></td>
+<td>8 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/shared.tsr/">shared.tsr</a></td>
+<td><code>geometry</code></td>
+<td>15 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/spacetime-1.tsr/">spacetime-1.tsr</a></td>
+<td><code>spacetime</code></td>
+<td>Vacuum identity</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/spacetime-2.tsr/">spacetime-2.tsr</a></td>
+<td><code>spacetime</code></td>
+<td>Vacuum identity</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/spacetime-3.tsr/">spacetime-3.tsr</a></td>
+<td><code>spacetime</code></td>
+<td>Vacuum identity</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/spacetime-4.tsr/">spacetime-4.tsr</a></td>
+<td><code>spacetime</code></td>
+<td>Vacuum identity</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/spacetime-5.tsr/">spacetime-5.tsr</a></td>
+<td><code>spacetime</code></td>
+<td>Vacuum identity</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/spacetime-6.tsr/">spacetime-6.tsr</a></td>
+<td><code>spacetime</code></td>
+<td>Radial curvature</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/spacetime-7.tsr/">spacetime-7.tsr</a></td>
+<td><code>spacetime</code></td>
+<td>Radial curvature</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/stitched.tsr/">stitched.tsr</a></td>
+<td><code>geometry</code></td>
+<td>15 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/stokes.tsr/">stokes.tsr</a></td>
+<td><code>run</code></td>
+<td>10 polynomial fields and numerical integration</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/surgery.tsr/">surgery.tsr</a></td>
+<td><code>flow</code></td>
+<td>103 frames</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/swap.proof/">swap.proof</a></td>
+<td><code>proof</code></td>
+<td>conditional · 0 open inputs</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/symbolic-jacobi.tsr/">symbolic-jacobi.tsr</a></td>
+<td><code>derive</code></td>
+<td>3 formal requests</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/symbolic-leibniz.tsr/">symbolic-leibniz.tsr</a></td>
+<td><code>derive</code></td>
+<td>1 formal requests</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/trace-free.tsr/">trace-free.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/trace.tsr/">trace.tsr</a></td>
+<td><code>run</code></td>
+<td>pass, pass, pass, pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/triangle.tsr/">triangle.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/typed-slots.tsr/">typed-slots.tsr</a></td>
+<td><code>geometry</code></td>
+<td>10 numerical nodes</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/volume.tsr/">volume.tsr</a></td>
+<td><code>run</code></td>
+<td>pass</td>
+</tr>
+</tbody></table>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Examples.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

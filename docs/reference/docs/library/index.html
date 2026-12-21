@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathematical library · TensorScript 0.7 · TensorScript</title><meta name="description" content="In Tensor Space 0.35, choose Workbench → Labs → TensorScript → Library. Search by object or formula. Try a worked example, inspect a component, then return to your draft. To use an operator in your own…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/docs/library/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Mathematical library · TensorScript 0.7","url":"https://nemonesciat.github.io/TensorScript/reference/docs/library/","description":"In Tensor Space 0.35, choose Workbench → Labs → TensorScript → Library. Search by object or formula. Try a worked example, inspect a component, then return to your draft. To use an operator in your own…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Language","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/docs/LIBRARY.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Language / TensorScript</div><h1 id="mathematical-library-tensorscript-07">Mathematical library · TensorScript 0.7</h1><p>In Tensor Space 0.35, choose <strong>Workbench → Labs → TensorScript → Library</strong>. Search by object or formula. Try a worked example, inspect a component, then return to your draft. To use an operator in your own program, declare spaces, insert the import and call it by its short name.</p>
+<pre><code class="language-text">space Plane = 2
+import metric.flat(Plane) as lower
+import metric.sharp(Plane) as raise
+G : Plane -&gt; Plane = matrix(-1,0,0,1)
+x : Plane = vector(5,3)
+alpha = lower(G,x)
+interval = pair(alpha,x)
+back = raise(G,alpha)
+assert back = x
+</code></pre>
+<p>The metric turns (5,3) into the covector (−5,3). Applying this covector to the original vector gives −16. Here the same diagonal table also raises an index because G² = I. In general pass the inverse to sharp. The language stores these tables in map slots for a chosen basis. You are responsible for symmetry, nondegeneracy and supplying the correct inverse. TensorScript currently requires integer components.</p>
+<p>See <a href="https://nemonesciat.github.io/TensorScript/reference/docs/domains/">the eleven additional constructions</a> for ordered tensors, local arithmetic and finite assertions.</p>
+<h2 id="find-a-construction">Find a construction</h2><table>
+<thead>
+<tr>
+<th>Import</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>geometry.leviCivita</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/volume.tsr/">Oriented volume</a> in a positively oriented orthonormal frame. Swap x and y, then repeat a vector.</td>
+</tr>
+<tr>
+<td>metric.flat, metric.sharp, metric.inner</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/metric.tsr/">Lower and raise</a> and compute a possibly indefinite pairing.</td>
+</tr>
+<tr>
+<td>dual.pullback</td>
+<td>Pull back a covector through a rectangular map, with no metric.</td>
+</tr>
+<tr>
+<td>forms.wedge</td>
+<td>Evaluate a pair of one-forms alternately on two vectors.</td>
+</tr>
+<tr>
+<td>forms.hodge</td>
+<td>Apply the Hodge star twice to a Euclidean planar one-form.</td>
+</tr>
+<tr>
+<td>forms.exterior</td>
+<td>Compute one coordinate component of dα from supplied partial derivatives.</td>
+</tr>
+<tr>
+<td>forms.coboundary</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/triangle.tsr/">Take two discrete derivatives</a> using oriented incidence matrices.</td>
+</tr>
+<tr>
+<td>geometry.christoffel</td>
+<td>Apply one slice of connection coefficients in a coordinate frame.</td>
+</tr>
+<tr>
+<td>geometry.covariant</td>
+<td>Add the connection contribution to a supplied ordinary derivative.</td>
+</tr>
+<tr>
+<td>gauge.curvature</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/curvature.tsr/">Combine the derivative and commutator terms</a> for D = ∂ + A.</td>
+</tr>
+<tr>
+<td>algebra.commutator</td>
+<td>Test trace(AB − BA) = 0.</td>
+</tr>
+<tr>
+<td>arithmetic.memory</td>
+<td>Compare aligned and crossed products with the factored expression.</td>
+</tr>
+</tbody></table>
+<p>Christoffel symbols describe a connection in a chosen frame. A Levi-Civita connection would require the torsion-free, metric-compatible choice. Supplying arbitrary coefficients does not enforce those conditions. The three-dimensional Levi-Civita volume form is a different construction.</p>
+<h2 id="command-line">Command line</h2><pre><code class="language-sh">node src/cli.mjs library
+node src/cli.mjs library forms.wedge
+node src/cli.mjs library gauge.curvature | node src/cli.mjs check -
+node src/cli.mjs debug examples/volume.tsr volume
+</code></pre>
+<p>The library is bundled for offline use. Entries are ordinary checked TensorScript functions. JSON records source and expanded operations including the library origin. Opening JSON rechecks the expansion against the installed library. Save the editable definition with the project if you want to keep a local variant. Lean exports cover the concrete checks. General identities need separate proofs.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/docs/LIBRARY.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mobius.tsr · TensorScript</title><meta name="description" content="Use geometry · 11 numerical nodes"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/mobius.tsr/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"mobius.tsr","url":"https://nemonesciat.github.io/TensorScript/examples/mobius.tsr/","description":"Use geometry · 11 numerical nodes","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/mobius.tsr"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / geometry</div><h1>mobius.tsr</h1>
+ <p class="lead">Use geometry · 11 numerical nodes</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
+ <pre><code>node src/cli.mjs geometry examples/mobius.tsr</code></pre><p>Expected in the example atlas · 11 numerical nodes</p>
+ <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
+ <h2>Program</h2><pre><code>frame Band(u,v) +
+g = metric(Band; 0,0; (1+v*cos(u/2))^2+v^2/4,0,0,1)
+x = tensor(Band; 1; 0,1)
+T = tensor(Band Band*; 1; 1,0.5,0.25,2)
+P = transport(g; 6.283185307179586,128)
+H = holonomy(g; 6.283185307179586,-1,128,1)
+Htwo = holonomy(g; 6.283185307179586,-1,128,2)
+once = reframe(x,H)
+twice = reframe(x,Htwo)
+after = reframe(T,H)
+back = reframe(T,Htwo)
+orientation = det(H)
+</code></pre>
+ <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#geometry">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/mobius.tsr">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

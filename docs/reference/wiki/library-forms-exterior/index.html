@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>forms.exterior · Exterior derivative of a one-form · TensorScript</title><meta name="description" content="Supply two partial derivatives as scalars in a coordinate frame. For α = x dy − y dx, the xy component is 2."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-exterior/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"forms.exterior · Exterior derivative of a one-form","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-exterior/","description":"Supply two partial derivatives as scalars in a coordinate frame. For α = x dy − y dx, the xy component is 2.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Operator","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-forms-exterior.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Operator / TensorScript</div><h1 id="formsexterior-exterior-derivative-of-a-one-form">forms.exterior · Exterior derivative of a one-form</h1><p>(dα)ᵢⱼ = ∂ᵢαⱼ − ∂ⱼαᵢ</p>
+<h2 id="assumptions">Assumptions</h2><p>Supply two partial derivatives as scalars in a coordinate frame. For α = x dy − y dx, the xy component is 2.</p>
+<h2 id="definition">Definition</h2><p>The following expansion uses V and, where needed, W as space names. Choose the corresponding declarations in your program.</p>
+<pre><code class="language-text">def exterior(diAj : Int, djAi : Int) : Int
+  return sub(diAj,djAi)
+end
+</code></pre>
+<h2 id="runnable-example">Runnable example</h2><pre><code class="language-text">space V = 2
+import forms.exterior(V)
+dxAy = scalar(1)
+dyAx = scalar(-1)
+curl = exterior(dxAy,dyAx)
+expected = scalar(2)
+assert curl = expected
+</code></pre>
+<h2 id="computed-result">Computed result</h2><p>Top-level values in row-major order</p>
+<pre><code class="language-text">dxAy = [1]
+dyAx = [-1]
+curl = [2]
+expected = [2]
+</code></pre>
+<p>One example check passed. This evaluates the displayed inputs only.</p>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Library index</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts">Offline definition</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/#import">Import rules</a></p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-forms-exterior.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

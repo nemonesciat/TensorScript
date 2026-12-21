@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How a program runs · TensorScript</title><meta name="description" content="Use one statement per line. A hash starts a comment. Exact names are case-sensitive, begin with an ASCII letter and have up to 32 letters, digits or underscores. Declare spaces, imports, structures and…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/execution/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How a program runs","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/execution/","description":"Use one statement per line. A hash starts a comment. Exact names are case-sensitive, begin with an ASCII letter and have up to 32 letters, digits or underscores. Declare spaces, imports, structures and…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Execution.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="how-a-program-runs">How a program runs</h1><h2 id="from-text-to-a-graph">From text to a graph</h2><p>Use one statement per line. A hash starts a comment. Exact names are case-sensitive, begin with an ASCII letter and have up to 32 letters, digits or underscores. Declare spaces, imports, structures and functions before top-level calculations. Each binding is immutable and refers to earlier names. The graph is acyclic.</p>
+<ol>
+<li><strong>Parse and type.</strong> The compiler checks names, arities and variance. The upper slot of a map is its output. Its lower slot accepts an input. Distinct spaces remain distinct even if both have rank two.</li>
+<li><strong>Expand.</strong> A nested argument is computed before the enclosing call. Each call receives its own local names. A library origin records the entry and step. Generic parameters specialize to declared spaces.</li>
+<li><strong>Plan contractions.</strong> The output index list determines the free coordinates and their order. Repeated upper and lower indices run through the corresponding basis. The last slot changes fastest.</li>
+<li><strong>Evaluate or derive.</strong> Concrete integer components use exact arithmetic with explicit resource limits. Formal maps use signed ordered words. The <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/charts/">chart</a>, <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/frames/">frame</a> and <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/bounds/">proof map</a> evaluators have separate input languages.</li>
+</ol>
+<h2 id="debugging-a-component">Debugging a component</h2><p>Run <code>node src/cli.mjs debug examples/nested-jacobi.tsr J</code> for the path to J. A dotted debugger name identifies an expansion, while sample.point in <a href="https://nemonesciat.github.io/TensorScript/examples/probe.tsr/">probe.tsr</a> is a declared structure field. Only the latter is a source-level projection.</p>
+<p>Use Node 24 with <code>node --experimental-strip-types --input-type=module</code> and supply the following JavaScript on standard input from the repository root.</p>
+<pre><code class="language-js">import { readFileSync } from &#39;node:fs&#39;
+import { compile, evaluate, explain } from &#39;./src/core.ts&#39;
+const p = compile(readFileSync(&#39;examples/pullback.tsr&#39;, &#39;utf8&#39;))
+console.log(evaluate(p).values.left)
+console.log(explain(p, &#39;y&#39;, 0))
+</code></pre>
+<p>The first row gives 1·2 + 2·1 = 4. The API takes a zero-based flat offset. Workbench labels begin at one. For a mismatch, check the order of factors, the types of every summed index and the output order before changing the numbers.</p>
+<h2 id="public-objects-and-interchange">Public objects and interchange</h2><table>
+<thead>
+<tr>
+<th>Object or function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Space, Slots, Kind</td>
+<td>A named rank, ordered variance information and the class of value</td>
+</tr>
+<tr>
+<td>Node</td>
+<td>A named calculation with operands, source line and optional call stack, origin or wiring</td>
+</tr>
+<tr>
+<td>Program</td>
+<td>A graph of definitions and requested comparisons, with optional spaces and original text</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>A comparison, finite quantifier or formal request</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>Decimal-string component arrays by name and check booleans in statement order</td>
+</tr>
+<tr>
+<td>compile, readProgram</td>
+<td>Parse source or validate a serialized graph. Version 3 recompiles its source for comparison.</td>
+</tr>
+<tr>
+<td>print, evaluate, explain</td>
+<td>Recover a program, calculate its values or inspect one component</td>
+</tr>
+<tr>
+<td>derive, normalText</td>
+<td>Compute a formal expansion and display a normal form</td>
+</tr>
+<tr>
+<td>FieldProgram, compileFields, sampleField</td>
+<td>Compile polynomial fields and evaluate chart components at a point. Finite differences can be compared with derivatives.</td>
+</tr>
+<tr>
+<td>Frame, Slot, Tensor, geometry</td>
+<td>Evaluate numerical tensors and metric data on named coordinate frames</td>
+</tr>
+<tr>
+<td>ProofMap, parseMap, analyze</td>
+<td>Parse conditional statements and find proof paths or witnesses</td>
+</tr>
+</tbody></table>
+<p>The original tensorscript/1 format stores the fixed-size graph. Version 2 adds named spaces. Version 3 preserves source and expanded structure. Printing an older graph can canonicalize notation. Chart reports use tensorscript/fields/1 and the reader rebuilds the calculation from source. Geometry command output records sampled data. Keep the .tsr file for rerunning it.</p>
+<h2 id="outside-the-source-grammar">Outside the source grammar</h2><p>These are host functions. Call them from JavaScript or TypeScript. See the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/">implementation directory</a> for signatures and code.</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Operations and interpretation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Recurrent systems</td>
+<td>advance computes the whole next state before replacing any current input. replay includes tick zero and accepts up to 32 updates. <a href="https://nemonesciat.github.io/TensorScript/reference/recurrence/">Example</a></td>
+</tr>
+<tr>
+<td>Projections</td>
+<td>dissectionSource emits integer numerators for a line and its complement. compareRoutes cross-multiplies the denominators to compare ordered paths. <a href="https://nemonesciat.github.io/TensorScript/reference/language/#slot-dissection">Derivation</a></td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td>manifold builds the local metric model. geodesic transports a vector with a trajectory. parallelLoop transports around a coordinate loop. <a href="https://nemonesciat.github.io/TensorScript/reference/docs/geometry/">Geometry guide</a></td>
+</tr>
+<tr>
+<td>Dynamics</td>
+<td>tidalHistory evaluates a timelike bundle. relief builds Gaussian metric perturbations. <a href="https://nemonesciat.github.io/TensorScript/reference/tides/">Tides</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/relief/">Metric sculpting</a></td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>step updates the angle and memory. fiber approximates a past branch. sampledLift links a numerical state to an integer calculation. <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/provenance/">Research context</a></td>
+</tr>
+</tbody></table>
+<h2 id="limits-and-verification">Limits and verification</h2><p>The named exact dialect allows 12 spaces, rank 1–8, 40 expanded nodes and 20 assertions. Integer components have a 256-digit limit. General wires are capped at 16 factors and one million weighted visits. Formal expansion limits include 512 terms per node and 64 factors per word. Each evaluator has its own limits. <a href="https://nemonesciat.github.io/TensorScript/reference/language/">Detailed specification</a></p>
+<p>A Workbench projection is a visualization path for compatible objects. Retain the exact program to preserve information. For a supported Lean export, run <code>node src/cli.mjs lean examples/distribute.tsr &gt; Distribute.lean</code>, then <code>lean Distribute.lean</code>. Inspect the quantifiers and hypotheses before reporting a result. <a href="https://nemonesciat.github.io/TensorScript/reference/docs/lean/">Lean guide</a></p>
+<p>The <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a> uses exit code 1 for failed checks or open goals and 2 for invalid requests. If two operations have the same name, check the first declaration and the selected command. For example, a polynomial chart accepts sin only as a possible coordinate name, whereas a frame supports the trigonometric function.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Execution.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

@@ -1,0 +1,256 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TensorScript development contract · TensorScript</title><meta name="description" content="Start alongside S1. The current IR distinguishes several mathematical modes. Keep their parsers and introduce typed inputs and outputs at their boundaries. TensorScript owns mathematical validity and…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/roadmap/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"TensorScript development contract","url":"https://nemonesciat.github.io/TensorScript/reference/roadmap/","description":"Start alongside S1. The current IR distinguishes several mathematical modes. Keep their parsers and introduce typed inputs and outputs at their boundaries. TensorScript owns mathematical validity and…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Guide","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Guide / TensorScript</div><h1 id="tensorscript-development-contract">TensorScript development contract</h1><h2 id="guided-roadmap-mathematical-objects-constructions-and-evidence">Guided roadmap · mathematical objects, constructions and evidence</h2><p><strong>Baseline</strong> · TensorScript 0.49-dev, Tensor Space 0.92-dev. Follow this sequence together with the <a href="https://github.com/nemonesciat/Tensor-Space/blob/main/ROADMAP.md">studio roadmap</a>. The items below are design targets. Existing domain-specific programs, CLI commands and v1 IR remain supported during migration. Older notes follow for historical context.</p>
+<h3 id="l1-a-shared-type-contract-for-studio-objects">L1 · A shared type contract for studio objects</h3><p>Start alongside S1. The current <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts">IR</a> distinguishes several mathematical modes. Keep their parsers and introduce typed inputs and outputs at their boundaries. TensorScript owns mathematical validity and evaluation. Tensor Space owns object identity, layout, editing and scheduling.</p>
+<ul>
+<li><input disabled="" type="checkbox"> Describe each value by kind, scalar domain, named spaces, dimensions, variance, basis, chart, metric or connection if required, units, exactness and assumptions. Record which fields apply to each kind.</li>
+<li><input disabled="" type="checkbox"> Implement the first shared types for disk geometry, a field on a chart, a value at a point, a sampled array with labeled axes and an evidence record. Preserve the base point when sampling a field.</li>
+<li><input disabled="" type="checkbox"> Specify explicit operations to restrict, sample, change frame, project, sweep and compare. Distinguish a reversible coordinate conversion from a lossy projection or a numerical approximation. Report the offending port, expected type, supplied type and a possible remedy.</li>
+<li><input disabled="" type="checkbox"> Round-trip source and versioned IR. Reject altered metadata. Keep witness references and source spans through elaboration. Make source edits and graphical edits converge on one validated program.</li>
+</ul>
+<p><strong>Exit test</strong> · Reuse Atlas geometry in Gluing. Reject an attempt to use a single point tensor as a whole field. Reject equally sized indices from unrelated named spaces. A rejected edit preserves the last valid program. The same source evaluates in the CLI and the pinned studio build.</p>
+<h3 id="l2-preserve-the-construction-before-simplification">L2 · Preserve the construction before simplification</h3><p>Use the <a href="https://nemonesciat.github.io/TensorScript/reference/mathematical_integrity/">mathematical integrity rules</a> for every result. Keep four questions distinct.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Proposed record</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What does this expression denote?</td>
+<td>Typed expression, domain and hypotheses</td>
+<td>Equality by a specified method in that domain</td>
+</tr>
+<tr>
+<td>How was it obtained?</td>
+<td>Ordered trace of typed operations with source references</td>
+<td>Endpoints, revisions, premises and intermediate values</td>
+</tr>
+<tr>
+<td>Can one execution be changed into another?</td>
+<td>Local rewrite witness, pictured as a square</td>
+<td>Matching boundary, rule ID, substitutions and side conditions</td>
+</tr>
+<tr>
+<td>How are two rewrite scripts related?</td>
+<td>Explicit higher witness, pictured as a cube</td>
+<td>Matching faces and an allowed coherence rule</td>
+</tr>
+</tbody></table>
+<p>Preserve the submitted trace before normalization. Store the reduced expression and the transformation that produced it separately. Record proof-relevant witnesses as inspectable data. Distinguish equality, equivalence, a coordinate isomorphism, homotopy and parallel transport. For example, two routes between the same points can produce different transport around curvature. A closed loop alone licenses no identity rewrite.</p>
+<p><strong>Exit test</strong> · Replay the gluing example. H = (1 − z²)I − P gives a local algebraic rewrite. Copying A to C changes the input. Blending constructs another field. The checker must distinguish all three even if one probe gives identical values. A camera operation never appears as a mathematical inference.</p>
+<h3 id="l3-atg-proof-path-benchmark">L3 · ATG proof-path benchmark</h3><p>Implement a small independent replayer before general proof search. Start with a 2 × 2 identity matrix T. Set A(T) = diag(2,1) T and B(T) = T diag(1,2). Their left and right actions commute. A word with i copies of A and j of B sends I to diag(2ⁱ,2ʲ). Keep the words even when they denote the same composite.</p>
+<p>For a chosen modulus m count a collision at each nonempty proper prefix where 2ⁱ and 2ʲ agree modulo m. Permit only adjacent swaps AB ↔ BA. Track three quantities separately.</p>
+<ul>
+<li><strong>Path cost</strong> counts collisions on one word.</li>
+<li><strong>Proof area</strong> counts swaps in one rewrite script.</li>
+<li><strong>Proof height</strong> is the largest path cost across the initial, intermediate and final words.</li>
+</ul>
+<p>For three copies of each letter enumerate all 20 words. Compare AABABB with BBABAA at modulus 5. Both cost zero. At budgets 0, 1 and 2 the start reaches 2, 6 and 20 words respectively. The target first becomes reachable at 2, in seven swaps. Replay supplies an upper bound. Exhausting smaller budgets and breadth-first distances supplies the minimality argument for this finite graph. Regression cases include modulus 3 with no zero-cost words and modulus 9 with two zero-cost components at this size. Keep those finite claims separate from a theorem for all n.</p>
+<p>Then add an independent commuting C, for example scalar multiplication by 3. Compare ABC → BAC → BCA → CBA with ABC → ACB → CAB → CBA. Display their squares on the cube of subsets. Require a checked coherence witness before identifying the scripts. Do not infer coherence from endpoint equality.</p>
+<p><strong>Exit test</strong> · Reject a nonadjacent swap, a false budget and a forged minimum. Replay the same witness in the CLI and Proof Canvas. Report legitimate alternate scripts separately. The associated <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof">ATG proposal</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/applied-atg/path_cost.py">reference enumerator</a> are research context. Keep the fixture self-contained.</p>
+<h3 id="l4-small-checker-and-formal-bridge">L4 · Small checker and formal bridge</h3><ul>
+<li><input disabled="" type="checkbox"> Specify a versioned witness format with rule identifiers, input hashes, types, hypotheses, intermediate boundaries, proof obligations and expense measures. Develop an independent checker with a small documented trust boundary. Let search and visualization propose steps.</li>
+<li><input disabled="" type="checkbox"> Separate reproducible numerical observations, exact instances, exhaustive checks, symbolic derivations, conditional statements and independently checked propositions. Track evidence at claim level. Invalidate dependent claims on semantic edits.</li>
+<li><input disabled="" type="checkbox"> Start Lean integration with the matrix interchange lemma and concrete trace replay. Keep computational witnesses in data types. Use propositions for what the checker establishes. Archive the declaration, imports, hypotheses, checker version and outcome. Present unproved translations and numerical geometry assumptions explicitly.</li>
+<li><input disabled="" type="checkbox"> Compare source semantics, IR and evaluation on a small conformance suite. Make unsupported statements fail visibly. A verified lemma does not certify the entire UI, parser, numerical solver or compiler.</li>
+</ul>
+<p><strong>Design influences.</strong> Homotopy type theory motivates treating paths and higher identifications as meaningful objects. The square and cube above are finite combinatorial models. They do not implement a cubical type theory or assume univalence. <a href="https://github.com/anthropics/rattle">Rattle</a> motivates explicit contracts and clarity about the scope of verification. <a href="https://github.com/anthropics/rattle/blob/main/antt/README.md">AnTT</a> supplies a concrete Cartesian cubical example. Both are research previews. Keep them as design references. A future experiment with a cubical backend needs its own semantics, checker and comparison against existing examples.</p>
+<h3 id="l5-expressive-mathematics-and-independent-use">L5 · Expressive mathematics and independent use</h3><p>Build named modules, stable packages, reusable generic definitions and precise diagnostics. Extend arbitrary-rank symbolic contractions, signed permutations, multi-term symmetries, differential forms, bundles, connections, quotient and boundary maps. Use the contracted Bianchi identity as a running example. Track the metric, connection, conventions and every hypothesis through the derivation. Test a broken premise.</p>
+<p>Expand the domain library in stages. Cover exact rationals and complex values, certified intervals, sparse and batched computations, contractions with cost estimates, and explicit numerical error policies. Add transforms, variational calculus and spectral methods with their domain and boundary assumptions. Establish a reference evaluator and benchmarks before optimizing CPU or GPU code. Require explicit consent in the program for floating-point reassociation.</p>
+<h3 id="l6-release-contract">L6 · Release contract</h3><p>Publish a language specification, conformance suite, formatter, editor diagnostics, debugging traces, documented Python and Julia interchange and portable package manifests. Update the whitepaper and wiki against the same runnable examples. A reader must be able to reproduce a research result headlessly, inspect all assumptions, change a premise and find the first invalid step. Keep speculative research labeled separately from shipped language features.</p>
+<hr>
+<h2 id="historical-plans-and-implementation-notes">Historical plans and implementation notes</h2><p>0.41 derives and checks Einstein divergence for polynomial chart metrics. Next extend the rational domain, simplify common polynomial factors and certify the symbolic translation.</p>
+<p>0.40 generates local curvature, product derivatives and cyclic Bianchi summands. Lean checks the conditional integer cancellation. Future work includes checked expansion, nested derivatives, metric compatibility and coordinated changes of frame.</p>
+<p>0.39 implements bounded abstract index reductions and cyclic relations. Next connect covariant derivative expansion to checked definitions and export elimination steps for independent verification.</p>
+<h2 id="standalone-mathematical-language-delivery-order">Standalone mathematical language · delivery order</h2><ol>
+<li>Unified types and versioned mathematical IR. Start with exact tensors, polynomial charts and live networks. Extend to manifolds and evidence graphs.</li>
+<li>General symbolic expressions, typed contractions and canonical forms. Start with bounded component polynomials alongside ordered map words. Add dimension-independent index rules.</li>
+<li>Explicit assumptions and audited rewrites. Begin with signed slot swaps, then cyclic identities, multi-term relations and conditional simplification.</li>
+<li>Rational, real, complex, polynomial and modular domains with checked conversions and characteristic restrictions.</li>
+<li>Symbolic differentiation, geometric differential operators, connections and curvature. A long-term test is a derivation of the contracted Bianchi identity with metric and connection hypotheses.</li>
+<li>Plan contractions and report work, peak memory and intermediate dimensions. Distinguish information loss, lattice index, prime valuations, distortion and conditioning. Each needs its own domain and composition law. Require permission for floating-point reassociation.</li>
+<li>Modules, namespaces, reusable packages and versioned interfaces.</li>
+<li>Native compilation, Python interoperability, CPU and GPU backends with reference comparisons.</li>
+<li>Proof-producing transformations and independent Lean checking with explicit hypotheses.</li>
+<li>Complete language specification, conformance suite and portable reference implementation.</li>
+</ol>
+<p>At each stage run a small exact case, a deliberately broken identity and a larger laboratory in Tensor Space. Preserve readable source and separate observations from certificates.</p>
+<p>The reference baseline is 0.7. Each stage below needs a runnable example, a failing case, a guide, regression tests, a Tensor Space counterpart and a review of evidence boundaries. Keep old projects readable. Versions designate goals, not dates.</p>
+<h2 id="mathematical-studio-roadmap">Mathematical studio roadmap</h2><p>0.35 adds deterministic synchronous delays in live graphs. Next priorities are coordinate-aware metric types, configurable physical time, convergence and error reports, reproducible experiment manifests, and independent proof checking with explicit assumptions.</p>
+<p><strong>Located diagrams.</strong> <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/diagrams/">Vertex transport</a> supports surface charts times a flat line. Extend to typed arbitrary-dimensional ports, cross-chart routes and explicit connections.</p>
+<p><strong>Embedded surfaces.</strong> <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/sculptor/">Sculpted graphs</a> now supply analytic induced metrics and extrinsic curvature. Next generalize to regular parametric immersions and track normal orientation on overlaps.</p>
+<p><strong>Square atlases.</strong> <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/">Painted patches</a> now support rigid edge identifications and path transport. Next add vertex angle diagnostics, more general overlap maps and adaptive integration.</p>
+<p><strong>Paths and curvature.</strong> The Path Laboratory uses editable cubic curves, vector, covector, frame and tensor transport, comparisons at shared endpoints and shrinking-loop estimates. Extend to multiple charts, path-dependent connections, arbitrary loops through seams and full curvature operators in higher dimensions.</p>
+<p><strong>Manifold construction.</strong> Build patches and atlases, stitch edges and faces, extrude, introduce handles and twists, paint metrics and browse higher-dimensional slices. Keep embedding, topology and intrinsic geometry distinct.</p>
+<p><strong>Editable fields.</strong> Add stress, strain, electromagnetism, flow, vorticity, Riemannian and Lorentzian metrics, gauge connections, diffusion and conductivity with compatible operators and units.</p>
+<p><strong>Bidirectional representations.</strong> Synchronize geometry, schematic, TensorScript, indexed notation and evidence where translation is defined. Preserve noninvertible choices and source provenance. Every new object should support construction, inspection, execution, composition, editing, serialization, documentation and independent checks wherever applicable.</p>
+<p><strong>Experiment notebook.</strong> Save scenes, conjectures, parameter sweeps, derivations, counterexamples and evidence in replayable, publication-ready sequences.</p>
+<p><strong>Arithmetic transport.</strong> Compare displacement, orientation, distortion, arithmetic cost, retained information and history dependence on common paths. Require explicit definitions and composition laws before reporting ATG observables.</p>
+<h2 id="implementation-priorities-after-017-dev">Implementation priorities after 0.17-dev</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/operators/">Executable inventory and examples</a>. The version numbers below are original design targets. Newer release numbers also include work on recurrence and geometry. A release number alone does not mark a target complete.</p>
+<ol>
+<li><strong>Exterior calculus.</strong> Scalar metric calculus and vector divergence landed in 0.17. Next extend derivatives through arithmetic on fields, add exterior products, Hodge star and metric curl with explicit orientation.</li>
+<li><strong>Volumes and subspaces.</strong> Exterior products, induced metrics, surface and volume measures, coarea, pullbacks and singular directions. Test reparametrization and track orientation separately from magnitude.</li>
+<li><strong>Integration and transforms.</strong> Define integrals with bounds, units and convergence information. Begin with the one-sided Laplace transform of exponentials and verify its convergence domain. Add Fourier transforms and sampled transforms with explicit normalizations.</li>
+<li><strong>Dynamics.</strong> Time-dependent metrics, variational equations, moving frames, Lyapunov spectra and ATG recurrent examples. Compare refinement levels before reporting sensitive quantities.</li>
+<li><strong>Composition and proof.</strong> Connect field, geometry and exact programs with typed interfaces. Preserve provenance and add Lean-checked identities for exact subexpressions. Grow the package catalog and category and cost interfaces alongside these experiments.</li>
+</ol>
+<h2 id="original-milestones">Original milestones</h2><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Goal</th>
+<th>Acceptance experiment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.8</td>
+<td>Calculus of definitions</td>
+<td>Expand nested typed calls, inspect local bindings and trace their source. Run Jacobi, supplied Einstein data and lattice costs. Reject capture and recursion.</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>Generic spaces and types</td>
+<td>Instantiate one construction in two dimensions and reject a substitution of unrelated equal-sized spaces. Inspect dual ports and units.</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td>Symbolic algebra</td>
+<td>Normalize the twelve Jacobi terms with ordered products. Replay cancellation steps and refuse division without a nonzero premise.</td>
+</tr>
+<tr>
+<td>0.11</td>
+<td>Differentiation and fields</td>
+<td>Compare exact polynomial derivatives with sampled slopes. Track the domain, chart and error. Check exterior differentiation twice gives zero on smooth examples.</td>
+</tr>
+<tr>
+<td>0.12</td>
+<td>Manifolds and connections</td>
+<td>Change charts on an overlap. Compare metric, connection and curvature laws, then transport a frame around a loop and inspect geodesic deviation.</td>
+</tr>
+<tr>
+<td>0.13</td>
+<td>Categories and morphisms</td>
+<td>Type objects, arrows, identities and tensor products. Compare both paths of a naturality square and retain an obligation when equality is unknown.</td>
+</tr>
+<tr>
+<td>0.14</td>
+<td>Observables and costs</td>
+<td>Attach measurements to wires and paths. Replay prime costs under composition and exhibit a failure of additivity for rank defect.</td>
+</tr>
+<tr>
+<td>0.15</td>
+<td>Proof construction</td>
+<td>Export quantified statements, assumptions and source links to Lean. Check the exact declaration independently and invalidate evidence after edits.</td>
+</tr>
+<tr>
+<td>0.16</td>
+<td>Mathematical packages</td>
+<td>Rebuild an offline catalog from pinned modules. Resolve imports deterministically, detect cycles and reject altered dependencies.</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>Stable specification</td>
+<td>Publish grammar, semantics, graph schema, compatibility policy and conformance corpus. Round-trip supported diagrams and replay prior projects.</td>
+</tr>
+</tbody></table>
+<h2 id="design-commitments">Design commitments</h2><ul>
+<li>Build from types, numeric domains, variables, equality and expressions through sets, fields, modules, spaces and duals. Add tensor products, contractions, permutations, symmetries, linear and multilinear maps, differentials and pullbacks. Define metrics, algebras, manifolds, bundles, gauge connections and curvature above those foundations.</li>
+<li>Keep one typed graph for script, Einstein indices, Penrose wires, execution, sheets, geometry, LaTeX and Lean. Record losses during translation. Make charts, bases, units, exact integers and rationals, prime fields, real approximations and complex domains explicit.</li>
+<li>Allow reusable structures with named fields. Include source stepping, watches, breakpoints, execution history, dependency invalidation, editable visual expansion and reverse translation wherever semantics survive. Compare optimized and parallel evaluators with the reference under an explicit error contract.</li>
+<li>Build the geometry workshop from metric and inverse through Levi-Civita, Riemann, Ricci, scalar curvature and Einstein. Show light cones, bases, local coefficients, Weyl and Ricci contributions. Distinguish supplied data from derived geometry.</li>
+<li>Keep functor laws and naturality as obligations. Give each observable its hypotheses, equivalence relation and composition law. Explore distortion, valuation, rank defect, volume, execution cost, information loss, memory and proof cost. Include ATG observation fixtures and test path dependence.</li>
+<li>Preserve separate records for definitions, computations, experiments, symbolic steps and kernel checks. Record inputs, dependencies, conventions, witnesses and proof provenance per panel. Continue the review process in the white paper.</li>
+</ul>
+<h1 id="development-plan">Development plan</h1><p><strong>Long-term goal.</strong> A mathematician can express a construction once, inspect its dependencies, run it, share the inputs and attach independently checked evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Language work</th>
+<th>Tensor Space counterpart</th>
+<th>Acceptance test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.1 foundation</td>
+<td>Integer maps, vectors, typed JSON and Lean export</td>
+<td>Editor, trace, insertion</td>
+<td>Exact round trips, negative tests and an independent proof</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Named spaces, dimensions, duals and variance</td>
+<td>Inspect ports and show type mismatches</td>
+<td>Reject an invalid contraction of equal-sized but unrelated spaces</td>
+</tr>
+<tr>
+<td>0.3 · Functions</td>
+<td>Typed parameters, composition and local scope</td>
+<td>Inspect expanded calls and source lines</td>
+<td>No variable capture, reproducible inlining</td>
+</tr>
+<tr>
+<td>0.4 · Library</td>
+<td>Offline imports and exact examples</td>
+<td>Search, inspect and insert</td>
+<td>Each import agrees with its editable source</td>
+</tr>
+<tr>
+<td>Interchange</td>
+<td>Supported reverse schematic translation and versioning</td>
+<td>Synchronized edits</td>
+<td>Same typed graph after supported round trips</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>Breakpoints, watches and execution history</td>
+<td>Linked component traces</td>
+<td>A dependency change invalidates stale evidence</td>
+</tr>
+<tr>
+<td>Tensor algebra</td>
+<td>Indexed tensors, contraction, permutations, symmetries</td>
+<td>Penrose diagrams and sheets</td>
+<td>Compare against direct enumeration</td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td>Rationals, prime fields, valuations and ATG fixtures</td>
+<td>Arithmetic workshops</td>
+<td>Exact examples and explicit precision loss</td>
+</tr>
+<tr>
+<td>Proofs</td>
+<td>Quantified declarations, rewrite rules, Lean correspondence</td>
+<td>Visual proof steps</td>
+<td>Verified exported statements with assumptions and source mapping</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Versioned modules, catalog and machine API</td>
+<td>Shareable projects</td>
+<td>Reproduce a pinned dependency graph offline</td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td>Complex domains, fields, derivatives and charts</td>
+<td>Quantum and spacetime labs</td>
+<td>Validate coordinate changes and numerical errors</td>
+</tr>
+<tr>
+<td>Optimization</td>
+<td>Alternative evaluators and parallel execution</td>
+<td>Larger models</td>
+<td>Agreement with the reference evaluator under a stated error contract</td>
+</tr>
+</tbody></table>
+<p>Continue visual and research development alongside the language. Each milestone should ship a small experiment, user guide, negative example and regression tests. Existing Tensor Space projects remain readable. Advance by evidence rather than fixed dates.</p>
+<h2 id="from-components-to-fields">From components to fields</h2><p>Extend the type system first with lists of named upper and lower slots, alternating blocks and basis changes. Then add coordinate charts and derivative data with explicit units and domains. Distinguish supplied components, exact differentiation and numerical approximations. Connections need their own transformation law. Use one contraction graph for index notation, diagrams and numerical evaluation. Compare results across charts and require explicit assumptions for each theorem.</p>
+<h2 id="static-spherical-spacetimes">Static spherical spacetimes</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/spacetime/">Spacetime programs</a> derive mixed Einstein components from F(r) and trace light or massive particles in a static region. Run <code>tsr spacetime examples/spacetime-1.tsr</code>. The IR stores exact expressions and launch data. Trajectories are numerical.</p>
+<h2 id="sphere-eversion">Sphere eversion</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/topology/">Topology programs</a> follow a material point on an immersed sphere, measure its induced metric with Gram operators and push a vector and its tensor square into ambient coordinates.</p>
+<h2 id="intersections-and-local-maps">Intersections and local maps</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/neighborhoods/">Local programs</a> evaluate patches, Jacobians, numerical rank and tangent errors for eversion and three-component maps of two variables. Eversion programs also return pairs of crossing coordinates.</p>
+<h2 id="local-geometry-inspector">Local Geometry Inspector</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/inspector/">Inspect field components</a> at up to four probes. Compare degree-zero through degree-six Taylor approximations on the same coordinate slice and inspect sampled errors.</p>
+<h2 id="covariant-taylor-comparisons">Covariant Taylor comparisons</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/covariant-taylor/">Covariant Taylor programs</a> compare fields in a shared tangent space, including two routes to one endpoint, through order six on positive definite surface charts.</p>
+<h2 id="geodesic-neighborhoods">Geodesic neighborhoods</h2><p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/geodesic-neighborhoods/">Neighborhood programs</a> reconstruct angular separation and normal-coordinate metric coefficients from a metric jet at one center. Compare through degree seven with independently traced geodesics.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

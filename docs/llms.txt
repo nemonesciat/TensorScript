@@ -1,0 +1,217 @@
+# TensorScript
+
+TensorScript reference for exact tensor calculations, symbolic geometry, reproducible examples and Lean proof export.
+
+[JSON records](https://nemonesciat.github.io/TensorScript/data/catalogue.json) · [Research questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/) · [Companion project](https://nemonesciat.github.io/Tensor-Space/)
+
+- [Component algebra and mathematical IR](https://nemonesciat.github.io/TensorScript/reference/wiki/algebra/) — Each symbol denotes a family of integer components in a fixed basis. Declare spaces first, then symbols, then assumptions. The scalar type is Int. Ordered lists such as [W V V] keep the two dual slots…
+- [Manifold construction studio](https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/) — Each tile is a copy of $[-1,1]^2$ with coordinates $(u,v)$. East and west fix $u$ and use $t=v$. North and south fix $v$ and use $t=u$. Identify two open edges by $t' = s t$ with $s=1$ or $-1$. Unpaired…
+- [Abstract indices and the Bianchi identities](https://nemonesciat.github.io/TensorScript/reference/wiki/bianchi/) — The examples here use explicit slots. Automatic covariant differentiation generates the expansions directly from a…
+- [Conditional proof maps](https://nemonesciat.github.io/TensorScript/reference/wiki/bounds/) — A .bounds file describes an abstract partial order. Each inequality becomes a directed edge. Equality adds both directions. Reachability supplies transitivity proofs. For a missing path, assigning 1 to the…
+- [Polynomial charts and forms](https://nemonesciat.github.io/TensorScript/reference/wiki/charts/) — The first chart declaration selects exact sparse integer polynomials. Differentiation and assertions act on coefficients. Sampling, quadrature and displayed slopes use floating point. Coordinate order…
+- [Command line](https://nemonesciat.github.io/TensorScript/reference/wiki/commands/) — Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart…
+- [Automatic covariant differentiation](https://nemonesciat.github.io/TensorScript/reference/wiki/connections/) — connection A : V over V
+- [Covariant Taylor expansions along a path](https://nemonesciat.github.io/TensorScript/reference/wiki/covariant-taylor/) — covariantTaylor Latitude(x,y)
+- [Definitions and reasoning](https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/) — Definitions expand into a directed acyclic graph. Distinguish a calculation on concrete values, a finite coordinate check, and an identity of formal maps. A proof in one mode does not automatically extend…
+- [Geometry for tensor diagrams](https://nemonesciat.github.io/TensorScript/reference/wiki/diagrams/) — The seed vector (1,0,0) travels from (−0.65,0) along two sides of a diamond to (0.65,0). One branch negates it. In a flat plane the two contributions cancel. For the sphere use $g=\cos^2(v)\,du^2+dv^2$.…
+- [Parameter discovery](https://nemonesciat.github.io/TensorScript/reference/wiki/discovery/) — Run node src/cli.mjs discover examples/rank-symmetry.json for a JSON table. This operates on live graphs. The separate sweep command specializes dimensions in typed…
+- [Exact tensor algebra](https://nemonesciat.github.io/TensorScript/reference/wiki/exact/) — A declared space is a finite free module over the integers with a chosen ordered basis. A name carries type information even when two modules have equal rank. Components are stored in row-major order with…
+- [Example atlas](https://nemonesciat.github.io/TensorScript/reference/wiki/examples/) — Use Node 24 from the repository root. Replace the command and file in node src/cli.mjs run examples/pullback.tsr. A failed check can be useful as a…
+- [How a program runs](https://nemonesciat.github.io/TensorScript/reference/wiki/execution/) — Use one statement per line. A hash starts a comment. Exact names are case-sensitive, begin with an ASCII letter and have up to 32 letters, digits or underscores. Declare spaces, imports, structures and…
+- [The soap film experiment](https://nemonesciat.github.io/TensorScript/reference/wiki/film/) — A circular wire bounds a flat disk. Push the middle upward, then downward. Which measurements follow the film and which follow the…
+- [Real frames and metric geometry](https://nemonesciat.github.io/TensorScript/reference/wiki/frames/) — A frame gives coordinates and orientation. Its metric supplies lengths and the Levi-Civita connection. The evaluator propagates first and second derivatives of formulas at a point by the chain rule.…
+- [Geodesic Atlas and Cut Locus Laboratory](https://nemonesciat.github.io/TensorScript/reference/wiki/geodesic-atlas/) — Use sphere for a unit sphere in longitude and latitude or torus for a flat square torus with period 2π on both axes. All angles are radians in [−π,π], with latitude restricted to [−π/2,π/2]. A, B and C are…
+- [Geodesic neighborhoods · what can one point tell us?](https://nemonesciat.github.io/TensorScript/reference/wiki/geodesic-neighborhoods/) — neighborhood Quartic(x,y)
+- [A tensor around a Möbius strip](https://nemonesciat.github.io/TensorScript/reference/wiki/holonomy/) — Run mobius.tsr with node src/cli.mjs geometry examples/mobius.tsr. Compare P, H and Htwo. Explore the loop in Tensor…
+- [TensorScript · A working mathematical reference](https://nemonesciat.github.io/TensorScript/reference/wiki/home/) — TensorScript describes a mathematical calculation as named steps. A step records its type, inputs and result. Start with a question you can check by hand. Then change one assumption and inspect what…
+- [Implementation directory](https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/) — These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…
+- [Language index](https://nemonesciat.github.io/TensorScript/reference/wiki/index/) — Choose the section matching your source. Names are case-sensitive. Some entries describe syntax or internal graph concepts. For imported definitions use the complete dotted…
+- [Local Geometry Inspector](https://nemonesciat.github.io/TensorScript/reference/wiki/inspector/) — field = sin(x+y)exp(-z); xy; xy; cos(x-y)+z^2
+- [algebra.commutator · Commutator](https://nemonesciat.github.io/TensorScript/reference/wiki/library-algebra-commutator/) — Endomorphisms of one space. The example checks the trace of the bracket.
+- [arithmetic.localPart · Local factors and global size](https://nemonesciat.github.io/TensorScript/reference/wiki/library-arithmetic-localpart/) — p raised to the power vₚ(x)
+- [arithmetic.memory · Arithmetic memory · pairing difference](https://nemonesciat.github.io/TensorScript/reference/wiki/library-arithmetic-memory/) — AC + BD − AD − BC = (A − B)(C − D)
+- [arithmetic.replication · Integral lattice retraction](https://nemonesciat.github.io/TensorScript/reference/wiki/library-arithmetic-replication/) — An integral left inverse on the full source lattice preserves the original vector. Compare the separate monotonicity argument in Proof…
+- [arithmetic.valuation · Local valuation](https://nemonesciat.github.io/TensorScript/reference/wiki/library-arithmetic-valuation/) — vₚ(x) = largest e with pᵉ dividing x
+- [category.square · Commuting square](https://nemonesciat.github.io/TensorScript/reference/wiki/library-category-square/) — F is a morphism of endomorphism pairs precisely when this difference vanishes. Try changing one row of F.
+- [category.tensorSquare · Tensor square functor](https://nemonesciat.github.io/TensorScript/reference/wiki/library-category-tensorsquare/) — Integer linear maps between two based modules. Compare the tensor square of a composite with the composite of the tensor…
+- [dual.pullback · Pull back a covector](https://nemonesciat.github.io/TensorScript/reference/wiki/library-dual-pullback/) — A map V → W sends vectors forward and covectors backward. No metric is required.
+- [forms.coboundary · Discrete exterior derivative](https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-coboundary/) — V and W hold cochains on consecutive degrees. Supply the oriented incidence matrix. The example walks around a triangle and verifies d² on a…
+- [forms.exterior · Exterior derivative of a one-form](https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-exterior/) — Supply two partial derivatives as scalars in a coordinate frame. For α = x dy − y dx, the xy component is 2.
+- [forms.hodge · Hodge star on one-forms](https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-hodge/) — Oriented orthonormal Euclidean plane with dx ∧ dy positive. Applying the star twice negates the one-form.
+- [forms.wedge · Wedge of two one-forms](https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-wedge/) — Evaluate an alternating two-form on a pair of vectors. No metric is required.
+- [gauge.curvature · Gauge curvature](https://nemonesciat.github.io/TensorScript/reference/wiki/library-gauge-curvature/) — Fᵢⱼ = ∂ᵢAⱼ − ∂ⱼAᵢ + [Aᵢ,Aⱼ]
+- [geometry.christoffel · Christoffel contribution](https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-christoffel/) — Supply one fixed-direction slice of the connection coefficients in a coordinate frame. Christoffel symbols depend on the frame. This term alone omits the ordinary…
+- [geometry.covariant · Covariant derivative](https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-covariant/) — Supply the ordinary derivative and one connection matrix in the same frame. Try cancellation for a parallel vector.
+- [geometry.leviCivita · Levi-Civita volume form](https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-levicivita/) — Positive orthonormal coordinates in Euclidean 3-space. Swap x and y to reverse orientation. This is the volume form evaluated on three…
+- [geometry.pullMetric · Metric in a chart](https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-pullmetric/) — Supply the Jacobian J at a point and a covariant metric g on the target. A chart transition requires an invertible Jacobian. The example is an immersion of a plane into…
+- [geometry.ricci · Ricci contraction](https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-ricci/) — One curvature tensor at a point, with the upper index first. The example uses curvature +1 in two orthonormal directions.
+- [logic.swap · Finite witnesses and symmetry](https://nemonesciat.github.io/TensorScript/reference/wiki/library-logic-swap/) — Check every coordinate in the chosen basis or request one witness. Change exists to forall to expose the asymmetric off-diagonal…
+- [metric.flat · Lower an index](https://nemonesciat.github.io/TensorScript/reference/wiki/library-metric-flat/) — G stores metric coefficients in the chosen basis. Supply a symmetric nondegenerate table. Try the Lorentzian diagonal…
+- [metric.inner · Metric pairing](https://nemonesciat.github.io/TensorScript/reference/wiki/library-metric-inner/) — Supply a metric table in a fixed basis. The example uses an indefinite metric and a nonzero null vector.
+- [metric.sharp · Raise an index](https://nemonesciat.github.io/TensorScript/reference/wiki/library-metric-sharp/) — Supply the inverse metric H explicitly. Here the Lorentzian metric is its own inverse. General inverses can require fractions outside the integer…
+- [representation.action · Tensor-square action](https://nemonesciat.github.io/TensorScript/reference/wiki/library-representation-action/) — Each group element acts by a supplied integer representation matrix. The example checks the relation s² = 1 for the cyclic group of order…
+- [representation.exterior · Exterior square generator](https://nemonesciat.github.io/TensorScript/reference/wiki/library-representation-exterior/) — An alternating two-vector in tensor coordinates. The example checks the action of a shear on both slots.
+- [representation.symmetric · Symmetric square generator](https://nemonesciat.github.io/TensorScript/reference/wiki/library-representation-symmetric/) — An invariant under swapping slots. Over the integers the diagonal doubles. This is the unnormalized symmetrizer.
+- [Imported mathematics](https://nemonesciat.github.io/TensorScript/reference/wiki/library/) — Declare spaces before imports. The optional alias changes the local name. Each entry gives the assumptions, actual function body, example and computed values. Imports resolve…
+- [Live laboratory nodes](https://nemonesciat.github.io/TensorScript/reference/wiki/live-labs/) — Run node src/cli.mjs live examples/liveFlow.live 0.5 using Node 24. Change the final argument to sample another clock value in [−2,2]. The default is zero. The same graph can run in Workbench…
+- [Metric-compatible symbolic geometry](https://nemonesciat.github.io/TensorScript/reference/wiki/metric-charts/) — metricChart Cosmos(t,x,y,z)
+- [Intersections and local Jacobians](https://nemonesciat.github.io/TensorScript/reference/wiki/neighborhoods/) — point = probe(90,24.469800520702194)
+- [Reading TensorScript](https://nemonesciat.github.io/TensorScript/reference/wiki/notation/) — Read the letters as summation and output instructions. The names of spaces establish which pairings are legal. Suppose x belongs to V, y to W, f to W, g to V, A maps V to W, B maps U to V, and T maps V to…
+- [Research notebook · Metric strength](https://nemonesciat.github.io/TensorScript/reference/wiki/notebook/) — The experiment compares two to four copies of the recurrent metric network. Only the gain varies across runs. The seed, feedback base, lag rule and tick are shared. After the first response the…
+- [Draw a path and measure curvature](https://nemonesciat.github.io/TensorScript/reference/wiki/paths/) — For the velocity of each cubic segment the engine integrates $P'=-\Gamma_i\dot x^iP$ with $P(0)=I$. It carries the final matrix into the next segment, recomputing velocity at corners. reframe applies P to…
+- [Mathematical proof canvas](https://nemonesciat.github.io/TensorScript/reference/wiki/proof-canvas/) — Type a proposition on each node. Select a conclusion, then a matching numbered hypothesis. Select a linked input with no pending output to detach it. Trace a node to highlight its dependencies. The goal…
+- [Where TensorScript came from](https://nemonesciat.github.io/TensorScript/reference/wiki/provenance/) — TensorScript grew alongside Tensor Space, a visual workbench for tensor calculations. A useful way to understand the design is to ask what survives when a diagram is shared. An image preserves the picture.…
+- [Ricci flow and surgery](https://nemonesciat.github.io/TensorScript/reference/wiki/ricci-flow/) — Run node src/cli.mjs flow examples/neck.tsr with Node 24. This dedicated numerical mode accepts a single evolution and an optional cut and…
+- [Geometric surface sculptor](https://nemonesciat.github.io/TensorScript/reference/wiki/sculptor/) — h=(1-u^2)^3(1-v^2)^3\sum_{i,j=0}^4 c_{ij}B_i((u+1)/2)B_j((v+1)/2).
+- [Crossing a seam](https://nemonesciat.github.io/TensorScript/reference/wiki/seams/) — Cut a flat strip into patches. Give each patch its own coordinate grid. A point at the cut belongs to both sides. The transition tells us how to describe the same tangent vector or tensor in the second…
+- [Shared geometry and typed ports](https://nemonesciat.github.io/TensorScript/reference/wiki/shared-geometry/) — tsr ports examples/geodesic-atlas-1.tsr
+- [Spacetime · light cones and geodesics](https://nemonesciat.github.io/TensorScript/reference/wiki/spacetime/) — launch = light(12,150)
+- [Studio views and tensor types](https://nemonesciat.github.io/TensorScript/reference/wiki/studio-views/) — Run tsr views examples/typed-slots.tsr. Each geometry program result reports its original ordered slots, coordinate names, orientation, units, shape and available component plane. The geometry field is…
+- [Tensor gluing on overlapping regions](https://nemonesciat.github.io/TensorScript/reference/wiki/tensor-gluing/) — fieldA = I:1 R:0,1 P:1
+- [Four calculations and the evidence they give](https://nemonesciat.github.io/TensorScript/reference/wiki/theory/) — Let V and W be finite free modules over the integers. The dual of V consists of linear maps from V to the integers. Given A from V to W and a functional f on W, define the pulled functional by composing f…
+- [Topology · turning a sphere inside out](https://nemonesciat.github.io/TensorScript/reference/wiki/topology/) — surface = eversion(0.5)
+- [Proof maps for bounds](https://nemonesciat.github.io/TensorScript/reference/docs/bounds/) — A map asks whether a goal follows from explicit equalities and weak inequalities in a partially ordered set. The measures are abstract. Units prevent comparing unrelated quantities. Descriptions and…
+- [Three experiments in nested definitions](https://nemonesciat.github.io/TensorScript/reference/docs/calculus/) — Run the examples from the TensorScript root. Each assertion checks the supplied integer data. The Lean exporter generates obligations for those instances. To run the external checker, set LEAN_BIN to a…
+- [Cross-domain experiments](https://nemonesciat.github.io/TensorScript/reference/docs/domains/) — Each entry is a checked integer calculation. The filenames link to complete programs. Use Node 24 with node src/cli.mjs check examples/geometry.ricci.tsr or open the file in Tensor Space. The same examples…
+- [Coordinate fields · 0.11](https://nemonesciat.github.io/TensorScript/reference/docs/fields/) — Start a .tsr file with a named chart on all of ℝ² or ℝ³. Axes are ordered Cartesian coordinates in a fixed Euclidean frame with standard orientation and dimensionless units. A name alone does not specify a…
+- [One bracket, six calls](https://nemonesciat.github.io/TensorScript/reference/docs/functions/) — Open Workbench → Labs → TensorScript → Jacobi or run the example with Node 24.
+- [One definition, eight dimensions](https://nemonesciat.github.io/TensorScript/reference/docs/generics/) — Run node src/cli.mjs sweep examples/dimension.tsr V actual or open Workbench → Labs → TensorScript → Definitions → Dimension ladder in Tensor Space. Each row is a fresh compilation. Select a dimension and…
+- [Numerical geometry](https://nemonesciat.github.io/TensorScript/reference/docs/geometry/) — Run npm run tsr -- geometry examples/typed-slots.tsr. The CLI returns a numerical graph with named inputs, source lines, frames, ordered slots, unit labels and row-major values. This dialect has its own…
+- [A first proof in Lean](https://nemonesciat.github.io/TensorScript/reference/docs/lean/) — Open distribute.tsr and the corresponding Lean file side by side. The assertion asks whether applying the sum of two matrices produces the sum of their…
+- [Mathematical library · TensorScript 0.7](https://nemonesciat.github.io/TensorScript/reference/docs/library/) — In Tensor Space 0.35, choose Workbench → Labs → TensorScript → Library. Search by object or formula. Try a worked example, inspect a component, then return to your draft. To use an operator in your own…
+- [A vector goes forward and a covector comes back](https://nemonesciat.github.io/TensorScript/reference/docs/spaces/) — Open pullback.tsr or choose Pullback in the TensorScript lab.
+- [Ordered symbolic mathematics](https://nemonesciat.github.io/TensorScript/reference/docs/symbolic/) — Start with Jacobi or the product rule. In Tensor Space, choose Workbench → Labs → TensorScript → Symbolic Jacobi. Select a term to trace its origins, then cancel opposite products or play the derivation.…
+- [Architecture and integration decisions](https://nemonesciat.github.io/TensorScript/reference/architecture/) — A reader writes left = apply(sum,x). The parser looks up sum and x, verifies the map and vector kinds, and records their names as dependencies. The integer evaluator computes three dot products. The…
+- [Contributing](https://nemonesciat.github.io/TensorScript/reference/contributing/) — Use Node 24. Run npm run format after editing source or tests. Run npm ci and npm run verify for strict type checks and tests. Set LEAN_BIN to a Lean 4.24.0 executable to enable the independent integration…
+- [Exterior calculus on polynomial charts](https://nemonesciat.github.io/TensorScript/reference/exterior/) — Run npm run tsr -- run examples/stokes.tsr. This example starts with F = (−y,x,xy). The compiler finds dα = 2 dx∧dy + y dx∧dz + x dy∧dz and checks that its Euclidean Hodge dual corresponds to curl F =…
+- [TensorScript exact and symbolic language](https://nemonesciat.github.io/TensorScript/reference/language/) — See the wiki for the other evaluators, notation, operations and evidence conventions.
+- [Mathematical integrity](https://nemonesciat.github.io/TensorScript/reference/mathematical_integrity/) — Every feature must state its domain, basis and index conventions, assumptions, evaluation method, error model or bounds, and at least one independently checkable…
+- [TensorScript operator inventory · 0.25-dev](https://nemonesciat.github.io/TensorScript/reference/operators/) — Choose the appropriate source dialect. They currently have separate evaluators.
+- [Recurrent tensor systems](https://nemonesciat.github.io/TensorScript/reference/recurrence/) — Use the frame example with the host API in src/recurrent.ts.
+- [Sculpting a conformal metric](https://nemonesciat.github.io/TensorScript/reference/relief/) — For directional pins see directional metrics. The equations below specialize to zero directional stretch.
+- [TensorScript development contract](https://nemonesciat.github.io/TensorScript/reference/roadmap/) — Start alongside S1. The current IR distinguishes several mathematical modes. Keep their parsers and introduce typed inputs and outputs at their boundaries. TensorScript owns mathematical validity and…
+- [Geodesic deviation along a metric field](https://nemonesciat.github.io/TensorScript/reference/tides/) — Use the existing geometry dialect. Isotropic expansion, mixed curvature and Schwarzschild exterior define editable…
+- [algebra-1.tsr](https://nemonesciat.github.io/TensorScript/examples/algebra-1.tsr/) — Use algebra · 1 polynomial checks
+- [algebra-2.tsr](https://nemonesciat.github.io/TensorScript/examples/algebra-2.tsr/) — Use algebra · 1 polynomial checks
+- [algebra-3.tsr](https://nemonesciat.github.io/TensorScript/examples/algebra-3.tsr/) — Use algebra · 1 polynomial checks
+- [arithmetic.localPart.tsr](https://nemonesciat.github.io/TensorScript/examples/arithmetic.localpart.tsr/) — Use run · pass
+- [arithmetic.replication.tsr](https://nemonesciat.github.io/TensorScript/examples/arithmetic.replication.tsr/) — Use run · pass
+- [arithmetic.valuation.tsr](https://nemonesciat.github.io/TensorScript/examples/arithmetic.valuation.tsr/) — Use run · pass
+- [atlas-network.tsr](https://nemonesciat.github.io/TensorScript/examples/atlas-network.tsr/) — Use geometry · 8 numerical nodes
+- [atlas.tsr](https://nemonesciat.github.io/TensorScript/examples/atlas.tsr/) — Use geometry · 14 numerical nodes
+- [bianchi-1.tsr](https://nemonesciat.github.io/TensorScript/examples/bianchi-1.tsr/) — B^a_bcd = partial_b A^a_cd
+- [bianchi-2.tsr](https://nemonesciat.github.io/TensorScript/examples/bianchi-2.tsr/) — Use abstract · Closed under assumptions
+- [bianchi-3.tsr](https://nemonesciat.github.io/TensorScript/examples/bianchi-3.tsr/) — A^p_qi is the connection matrix along i on the fibre W.
+- [bianchi-4.tsr](https://nemonesciat.github.io/TensorScript/examples/bianchi-4.tsr/) — D[e,a,b,c,d] represents the covariant derivative of R
+- [category.square.tsr](https://nemonesciat.github.io/TensorScript/examples/category.square.tsr/) — Use run · pass
+- [category.tensorSquare.tsr](https://nemonesciat.github.io/TensorScript/examples/category.tensorsquare.tsr/) — Use run · pass
+- [change-order.tsr](https://nemonesciat.github.io/TensorScript/examples/change-order.tsr/) — Shear after rotation and rotation after shear differ on this vector.
+- [composition.proof](https://nemonesciat.github.io/TensorScript/examples/composition.proof/) — Use proof · conditional · 0 open inputs
+- [connection-1.tsr](https://nemonesciat.github.io/TensorScript/examples/connection-1.tsr/) — Use abstract · Closed under assumptions
+- [connection-2.tsr](https://nemonesciat.github.io/TensorScript/examples/connection-2.tsr/) — Use abstract · Closed under assumptions
+- [connection-3.tsr](https://nemonesciat.github.io/TensorScript/examples/connection-3.tsr/) — Use abstract · Closed under assumptions
+- [connection-4.tsr](https://nemonesciat.github.io/TensorScript/examples/connection-4.tsr/) — Use abstract · Closed under assumptions
+- [covariant-taylor-1.tsr](https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-1.tsr/) — Use covariant-taylor · Covariant order 4
+- [covariant-taylor-2.tsr](https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-2.tsr/) — Use covariant-taylor · Covariant order 4
+- [covariant-taylor-3.tsr](https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-3.tsr/) — Use covariant-taylor · Covariant order 4
+- [covariant-taylor-4.tsr](https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-4.tsr/) — Use covariant-taylor · Covariant order 4
+- [covariant-taylor-5.tsr](https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-5.tsr/) — Use covariant-taylor · Covariant order 4
+- [covariant-taylor-6.tsr](https://nemonesciat.github.io/TensorScript/examples/covariant-taylor-6.tsr/) — Use covariant-taylor · Covariant order 4
+- [curvature.tsr](https://nemonesciat.github.io/TensorScript/examples/curvature.tsr/) — Use run · pass
+- [diagram.tsr](https://nemonesciat.github.io/TensorScript/examples/diagram.tsr/) — Use geometry · 6 numerical nodes
+- [dimension.tsr](https://nemonesciat.github.io/TensorScript/examples/dimension.tsr/) — The antisymmetrizer I - swap on X tensor X.
+- [dissect.tsr](https://nemonesciat.github.io/TensorScript/examples/dissect.tsr/) — Euclidean slot 2 along (1,2,-1). Each slot uses a separate Cartesian space.
+- [distribute.tsr](https://nemonesciat.github.io/TensorScript/examples/distribute.tsr/) — Does (A + B)x equal Ax + Bx?
+- [dual-composition.tsr](https://nemonesciat.github.io/TensorScript/examples/dual-composition.tsr/) — The dual of a composite reverses the arrows.
+- [dynamic.tsr](https://nemonesciat.github.io/TensorScript/examples/dynamic.tsr/) — Use geometry · 11 numerical nodes
+- [einstein.tsr](https://nemonesciat.github.io/TensorScript/examples/einstein.tsr/) — Three-dimensional orthonormal frame at one point.
+- [eversion.tsr](https://nemonesciat.github.io/TensorScript/examples/eversion.tsr/) — Use topology · Area ratio 254.85
+- [field-flow.tsr](https://nemonesciat.github.io/TensorScript/examples/field-flow.tsr/) — Use run · 5 polynomial fields
+- [field-forms.tsr](https://nemonesciat.github.io/TensorScript/examples/field-forms.tsr/) — Use run · 3 polynomial fields
+- [field-hessian.tsr](https://nemonesciat.github.io/TensorScript/examples/field-hessian.tsr/) — Use run · 7 polynomial fields
+- [field-metric.tsr](https://nemonesciat.github.io/TensorScript/examples/field-metric.tsr/) — Use run · 7 polynomial fields
+- [film.tsr](https://nemonesciat.github.io/TensorScript/examples/film.tsr/) — Use run · 3 polynomial fields and numerical integration
+- [functions.tsr](https://nemonesciat.github.io/TensorScript/examples/functions.tsr/) — Use run · pass
+- [geodesic-atlas-1.tsr](https://nemonesciat.github.io/TensorScript/examples/geodesic-atlas-1.tsr/) — Use geodesic-atlas · Compatible at the probe
+- [geodesic-atlas-2.tsr](https://nemonesciat.github.io/TensorScript/examples/geodesic-atlas-2.tsr/) — Use geodesic-atlas · Compatible at the probe
+- [geodesic-atlas-3.tsr](https://nemonesciat.github.io/TensorScript/examples/geodesic-atlas-3.tsr/) — Use geodesic-atlas · Unresolved or conflicting
+- [geometry.pullMetric.tsr](https://nemonesciat.github.io/TensorScript/examples/geometry.pullmetric.tsr/) — Use run · pass, pass
+- [geometry.ricci.tsr](https://nemonesciat.github.io/TensorScript/examples/geometry.ricci.tsr/) — Use run · pass
+- [glue-fields-1.tsr](https://nemonesciat.github.io/TensorScript/examples/glue-fields-1.tsr/) — Use glue-fields · conflict on chart overlaps
+- [glue-fields-2.tsr](https://nemonesciat.github.io/TensorScript/examples/glue-fields-2.tsr/) — Use glue-fields · compatible on chart overlaps
+- [glue-fields-3.tsr](https://nemonesciat.github.io/TensorScript/examples/glue-fields-3.tsr/) — Use glue-fields · conflict on chart overlaps
+- [gluing.proof](https://nemonesciat.github.io/TensorScript/examples/gluing.proof/) — Use proof · open · 1 open inputs
+- [gram.tsr](https://nemonesciat.github.io/TensorScript/examples/gram.tsr/) — Use geometry · 10 numerical nodes
+- [inspect-mixed.tsr](https://nemonesciat.github.io/TensorScript/examples/inspect-mixed.tsr/) — Use inspect · 2 Taylor probes
+- [inspect-wave.tsr](https://nemonesciat.github.io/TensorScript/examples/inspect-wave.tsr/) — Use inspect · 3 Taylor probes
+- [jacobi.tsr](https://nemonesciat.github.io/TensorScript/examples/jacobi.tsr/) — The commutator Jacobi sum on three concrete integer maps.
+- [lattice-cost.tsr](https://nemonesciat.github.io/TensorScript/examples/lattice-cost.tsr/) — Signed area of the two image columns. Valuation ignores the sign.
+- [liveCaps.live](https://nemonesciat.github.io/TensorScript/examples/livecaps.live/) — Use live · 7 live nodes
+- [liveFlow.live](https://nemonesciat.github.io/TensorScript/examples/liveflow.live/) — Use live · 6 live nodes
+- [liveLag.live](https://nemonesciat.github.io/TensorScript/examples/livelag.live/) — Use live · 9 live nodes
+- [liveLoop.live](https://nemonesciat.github.io/TensorScript/examples/liveloop.live/) — Use live · 7 live nodes
+- [liveRelief.live](https://nemonesciat.github.io/TensorScript/examples/liverelief.live/) — Use live · 5 live nodes
+- [living-atlas.tsr](https://nemonesciat.github.io/TensorScript/examples/living-atlas.tsr/) — Use geometry · 10 numerical nodes
+- [local-crossing.tsr](https://nemonesciat.github.io/TensorScript/examples/local-crossing.tsr/) — Use local · Jacobian rank 2
+- [local-fold.tsr](https://nemonesciat.github.io/TensorScript/examples/local-fold.tsr/) — Use local · Jacobian rank 1
+- [logic.swap.tsr](https://nemonesciat.github.io/TensorScript/examples/logic.swap.tsr/) — Use run · pass
+- [memory-angle.tsr](https://nemonesciat.github.io/TensorScript/examples/memory-angle.tsr/) — ATG XIV section 4. a + i b acts by rows (a,-b) and (b,a).
+- [metric-calculus.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-calculus.tsr/) — Use geometry · 13 numerical nodes
+- [metric-chart-1.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-chart-1.tsr/) — Use metric · Zero divergence on metric domain
+- [metric-chart-2.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-chart-2.tsr/) — Use metric · Zero divergence on metric domain
+- [metric-chart-3.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-chart-3.tsr/) — Use metric · Zero divergence on metric domain
+- [metric-chart-4.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-chart-4.tsr/) — Use metric · Zero divergence on metric domain
+- [metric-direction.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-direction.tsr/) — Metric sculptor. Central geodesic, initially stationary separations.
+- [metric-hyperbolic.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-hyperbolic.tsr/) — Use geometry · 8 numerical nodes
+- [metric-isotropic.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-isotropic.tsr/) — Use geometry · 5 numerical nodes
+- [metric-mixed.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-mixed.tsr/) — Use geometry · 5 numerical nodes
+- [metric-overlap.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-overlap.tsr/) — Use geometry · 10 numerical nodes
+- [metric-polar.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-polar.tsr/) — Use geometry · 8 numerical nodes
+- [metric-product.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-product.tsr/) — Use geometry · 9 numerical nodes
+- [metric-relief.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-relief.tsr/) — Metric sculptor. Central geodesic, initially stationary separations.
+- [metric-round.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-round.tsr/) — Use geometry · 8 numerical nodes
+- [metric-schwarzschild.tsr](https://nemonesciat.github.io/TensorScript/examples/metric-schwarzschild.tsr/) — Use geometry · 9 numerical nodes
+- [metric.tsr](https://nemonesciat.github.io/TensorScript/examples/metric.tsr/) — Use run · pass
+- [mobius.tsr](https://nemonesciat.github.io/TensorScript/examples/mobius.tsr/) — Use geometry · 11 numerical nodes
+- [neck.tsr](https://nemonesciat.github.io/TensorScript/examples/neck.tsr/) — Use flow · 103 frames
+- [neighborhood-1.tsr](https://nemonesciat.github.io/TensorScript/examples/neighborhood-1.tsr/) — Use neighborhood · 32 geodesic rays
+- [neighborhood-2.tsr](https://nemonesciat.github.io/TensorScript/examples/neighborhood-2.tsr/) — Use neighborhood · 32 geodesic rays
+- [neighborhood-3.tsr](https://nemonesciat.github.io/TensorScript/examples/neighborhood-3.tsr/) — Use neighborhood · 32 geodesic rays
+- [neighborhood-4.tsr](https://nemonesciat.github.io/TensorScript/examples/neighborhood-4.tsr/) — Use neighborhood · 32 geodesic rays
+- [neighborhood-5.tsr](https://nemonesciat.github.io/TensorScript/examples/neighborhood-5.tsr/) — Use neighborhood · 32 geodesic rays
+- [neighborhood-6.tsr](https://nemonesciat.github.io/TensorScript/examples/neighborhood-6.tsr/) — Use neighborhood · 32 geodesic rays
+- [neighborhood-7.tsr](https://nemonesciat.github.io/TensorScript/examples/neighborhood-7.tsr/) — Use neighborhood · 32 geodesic rays
+- [nested-jacobi.tsr](https://nemonesciat.github.io/TensorScript/examples/nested-jacobi.tsr/) — Open J and compare the three cyclic terms.
+- [path.tsr](https://nemonesciat.github.io/TensorScript/examples/path.tsr/) — Use geometry · 9 numerical nodes
+- [probe.tsr](https://nemonesciat.github.io/TensorScript/examples/probe.tsr/) — Package a vector with a dual probe in the same space.
+- [projection-order.tsr](https://nemonesciat.github.io/TensorScript/examples/projection-order.tsr/) — Compare two Euclidean projection routes on the supplied tensor.
+- [pullback.tsr](https://nemonesciat.github.io/TensorScript/examples/pullback.tsr/) — The same scalar, computed along two routes
+- [rank.bounds](https://nemonesciat.github.io/TensorScript/examples/rank.bounds/) — Logical outline of the rank argument for a fixed elliptic curve over ℚ.
+- [recurrent.tsr](https://nemonesciat.github.io/TensorScript/examples/recurrent.tsr/) — Each column of the frame advances from the same old state.
+- [replication.bounds](https://nemonesciat.github.io/TensorScript/examples/replication.bounds/) — Integral A and B act on one tensor leg, with BA = I.
+- [representation.action.tsr](https://nemonesciat.github.io/TensorScript/examples/representation.action.tsr/) — Use run · pass
+- [representation.exterior.tsr](https://nemonesciat.github.io/TensorScript/examples/representation.exterior.tsr/) — Use run · pass
+- [representation.symmetric.tsr](https://nemonesciat.github.io/TensorScript/examples/representation.symmetric.tsr/) — Use run · pass
+- [ribbon.tsr](https://nemonesciat.github.io/TensorScript/examples/ribbon.tsr/) — Use geometry · 9 numerical nodes
+- [ricci-flow.tsr](https://nemonesciat.github.io/TensorScript/examples/ricci-flow.tsr/) — Round cylinder S^2 x R. Squared radius 6 - 2t, sample t=0 and t=1.
+- [ricci.tsr](https://nemonesciat.github.io/TensorScript/examples/ricci.tsr/) — R^i_jkl = delta^i_k delta_jl - delta^i_l delta_jk
+- [sculpt.tsr](https://nemonesciat.github.io/TensorScript/examples/sculpt.tsr/) — Use geometry · 8 numerical nodes
+- [shared.tsr](https://nemonesciat.github.io/TensorScript/examples/shared.tsr/) — Use geometry · 15 numerical nodes
+- [spacetime-1.tsr](https://nemonesciat.github.io/TensorScript/examples/spacetime-1.tsr/) — Use spacetime · Vacuum identity
+- [spacetime-2.tsr](https://nemonesciat.github.io/TensorScript/examples/spacetime-2.tsr/) — Use spacetime · Vacuum identity
+- [spacetime-3.tsr](https://nemonesciat.github.io/TensorScript/examples/spacetime-3.tsr/) — Use spacetime · Vacuum identity
+- [spacetime-4.tsr](https://nemonesciat.github.io/TensorScript/examples/spacetime-4.tsr/) — Use spacetime · Vacuum identity
+- [spacetime-5.tsr](https://nemonesciat.github.io/TensorScript/examples/spacetime-5.tsr/) — Use spacetime · Vacuum identity
+- [spacetime-6.tsr](https://nemonesciat.github.io/TensorScript/examples/spacetime-6.tsr/) — Use spacetime · Radial curvature
+- [spacetime-7.tsr](https://nemonesciat.github.io/TensorScript/examples/spacetime-7.tsr/) — Use spacetime · Radial curvature
+- [stitched.tsr](https://nemonesciat.github.io/TensorScript/examples/stitched.tsr/) — Use geometry · 15 numerical nodes
+- [stokes.tsr](https://nemonesciat.github.io/TensorScript/examples/stokes.tsr/) — Use run · 10 polynomial fields and numerical integration
+- [surgery.tsr](https://nemonesciat.github.io/TensorScript/examples/surgery.tsr/) — Use flow · 103 frames
+- [swap.proof](https://nemonesciat.github.io/TensorScript/examples/swap.proof/) — Use proof · conditional · 0 open inputs
+- [symbolic-jacobi.tsr](https://nemonesciat.github.io/TensorScript/examples/symbolic-jacobi.tsr/) — No component assignments. Products act from right to left.
+- [symbolic-leibniz.tsr](https://nemonesciat.github.io/TensorScript/examples/symbolic-leibniz.tsr/) — Does the commutator act as a derivation of composition?
+- [trace-free.tsr](https://nemonesciat.github.io/TensorScript/examples/trace-free.tsr/) — Remove the trace without division over the integers.
+- [trace.tsr](https://nemonesciat.github.io/TensorScript/examples/trace.tsr/) — Use run · pass, pass, pass, pass
+- [triangle.tsr](https://nemonesciat.github.io/TensorScript/examples/triangle.tsr/) — Use run · pass
+- [typed-slots.tsr](https://nemonesciat.github.io/TensorScript/examples/typed-slots.tsr/) — Use geometry · 10 numerical nodes
+- [volume.tsr](https://nemonesciat.github.io/TensorScript/examples/volume.tsr/) — Use run · pass

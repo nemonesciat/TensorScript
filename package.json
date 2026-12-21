@@ -15,9 +15,11 @@
     "wiki:check": "node --experimental-strip-types tools/wiki.mjs --check",
     "wiki:stage": "node --experimental-strip-types tools/wiki.mjs --stage",
     "verify": "npm run wiki:check && prettier --check src tests && npm run check && npm test",
-    "tsr": "node --experimental-strip-types src/cli.mjs"
+    "tsr": "node --experimental-strip-types src/cli.mjs",
+    "pages": "node tools/pages/reference.mjs"
   },
   "devDependencies": {
+    "marked": "16.4.2",
     "prettier": "3.10.3",
     "typescript": "5.9.3"
   }

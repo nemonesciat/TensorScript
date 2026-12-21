@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coordinate fields · 0.11 · TensorScript</title><meta name="description" content="Start a .tsr file with a named chart on all of ℝ² or ℝ³. Axes are ordered Cartesian coordinates in a fixed Euclidean frame with standard orientation and dimensionless units. A name alone does not specify a…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/docs/fields/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Coordinate fields · 0.11","url":"https://nemonesciat.github.io/TensorScript/reference/docs/fields/","description":"Start a .tsr file with a named chart on all of ℝ² or ℝ³. Axes are ordered Cartesian coordinates in a fixed Euclidean frame with standard orientation and dimensionless units. A name alone does not specify a…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Language","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/docs/FIELDS.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Language / TensorScript</div><h1 id="coordinate-fields-011">Coordinate fields · 0.11</h1><p>Start a .tsr file with a named chart on all of ℝ² or ℝ³. Axes are ordered Cartesian coordinates in a fixed Euclidean frame with standard orientation and dimensionless units. A name alone does not specify a coordinate transformation. Each following line defines a field or checks an equality. Use # for comments.</p>
+<pre><code>chart Cartesian(x,y,z)
+alpha = form1(y*z, 2*x*z, 4*x*y)
+beta = d(alpha)
+omega = d(beta)
+assert omega = zero
+</code></pre>
+<p>In increasing axis order the components of β are z, 3y and 2x. The coefficient of dx ∧ dy ∧ dz in dβ is ∂ₓ(2x) − ∂ᵧ(3y) + ∂𝓏(z) = 0. Change the assertion to <code>assert beta = zero</code>. It fails even though β vanishes at the origin. Checks compare every coefficient of each component across the entire chart.</p>
+<h2 id="operations">Operations</h2><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>scalar(f), vector(...), matrix(...)</td>
+<td>One, n or n² entries. Matrices are square, in row order.</td>
+</tr>
+<tr>
+<td>form1(...), form2(...), form3(...)</td>
+<td>Increasing index order, e.g. xy, xz, yz for a 2-form in three dimensions. Degree cannot exceed n.</td>
+</tr>
+<tr>
+<td>partial(g,u)</td>
+<td>Differentiate each component with respect to chart axis u.</td>
+</tr>
+<tr>
+<td>grad(f), jacobian(F)</td>
+<td>Scalar gradient and vector derivative matrix with entry ∂ⱼFᵢ.</td>
+</tr>
+<tr>
+<td>div(F), curl(F)</td>
+<td>Trace of the Jacobian and the oriented 3D curl.</td>
+</tr>
+<tr>
+<td>d(a)</td>
+<td>Exterior derivative on scalars and forms below top degree.</td>
+</tr>
+<tr>
+<td>assert a = b</td>
+<td>Compare like kinds, or write zero on the right.</td>
+</tr>
+</tbody></table>
+<p>Use earlier field names for derivative inputs. Arithmetic inside constructors uses integer constants, coordinate names, parentheses, +, − (ASCII minus), explicit * and nonnegative literal powers with ^. Up to 128 statements, degree 32, 128 nonzero terms per polynomial and 128 digits per coefficient. Intermediate expansions and parsing also have limits.</p>
+<h2 id="try-it">Try it</h2><pre><code>npm run tsr -- run examples/field-forms.tsr
+npm run tsr -- check examples/field-metric.tsr
+npm run tsr -- sample examples/field-flow.tsr D 2,3,4 0.1
+</code></pre>
+<p>The last example compares the symbolic derivative of x³ − y at x = 2 with a centered slope using x ± h. The first component gives 12 and approximately 12.01. Halving h quarters the truncation error here. Very small steps can amplify rounding. Samples use floating point even when evaluating an exact formula. Reported absolute discrepancies are observations, never certified error bounds.</p>
+<p>The json command emits a tensorscript/fields/1 report. On import only source is authoritative. Keep files within 128 KiB for CLI interchange. This first dialect has no coordinate transitions, connection coefficients, physical units, general tensor variance, Lean export or interval guarantees.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/docs/FIELDS.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

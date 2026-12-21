@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>geometry.leviCivita · Levi-Civita volume form · TensorScript</title><meta name="description" content="Positive orthonormal coordinates in Euclidean 3-space. Swap x and y to reverse orientation. This is the volume form evaluated on three…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-levicivita/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"geometry.leviCivita · Levi-Civita volume form","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/library-geometry-levicivita/","description":"Positive orthonormal coordinates in Euclidean 3-space. Swap x and y to reverse orientation. This is the volume form evaluated on three…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Operator","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-geometry-leviCivita.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Operator / TensorScript</div><h1 id="geometrylevicivita-levi-civita-volume-form">geometry.leviCivita · Levi-Civita volume form</h1><p>ε(x,y,z) = det[x y z]</p>
+<h2 id="assumptions">Assumptions</h2><p>Positive orthonormal coordinates in Euclidean 3-space. Swap x and y to reverse orientation. This is the volume form evaluated on three vectors.</p>
+<h2 id="definition">Definition</h2><p>The following expansion uses V and, where needed, W as space names. Choose the corresponding declarations in your program.</p>
+<pre><code class="language-text">def leviCivita(x : V, y : V, z : V) : Int
+  e1 : V* = covector(1,0,0)
+  e2 : V* = covector(0,1,0)
+  e3 : V* = covector(0,0,1)
+  x1 = pair(e1,x)
+  x2 = pair(e2,x)
+  x3 = pair(e3,x)
+  y1 = pair(e1,y)
+  y2 = pair(e2,y)
+  y3 = pair(e3,y)
+  z1 = pair(e1,z)
+  z2 = pair(e2,z)
+  z3 = pair(e3,z)
+  a = mul(y2,z3)
+  b = mul(y3,z2)
+  c = mul(y3,z1)
+  d = mul(y1,z3)
+  e = mul(y1,z2)
+  f = mul(y2,z1)
+  minor1 = sub(a,b)
+  minor2 = sub(c,d)
+  minor3 = sub(e,f)
+  term1 = mul(x1,minor1)
+  term2 = mul(x2,minor2)
+  term3 = mul(x3,minor3)
+  partial = add(term1,term2)
+  return add(partial,term3)
+end
+</code></pre>
+<h2 id="runnable-example">Runnable example</h2><pre><code class="language-text">space V = 3
+import geometry.leviCivita(V)
+x : V = vector(2,0,0)
+y : V = vector(1,3,0)
+z : V = vector(0,1,2)
+volume = leviCivita(x,y,z)
+expected = scalar(12)
+assert volume = expected
+</code></pre>
+<h2 id="computed-result">Computed result</h2><p>Top-level values in row-major order</p>
+<pre><code class="language-text">x = [2, 0, 0]
+y = [1, 3, 0]
+z = [0, 1, 2]
+volume = [12]
+expected = [12]
+</code></pre>
+<p>One example check passed. This evaluates the displayed inputs only.</p>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Library index</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts">Offline definition</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/#import">Import rules</a></p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-geometry-leviCivita.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "How do I contract Ricci curvature?",
+    "id": "wiki/Library-geometry-ricci.md",
+    "rank": 1,
+    "top3": [
+      "wiki/Library-geometry-ricci.md",
+      "wiki/Studio-Views.md",
+      "wiki/Library-gauge-curvature.md"
+    ]
+  },
+  {
+    "query": "A first proof in Lean",
+    "id": "docs/LEAN.md",
+    "rank": 1,
+    "top3": [
+      "docs/LEAN.md",
+      "wiki/Commands.md",
+      "wiki/Ricci-Flow.md"
+    ]
+  },
+  {
+    "query": "How do I use the proof canvas?",
+    "id": "wiki/Proof-Canvas.md",
+    "rank": 1,
+    "top3": [
+      "wiki/Proof-Canvas.md",
+      "examples/composition.proof",
+      "examples/gluing.proof"
+    ]
+  },
+  {
+    "query": "What is a covariant Taylor expansion?",
+    "id": "wiki/Covariant-Taylor.md",
+    "rank": 1,
+    "top3": [
+      "wiki/Covariant-Taylor.md",
+      "examples/covariant-taylor-1.tsr",
+      "examples/covariant-taylor-2.tsr"
+    ]
+  },
+  {
+    "query": "How can I glue tensor fields?",
+    "id": "wiki/Tensor-Gluing.md",
+    "rank": 4,
+    "top3": [
+      "examples/glue-fields-1.tsr",
+      "examples/glue-fields-2.tsr",
+      "examples/glue-fields-3.tsr"
+    ]
+  },
+  {
+    "query": "Does (A + B)x equal Ax + Bx?",
+    "id": "examples/distribute.tsr",
+    "rank": 1,
+    "top3": [
+      "examples/distribute.tsr",
+      "examples/memory-angle.tsr",
+      "examples/bianchi-1.tsr"
+    ]
+  },
+  {
+    "query": "How do I use live labs?",
+    "id": "wiki/Live-Labs.md",
+    "rank": 6,
+    "top3": [
+      "examples/liveCaps.live",
+      "examples/liveFlow.live",
+      "examples/liveLag.live"
+    ]
+  },
+  {
+    "query": "What commands can I run?",
+    "id": "wiki/Commands.md",
+    "rank": 1,
+    "top3": [
+      "wiki/Commands.md",
+      "wiki/Examples.md",
+      "wiki/Discovery.md"
+    ]
+  }
+]

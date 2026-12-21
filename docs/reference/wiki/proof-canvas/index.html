@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathematical proof canvas · TensorScript</title><meta name="description" content="Type a proposition on each node. Select a conclusion, then a matching numbered hypothesis. Select a linked input with no pending output to detach it. Trace a node to highlight its dependencies. The goal…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/proof-canvas/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Mathematical proof canvas","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/proof-canvas/","description":"Type a proposition on each node. Select a conclusion, then a matching numbered hypothesis. Select a linked input with no pending output to detach it. Trace a node to highlight its dependencies. The goal…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Proof-Canvas.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="mathematical-proof-canvas">Mathematical proof canvas</h1><p><a href="https://nemonesciat.github.io/Tensor-Space/proof-076.html#proofCanvas">Open the workshop</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/canvas.ts">Checker</a></p>
+<p>Type a proposition on each node. Select a conclusion, then a matching numbered hypothesis. Select a linked input with no pending output to detach it. Trace a node to highlight its dependencies. The goal status counts only reachable obligations. The checker rejects cycles anywhere.</p>
+<h2 id="example">Example</h2><pre><code class="language-proof">given both : P &amp; Q
+first p : P, Q
+second q : P, Q
+pair swap : Q, P
+goal flipped : Q &amp; P
+link both -&gt; p.1
+link both -&gt; q.1
+link q -&gt; swap.1
+link p -&gt; swap.2
+link swap -&gt; flipped.1
+</code></pre>
+<h2 id="declarations">Declarations</h2><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>given h : P</code></td>
+<td>A hypothesis of the exported theorem</td>
+</tr>
+<tr>
+<td><code>rule f : P, Q =&gt; R</code></td>
+<td>Assumed implication P → Q → R, with one to six ordered inputs</td>
+</tr>
+<tr>
+<td><code>pair t : P, Q</code></td>
+<td>Build P ∧ Q from P and Q</td>
+</tr>
+<tr>
+<td><code>first t : P, Q</code></td>
+<td>Extract P from P ∧ Q</td>
+</tr>
+<tr>
+<td><code>second t : P, Q</code></td>
+<td>Extract Q from P ∧ Q</td>
+</tr>
+<tr>
+<td><code>apply t : P, Q</code></td>
+<td>Apply P → Q to P, yielding Q</td>
+</tr>
+<tr>
+<td><code>goal g : R</code></td>
+<td>One target, with one input and no output</td>
+</tr>
+<tr>
+<td><code>link t -&gt; g.1</code></td>
+<td>Connect t to the first input of g</td>
+</tr>
+</tbody></table>
+<p>Use ASCII identifiers starting with a letter, up to 32 characters. Propositions use parentheses, conjunction <code>&amp;</code> and right-associative implication <code>-&gt;</code>. Conjunction binds more tightly. Matching uses parsed structure, with case-sensitive atoms. Use <code>| description</code> after a declaration for human context. Descriptions have no logical force. Standalone # comments are omitted by the canonical printer. Limit proofs to 64 nodes and 32768 characters.</p>
+<h2 id="checking-and-export">Checking and export</h2><pre><code class="language-sh">node src/cli.mjs proof examples/composition.proof
+node src/cli.mjs proof-lean examples/swap.proof &gt; Swap.lean
+lean Swap.lean
+</code></pre>
+<p>The proof command reports an ordered dependency list, premises and open ports. Exit codes are 0 for complete conditional wiring, 1 for open inputs and 2 for invalid input. Export refuses missing premises on the goal path. Each given or user rule on that path becomes a Lean hypothesis. Logical nodes use Lean conjunction introduction, projection and function application. The exported theorem uses abstract propositions. Lean checking the wiring does not verify that an atom describes a particular tensor or that a supplied rule holds.</p>
+<p>Try <a href="https://nemonesciat.github.io/TensorScript/examples/gluing.proof/">the gluing exercise</a>. Its second input is intentionally open. Connect the right sphere hypothesis. Inspect how it becomes an explicit assumption in Lean.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Proof-Canvas.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

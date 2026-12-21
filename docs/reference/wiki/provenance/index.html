@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where TensorScript came from · TensorScript</title><meta name="description" content="TensorScript grew alongside Tensor Space, a visual workbench for tensor calculations. A useful way to understand the design is to ask what survives when a diagram is shared. An image preserves the picture.…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/provenance/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Where TensorScript came from","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/provenance/","description":"TensorScript grew alongside Tensor Space, a visual workbench for tensor calculations. A useful way to understand the design is to ask what survives when a diagram is shared. An image preserves the picture.…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Provenance.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="where-tensorscript-came-from">Where TensorScript came from</h1><p>TensorScript grew alongside <a href="https://github.com/nemonesciat/Tensor-Space">Tensor Space</a>, a visual workbench for tensor calculations. A useful way to understand the design is to ask what survives when a diagram is shared. An image preserves the picture. A program preserves named inputs, operations and the checks that someone else can run. The <a href="https://github.com/nemonesciat/TensorScript/blob/main/paper/TensorScript.pdf">white paper</a> describes the design. The implementation has continued to evolve since that edition.</p>
+<h2 id="primary-project-records">Primary project records</h2><p>The links below identify changes in the public source history. They document when an idea entered this implementation. The underlying mathematical constructions have a much longer history.</p>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>What it made possible</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/a2b4c86">Foundation</a></td>
+<td>Exact integer execution, machine interchange and Lean export</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/e6b9ffc">Named modules</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/117ef69">functions</a></td>
+<td>Distinguish spaces of equal dimension and trace repeated calculations</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/146fdf6">Library</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/8321b5e">conditional proofs</a></td>
+<td>Reuse definitions and expose the assumptions of an implication</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/f68e6d9">General contractions</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/d7a7361">finite claims</a></td>
+<td>Specify slot order, quantification and local arithmetic</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/177bcc4">Named products</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/1c45031">generic spaces</a></td>
+<td>Group related objects and specialize a definition across ranks</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/3249b47">Formal words</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/4bba3ae">polynomial fields</a></td>
+<td>Check cancellations and polynomial identities by different methods</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/b2060f4">Real frames</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/d67d7c5">connections</a></td>
+<td>Compute curvature from differentiable metric expressions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/28bcb78">Feedback</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/77d334b">tidal histories</a></td>
+<td>Revisit state over time and compare nearby trajectories</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/TensorScript/commit/42ae430">Measurement</a>, <a href="https://github.com/nemonesciat/TensorScript/commit/0e370a5">metric derivatives</a> and <a href="https://github.com/nemonesciat/TensorScript/commit/4afa8ce">exterior calculus</a></td>
+<td>Measure areas, follow covariant derivatives and compare oriented integrals</td>
+</tr>
+</tbody></table>
+<h2 id="arithmetic-tensor-geometry">Arithmetic Tensor Geometry</h2><p>The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">ATG project</a> motivates several examples. In <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-arithmetic-memory/">arithmetic.memory</a>, keeping the original pairings of four maps gives AC + BD. Exchanging the second pair gives AD + BC. Subtraction leaves (A − B)(C − D). Distributivity proves the factorization even when the factors do not commute. A nonzero result indicates sensitivity to the pairing. Its value alone does not determine the entire original configuration.</p>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/recurrence/">Paper XIV feedback</a> illustrates another distinction. An exact identity for an integer lift, a sampled trajectory of the real system and a theorem about an attractor are three different claims. Preserve the original paper, parameters and source alongside an illustration.</p>
+<h2 id="how-to-cite-a-result">How to cite a result</h2><ol>
+<li>Record the source revision and the complete program. Include the evaluator, chosen bases, frame orientation, units and parameters.</li>
+<li>Identify the evidence. An exact input check, a symbolic derivation, a numerical observation and a conditional theorem support different statements.</li>
+<li>For numerical work, report the sampling rule, refinement and residual. For Lean, record the declaration, hypotheses, toolchain and successful check.</li>
+<li>Cite the mathematical source for the claim as well as the software. Read the <a href="https://nemonesciat.github.io/TensorScript/reference/mathematical_integrity/">integrity policy</a> and <a href="https://github.com/nemonesciat/TensorScript/blob/main/LICENSE">software license</a>.</li>
+</ol>
+<p>Original TensorScript software is credited to nemonesciat. Separate publications retain their own terms.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Provenance.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

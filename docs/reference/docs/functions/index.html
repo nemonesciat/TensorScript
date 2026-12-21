@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One bracket, six calls · TensorScript</title><meta name="description" content="Open Workbench → Labs → TensorScript → Jacobi or run the example with Node 24."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/docs/functions/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"One bracket, six calls","url":"https://nemonesciat.github.io/TensorScript/reference/docs/functions/","description":"Open Workbench → Labs → TensorScript → Jacobi or run the example with Node 24.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Language","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/docs/FUNCTIONS.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Language / TensorScript</div><h1 id="one-bracket-six-calls">One bracket, six calls</h1><p>Open <strong>Workbench → Labs → TensorScript → Jacobi</strong> or run the <a href="https://nemonesciat.github.io/TensorScript/examples/functions.tsr/">example</a> with Node 24.</p>
+<pre><code class="language-text">node src/cli.mjs debug examples/functions.tsr first.inner
+node src/cli.mjs check examples/functions.json
+node src/cli.mjs lean examples/functions.tsr
+</code></pre>
+<p>The bracket takes two endomorphisms of V and returns their commutator. The second function calls the first twice.</p>
+<pre><code class="language-text">space V = 2
+def bracket(A : V -&gt; V, B : V -&gt; V) : V -&gt; V
+  AB = compose(A,B)
+  BA = compose(B,A)
+  return sub(AB,BA)
+end
+
+def cycle(X : V -&gt; V, Y : V -&gt; V, Z : V -&gt; V) : V -&gt; V
+  inner = bracket(Y,Z)
+  outerBracket = bracket(X,inner)
+  return outerBracket
+end
+
+A : V -&gt; V = matrix(1,2,0,1)
+B : V -&gt; V = matrix(0,-1,1,0)
+C : V -&gt; V = matrix(2,0,1,3)
+first = cycle(A,B,C)
+second = cycle(B,C,A)
+third = cycle(C,A,B)
+both = add(first,second)
+J = add(both,third)
+zero : V -&gt; V = matrix(0,0,0,0)
+assert J = zero
+</code></pre>
+<p>Follow the first route through the calculation. The inner call computes BC − CB. The outer call computes A times that result minus that result times A. Repeat under the two cyclic permutations of A, B and C. At entry (2,1), the three terms are 0, −4 and 4. Their sum vanishes. Inspect another entry, then replace sub with add in bracket. Predict whether the new operation will still satisfy this test before running it.</p>
+<p>All six calls change together. Each invocation has its own intermediate values. The debugger path first.inner.AB means the local AB in the inner call of first. In this invocation A and B are formal parameter names bound to the caller&#39;s B and C.</p>
+<p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/functions.lean">generated Lean file</a> verifies equality for these particular matrices. A proof for arbitrary endomorphisms needs an additional argument. Expand each nested bracket using distributivity and associativity. Each ordered product appears once with each sign, so the twelve terms cancel in pairs.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/docs/FUNCTIONS.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

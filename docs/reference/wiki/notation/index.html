@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading TensorScript · TensorScript</title><meta name="description" content="Read the letters as summation and output instructions. The names of spaces establish which pairings are legal. Suppose x belongs to V, y to W, f to W, g to V, A maps V to W, B maps U to V, and T maps V to…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/notation/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Reading TensorScript","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/notation/","description":"Read the letters as summation and output instructions. The names of spaces establish which pairings are legal. Suppose x belongs to V, y to W, f to W, g to V, A maps V to W, B maps U to V, and T maps V to…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Notation.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="reading-tensorscript">Reading TensorScript</h1><h2 id="notation-at-a-glance">Notation at a glance</h2><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Interpretation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#</code></td>
+<td>Start a comment</td>
+<td><code># unit sphere</code></td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>Give a type or introduce a quantified equation</td>
+<td><code>x : V</code></td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>Bind an immutable name or compare two sides of a claim</td>
+<td><code>a = scalar(2)</code></td>
+</tr>
+<tr>
+<td><code>V*</code></td>
+<td>Dual space</td>
+<td><code>f : V*</code></td>
+</tr>
+<tr>
+<td><code>V -&gt; W</code></td>
+<td>Map with input V and output W</td>
+<td><code>A : V -&gt; W</code></td>
+</tr>
+<tr>
+<td><code>[V V* W*]</code></td>
+<td>Ordered tensor slots</td>
+<td>One primal V and two dual slots</td>
+</tr>
+<tr>
+<td><code>^i</code>, <code>_j</code></td>
+<td>Upper and lower basis indices</td>
+<td><code>A[^i,_j]</code></td>
+</tr>
+<tr>
+<td><code>-&gt;</code> after indexed factors</td>
+<td>Specify output order</td>
+<td><code>T[_i,_j] -&gt; _j,_i</code></td>
+</tr>
+<tr>
+<td><code>&lt;X&gt;</code></td>
+<td>Generic space parameter or specialization</td>
+<td><code>identityMap&lt;V&gt;(x)</code> for a user definition</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Imported name or declared product field</td>
+<td><code>metric.flat</code>, <code>sample.point</code></td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>Separate argument groups in frame and surface formulas</td>
+<td><code>metric(V; 1,0,0,1)</code></td>
+</tr>
+<tr>
+<td><code>*</code>, <code>^</code> in formulas</td>
+<td>Multiplication and integer powers</td>
+<td><code>2*x^2</code></td>
+</tr>
+<tr>
+<td><code>+</code>, <code>-</code> following a frame</td>
+<td>Orientation</td>
+<td><code>frame V(x,y) +</code></td>
+</tr>
+</tbody></table>
+<h2 id="einstein-notation">Einstein notation</h2><p>Read the letters as summation and output instructions. The names of spaces establish which pairings are legal. Suppose x belongs to V, y to W, f to W*, g to V*, A maps V to W, B maps U to V, and T maps V to V.</p>
+<table>
+<thead>
+<tr>
+<th>Indexed expression</th>
+<th>Call</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A[^i,_j] x[^j]</code></td>
+<td><code>apply(A,x)</code></td>
+<td>W</td>
+</tr>
+<tr>
+<td><code>A[^i,_j] B[^j,_k]</code></td>
+<td><code>compose(A,B)</code></td>
+<td>U → W</td>
+</tr>
+<tr>
+<td><code>f[_i] y[^i]</code></td>
+<td><code>pair(f,y)</code></td>
+<td>Int</td>
+</tr>
+<tr>
+<td><code>f[_i] A[^i,_j]</code></td>
+<td><code>pull(f,A)</code></td>
+<td>V*</td>
+</tr>
+<tr>
+<td><code>y[^i] g[_j]</code></td>
+<td><code>outer(y,g)</code></td>
+<td>V → W</td>
+</tr>
+<tr>
+<td><code>T[^i,_i]</code></td>
+<td><code>trace(T)</code></td>
+<td>Int</td>
+</tr>
+</tbody></table>
+<p>These short forms use one trace or two factors in the indicated order. General wiring uses an explicit output. Each repeated letter occurs twice with opposite variance on one space. Every free letter occurs once in the output, with unchanged variance. A single ASCII letter identifies each index.</p>
+<pre><code class="language-text">space V = 2
+T : [V* V*] = tensor(1,2,3,4)
+S = T[_i,_j] -&gt; _j,_i
+expected : [V* V*] = tensor(1,3,2,4)
+assert S = expected
+assert exists _i,_j : T[_i,_j] = S[_i,_j]
+</code></pre>
+<p>The final claim holds along the diagonal even though T and S are different. Replacing exists with forall makes that distinction visible. See <a href="https://nemonesciat.github.io/TensorScript/examples/ricci.tsr/">Ricci contraction</a> for a four-slot input and <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/exact/#wire">the exact reference</a> for the implementation.</p>
+<h2 id="choosing-the-right-evaluator">Choosing the right evaluator</h2><p>The same mathematical word can refer to several operations. A variable called g in a chart does not automatically configure a metric. In a frame, pass a declared metric to scalarfield or vectorfield.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Exact definitions</th>
+<th>Polynomial chart</th>
+<th>Real frame</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lower a vector</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-metric-flat/">metric.flat</a></td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/charts/#flat">flat</a></td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/frames/#lower">lower</a></td>
+</tr>
+<tr>
+<td>Differentiate a one-form</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-exterior/">forms.exterior</a> uses supplied partials</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/charts/#d">d</a> differentiates polynomials</td>
+<td>Only scalar d</td>
+</tr>
+<tr>
+<td>Jacobian</td>
+<td>Supply a matrix</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/charts/#jacobian">Vector-field derivative</a></td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/frames/#jacobian">Coordinate transition</a></td>
+</tr>
+<tr>
+<td>Pull back</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/exact/#pull">pull</a> transports a functional</td>
+<td>The Stokes calculation restricts forms to its graph</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/frames/#pullback">pullback</a> changes metric coordinates</td>
+</tr>
+<tr>
+<td>Hodge dual</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-forms-hodge/">forms.hodge</a></td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/charts/#star">star</a></td>
+<td>No general metric star</td>
+</tr>
+</tbody></table>
+<h2 id="common-diagnostics">Common diagnostics</h2><ul>
+<li><strong>Unknown space.</strong> Put declarations first. A lower slot V* still needs the primal declaration V.</li>
+<li><strong>Wrong size.</strong> Check the product of the slot dimensions. For a map the row count is the output dimension.</li>
+<li><strong>Unexpected polynomial token.</strong> Spell multiplication explicitly. Use a frame if a coordinate formula needs sin, cos or exp.</li>
+<li><strong>Singular metric or chart Jacobian.</strong> Move to a regular point. Polar coordinates at the origin illustrate a chart failure even on a flat plane.</li>
+<li><strong>Open symbolic goal.</strong> Inspect the residual with <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#derive">derive</a>. Commutation of arbitrary symbols is not one of the rules.</li>
+</ul>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Notation.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

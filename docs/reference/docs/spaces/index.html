@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A vector goes forward and a covector comes back · TensorScript</title><meta name="description" content="Open pullback.tsr or choose Pullback in the TensorScript lab."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/docs/spaces/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"A vector goes forward and a covector comes back","url":"https://nemonesciat.github.io/TensorScript/reference/docs/spaces/","description":"Open pullback.tsr or choose Pullback in the TensorScript lab.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Language","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/docs/SPACES.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Language / TensorScript</div><h1 id="a-vector-goes-forward-and-a-covector-comes-back">A vector goes forward and a covector comes back</h1><p>Open <a href="https://nemonesciat.github.io/TensorScript/examples/pullback.tsr/">pullback.tsr</a> or choose <strong>Pullback</strong> in the TensorScript lab.</p>
+<pre><code class="language-text"># The same scalar, computed along two routes
+space V = 2
+space W = 3
+A : V -&gt; W = matrix(1,2, 0,1, -1,3)
+x : V = vector(2,1)
+f : W* = covector(3,-2,1)
+y = A[^i,_j] x[^j]
+g = f[_i] A[^i,_j]
+left = pair(f,y)
+right = pair(g,x)
+assert left = right
+</code></pre>
+<h2 id="read-the-types-first">Read the types first</h2><p>V and W are names for free integer modules with chosen bases. V has two coordinates and W has three. A map from V to W has <strong>two columns and three rows</strong>. An element of W* is a covector. It takes a vector in W and returns an integer. There is no implicit metric.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Type</th>
+<th>Components</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>x</td>
+<td>V</td>
+<td>(2, 1)</td>
+</tr>
+<tr>
+<td>A x</td>
+<td>W</td>
+<td>(4, 1, 1)</td>
+</tr>
+<tr>
+<td>f</td>
+<td>W*</td>
+<td>(3, −2, 1)</td>
+</tr>
+<tr>
+<td>f A</td>
+<td>V*</td>
+<td>(2, 7)</td>
+</tr>
+</tbody></table>
+<h2 id="follow-the-two-routes">Follow the two routes</h2><p>First multiply the vector by A. Applying f gives 3·4 − 2·1 + 1·1 = 11. Now evaluate f on the two columns of A instead. The resulting covector g acts on x to give 2·2 + 7·1 = 11.</p>
+<p>The equality f(Ax) = (A* f)(x) expresses the definition of the dual map. For a component proof, expand both products and interchange the two finite sums. The <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/pullback.lean">Lean file</a> contains this general finite-sum argument as well as the concrete equality.</p>
+<h2 id="make-a-mistake-on-purpose">Make a mistake on purpose</h2><p>Declare <code>space U = 2</code> with the other spaces. Change <code>x : V</code> to <code>x : U</code> and run again. Both vectors have two coordinates. The map still requires a V input. To use a U input, supply a map from U to V and apply it first.</p>
+<p>Try changing the upper j on x to a lower j instead. The checker now reports a variance error. The vector&#39;s slot is upper even when its coordinates happen to match a particular row.</p>
+<h2 id="inspect-a-contraction">Inspect a contraction</h2><p>Run <code>node src/cli.mjs debug examples/pullback.tsr right</code> to follow the second route. The editor also expands the component products. For a second example compare tr(AB) and tr(BA) for rectangular maps in <a href="https://nemonesciat.github.io/TensorScript/examples/trace.tsr/">trace.tsr</a>. The maps live on different spaces. Their traces are both integers.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/docs/SPACES.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

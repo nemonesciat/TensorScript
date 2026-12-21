@@ -1,0 +1,14 @@
+{
+  "name": "TensorScript",
+  "description": "TensorScript reference for exact tensor calculations, symbolic geometry, reproducible examples and Lean proof export.",
+  "site": "https://nemonesciat.github.io/TensorScript/",
+  "repo": "https://github.com/nemonesciat/TensorScript",
+  "entries": 211,
+  "catalogue": "https://nemonesciat.github.io/TensorScript/data/catalogue.json",
+  "benchmark": "https://nemonesciat.github.io/TensorScript/data/benchmark.json",
+  "related": [
+    "https://nemonesciat.github.io/Tensor-Space/",
+    "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/",
+    "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/"
+  ]
+}

@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Real frames and metric geometry · TensorScript</title><meta name="description" content="A frame gives coordinates and orientation. Its metric supplies lengths and the Levi-Civita connection. The evaluator propagates first and second derivatives of formulas at a point by the chain rule.…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/frames/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Real frames and metric geometry","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/frames/","description":"A frame gives coordinates and orientation. Its metric supplies lengths and the Levi-Civita connection. The evaluator propagates first and second derivatives of formulas at a point by the chain rule.…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Frames.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="real-frames-and-metric-geometry">Real frames and metric geometry</h1><p>A frame gives coordinates and orientation. Its metric supplies lengths and the Levi-Civita connection. The evaluator propagates first and second derivatives of formulas at a point by the chain rule. Ordinary tensor arithmetic retains sampled values. Near singularities and cancellation require numerical care.</p>
+<h2 id="in-this-chapter">In this chapter</h2><p><a href="#frame">frame</a> · <a href="#tensor">tensor</a> · <a href="#unit">unit</a> · <a href="#metricchart">metricChart</a> · <a href="#divergence">divergence</a> · <a href="#metric">metric</a> · <a href="#inverse">inverse</a> · <a href="#raise">raise</a> · <a href="#lower">lower</a> · <a href="#contract">contract</a> · <a href="#add">add</a> · <a href="#sub">sub</a> · <a href="#project">project</a> · <a href="#inner">inner</a> · <a href="#norm2">norm2</a> · <a href="#gram">gram</a> · <a href="#gramdet">gramdet</a> · <a href="#det">det</a> · <a href="#scalarfield">scalarfield</a> · <a href="#vectorfield">vectorfield</a> · <a href="#d">d</a> · <a href="#grad">grad</a> · <a href="#hessian">hessian</a> · <a href="#laplacebeltrami">laplaceBeltrami</a> · <a href="#covariant">covariant</a> · <a href="#div">div</a> · <a href="#connection">connection</a> · <a href="#riemann">riemann</a> · <a href="#weyl">weyl</a> · <a href="#einstein">einstein</a> · <a href="#sheetat">sheetAt</a> · <a href="#advanceat">advanceAt</a> · <a href="#sharedstep">sharedStep</a> · <a href="#metricstep">metricStep</a> · <a href="#resumeat">resumeAt</a> · <a href="#wireat">wireAt</a> · <a href="#crossedge">crossEdge</a> · <a href="#seamat">seamAt</a> · <a href="#vertex3">vertex3</a> · <a href="#sculpt">sculpt</a> · <a href="#height">height</a> · <a href="#secondform">secondForm</a> · <a href="#shapeoperator">shapeOperator</a> · <a href="#meancurvature">meanCurvature</a> · <a href="#painted">painted</a> · <a href="#stitch">stitch</a> · <a href="#compose2">compose2</a> · <a href="#along">along</a> · <a href="#loopangle">loopAngle</a> · <a href="#tangentarea">tangentArea</a> · <a href="#loopk">loopK</a> · <a href="#gaussian">gaussian</a> · <a href="#transport">transport</a> · <a href="#holonomy">holonomy</a> · <a href="#reframe">reframe</a> · <a href="#unframe">unframe</a> · <a href="#pair">pair</a> · <a href="#jacobian">jacobian</a> · <a href="#pullback">pullback</a> · <a href="#transformconnection">transformConnection</a> · <a href="#transformriemann">transformRiemann</a> · <a href="#pi">pi</a> · <a href="#sin">sin</a> · <a href="#cos">cos</a> · <a href="#exp">exp</a></p>
+<h2 id="frame">frame</h2><p><code>frame Sphere(theta,phi) +</code></p>
+<p>Declare two to four coordinates. The final + or − sign sets orientation. The metric entries, separately, determine signature. Use the ASCII minus sign in source.</p>
+<h2 id="tensor">tensor</h2><p><code>tensor(V V*; Pa; 1,2,3,4)</code></p>
+<p>List primal and dual slots, a unit label or 1, then row-major finite entries. The example uses a two-axis frame. Up to eight slots and 16,384 entries are supported.</p>
+<h2 id="unit">unit</h2><p><code>tensor(V; m; 3,4)</code></p>
+<p>A unit is a single label for the whole array. Matching labels are required for addition. There is no automatic scale conversion or general unit algebra.</p>
+<h2 id="metricchart">metricChart</h2><p><code>metricChart M(x,y,z)</code></p>
+<p>Start a symbolic polynomial metric chart. See Metric-Charts for the exact four-line program.</p>
+<h2 id="divergence">divergence</h2><p><code>prove divergence(G) = zero</code></p>
+<p>Check the covariant divergence of the mixed target by exact polynomial cancellation on the regular chart.</p>
+<h2 id="metric">metric</h2><p><code>g = metric(Sphere; 1.2,0; 1,0,0,sin(theta)^2)</code></p>
+<p>Define a symmetric nondegenerate covariant metric at a coordinate point. Without the point section evaluation starts at zero, which may be a singular coordinate choice.</p>
+<h2 id="inverse">inverse</h2><p><code>inverse(g)</code></p>
+<p>Invert the dimensionless symmetric metric to get two upper slots. Degenerate input has no inverse.</p>
+<h2 id="raise">raise</h2><p><code>raise(T,g,1)</code></p>
+<p>Contract the inverse metric into a lower slot. The one-based slot number and frame must match.</p>
+<h2 id="lower">lower</h2><p><code>lower(T,g,1)</code></p>
+<p>Contract g into an upper slot. This is the metric dual on a vector. Raising the same slot recovers the original up to roundoff.</p>
+<h2 id="contract">contract</h2><p><code>contract(R,1,3)</code></p>
+<p>Sum over two distinct opposite-variance slots in the same frame. Contracting slots 1 and 3 of the mixed Riemann tensor yields Ricci.</p>
+<h2 id="add">add</h2><p><code>add(A,B)</code></p>
+<p>Sum compatible arrays. Slots, frame orientations and unit labels must agree.</p>
+<h2 id="sub">sub</h2><p><code>sub(A,B)</code></p>
+<p>Subtract compatible samples. Inspect a residual and compare it with the scale of the operands.</p>
+<h2 id="project">project</h2><p><code>project(x,u,g)</code></p>
+<p>Return u times g(x,u)/g(u,u). The line direction must be non-null. In an indefinite metric a nonzero direction can have zero squared length.</p>
+<h2 id="inner">inner</h2><p><code>inner(g,u,v)</code></p>
+<p>The bilinear pairing g(u,v) for dimensionless vectors in the metric frame.</p>
+<h2 id="norm2">norm2</h2><p><code>norm2(g,u)</code></p>
+<p>Return g(u,u), a signed quadratic value. A negative value is possible in indefinite signature.</p>
+<h2 id="gram">gram</h2><p><code>gram(Pair,g,u,v)</code></p>
+<p>Build the matrix of all mutual inner products. Pair is a separate frame with one coordinate per listed vector.</p>
+<h2 id="gramdet">gramdet</h2><p><code>gramdet(g,u,v)</code></p>
+<p>Return the signed determinant of the Gram matrix. For two vectors in positive signature the square root gives parallelogram area. Indefinite metrics may give zero on an independent family.</p>
+<h2 id="det">det</h2><p><code>det(A)</code></p>
+<p>Take the coordinate determinant of a dimensionless square two-slot array. Under a change of basis its transformation depends on slot variance.</p>
+<h2 id="scalarfield">scalarfield</h2><p><code>scalarfield(g; cos(theta))</code></p>
+<p>Define a scalar function sampled at the point of g. Its coordinate derivatives support differential operations.</p>
+<h2 id="vectorfield">vectorfield</h2><p><code>vectorfield(g; sin(theta),0)</code></p>
+<p>Declare one formula per contravariant component. A component list alone does not encode the connection correction.</p>
+<h2 id="d">d</h2><p><code>d(f)</code></p>
+<p>Return the covector of first partials of a scalar field. Use a polynomial chart for exterior differentiation of higher forms.</p>
+<h2 id="grad">grad</h2><p><code>grad(f)</code></p>
+<p>Raise the differential with the inverse metric. The gradient retains derivative information for covariant differentiation.</p>
+<h2 id="hessian">hessian</h2><p><code>hessian(f)</code></p>
+<p>Compute the covariant Hessian by subtracting Γᵏᵢⱼ ∂ₖf from the ordinary second derivatives. This matters even on a flat plane in polar coordinates.</p>
+<h2 id="laplacebeltrami">laplaceBeltrami</h2><p><code>laplaceBeltrami(f)</code></p>
+<p>Trace the covariant Hessian with the inverse metric. For cos(theta) on the unit sphere the value is −2 cos(theta).</p>
+<h2 id="covariant">covariant</h2><p><code>covariant(X)</code></p>
+<p>Return ∇ⱼXⁱ with upper vector slot first and lower derivative slot second. X must be a vector field or a gradient.</p>
+<h2 id="div">div</h2><p><code>div(X)</code></p>
+<p>Trace the covariant derivative. For a gradient, this uses the same Hessian data as laplaceBeltrami.</p>
+<h2 id="connection">connection</h2><p><code>Gamma = connection(g)</code></p>
+<p>Compute Levi-Civita connection coefficients from the metric and its first derivatives. Their coordinate transformation contains second derivatives of the chart change.</p>
+<h2 id="riemann">riemann</h2><p><code>R = riemann(Gamma)</code></p>
+<p>Compute mixed curvature from the metric behind the connection. For a unit two-sphere the scalar curvature obtained by tracing twice is +2.</p>
+<h2 id="weyl">weyl</h2><p><code>weyl(R)</code></p>
+<p>Remove the Ricci and scalar parts from the lowered curvature. Requires at least three dimensions. In dimension three the Weyl tensor vanishes identically up to numerical error.</p>
+<h2 id="einstein">einstein</h2><p><code>einstein(Ric,g,S)</code></p>
+<p>Form Ric − Sg/2. The caller supplies the Ricci tensor and scalar. Shape checks cannot establish that they came from the same curvature calculation.</p>
+<h2 id="sheetat">sheetAt</h2><p><code>T = sheetAt(g; 0,0; 2u 2d; Pa; 1=2,4=3)</code></p>
+<p>Place a sparse mixed tensor in local orthonormal axes. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/diagrams/">sheets</a>.</p>
+<h2 id="advanceat">advanceAt</h2><p><code>ha = advanceAt(a0; 0.2,48)</code></p>
+<p>Let a tensor steer its next segment on a <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/#shared-metric-feedback">shared painted chart</a>.</p>
+<h2 id="sharedstep">sharedStep</h2><p><code>g1 = sharedStep(ha,hb; 16,0.54,0.78,0.52; 1,1; 0.4,0.6,-0.2)</code></p>
+<p>Synchronize <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/#shared-metric-feedback">shared metric feedback</a> from multiple arrivals.</p>
+<h2 id="metricstep">metricStep</h2><p><code>g1 = metricStep(hit1; 16,0.54,0.78,0.52; 0.4,0.6,-0.2)</code></p>
+<p>Update a painted metric from an arriving tensor and the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/#dynamic-geometry">Paper XIV driver</a>.</p>
+<h2 id="resumeat">resumeAt</h2><p><code>T1 = resumeAt(hit1,g1)</code></p>
+<p>Keep orthonormal components at the same point in the updated metric.</p>
+<h2 id="wireat">wireAt</h2><p><code>mid = wireAt(seed; 1,0.4; 24,48)</code></p>
+<p>Sample all slots at a step of a <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/#living-atlas">transported wire</a>.</p>
+<h2 id="crossedge">crossEdge</h2><p><code>y = crossEdge(x; gB; E,S,-1,0.4; 48)</code></p>
+<p>Transport to an edge, then carry all slots through a checked <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/">atlas identification</a>.</p>
+<h2 id="seamat">seamAt</h2><p><code>B = seamAt(h; -1,0; A; 1,0,0,-1)</code></p>
+<p>Glue the current point to a new chart using an orthogonal frame map.</p>
+<h2 id="vertex3">vertex3</h2><p><code>y = vertex3(g; 0.3,0.1; apply; A,x; 24)</code></p>
+<p>Transport inputs in the orthonormal tangent plane plus a flat line, then evaluate locally. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/diagrams/">ports and diagrams</a>.</p>
+<h2 id="sculpt">sculpt</h2><p><code>g = sculpt(A; 0,0; 0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25)</code></p>
+<p>Induced metric of a square height graph with 25 coefficients in [−3,3]. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/sculptor/">Sculptor</a>.</p>
+<h2 id="height">height</h2><p><code>z = height(g)</code></p>
+<p>Height at the sculpt sample.</p>
+<h2 id="secondform">secondForm</h2><p><code>b = secondForm(g)</code></p>
+<p>Second fundamental form of a sculpted graph using the upward normal.</p>
+<h2 id="shapeoperator">shapeOperator</h2><p><code>S = shapeOperator(g)</code></p>
+<p>Raise the first index of the second fundamental form of a sculpted graph.</p>
+<h2 id="meancurvature">meanCurvature</h2><p><code>H = meanCurvature(g)</code></p>
+<p>Half the trace of the shape operator with upward normal.</p>
+<h2 id="painted">painted</h2><p><code>g = painted(A; 0,0; 0,0.25,0.55,0.45)</code></p>
+<p>A conformal square metric with up to five x,y,radius,strength stamps. Radius 0.2–1 and strength within ±0.6. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/">atlas</a>.</p>
+<h2 id="stitch">stitch</h2><p><code>J = stitch(P,gB; E,S,-1)</code></p>
+<p>Check a painted or sculpted path endpoint against the next sample and construct the signed edge identification. Use E,N,W,S and sign ±1. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/atlas/">atlas</a>.</p>
+<h2 id="compose2">compose2</h2><p><code>H = compose2(J,P)</code></p>
+<p>Apply the dimensionless two-dimensional map P first, then J. Intermediate frames must match.</p>
+<h2 id="along">along</h2><p><code>P = along(g; 16; 0,0; 0.1,0; 0.2,0; 0.3,0)</code></p>
+<p>Parallel transport along 1–32 cubic Bézier segments in a positive definite 2D metric. Supply 3n+1 control pairs starting at the metric sample and 4–512 steps per segment within the 4096-step program budget. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/paths/">paths</a>.</p>
+<h2 id="loopangle">loopAngle</h2><p><code>theta = loopAngle(P)</code></p>
+<p>Principal return angle in radians relative to increasing coordinate order. Supply a closed along result with nondegenerate signed area.</p>
+<h2 id="tangentarea">tangentArea</h2><p><code>A = tangentArea(P)</code></p>
+<p>Signed coordinate area times the initial metric density. The metric is frozen at the base point.</p>
+<h2 id="loopk">loopK</h2><p><code>K = loopK(P)</code></p>
+<p>Divide principal angle by signed tangent area. Shrink the loop and refine resolution before interpreting the number. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/paths/">the experiment</a>.</p>
+<h2 id="gaussian">gaussian</h2><p><code>K = gaussian(g)</code></p>
+<p>Evaluate half the scalar curvature of a two-dimensional positive definite metric at its sample.</p>
+<h2 id="transport">transport</h2><p><code>P = transport(g; 3.141592653589793,128)</code></p>
+<p>Integrate the Levi-Civita transport matrix along the first coordinate of a positive definite two-dimensional metric g. Supply a signed interval and 4–512 steps. P uses the two local coordinate bases, before applying any closing seam.</p>
+<h2 id="holonomy">holonomy</h2><p><code>H = holonomy(g; 6.283185307179586,-1,128,2)</code></p>
+<p>Supply a positive period, transverse sign ±1, 4–512 steps per circuit and 1–32 whole circuits. The seam identifies the two ends. Use v = 0 for reflection. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/holonomy/">the Möbius example</a>.</p>
+<h2 id="reframe">reframe</h2><p><code>U = reframe(T,J)</code></p>
+<p>Apply an invertible dimensionless square map J to every primal slot and its inverse transpose to every dual slot. All slots must start in the source frame. Units are preserved. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/seams/">the seam calculation</a>.</p>
+<h2 id="unframe">unframe</h2><p><code>T = unframe(U,J)</code></p>
+<p>Reverse the component change at the same point. All slots start in the target frame. An ill-conditioned inverse can be rejected.</p>
+<h2 id="pair">pair</h2><p><code>reading = pair(a,x)</code></p>
+<p>Evaluate a dimensionless covector on a dimensionless vector in one frame. Produces a numerical scalar.</p>
+<h2 id="jacobian">jacobian</h2><p><code>J = jacobian(g,Cartesian; r*cos(phi),r*sin(phi))</code></p>
+<p>Differentiate target coordinates with respect to the source coordinates of g. The frames must have equal dimension and the Jacobian must be invertible at the point.</p>
+<h2 id="pullback">pullback</h2><p><code>pullback(flat,J)</code></p>
+<p>Evaluate the target metric at the mapped point and form JᵀgJ. For the polar-to-Cartesian transition the Euclidean result is diag(1,r²).</p>
+<h2 id="transformconnection">transformConnection</h2><p><code>transformConnection(flat,J)</code></p>
+<p>Transform the target connection to the source coordinates, including the inhomogeneous second derivative term. These coefficients have an inhomogeneous transformation law.</p>
+<h2 id="transformriemann">transformRiemann</h2><p><code>transformRiemann(flat,J)</code></p>
+<p>Transform target mixed curvature by the appropriate Jacobian and inverse Jacobian factors. Compare with curvature computed from the pulled-back metric.</p>
+<h2 id="pi">pi</h2><p><code>pi</code></p>
+<p>Numerical circular constant available in field and metric expressions. A formula may also use coordinates, decimals, parentheses and arithmetic with integer powers from −16 through 16.</p>
+<h2 id="sin">sin</h2><p><code>sin(theta)</code></p>
+<p>Sine in radians. The jet evaluator propagates its first two derivatives. A sphere metric often contains sin(theta)^2.</p>
+<h2 id="cos">cos</h2><p><code>cos(theta)</code></p>
+<p>Cosine in radians. Used for the unit sphere height and Cartesian projections.</p>
+<h2 id="exp">exp</h2><p><code>exp(2*x)</code></p>
+<p>Natural exponential with its chain-rule derivatives. Large arguments can overflow floating-point evaluation.</p>
+<h2 id="worked-program">Worked program</h2><p><a href="https://nemonesciat.github.io/TensorScript/examples/metric-calculus.tsr/">metric-calculus.tsr</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/fields/geometry.ts">Implementation</a></p>
+<pre><code class="language-text">frame Sphere(theta,phi) +
+g = metric(Sphere; 1.2,0; 1,0,0,sin(theta)^2)
+f = scalarfield(g; cos(theta))
+df = d(f)
+V = grad(f)
+dual = lower(V,g,1)
+difference = sub(dual,df)
+H = hessian(f)
+D = covariant(V)
+flux = div(V)
+L = laplaceBeltrami(f)
+check = sub(flux,L)
+X = vectorfield(g; sin(theta),0)
+source = div(X)
+</code></pre>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Frames.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

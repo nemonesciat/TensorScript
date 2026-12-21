@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Definitions and reasoning · TensorScript</title><meta name="description" content="Definitions expand into a directed acyclic graph. Distinguish a calculation on concrete values, a finite coordinate check, and an identity of formal maps. A proof in one mode does not automatically extend…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Definitions and reasoning","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/","description":"Definitions expand into a directed acyclic graph. Distinguish a calculation on concrete values, a finite coordinate check, and an identity of formal maps. A proof in one mode does not automatically extend…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Definitions.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="definitions-and-reasoning">Definitions and reasoning</h1><p>Definitions expand into a directed acyclic graph. Distinguish a calculation on concrete values, a finite coordinate check, and an identity of formal maps. A proof in one mode does not automatically extend to another.</p>
+<h2 id="in-this-chapter">In this chapter</h2><p><a href="#import">import</a> · <a href="#def">def</a> · <a href="#return">return</a> · <a href="#end">end</a> · <a href="#structure">structure</a> · <a href="#generic">generic</a> · <a href="#assert">assert</a> · <a href="#forall">forall</a> · <a href="#exists">exists</a> · <a href="#connection">connection</a> · <a href="#curvature">curvature</a> · <a href="#covariant">covariant</a> · <a href="#exterior">exterior</a> · <a href="#torsionfree">torsionFree</a> · <a href="#commuting">commuting</a> · <a href="#cyclic">cyclic</a> · <a href="#assume">assume</a> · <a href="#symbol">symbol</a> · <a href="#end-type">End</a> · <a href="#expand">expand</a> · <a href="#simplify">simplify</a> · <a href="#prove">prove</a> · <a href="#zero">zero</a></p>
+<h2 id="import">import</h2><p><code>import algebra.commutator(V) as bracket</code></p>
+<p>Bind a closed offline library definition to named spaces. The alias is optional. The graph records the library identifier and body step. See the library index for every available definition.</p>
+<h2 id="def">def</h2><p><code>def act&lt;X&gt;(A : X -&gt; X, x : X) : X</code></p>
+<p>Begin a reusable function. Type each argument and result. Generic parameters range over named spaces. A function can call earlier definitions. Recursion and capture of later values are excluded.</p>
+<h2 id="return">return</h2><p><code>return apply(A,x)</code></p>
+<p>Provide the final typed result. Nested calls are evaluated left to right before the parent. A direct literal passed to a user function can inherit the parameter type.</p>
+<h2 id="end">end</h2><p><code>end</code></p>
+<p>Close a function after its return. Named programs allow up to 16 functions, 8 parameters per function and 8 call frames. The expanded graph has a 40-node budget.</p>
+<h2 id="structure">structure</h2><p><code>structure Probe&lt;X&gt;(point : X, form : X*)</code></p>
+<p>Bundle named fields in declaration order. Construct Probe(x,f) and read sample.form. Pass fields individually to functions. Products are local immutable groupings.</p>
+<h2 id="generic">generic</h2><p><code>act&lt;V&gt;(A,x)</code></p>
+<p>Choose a concrete space for a generic parameter or let typed arguments determine it. Use identity and dim to adapt to the rank. A dimension sweep recompiles each instance.</p>
+<h2 id="assert">assert</h2><p><code>assert left = right</code></p>
+<p>Compare named values of matching type. In exact mode all coordinates must agree. In symbolic mode this requests an identity. In a chart it checks coefficients.</p>
+<h2 id="forall">forall</h2><p><code>assert forall _i,_j : T[_i,_j] = T[_j,_i]</code></p>
+<p>Check every assignment of the signed free indices to basis coordinates. This example checks symmetry of the supplied two-covariant tensor.</p>
+<h2 id="exists">exists</h2><p><code>assert exists _i,_j : T[_i,_j] = S[_i,_j]</code></p>
+<p>Require a matching coordinate assignment. A single diagonal match can suffice even when the full arrays differ.</p>
+<h2 id="connection">connection</h2><p><code>connection A : W over V</code></p>
+<p>Declare a coordinate connection acting on fibre W along base V. See Connections.</p>
+<h2 id="curvature">curvature</h2><p><code>curvature(A,^p,_q,_j,_k)</code></p>
+<p>Generate the four coordinate terms of the curvature.</p>
+<h2 id="covariant">covariant</h2><p><code>covariant(A,_i,T[^a,_b])</code></p>
+<p>Apply the product rule and the signed correction in each slot.</p>
+<h2 id="exterior">exterior</h2><p><code>exterior(A,_i,curvature(A,^p,_q,_j,_k))</code></p>
+<p>Generate one summand of the cyclic exterior covariant derivative.</p>
+<h2 id="torsionfree">torsionFree</h2><p><code>assume torsionFree(A)</code></p>
+<p>Require symmetry in the two lower slots of the tangent connection and its partials.</p>
+<h2 id="commuting">commuting</h2><p><code>assume commuting(A)</code></p>
+<p>Permit commuting second partial derivatives of connection coefficients.</p>
+<h2 id="cyclic">cyclic</h2><p><code>assume cyclic(R,2,3,4)</code></p>
+<p>In abstract mode, require the sum of three cyclic rotations to vanish. See Bianchi.</p>
+<h2 id="assume">assume</h2><p><code>assume antisymmetric(F,1,2)</code></p>
+<p>Declare symmetric or antisymmetric swaps before calculations. Slots are numbered from one and must agree in space and variance.</p>
+<h2 id="symbol">symbol</h2><p><code>symbol A, B : End(V)</code></p>
+<p>Declare formal values including Int, V, V*, maps and ordered slot lists. See the Algebra page for component polynomials.</p>
+<h2 id="end-type">End type</h2><p><code>End(V)</code></p>
+<p>Shorthand in a symbol declaration for a map from V to itself. For a concrete matrix use V -&gt; V.</p>
+<h2 id="expand">expand</h2><p><code>expand J</code></p>
+<p>Distribute compositions over sums and differences to get signed words. Factor order is preserved. Composition is associative but generally noncommutative.</p>
+<h2 id="simplify">simplify</h2><p><code>simplify J</code></p>
+<p>Collect equal ordered words with signed integer coefficients. Opposite occurrences cancel. This calculation uses the free associative algebra.</p>
+<h2 id="prove">prove</h2><p><code>prove J = zero</code></p>
+<p>Normalize the left side minus the right side. An empty residual certifies the equality within the supported rules. A nonempty residual leaves this method inconclusive for extra relations or fixed dimensions.</p>
+<h2 id="zero">zero</h2><p><code>prove J = zero</code></p>
+<p>Reserved zero target for symbolic identities. The polynomial evaluator also accepts assert f = zero. For concrete exact values construct a matching zero tensor.</p>
+<h2 id="worked-program">Worked program</h2><p><a href="https://nemonesciat.github.io/TensorScript/examples/symbolic-jacobi.tsr/">symbolic-jacobi.tsr</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/parser.ts">Implementation</a></p>
+<pre><code class="language-text"># No component assignments. Products act from right to left.
+space V = 3
+def bracket&lt;X&gt;(A : X -&gt; X, B : X -&gt; X) : X -&gt; X
+  return sub(compose(A,B),compose(B,A))
+end
+def Jacobi&lt;X&gt;(A : X -&gt; X, B : X -&gt; X, C : X -&gt; X) : X -&gt; X
+  first = bracket(A,bracket(B,C))
+  second = bracket(B,bracket(C,A))
+  third = bracket(C,bracket(A,B))
+  return add(add(first,second),third)
+end
+symbol A, B, C : End(V)
+J = Jacobi(A,B,C)
+expand J
+simplify J
+prove J = zero
+</code></pre>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Definitions.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

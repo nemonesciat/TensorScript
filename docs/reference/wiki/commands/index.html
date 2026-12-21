@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Command line · TensorScript</title><meta name="description" content="Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Command line","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/commands/","description":"Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Commands.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="command-line">Command line</h1><p>Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart declaration selects the polynomial evaluator for run and check.</p>
+<h2 id="in-this-chapter">In this chapter</h2><p><a href="#run">run</a> · <a href="#check">check</a> · <a href="#debug">debug</a> · <a href="#ir">ir</a> · <a href="#metric">metric</a> · <a href="#disk-curvature">disk-curvature</a> · <a href="#views">views</a> · <a href="#ports">ports</a> · <a href="#link-disks">link-disks</a> · <a href="#glue-fields">glue-fields</a> · <a href="#geodesic-atlas">geodesic-atlas</a> · <a href="#neighborhood">neighborhood</a> · <a href="#covariant-taylor">covariant-taylor</a> · <a href="#inspect">inspect</a> · <a href="#local">local</a> · <a href="#topology">topology</a> · <a href="#spacetime">spacetime</a> · <a href="#abstract-lean">abstract-lean</a> · <a href="#abstract">abstract</a> · <a href="#algebra">algebra</a> · <a href="#derive">derive</a> · <a href="#json">json</a> · <a href="#source">source</a> · <a href="#library">library</a> · <a href="#proof">proof</a> · <a href="#proof-lean">proof-lean</a> · <a href="#discover">discover</a> · <a href="#compare">compare</a> · <a href="#live">live</a> · <a href="#flow-proof">flow-proof</a> · <a href="#flow-lean">flow-lean</a> · <a href="#flow">flow</a> · <a href="#import-lean">import-lean</a> · <a href="#geometry">geometry</a> · <a href="#sample">sample</a> · <a href="#sweep">sweep</a> · <a href="#workbench">workbench</a> · <a href="#lean">lean</a> · <a href="#bounds">bounds</a> · <a href="#bounds-lean">bounds-lean</a></p>
+<h2 id="run">run</h2><p><code>run examples/stokes.tsr</code></p>
+<p>Print computed fields and the numerical comparison. Exact programs produce decimal-string arrays and check results. Formal programs report symbolic requests.</p>
+<h2 id="check">check</h2><p><code>check examples/pullback.tsr</code></p>
+<p>Test assertions without printing all intermediate arrays. A successful run with no assertions only establishes successful processing.</p>
+<h2 id="debug">debug</h2><p><code>debug examples/nested-jacobi.tsr J</code></p>
+<p>Follow an exact object through its dependency graph. Omit the last argument to list all nodes. The location includes function expansion context.</p>
+<h2 id="ir">ir</h2><p><code>ir examples/ricci.tsr</code></p>
+<p>Emit a replayable mathematical graph. Use .live for live networks.</p>
+<h2 id="metric">metric</h2><p><code>metric examples/metric-chart-1.tsr</code></p>
+<p>Derive metric compatibility, curvature and divergence exactly.</p>
+<h2 id="disk-curvature">disk-curvature</h2><p><code>disk-curvature examples/geodesic-atlas-1.tsr</code></p>
+<p>Sample a new conformal metric on Atlas or Gluing disks. See Studio Views.</p>
+<h2 id="views">views</h2><p><code>views examples/typed-slots.tsr</code></p>
+<p>Inspect ordered tensor slots, component planes and geometric requirements.</p>
+<h2 id="ports">ports</h2><p><code>ports examples/geodesic-atlas-1.tsr</code></p>
+<p>Inspect typed geometry ports and the source that defines them.</p>
+<h2 id="link-disks">link-disks</h2><p><code>link-disks examples/geodesic-atlas-1.tsr examples/glue-fields-1.tsr</code></p>
+<p>Print receiver source with the provider disk geometry.</p>
+<h2 id="glue-fields">glue-fields</h2><p><code>glue-fields examples/glue-fields-1.tsr</code></p>
+<p>Compare polynomial tensor fields across all normal disk overlaps.</p>
+<h2 id="geodesic-atlas">geodesic-atlas</h2><p><code>geodesic-atlas examples/geodesic-atlas-1.tsr</code></p>
+<p>Resolve chart transitions and mixed tensor components at a common probe.</p>
+<h2 id="neighborhood">neighborhood</h2><p><code>neighborhood examples/neighborhood-1.tsr</code></p>
+<p>Sample a geodesic fan, locate candidate conjugate points and compare local Jacobi expansions.</p>
+<h2 id="covariant-taylor">covariant-taylor</h2><p><code>covariant-taylor examples/covariant-taylor-1.tsr</code></p>
+<p>Transport tensors back to the path origin and compare covariant Taylor predictions.</p>
+<h2 id="inspect">inspect</h2><p><code>inspect examples/inspect-wave.tsr</code></p>
+<p>Compare tensor component neighborhoods with bivariate Taylor polynomials through order six.</p>
+<h2 id="local">local</h2><p><code>local examples/local-crossing.tsr</code></p>
+<p>Compare a mapped patch with its differential and sample eversion crossings.</p>
+<h2 id="topology">topology</h2><p><code>topology examples/eversion.tsr</code></p>
+<p>Compute the immersion, differential, Gram matrix and pushed tangent dyad.</p>
+<h2 id="spacetime">spacetime</h2><p><code>spacetime examples/spacetime-1.tsr</code></p>
+<p>Derive static spherical curvature and optionally trace an equatorial geodesic.</p>
+<h2 id="abstract-lean">abstract-lean</h2><p><code>abstract-lean examples/connection-2.tsr</code></p>
+<p>Export the conditional integer cancellation for Lean checking.</p>
+<h2 id="abstract">abstract</h2><p><code>abstract V</code></p>
+<p>Declare a space without fixing its dimension. Run abstract examples/bianchi-1.tsr for an exact reduction.</p>
+<h2 id="algebra">algebra</h2><p><code>algebra examples/algebra-1.tsr</code></p>
+<p>Normalize integer component polynomials under signed swaps. Inspect every residual.</p>
+<h2 id="derive">derive</h2><p><code>derive examples/symbolic-jacobi.tsr</code></p>
+<p>Emit ordered terms, cancellations and residuals as JSON. A nonempty residual for a requested proof leaves the goal open.</p>
+<h2 id="json">json</h2><p><code>json examples/probe.tsr</code></p>
+<p>Serialize a checked graph. Version 3 includes source. Chart JSON contains a field report and can replay a numerical Stokes comparison.</p>
+<h2 id="source">source</h2><p><code>source examples/pullback.json</code></p>
+<p>Read a compatible interchange file and print source. Older exact formats canonicalize syntax. Preserve the original when comments matter.</p>
+<h2 id="library">library</h2><p><code>library metric.flat</code></p>
+<p>Print an importable example with assumptions and a commented definition. Omit the identifier to list the offline library.</p>
+<h2 id="proof">proof</h2><p><code>proof examples/composition.proof</code></p>
+<p>Trace the selected conclusion and report missing inputs and conditional premises. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/proof-canvas/">Proof canvas</a>.</p>
+<h2 id="proof-lean">proof-lean</h2><p><code>proof-lean examples/swap.proof</code></p>
+<p>Emit a conditional Lean theorem for a fully wired goal.</p>
+<h2 id="discover">discover</h2><p><code>discover examples/rank-symmetry.json</code></p>
+<p>Scan a numeric parameter for rank and symmetry changes. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/discovery/">Discovery</a>.</p>
+<h2 id="compare">compare</h2><p><code>compare examples/metric-notebook.json</code></p>
+<p>Replay a metric strength comparison. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/notebook/">Research notebooks</a>.</p>
+<h2 id="live">live</h2><p><code>live examples/liveFlow.live 0.5</code></p>
+<p>Evaluate a connected laboratory graph at t in [−2,2]. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/live-labs/">Live labs</a>.</p>
+<h2 id="flow-proof">flow-proof</h2><p><code>flow-proof examples/surgery.tsr</code></p>
+<p>List dependencies, diagnostics and open geometric obligations for two components.</p>
+<h2 id="flow-lean">flow-lean</h2><p><code>flow-lean examples/surgery.tsr</code></p>
+<p>Export finite sample claims and conditional reconstruction for Lean.</p>
+<h2 id="flow">flow</h2><p><code>flow examples/neck.tsr</code></p>
+<p>Evolve a rotational metric and optionally cap both sides. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/ricci-flow/">Ricci flow</a>.</p>
+<h2 id="import-lean">import-lean</h2><p><code>import-lean examples/neck.lean</code></p>
+<p>Read literal square integer lists and closed equality claims as data. See <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/ricci-flow/">accepted syntax</a>.</p>
+<h2 id="geometry">geometry</h2><p><code>geometry examples/metric-calculus.tsr</code></p>
+<p>Evaluate frame declarations, formulas and typed sampled components. Inspect the entries of the residual named check. Its name does not assert equality.</p>
+<h2 id="sample">sample</h2><p><code>sample examples/field-flow.tsr spin 1,2,3 0.01</code></p>
+<p>Evaluate a chart field at the given coordinates. The optional positive step controls centered finite differences for derivative nodes. Large or tiny steps may increase error.</p>
+<h2 id="sweep">sweep</h2><p><code>sweep examples/dimension.tsr V actual</code></p>
+<p>Recompile for ranks 1 through 8. A literal with a fixed number of entries may become ill-typed. Successful instances are finite evidence.</p>
+<h2 id="workbench">workbench</h2><p><code>workbench examples/distribute.tsr</code></p>
+<p>Project supported exact operations into a Tensor Space schematic. Keep the source to preserve types and exactness.</p>
+<h2 id="lean">lean</h2><p><code>lean examples/distribute.tsr</code></p>
+<p>Emit Lean source for supported exact constructions. Check the resulting file with Lean separately. Export alone cannot certify it.</p>
+<h2 id="bounds">bounds</h2><p><code>bounds examples/replication.bounds backward</code></p>
+<p>Check a conditional map with optional comma-separated premise names disabled. This example breaks one route and demonstrates the countermodel.</p>
+<h2 id="bounds-lean">bounds-lean</h2><p><code>bounds-lean examples/replication.bounds</code></p>
+<p>Emit a conditional theorem. Order laws and used premises remain hypotheses. External citations have no computational force.</p>
+<h2 id="worked-program">Worked program</h2><p><a href="https://nemonesciat.github.io/TensorScript/examples/dimension.tsr/">dimension.tsr</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/cli.mjs">Implementation</a></p>
+<pre><code class="language-text"># The antisymmetrizer I - swap on X tensor X.
+space V = 3
+space Plane = 2
+def alternating&lt;X&gt;(I : X -&gt; X) : [X X X* X*]
+  direct = I[^i,_k] I[^j,_l] -&gt; ^i,^j,_k,_l
+  swap = I[^i,_l] I[^j,_k] -&gt; ^i,^j,_k,_l
+  return sub(direct,swap)
+end
+def contract&lt;X&gt;(R : [X X X* X*]) : X -&gt; X
+  return R[^i,^j,_i,_l] -&gt; ^j,_l
+end
+def total&lt;X&gt;(A : X -&gt; X) : Int
+  return trace(contract(alternating(A)))
+end
+I = identity(V)
+R = alternating(I)
+partial = contract(R)
+actual = trace(partial)
+n = dim(V)
+expected = mul(n,sub(n,scalar(1)))
+assert actual = expected
+
+# Reuse the same definition at a second dimension.
+baseline = total&lt;Plane&gt;(identity(Plane))
+two = scalar(2)
+assert baseline = two
+</code></pre>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Commands.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

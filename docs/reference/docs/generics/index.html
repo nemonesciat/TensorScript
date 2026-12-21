@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One definition, eight dimensions · TensorScript</title><meta name="description" content="Run node src/cli.mjs sweep examples/dimension.tsr V actual or open Workbench → Labs → TensorScript → Definitions → Dimension ladder in Tensor Space. Each row is a fresh compilation. Select a dimension and…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/docs/generics/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"One definition, eight dimensions","url":"https://nemonesciat.github.io/TensorScript/reference/docs/generics/","description":"Run node src/cli.mjs sweep examples/dimension.tsr V actual or open Workbench → Labs → TensorScript → Definitions → Dimension ladder in Tensor Space. Each row is a fresh compilation. Select a dimension and…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Language","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/docs/GENERICS.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Language / TensorScript</div><h1 id="one-definition-eight-dimensions">One definition, eight dimensions</h1><p>Run <code>node src/cli.mjs sweep examples/dimension.tsr V actual</code> or open <strong>Workbench → Labs → TensorScript → Definitions → Dimension ladder</strong> in Tensor Space. Each row is a fresh compilation. Select a dimension and inspect the partial trace. The original script stays available through Restore source when you start from the menu.</p>
+<h2 id="a-four-index-calculation">A four-index calculation</h2><p><a href="https://nemonesciat.github.io/TensorScript/examples/dimension.tsr/">The program</a> forms the unnormalized antisymmetrizer on the tensor square, using a chosen basis. The first term keeps the indices and the second exchanges them.</p>
+<p>$$
+R^{ij}{}_{kl}=\delta^i_k\delta^j_l-\delta^i_l\delta^j_k.
+$$</p>
+<p>Fix the second index and sum over the first. Each diagonal entry receives one contribution for every other index. The contribution from the matching index cancels. Off the diagonal both terms vanish. Thus</p>
+<p>$$
+\sum_i R^{ij}{}<em>{il}=(n-1)\delta^j_l,\qquad
+\sum</em>{i,j} R^{ij}{}_{ij}=n(n-1).
+$$</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trace</td>
+<td>0</td>
+<td>2</td>
+<td>6</td>
+<td>12</td>
+<td>20</td>
+<td>30</td>
+<td>42</td>
+<td>56</td>
+</tr>
+</tbody></table>
+<p>Try replacing <code>sub(direct,swap)</code> with <code>add(direct,swap)</code>. Each matching pair now contributes two. Predict the new sequence before comparing it to the assertions. The second calculation uses a fixed plane, so changing V alone never resizes Plane.</p>
+<p><strong>Scope of evidence.</strong> The sweep gives eight exact computations. The exported Lean code checks a particular instance within its expansion budget. Independently, <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/alternation.lean">Alternation.trace_alternation</a> proves the double sum formula for every natural dimension with integer coefficients, including zero. Run <code>lean lean/alternation.lean</code> with Lean 4.24. The proof uses zero-based indices. It does not verify the compiler or the correspondence between the two encodings.</p>
+<h2 id="dual-arrows">Dual arrows</h2><p><a href="https://nemonesciat.github.io/TensorScript/examples/dual-composition.tsr/">Dual composition</a> uses maps from U to V to W. The covector travels from W* to V* to U*. Direct and staged pullbacks both give (-1, 0), pairing to -3. Changing the declaration of f from W* to U* is a type error despite identical dimensions. A basis identification requires an explicit map.</p>
+<h2 id="an-integral-trace-free-operation">An integral trace-free operation</h2><p><a href="https://nemonesciat.github.io/TensorScript/examples/trace-free.tsr/">Remove trace</a> computes nA − tr(A)I on two spaces using the same definition. Taking its trace gives zero. This is n times the usual trace-free part over the rationals. Over the integers it avoids division, and applying it twice scales the first result by n.</p>
+<h2 id="review-and-automation">Review and automation</h2><p>The sweep accepts source, a named space and a node name. Its JSON rows include the dimension, type, component count, first eight entries and assertion outcomes, or a diagnostic. It returns a nonzero exit status on a failed check or invalid dimension. A fixed literal stays fixed. A mismatch reports the data error instead of padding the tensor.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/docs/GENERICS.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

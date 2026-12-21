@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>arithmetic.memory · Arithmetic memory · pairing difference · TensorScript</title><meta name="description" content="AC + BD − AD − BC = (A − B)(C − D)"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/library-arithmetic-memory/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"arithmetic.memory · Arithmetic memory · pairing difference","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/library-arithmetic-memory/","description":"AC + BD − AD − BC = (A − B)(C − D)","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Operator","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-arithmetic-memory.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Operator / TensorScript</div><h1 id="arithmeticmemory-arithmetic-memory-pairing-difference">arithmetic.memory · Arithmetic memory · pairing difference</h1><p>AC + BD − AD − BC = (A − B)(C − D)</p>
+<h2 id="assumptions">Assumptions</h2><p>ATG-inspired matrix model comparing aligned and crossed pairings. Composition order matters. This verifies the selected example.</p>
+<h2 id="definition">Definition</h2><p>The following expansion uses V and, where needed, W as space names. Choose the corresponding declarations in your program.</p>
+<pre><code class="language-text">def memory(A : V -&gt; V, B : V -&gt; V, C : V -&gt; V, D : V -&gt; V) : V -&gt; V
+  AC = compose(A,C)
+  BD = compose(B,D)
+  AD = compose(A,D)
+  BC = compose(B,C)
+  aligned = add(AC,BD)
+  crossed = add(AD,BC)
+  return sub(aligned,crossed)
+end
+</code></pre>
+<h2 id="runnable-example">Runnable example</h2><pre><code class="language-text">space V = 2
+import arithmetic.memory(V)
+A : V -&gt; V = matrix(1,1,0,1)
+B : V -&gt; V = matrix(0,-1,1,0)
+C : V -&gt; V = matrix(1,0,0,2)
+D : V -&gt; V = matrix(0,1,1,0)
+gap = memory(A,B,C,D)
+first = sub(A,B)
+second = sub(C,D)
+factored = compose(first,second)
+assert gap = factored
+</code></pre>
+<h2 id="computed-result">Computed result</h2><p>Top-level values in row-major order</p>
+<pre><code class="language-text">A = [1, 1, 0, 1]
+B = [0, -1, 1, 0]
+C = [1, 0, 0, 2]
+D = [0, 1, 1, 0]
+gap = [-1, 3, -2, 3]
+first = [1, 2, -1, 1]
+second = [1, -1, -1, 2]
+factored = [-1, 3, -2, 3]
+</code></pre>
+<p>One example check passed. This evaluates the displayed inputs only.</p>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Library index</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/language/catalog.ts">Offline definition</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/definitions/#import">Import rules</a></p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Library-arithmetic-memory.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

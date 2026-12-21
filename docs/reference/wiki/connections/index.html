@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automatic covariant differentiation · TensorScript</title><meta name="description" content="connection A : V over V"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/connections/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Automatic covariant differentiation","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/connections/","description":"connection A : V over V","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Connections.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="automatic-covariant-differentiation">Automatic covariant differentiation</h1><p><a href="https://nemonesciat.github.io/Tensor-Space/connection-083.html#connection">Open the connection workshop</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/bianchi/">Abstract index rules</a></p>
+<h2 id="start-with-a-connection">Start with a connection</h2><pre><code class="language-abstract">abstract V
+connection A : V over V
+assume torsionFree(A)
+Rbcd = curvature(A,^a,_b,_c,_d)
+Rcdb = curvature(A,^a,_c,_d,_b)
+Rdbc = curvature(A,^a,_d,_b,_c)
+prove Rbcd + Rcdb + Rdbc = zero
+</code></pre>
+<p>A is a connection in a coordinate frame. For <code>connection A : W over V</code>, the indices in A[^p,_q,_i] refer to the output fibre, input fibre and base direction. TensorScript appends derivative indices. Thus dA[^p,_q,_k,_j] means ∂ⱼ Aᵖ_qk. These are coordinate coefficients. They have no independent tensor transformation law in this language.</p>
+<p>The curvature convention is Fⱼₖ = ∂ⱼ Aₖ − ∂ₖ Aⱼ + Aⱼ Aₖ − Aₖ Aⱼ. With W = V and vanishing torsion the connection is symmetric in slots two and three. This symmetry and its first partial derivative cancel all twelve signed terms of the first Bianchi sum. The cyclic identity itself is absent from the premises.</p>
+<h2 id="follow-a-derivative">Follow a derivative</h2><ul>
+<li><code>covariant(A,_i,T[^a,_b])</code> generates the partial derivative, plus Aᵃ_ri Tʳ_b, minus Aʳ_bi Tᵃ_r. Products of up to five explicit fields use the product rule. A scalar is written as f[]. Each tensor slot must use the connection&#39;s fibre space. A lower slot uses the dual action. Internal corrections cancel on paired indices.</li>
+<li><code>exterior(A,_i,curvature(A,^p,_q,_j,_k))</code> supplies <strong>one cyclic summand</strong> ∂ᵢ Fⱼₖ + [Aᵢ,Fⱼₖ]. Sum all three rotations to obtain the exterior covariant derivative in the coordinate frame. No base connection is needed.</li>
+<li><code>covariant(A,_i,curvature(A,^p,_q,_j,_k))</code> differentiates all four slots with one tangent connection. It includes the two lower base corrections. This requires W = V.</li>
+<li><code>assume commuting(A)</code> allows the two partial derivative slots of ddA to swap. It says nothing about commuting covariant derivatives. <code>assume torsionFree(A)</code> supplies symmetry of a tangent connection and its coordinate derivatives.</li>
+</ul>
+<h2 id="four-experiments">Four experiments</h2><p>Run <code>node src/cli.mjs abstract examples/connection-1.tsr</code> and change the number from 1 to 4. The trace includes the generated abstract program, derivative stages and exact residual. Use <code>ir</code> for replayable JSON.</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th align="right">Before reduction</th>
+<th>Change</th>
+<th align="right">Surviving products</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First Bianchi</td>
+<td align="right">12 signed terms</td>
+<td>Drop torsion freedom</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>Exterior Bianchi</td>
+<td align="right">42 signed terms</td>
+<td>Drop commuting partials</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>Full tangent derivative</td>
+<td align="right">66 signed terms</td>
+<td>Drop torsion freedom</td>
+<td align="right">24</td>
+</tr>
+<tr>
+<td>Dual pairing</td>
+<td align="right">Four derivative terms</td>
+<td>Omit w times the partial of v on the comparison side</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+<p>Select a contribution, then advance through its product and slot corrections. Compare the last two slots of the full tangent derivative with the exterior experiment. The projection helps track the cyclic sum. The exact coefficient table decides closure. Removing a premise can leave an open residual without establishing a geometric counterexample.</p>
+<h2 id="what-lean-checks">What Lean checks</h2><pre><code class="language-sh">node src/cli.mjs abstract-lean examples/connection-2.tsr &gt; Cancellation.lean
+lean Cancellation.lean
+</code></pre>
+<p>Use Lean 4.24.0. The exporter gives each normalized product an integer variable, records the needed linear relations as hypotheses and asks omega to prove their implication. Comments identify products and expanded lines. This conditional result concerns integer linear cancellation. It does not certify coordinate geometry, derivative generation, dummy renaming or TensorScript itself. Run Lean separately on each edited file. An open residual cannot be exported.</p>
+<h2 id="scope">Scope</h2><p>One connection per abstract program. The current operators handle one derivative of an explicit product or of generated curvature. The user specifies cyclic permutations and the goal. Derivative notation is local to the chosen frame. There is no implicit metric, automatic index raising, general nested derivative syntax or coordinate-change proof. <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/bianchi/">Abstract reduction limits</a> apply after expansion.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Connections.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

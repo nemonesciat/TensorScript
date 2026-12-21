@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>functions.tsr · TensorScript</title><meta name="description" content="Use run · pass"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/functions.tsr/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"functions.tsr","url":"https://nemonesciat.github.io/TensorScript/examples/functions.tsr/","description":"Use run · pass","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/functions.tsr"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / run</div><h1>functions.tsr</h1>
+ <p class="lead">Use run · pass</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
+ <pre><code>node src/cli.mjs run examples/functions.tsr</code></pre><p>Expected in the example atlas · pass</p>
+ <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
+ <h2>Program</h2><pre><code>space V = 2
+def bracket(A : V -&gt; V, B : V -&gt; V) : V -&gt; V
+  AB = compose(A,B)
+  BA = compose(B,A)
+  return sub(AB,BA)
+end
+
+def cycle(X : V -&gt; V, Y : V -&gt; V, Z : V -&gt; V) : V -&gt; V
+  inner = bracket(Y,Z)
+  outerBracket = bracket(X,inner)
+  return outerBracket
+end
+
+A : V -&gt; V = matrix(1,2,0,1)
+B : V -&gt; V = matrix(0,-1,1,0)
+C : V -&gt; V = matrix(2,0,1,3)
+first = cycle(A,B,C)
+second = cycle(B,C,A)
+third = cycle(C,A,B)
+both = add(first,second)
+J = add(both,third)
+zero : V -&gt; V = matrix(0,0,0,0)
+assert J = zero
+</code></pre>
+ <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#run">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/functions.tsr">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cross-domain experiments · TensorScript</title><meta name="description" content="Each entry is a checked integer calculation. The filenames link to complete programs. Use Node 24 with node src/cli.mjs check examples/geometry.ricci.tsr or open the file in Tensor Space. The same examples…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/docs/domains/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cross-domain experiments","url":"https://nemonesciat.github.io/TensorScript/reference/docs/domains/","description":"Each entry is a checked integer calculation. The filenames link to complete programs. Use Node 24 with node src/cli.mjs check examples/geometry.ricci.tsr or open the file in Tensor Space. The same examples…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Language","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/docs/DOMAINS.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Language / TensorScript</div><h1 id="cross-domain-experiments">Cross-domain experiments</h1><p>Each entry is a checked integer calculation. The filenames link to complete programs. Use Node 24 with <code>node src/cli.mjs check examples/geometry.ricci.tsr</code> or open the file in Tensor Space. The same examples are available under Library.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Definition and experiment</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Multilinear algebra</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/geometry.ricci.tsr/">Ricci contraction</a></td>
+<td>Construct two products, subtract and contract one upper and one lower slot.</td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/arithmetic.replication.tsr/">Lattice retraction</a>, <a href="https://nemonesciat.github.io/TensorScript/examples/arithmetic.valuation.tsr/">valuation</a>, <a href="https://nemonesciat.github.io/TensorScript/examples/arithmetic.localpart.tsr/">reconstruction</a></td>
+<td>Verify a left inverse or recover the supported prime parts of an integer. The local examples use 2, 3, 5 and 7 only.</td>
+</tr>
+<tr>
+<td>Representation theory</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/representation.symmetric.tsr/">Symmetric generator</a>, <a href="https://nemonesciat.github.io/TensorScript/examples/representation.exterior.tsr/">exterior generator</a>, <a href="https://nemonesciat.github.io/TensorScript/examples/representation.action.tsr/">group action</a></td>
+<td>Unnormalized sums and differences in tensor coordinates. The group test checks the square of a specified involution.</td>
+</tr>
+<tr>
+<td>Differential geometry</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/geometry.pullmetric.tsr/">Pull a metric through a Jacobian</a></td>
+<td>At one point, supply the differential of a map. The earlier connection examples take derivative components as data.</td>
+</tr>
+<tr>
+<td>Category theory</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/category.square.tsr/">Commuting square</a>, <a href="https://nemonesciat.github.io/TensorScript/examples/category.tensorsquare.tsr/">tensor-square functor</a></td>
+<td>Compare two paths on specified integer maps between free modules.</td>
+</tr>
+<tr>
+<td>Logic</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/logic.swap.tsr/">Finite witness</a></td>
+<td>Change exists to forall. A matching diagonal entry suffices for one witness. Off-diagonal entries falsify the universal test.</td>
+</tr>
+<tr>
+<td>Formal verification</td>
+<td><a href="https://nemonesciat.github.io/TensorScript/reference/docs/bounds/">Partial order proof</a>, <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/ricci.lean">component check</a></td>
+<td>Separate generic implications with stated premises from concrete component goals.</td>
+</tr>
+</tbody></table>
+<h2 id="evidence">Evidence</h2><p>The quantified operators range over finite tuples of basis coordinates. The compiler aligns both sides by the declared free indices. Lean export for a universal check emits one theorem per tuple. For an existential check it exports the equality at the chosen witness and rejects a missing witness. A local arithmetic certificate supplies an exponent e and checks divisibility by p^e, failure of divisibility by p^(e+1), and membership of p in the supported list. The compiler and its interpretation of mathematical intent remain trusted.</p>
+<p>A useful next step is to represent general rings, exterior powers as quotient objects, chart overlaps, bundle transitions, symbolic derivatives, diagrams of arbitrary composable morphisms and general quantified claims. Each extension needs explicit semantics, independent examples and evidence that reflects its scope.</p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/docs/DOMAINS.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

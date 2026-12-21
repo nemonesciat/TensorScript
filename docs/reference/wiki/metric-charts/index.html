@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metric-compatible symbolic geometry · TensorScript</title><meta name="description" content="metricChart Cosmos(t,x,y,z)"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/metric-charts/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Metric-compatible symbolic geometry","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/metric-charts/","description":"metricChart Cosmos(t,x,y,z)","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Metric-Charts.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="metric-compatible-symbolic-geometry">Metric-compatible symbolic geometry</h1><p><a href="https://nemonesciat.github.io/Tensor-Space/metric-084.html#metricEinstein">Open the Einstein workshop</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/connections/">Coordinate connections</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/frames/">Numerical frames</a></p>
+<h2 id="give-tensorscript-a-metric">Give TensorScript a metric</h2><pre><code class="language-metric">metricChart Cosmos(t,x,y,z)
+g = metric(Cosmos; -1,0,0,0, 0,t^2,0,0, 0,0,t^2,0, 0,0,0,t^2)
+G = einstein(g)
+prove divergence(G) = zero
+</code></pre>
+<p>Run <code>node src/cli.mjs metric examples/metric-chart-1.tsr</code>. The four lines declare a coordinate chart, its row-major metric, the target and the requested check. Use <code>Ric = ricci(g)</code> followed by <code>prove divergence(Ric) = zero</code> to test the uncorrected Ricci tensor. A nonzero result sets exit status 1. The chart report always includes both tensors. Use <code>ir</code> for replayable JSON.</p>
+<p>The example has line element −dt² + t²(dx² + dy² + dz²). Its determinant is −t⁶. Choose t &gt; 0 for the expanding branch. The algebra is valid wherever t ≠ 0. No matter content or field equation is assumed.</p>
+<h2 id="how-the-calculation-works">How the calculation works</h2><ol>
+<li>Form the determinant and adjugate. The inverse is valid on the open set where the determinant is nonzero.</li>
+<li>Build the torsion-free Levi-Civita connection Γᵃᵢⱼ = ½ gᵃᵇ(∂ᵢgᵦⱼ + ∂ⱼgᵦᵢ − ∂ᵦgᵢⱼ). Verify all components of ∇g independently.</li>
+<li>Form Rᵃᵦᵢⱼ using ∂ᵢΓⱼ − ∂ⱼΓᵢ + [Γᵢ,Γⱼ]. Contract slots one and three for Ricci. Trace with the inverse metric for the scalar S.</li>
+<li>Construct Gᵢⱼ = Ricᵢⱼ − ½ S gᵢⱼ. Raise the first slot of the selected tensor T.</li>
+<li>Sum ∂ᵢTⁱⱼ + Γⁱᵢₖ Tᵏⱼ − Γᵏᵢⱼ Tⁱₖ. Separately compare div Ric with ½ dS. TensorScript computes both sides directly without substituting the contracted Bianchi identity.</li>
+</ol>
+<p>For the expanding example S = 6/t² and the covariant Einstein tensor is diagonal with entries 3/t², −1, −1, −1. The time component gives 6/t³ − 9/t³ + 3/t³ = 0. Ricci alone gives −6/t³, precisely half the derivative of S. The three spatial components vanish.</p>
+<h2 id="explore-different-geometries">Explore different geometries</h2><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>metric-chart-1.tsr</td>
+<td>Switch between G and Ric. At t = 2 the three Einstein terms are 3/4, −9/8 and 3/8.</td>
+</tr>
+<tr>
+<td>metric-chart-2.tsr</td>
+<td>An off-diagonal metric from dx² + x⁴dy² + (dz + dy)². Change x⁴ to x².</td>
+</tr>
+<tr>
+<td>metric-chart-3.tsr</td>
+<td>A curved two-dimensional patch has G = 0 even when S varies.</td>
+</tr>
+<tr>
+<td>metric-chart-4.tsr</td>
+<td>Flat space in polar coordinates has nonzero Christoffel symbols.</td>
+</tr>
+</tbody></table>
+<h2 id="evidence-and-limits">Evidence and limits</h2><p>The API <code>metricGeometry(source)</code> returns symbolic components, the determinant, divergence terms and three checks. <code>compatible</code> tests ∇g, <code>contracted</code> tests div Ric − ½ dS, and <code>closed</code> tests the requested divergence. Passing integer coordinates in [−100,100] as the optional second argument adds exact sample values and rejects singular points. Symbolic checks are independent of samples.</p>
+<p>Each intermediate is an integer polynomial divided by a power of twice the determinant. The quotient rule is applied before collecting coefficients. Fractions cancel common integer and coordinate monomial factors for display. Remaining common polynomial factors may be visible. A zero numerator on the regular chart certifies a component identity for this input. It does not prove a theorem about all metrics or supply a Lean certificate.</p>
+<p>This four-line dialect accepts two to four distinct coordinates and symmetric integer-polynomial entries. Use explicit multiplication and nonnegative integer powers. Intermediate bounds include total degree 32, 128 monomials, 128-digit coefficients and a product budget. Even the fifth power of the determinant must fit. Resource failures stop the computation. Use numerical frames for trigonometric metrics.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.52.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Metric-Charts.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>
