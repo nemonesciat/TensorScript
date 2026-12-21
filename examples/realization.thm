@@ -183,3 +183,13 @@ theorem carrierGap(x:R,y:R) : (x+y)*(x+y)-(x-y)*(x-y) = x*y+x*y+y*x+y*x
 # A pointer with p modes and q excitations shares the radius.
 theorem pointerCross(m:R,n:R,p:R,q:R) : (m+p)*(n+q)-m*n-p*q = m*q+p*n
   normalize
+
+# Paper XLII. A is the Laplacian of missed links divided by n,
+# implemented on centered records as I minus the live Laplacian divided by n.
+def threeReads(a:R,v:R) = v+a*v+a*a*v
+theorem missingResidual(a:R,v:R) : threeReads(a,v)-a*threeReads(a,v) = v-a*a*a*v
+  normalize
+
+# Hub voltage adjustment in ordered products. Specialize to scalars for variance.
+theorem hubSquare(t:R,s:R) : (t-s)*(t-s) = t*t-t*s-s*t+s*s
+  normalize

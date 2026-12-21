@@ -364,4 +364,19 @@ theorem ts_pointerCross (v_m : R) (v_n : R) (v_p : R) (v_q : R) :
 
 #print axioms ts_pointerCross
 
+def ts_threeReads (v_a : R) (v_v : R) : R := ((v_v + (v_a * v_v)) + ((v_a * v_a) * v_v))
+
+theorem ts_missingResidual (v_a : R) (v_v : R) :
+    ((ts_threeReads v_a v_v) - (v_a * (ts_threeReads v_a v_v))) = (v_v - (((v_a * v_a) * v_a) * v_v)) := by
+  try simp only [ts_threeReads]
+  all_goals grind
+
+#print axioms ts_missingResidual
+
+theorem ts_hubSquare (v_t : R) (v_s : R) :
+    ((v_t - v_s) * (v_t - v_s)) = ((((v_t * v_t) - (v_t * v_s)) - (v_s * v_t)) + (v_s * v_s)) := by
+  all_goals grind
+
+#print axioms ts_hubSquare
+
 end TensorScript.Equations

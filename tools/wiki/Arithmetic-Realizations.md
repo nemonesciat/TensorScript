@@ -100,3 +100,9 @@ A nonlinear field connecting two distinct vacua can move with energy E and momen
 [Paper and proofs](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf) · [Finite search](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/09-scale)
 
 For m modes of tension price a and N excitations of action coefficient b, substitute x = amR and y = bN/R at radius R. In commuting scalars, `carrierGap` says the squared energy exceeds 4abmN by exactly (x−y)². `pointerCross` tracks both cross terms when a separate pointer shares that radius. In a general ring the product order matters. The equations leave positivity, physical scale, fault assumptions and the Fourier decoding argument to the paper. Try swapping p and n in just the final product. The checker should reject the change.
+
+## Paper XLII · Recovering relative records
+
+[Paper](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xlii.pdf) · [Exact experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/10-geometry)
+
+A site stores differences from other sites. If some records disappear, a reader can correct its first estimate using just the surviving links. Write A for the identity minus the live unit-weight Laplacian divided by the site count. Apply `threeReads` to a centered input represented as one matrix column. The remaining residual is A³ applied to that input. The order matters. Moving the input to the left of the last A is an invalid rewrite. The norm estimate and spectral lower bound require the written proof. The scalar specialization of `hubSquare` expands the squared discrepancy in surviving weight at one site.
