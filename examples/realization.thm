@@ -193,3 +193,17 @@ theorem missingResidual(a:R,v:R) : threeReads(a,v)-a*threeReads(a,v) = v-a*a*a*v
 # Hub voltage adjustment in ordered products. Specialize to scalars for variance.
 theorem hubSquare(t:R,s:R) : (t-s)*(t-s) = t*t-t*s-s*t+s*s
   normalize
+
+# Paper XLIII. The numerator of an alternative path resistance is a sum.
+def withoutEdge(total:R,x:R) = total-x
+theorem contrastFlip(total:R,x:R,y:R) : withoutEdge(total,x)-withoutEdge(total,y) = y-x
+  normalize
+
+# J is the all-ones matrix. For u = identity the reuse operator u-j
+# multiplies the loop residual by 1-n because j*j = n*j.
+theorem reuseResidual(j:R,u:R) : j*(u-j) = j*u-j*j
+  normalize
+
+# Clearing the common denominator when an arc is split into two pieces.
+theorem splitArc(a:R,b:R,t:R) : (a+b)*(t-(a+b)) = a*(t-a)+b*(t-b)-a*b-b*a
+  normalize

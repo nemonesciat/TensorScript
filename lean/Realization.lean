@@ -379,4 +379,25 @@ theorem ts_hubSquare (v_t : R) (v_s : R) :
 
 #print axioms ts_hubSquare
 
+def ts_withoutEdge (v_total : R) (v_x : R) : R := (v_total - v_x)
+
+theorem ts_contrastFlip (v_total : R) (v_x : R) (v_y : R) :
+    ((ts_withoutEdge v_total v_x) - (ts_withoutEdge v_total v_y)) = (v_y - v_x) := by
+  try simp only [ts_withoutEdge]
+  all_goals grind
+
+#print axioms ts_contrastFlip
+
+theorem ts_reuseResidual (v_j : R) (v_u : R) :
+    (v_j * (v_u - v_j)) = ((v_j * v_u) - (v_j * v_j)) := by
+  all_goals grind
+
+#print axioms ts_reuseResidual
+
+theorem ts_splitArc (v_a : R) (v_b : R) (v_t : R) :
+    ((v_a + v_b) * (v_t - (v_a + v_b))) = ((((v_a * (v_t - v_a)) + (v_b * (v_t - v_b))) - (v_a * v_b)) - (v_b * v_a)) := by
+  all_goals grind
+
+#print axioms ts_splitArc
+
 end TensorScript.Equations

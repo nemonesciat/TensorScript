@@ -107,6 +107,12 @@ For m modes of tension price a and N excitations of action coefficient b, substi
 
 A site stores differences from other sites. If some records disappear, a reader can correct its first estimate using just the surviving links. Write A for the identity minus the live unit-weight Laplacian divided by the site count. Apply `threeReads` to a centered input represented as one matrix column. The remaining residual is A³ applied to that input. The order matters. Moving the input to the left of the last A is an invalid rewrite. The norm estimate and spectral lower bound require the written proof. The scalar specialization of `hubSquare` expands the squared discrepancy in surviving weight at one site.
 
+## Paper XLIII · Calibrating a comparison from the others
+
+[Paper](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xliii.pdf) · [Exact experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/11-calibration)
+
+Delete one edge from a cycle. The path resistance is the sum of the other resistances. After division by n−1, `contrastFlip` gives a sign reversal and contraction of each difference. Reusing the oriented samples is a separate operation. In `reuseResidual`, substitute the all-ones matrix for j and the identity for u. Using j² = nj then gives amplification by 1−n. The ordered terms in `splitArc` explain why one can combine the cross terms for scalars but cannot freely swap them in a matrix expression. These checks cover the polynomial parts only.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)
