@@ -215,6 +215,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [tangentArea](Frames.md#tangentarea) · Frames
 - [tensor](Exact.md#tensor) · Exact
 - [tensor](Frames.md#tensor) · Frames
+- [theorem](Commands.md#theorem) · Commands
+- [theorem-lean](Commands.md#theorem-lean) · Commands
 - [topology](Commands.md#topology) · Commands
 - [torsionFree](Definitions.md#torsionfree) · Definitions
 - [trace](Exact.md#trace) · Exact

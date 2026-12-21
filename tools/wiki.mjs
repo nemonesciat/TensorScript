@@ -1,3 +1,4 @@
+import { theoremProgram } from '../src/proofs/theorems.ts'
 import { bianchiProof } from '../src/proofs/bianchi.ts'
 import fs from 'node:fs'
 import ts from 'typescript'
@@ -208,12 +209,15 @@ add('continueFlow', 'Ricci-Flow')
 const examples = []
 for (const f of fs
   .readdirSync('examples')
-  .filter((f) => /\.(tsr|bounds|proof|live)$/.test(f))
+  .filter((f) => /\.(tsr|bounds|proof|live|thm)$/.test(f))
   .sort()) {
   const src = example(f),
     first = src.replace(/#[^\n]*/g, '').trim()
   let mode, caption
-  if (f.endsWith('.live')) {
+  if (f.endsWith('.thm')) {
+    mode = 'theorem'
+    caption = 'Symbolically checked equations · ' + theoremProgram(src).report.targets.map(t=>t.name).join(', ')
+  } else if (f.endsWith('.live')) {
     mode = 'live'
     caption = live(src, 0).nodes.length + ' live nodes'
   } else if (f.endsWith('.proof')) {

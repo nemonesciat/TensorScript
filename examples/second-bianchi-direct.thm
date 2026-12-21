@@ -1,0 +1,9 @@
+# Second Bianchi for a connection in commuting coordinate directions
+def br(x:R,y:R) = x*y - y*x
+def F(j:I,k:I,y:R,z:R) = D(j,z) - D(k,y) + br(y,z)
+def cov(i:I,x:R,t:R) = D(i,t) + br(x,t)
+def row(i:I,j:I,k:I,x:R,y:R,z:R) = cov(i,x,F(j,k,y,z))
+
+theorem secondBianchi(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = 0
+  assume commuting
+  normalize

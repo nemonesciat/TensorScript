@@ -1,6 +1,6 @@
 # Abstract indices and the Bianchi identities
 
-[Full coordinate proof in Lean](First-Bianchi.md) · [Launch the workshop](https://nemonesciat.github.io/Tensor-Space/bianchi-082.html#bianchi) · [Fixed component algebra](Algebra.md)
+[Second Bianchi with typed lemmas](Second-Bianchi.md) · [Full coordinate proof in Lean](First-Bianchi.md) · [Launch the workshop](https://nemonesciat.github.io/Tensor-Space/bianchi-082.html#bianchi) · [Fixed component algebra](Algebra.md)
 
 The examples here use explicit slots. [Automatic covariant differentiation](Connections.md) generates the expansions directly from a connection.
 

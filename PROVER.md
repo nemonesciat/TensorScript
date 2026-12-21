@@ -2,9 +2,13 @@
 
 TensorScript is strongest when it can show exactly where an index, sign or assumption enters a calculation. The first release worth demonstrating as a prover should let someone else reproduce that explanation, change a premise and see precisely what breaks.
 
+## Typed equations and the second identity
+
+The [theorem language](wiki/Theorem-Language.md) implements named equations, sorted arguments, assumption checks and explicit linear combinations of earlier results. [Second Bianchi](wiki/Second-Bianchi.md) checks two derivations, a defect formula and a commutator probe. The two Bianchi exporters still speak different fragments. A next milestone is a shared statement representation that preserves free and contracted slots and certifies the translation.
+
 ## First milestone reached
 
-[First Bianchi](wiki/First-Bianchi.md) now has a dedicated certificate for the three-row coordinate fragment. Lean checks the source rendering, the expansion, the six pairings and the theorem. The generic abstract exporter below still has its original boundary. The next test is reuse in a second geometric theorem and a general typed lemma interface.
+[First Bianchi](wiki/First-Bianchi.md) now has a dedicated certificate for the three-row coordinate fragment. Lean checks the source rendering, the expansion, the six pairings and the theorem. The generic abstract exporter below still has its original boundary.
 
 ## What works today
 

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The second Bianchi identity and the cost of a proof · TensorScript</title><meta name="description" content="What happens to the second Bianchi identity if the directions do not commute? Keep the coordinate formula fixed and the terms that survive measure exactly the failure of the derivatives to commute on the…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/second-bianchi/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The second Bianchi identity and the cost of a proof","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/second-bianchi/","description":"What happens to the second Bianchi identity if the directions do not commute? Keep the coordinate formula fixed and the terms that survive measure exactly the failure of the derivatives to commute on the…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Second-Bianchi.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="the-second-bianchi-identity-and-the-cost-of-a-proof">The second Bianchi identity and the cost of a proof</h1><p><a href="https://nemonesciat.github.io/TensorScript/examples/second-bianchi.thm/">Typed program</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/SecondBianchi.lean">Lean certificate</a> · <a href="https://nemonesciat.github.io/TensorScript/data/second-bianchi.json">Proof graph</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/theorem-language/">Theorem language</a></p>
+<p>What happens to the second Bianchi identity if the directions do not commute? Keep the coordinate formula fixed and the terms that survive measure exactly the failure of the derivatives to commute on the connection coefficients.</p>
+<h2 id="the-setting">The setting</h2><p>Let x, y and z be connection components along directions i, j and k. They belong to an associative ring, for instance matrix-valued functions on a chart. Write [x,y] = xy − yx. Each D is an additive derivation. Define curvature and the derivative of a curvature component by</p>
+<pre><code>F(j,k) = D(j,z) − D(k,y) + [y,z]
+row(i,j,k) = D(i,F(j,k)) + [x,F(j,k)]
+</code></pre>
+<p>Rotate the components together with the directions. The second Bianchi identity in commuting coordinates says that the three rows sum to zero. This is the exterior covariant derivative of curvature. It needs neither a metric nor the torsion-free tangent assumption used in the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/first-bianchi/">first identity</a>.</p>
+<h2 id="the-proof-before-commutation">The proof before commutation</h2><p>Expand one row with the product rule. Group by derivative order.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Contribution from the first row</th>
+<th>Why the cyclic sum cancels</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Two derivatives</td>
+<td>D(i,D(j,z)) − D(i,D(k,y))</td>
+<td>Needs a condition on mixed derivatives</td>
+</tr>
+<tr>
+<td>One derivative</td>
+<td>[D(i,y),z] + [y,D(i,z)] + [x,D(j,z) − D(k,y)]</td>
+<td>Opposite commutators cancel</td>
+</tr>
+<tr>
+<td>No derivatives</td>
+<td>[x,[y,z]]</td>
+<td>Jacobi in an associative ring</td>
+</tr>
+</tbody></table>
+<p>The theorem <strong>defect</strong> combines three instances of split, one linearCycle and one jacobi. No commutation assumption occurs in that proof. With [Dᵢ,Dⱼ]z meaning DᵢDⱼz − DⱼDᵢz, it gives</p>
+<pre><code>cyclic sum of rows = [Dᵢ,Dⱼ]z + [Dⱼ,Dₖ]x + [Dₖ,Dᵢ]y.
+</code></pre>
+<p>The theorem <strong>secondBianchi</strong> adds mixedCycle, the only lemma requiring commuting derivatives. Lean checks both routes through the same typed definitions. The direct proof separately expands all three rows.</p>
+<h2 id="what-can-an-observer-detect">What can an observer detect?</h2><p>Set x = y = 0 and vary z. The theorem <strong>probe</strong> leaves precisely [Dᵢ,Dⱼ]z. For a fixed triple of distinct directions with independently assignable coefficients, vanishing for every assignment forces all three pairwise commutators to vanish by cyclic rotation. Conversely their vanishing suffices by defect. This equivalence follows from the checked equations. The export names the equations individually.</p>
+<p>For instance take Dᵢ(t) = [E₁₂,t], Dⱼ(t) = [E₂₁,t] and Dₖ = 0 on two-by-two integer matrices. With z = E₁₂ the probe reads [diag(1,−1),E₁₂] = 2E₁₂. This example illustrates why dropping commutation is consequential.</p>
+<p>This test uses the uncorrected coordinate expression. In a noncoordinate frame, geometric curvature and exterior differentiation include bracket terms. This calculation does not imply that the geometric Bianchi identity fails in such a frame.</p>
+<h2 id="two-proofs-two-cost-profiles">Two proofs, two cost profiles</h2><table>
+<thead>
+<tr>
+<th>Proof of secondBianchi</th>
+<th align="right">Largest step</th>
+<th align="right">Total signed terms</th>
+<th align="right">Lemma uses</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/second-bianchi-direct.thm/">Direct</a></td>
+<td align="right">42</td>
+<td align="right">42</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/TensorScript/examples/second-bianchi.thm/">Modular</a></td>
+<td align="right">28</td>
+<td align="right">106</td>
+<td align="right">7</td>
+</tr>
+</tbody></table>
+<p>A normalization step counts signed monomials before collection. A sum step counts signed additive occurrences in the goal and its applied equations, keeping calls and products opaque. Each dependency is proved once. The separate probe adds no cost to the secondBianchi target. The whole modular file costs 126 occurrences including the probe and its helper.</p>
+<p>The largest step shrinks by one third. The modular route spends more overall and provides reusable intermediate results. These are measured costs of two scripts under these rules. They establish neither a minimum nor a general memory or runtime bound.</p>
+<h2 id="check-the-results">Check the results</h2><p>With Node 24 and Lean 4.24.0 installed, run from the checkout</p>
+<pre><code class="language-sh">npm ci
+node src/cli.mjs theorem examples/second-bianchi.thm
+node src/cli.mjs theorem-lean examples/second-bianchi.thm &gt; Replay.lean
+lean Replay.lean
+lean lean/SecondBianchiDirect.lean
+</code></pre>
+<p>The <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/SecondBianchiDirect.lean">direct certificate</a> and <a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/SecondBianchi.lean">modular certificate</a> are standalone. Check each separately. They formalize the differential ring identity, with no manifold construction. Lean checks the emitted equations and proofs. The translation from .thm remains a program to inspect and test.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Second-Bianchi.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

@@ -164,6 +164,8 @@ inspect|inspect examples/inspect-wave.tsr|Compare tensor component neighborhoods
 local|local examples/local-crossing.tsr|Compare a mapped patch with its differential and sample eversion crossings.
 topology|topology examples/eversion.tsr|Compute the immersion, differential, Gram matrix and pushed tangent dyad.
 spacetime|spacetime examples/spacetime-1.tsr|Derive static spherical curvature and optionally trace an equatorial geodesic.
+theorem|theorem examples/second-bianchi.thm|Check typed equations and report proof dependencies and costs. See [Theorem language](Theorem-Language.md).
+theorem-lean|theorem-lean examples/second-bianchi.thm|Emit standalone Lean for the typed equations. See [Second Bianchi](Second-Bianchi.md).
 bianchi|bianchi examples/connection-1.tsr|Pair twelve signed terms using field symmetry. See [First Bianchi](First-Bianchi.md).
 bianchi-lean|bianchi-lean examples/connection-1.tsr|Emit the standalone coordinate proof and six checked cancellations. See [First Bianchi](First-Bianchi.md).
 abstract-lean|abstract-lean examples/connection-2.tsr|Export the conditional integer cancellation for Lean checking.

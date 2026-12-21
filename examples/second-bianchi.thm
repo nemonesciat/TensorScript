@@ -1,0 +1,43 @@
+# Second Bianchi for a connection in commuting coordinate directions
+def br(x:R,y:R) = x*y - y*x
+def F(j:I,k:I,y:R,z:R) = D(j,z) - D(k,y) + br(y,z)
+def cov(i:I,x:R,t:R) = D(i,t) + br(x,t)
+def row(i:I,j:I,k:I,x:R,y:R,z:R) = cov(i,x,F(j,k,y,z))
+def mixed(i:I,j:I,k:I,y:R,z:R) = D(i,D(j,z)) - D(i,D(k,y))
+def linear(i:I,j:I,k:I,x:R,y:R,z:R) = br(D(i,y),z) + br(y,D(i,z)) + br(x,D(j,z) - D(k,y))
+
+lemma jacobi(x:R,y:R,z:R) : br(x,br(y,z)) + br(y,br(z,x)) + br(z,br(x,y)) = 0
+  normalize
+
+lemma split(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) = mixed(i,j,k,y,z) + linear(i,j,k,x,y,z) + br(x,br(y,z))
+  normalize
+
+lemma linearCycle(i:I,j:I,k:I,x:R,y:R,z:R) : linear(i,j,k,x,y,z) + linear(j,k,i,y,z,x) + linear(k,i,j,z,x,y) = 0
+  normalize
+
+lemma mixedCycle(i:I,j:I,k:I,x:R,y:R,z:R) : mixed(i,j,k,y,z) + mixed(j,k,i,z,x) + mixed(k,i,j,x,y) = 0
+  assume commuting
+  normalize
+
+theorem defect(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = mixed(i,j,k,y,z) + mixed(j,k,i,z,x) + mixed(k,i,j,x,y)
+  use split(i,j,k,x,y,z)
+  use split(j,k,i,y,z,x)
+  use split(k,i,j,z,x,y)
+  use linearCycle(i,j,k,x,y,z)
+  use jacobi(x,y,z)
+  sum
+
+theorem secondBianchi(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = 0
+  assume commuting
+  use defect(i,j,k,x,y,z)
+  use mixedCycle(i,j,k,x,y,z)
+  sum
+
+# A single nonzero coefficient probes the commutator of two directions.
+lemma isolate(i:I,j:I,k:I,z:R) : mixed(i,j,k,0,z) + mixed(j,k,i,z,0) + mixed(k,i,j,0,0) = D(i,D(j,z)) - D(j,D(i,z))
+  normalize
+
+theorem probe(i:I,j:I,k:I,z:R) : row(i,j,k,0,0,z) + row(j,k,i,0,z,0) + row(k,i,j,z,0,0) = D(i,D(j,z)) - D(j,D(i,z))
+  use defect(i,j,k,0,0,z)
+  use isolate(i,j,k,z)
+  sum

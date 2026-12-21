@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The TensorScript theorem language · TensorScript</title><meta name="description" content="Write typed equations in a .thm file. Give a calculation a name, instantiate it on new expressions and combine the results. The checker handles equations in associative rings, including matrix products…"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/reference/wiki/theorem-language/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The TensorScript theorem language","url":"https://nemonesciat.github.io/TensorScript/reference/wiki/theorem-language/","description":"Write typed equations in a .thm file. Give a calculation a name, instantiate it on new expressions and combine the results. The checker handles equations in associative rings, including matrix products…","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Wiki","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/wiki/Theorem-Language.md"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Wiki / TensorScript</div><h1 id="the-tensorscript-theorem-language">The TensorScript theorem language</h1><p>Write typed equations in a .thm file. Give a calculation a name, instantiate it on new expressions and combine the results. The checker handles equations in associative rings, including matrix products where order matters. It also handles indexed derivations. This first version is a separate fragment from the <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/bianchi/">abstract index language</a>.</p>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/second-bianchi/">Second Bianchi walkthrough</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorems.ts">Language implementation</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">Command line</a></p>
+<h2 id="a-lemma-you-can-use-twice">A lemma you can use twice</h2><p>Save the following as example.thm.</p>
+<pre><code>lemma distribute(a:R,b:R,c:R) : a*(b+c) = a*b + a*c
+  normalize
+
+theorem twoRows(x:R,y:R,z:R) : x*(y+z) + y*(z+x) = x*y + x*z + y*z + y*x
+  use distribute(x,y,z)
+  use distribute(y,z,x)
+  sum
+
+theorem reverse(x:R,y:R) : (x*y)*x + (x*y)*y = (x*y)*(x+y)
+  use -distribute(x*y,x,y)
+  sum
+</code></pre>
+<p>From a Node 24 checkout run</p>
+<pre><code class="language-sh">npm ci
+node src/cli.mjs theorem example.thm
+node src/cli.mjs theorem-lean example.thm &gt; Check.lean
+lean Check.lean
+</code></pre>
+<p>The first command after installation checks the equations symbolically. The second emits Lean source. The third checks the emitted statements using Lean 4.24.0 with Std. Read the generated definitions and hypotheses as part of reviewing the translation. A JSON report alone does not certify that Lean ran.</p>
+<h2 id="grammar-and-rules">Grammar and rules</h2><p>One declaration or proof instruction per line. Comments begin with #. Use simple ASCII identifiers starting with a letter. Parameters are local and distinct. Declare dependencies before using them. A file needs at least one theorem.</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>def br(x:R,y:R) = x*y - y*x</code></td>
+<td>A reusable expression with ordered, typed arguments</td>
+</tr>
+<tr>
+<td><code>lemma name(x:R) : lhs = rhs</code></td>
+<td>A named equation with a proof immediately below</td>
+</tr>
+<tr>
+<td><code>theorem name(i:I,x:R) : lhs = rhs</code></td>
+<td>A named equation also reported as a target with its own cost and Lean axiom audit</td>
+</tr>
+<tr>
+<td><code>assume commuting</code></td>
+<td>Require all direction operators to commute on all ring elements for this claim</td>
+</tr>
+<tr>
+<td><code>normalize</code></td>
+<td>Unfold definitions, apply the product rule, collect equal ordered words and require zero residual</td>
+</tr>
+<tr>
+<td><code>use name(args)</code></td>
+<td>Add an instance of an earlier equation. Prefix the name with a minus sign to reverse it.</td>
+</tr>
+<tr>
+<td><code>sum</code></td>
+<td>Require the goal difference to equal the sum of the instantiated differences. Named calls and products remain opaque.</td>
+</tr>
+</tbody></table>
+<p>R denotes the ring and I labels directions. Expressions use 0, parentheses, addition, subtraction, multiplication, named calls and D(i,x). Multiplication binds most tightly. D is additive, preserves zero and satisfies the Leibniz rule. Reordering derivative directions requires the explicit commuting hypothesis. Multiplication order is always preserved. A proof using a conditional lemma must carry its hypothesis.</p>
+<p>The checker accepts no arbitrary axiom declarations. Normalization has finite size and depth limits. Rejection can indicate an unsupported expression, missing premise, incorrect equation or resource limit. It is not by itself a counterexample.</p>
+<h2 id="reading-a-report">Reading a report</h2><p>Each proof node records its source line, equation, declared assumptions, rule, term count and typed lemma applications. Follow uses to earlier nodes. Targets count the dependency closure once per declaration, including the target. The top-level cost covers the entire file. A repeated lemma application is charged at each use.</p>
+<p>The initial language supports first-order ring equations with these fixed calculus rules. General quantification over propositions, tensor slot binders, imports across proof files, arbitrary hypotheses and automatic proof search remain outside this fragment.</p>
+<hr>
+<p><a href="https://nemonesciat.github.io/TensorScript/reference/wiki/home/">Home</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/index/">Language index</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/library/">Imports</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/examples/">Examples</a> · <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/">CLI</a></p>
+<p>TensorScript 0.54.0-dev.0 · <a href="https://nemonesciat.github.io/TensorScript/reference/contributing/">Maintain this reference</a></p>
+<hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Theorem-Language.md">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

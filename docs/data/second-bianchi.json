@@ -1,0 +1,461 @@
+{
+  "format": "tensorscript/equations/1",
+  "source": "# Second Bianchi for a connection in commuting coordinate directions\ndef br(x:R,y:R) = x*y - y*x\ndef F(j:I,k:I,y:R,z:R) = D(j,z) - D(k,y) + br(y,z)\ndef cov(i:I,x:R,t:R) = D(i,t) + br(x,t)\ndef row(i:I,j:I,k:I,x:R,y:R,z:R) = cov(i,x,F(j,k,y,z))\ndef mixed(i:I,j:I,k:I,y:R,z:R) = D(i,D(j,z)) - D(i,D(k,y))\ndef linear(i:I,j:I,k:I,x:R,y:R,z:R) = br(D(i,y),z) + br(y,D(i,z)) + br(x,D(j,z) - D(k,y))\n\nlemma jacobi(x:R,y:R,z:R) : br(x,br(y,z)) + br(y,br(z,x)) + br(z,br(x,y)) = 0\n  normalize\n\nlemma split(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) = mixed(i,j,k,y,z) + linear(i,j,k,x,y,z) + br(x,br(y,z))\n  normalize\n\nlemma linearCycle(i:I,j:I,k:I,x:R,y:R,z:R) : linear(i,j,k,x,y,z) + linear(j,k,i,y,z,x) + linear(k,i,j,z,x,y) = 0\n  normalize\n\nlemma mixedCycle(i:I,j:I,k:I,x:R,y:R,z:R) : mixed(i,j,k,y,z) + mixed(j,k,i,z,x) + mixed(k,i,j,x,y) = 0\n  assume commuting\n  normalize\n\ntheorem defect(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = mixed(i,j,k,y,z) + mixed(j,k,i,z,x) + mixed(k,i,j,x,y)\n  use split(i,j,k,x,y,z)\n  use split(j,k,i,y,z,x)\n  use split(k,i,j,z,x,y)\n  use linearCycle(i,j,k,x,y,z)\n  use jacobi(x,y,z)\n  sum\n\ntheorem secondBianchi(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = 0\n  assume commuting\n  use defect(i,j,k,x,y,z)\n  use mixedCycle(i,j,k,x,y,z)\n  sum\n\n# A single nonzero coefficient probes the commutator of two directions.\nlemma isolate(i:I,j:I,k:I,z:R) : mixed(i,j,k,0,z) + mixed(j,k,i,z,0) + mixed(k,i,j,0,0) = D(i,D(j,z)) - D(j,D(i,z))\n  normalize\n\ntheorem probe(i:I,j:I,k:I,z:R) : row(i,j,k,0,0,z) + row(j,k,i,0,z,0) + row(k,i,j,z,0,0) = D(i,D(j,z)) - D(j,D(i,z))\n  use defect(i,j,k,0,0,z)\n  use isolate(i,j,k,z)\n  sum\n",
+  "proof": [
+    {
+      "kind": "lemma",
+      "name": "jacobi",
+      "line": 9,
+      "rule": "normalize",
+      "terms": 12,
+      "assumptions": [
+        "Ring"
+      ],
+      "uses": [],
+      "goal": "br(x,br(y,z)) + br(y,br(z,x)) + br(z,br(x,y)) = 0"
+    },
+    {
+      "kind": "lemma",
+      "name": "split",
+      "line": 12,
+      "rule": "normalize",
+      "terms": 28,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [],
+      "goal": "row(i,j,k,x,y,z) = mixed(i,j,k,y,z) + linear(i,j,k,x,y,z) + br(x,br(y,z))"
+    },
+    {
+      "kind": "lemma",
+      "name": "linearCycle",
+      "line": 15,
+      "rule": "normalize",
+      "terms": 24,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [],
+      "goal": "linear(i,j,k,x,y,z) + linear(j,k,i,y,z,x) + linear(k,i,j,z,x,y) = 0"
+    },
+    {
+      "kind": "lemma",
+      "name": "mixedCycle",
+      "line": 18,
+      "rule": "normalize",
+      "terms": 6,
+      "assumptions": [
+        "Ring",
+        "Calculus",
+        "Commutes"
+      ],
+      "uses": [],
+      "goal": "mixed(i,j,k,y,z) + mixed(j,k,i,z,x) + mixed(k,i,j,x,y) = 0"
+    },
+    {
+      "kind": "theorem",
+      "name": "defect",
+      "line": 22,
+      "rule": "sum",
+      "terms": 24,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [
+        {
+          "name": "split",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "y",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "split",
+          "args": [
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "y",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "split",
+          "args": [
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "y",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "linearCycle",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "y",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "jacobi",
+          "args": [
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "y",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        }
+      ],
+      "goal": "row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = mixed(i,j,k,y,z) + mixed(j,k,i,z,x) + mixed(k,i,j,x,y)"
+    },
+    {
+      "kind": "theorem",
+      "name": "secondBianchi",
+      "line": 30,
+      "rule": "sum",
+      "terms": 12,
+      "assumptions": [
+        "Ring",
+        "Calculus",
+        "Commutes"
+      ],
+      "uses": [
+        {
+          "name": "defect",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "y",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "mixedCycle",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "x",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "y",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        }
+      ],
+      "goal": "row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = 0"
+    },
+    {
+      "kind": "lemma",
+      "name": "isolate",
+      "line": 37,
+      "rule": "normalize",
+      "terms": 4,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [],
+      "goal": "mixed(i,j,k,0,z) + mixed(j,k,i,z,0) + mixed(k,i,j,0,0) = D(i,D(j,z)) - D(j,D(i,z))"
+    },
+    {
+      "kind": "theorem",
+      "name": "probe",
+      "line": 40,
+      "rule": "sum",
+      "terms": 16,
+      "assumptions": [
+        "Ring",
+        "Calculus"
+      ],
+      "uses": [
+        {
+          "name": "defect",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "0",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "0",
+              "args": [],
+              "sort": "R"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        },
+        {
+          "name": "isolate",
+          "args": [
+            {
+              "op": "i",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "j",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "k",
+              "args": [],
+              "sort": "I"
+            },
+            {
+              "op": "z",
+              "args": [],
+              "sort": "R"
+            }
+          ],
+          "reverse": false
+        }
+      ],
+      "goal": "row(i,j,k,0,0,z) + row(j,k,i,0,z,0) + row(k,i,j,z,0,0) = D(i,D(j,z)) - D(j,D(i,z))"
+    }
+  ],
+  "targets": [
+    {
+      "name": "defect",
+      "dependencies": [
+        "jacobi",
+        "split",
+        "linearCycle",
+        "defect"
+      ],
+      "totalTerms": 88,
+      "peakTerms": 28,
+      "applications": 5
+    },
+    {
+      "name": "secondBianchi",
+      "dependencies": [
+        "jacobi",
+        "split",
+        "linearCycle",
+        "mixedCycle",
+        "defect",
+        "secondBianchi"
+      ],
+      "totalTerms": 106,
+      "peakTerms": 28,
+      "applications": 7
+    },
+    {
+      "name": "probe",
+      "dependencies": [
+        "jacobi",
+        "split",
+        "linearCycle",
+        "defect",
+        "isolate",
+        "probe"
+      ],
+      "totalTerms": 108,
+      "peakTerms": 28,
+      "applications": 7
+    }
+  ],
+  "evidence": "symbolic",
+  "cost": {
+    "totalTerms": 126,
+    "peakTerms": 28,
+    "applications": 9
+  }
+}

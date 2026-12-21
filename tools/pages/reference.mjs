@@ -1,3 +1,4 @@
+import {theoremProgram} from '../../src/proofs/theorems.ts'
 import {bianchiProof,bianchiLean} from '../../src/proofs/bianchi.ts'
 import {wireOperations} from '../../src/fields/wires.ts'
 import fs from 'node:fs'
@@ -72,3 +73,9 @@ fs.writeFileSync('docs/data/wire-operations.json',JSON.stringify(wireOperations(
 const chart=read('examples/connection-1.tsr')
 if(bianchiLean(chart,read('lean/Bianchi.lean').replaceAll('\r\n','\n'))!==read('lean/FirstBianchi.lean').replaceAll('\r\n','\n')) throw Error('Regenerate the Bianchi certificate')
 fs.writeFileSync('docs/data/first-bianchi.json',JSON.stringify(bianchiProof(chart),null,2)+'\n')
+
+for(const [name,certificate] of [['second-bianchi','SecondBianchi'],['second-bianchi-direct','SecondBianchiDirect']]){
+ const {report,lean}=theoremProgram(read('examples/'+name+'.thm'))
+ if(lean!==read('lean/'+certificate+'.lean').replaceAll('\r\n','\n')) throw Error('Regenerate '+certificate)
+ fs.writeFileSync('docs/data/'+name+'.json',JSON.stringify(report,null,2)+'\n')
+}

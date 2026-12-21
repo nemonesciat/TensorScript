@@ -1,3 +1,4 @@
+import { theoremProgram } from '../../src/proofs/theorems.ts'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { searchPath } from '../../src/proofs/path-search.ts'
@@ -64,6 +65,52 @@ const listing = esc(code).replace(/^(symbol|space|assume|prove)/gm, '<em>$1</em>
 const steps = proof.steps
   .map((s) => `<li><code>${s.word}</code><small>cost ${s.collisions.length}</small></li>`)
   .join('')
+const study = theoremProgram(read('examples/second-bianchi.thm')).report
+const direct = theoremProgram(read('examples/second-bianchi-direct.thm')).report
+const target = (report, name) => report.targets.find((t) => t.name === name)
+const readings = [
+  [study, 'secondBianchi', 'Modular proof'],
+  [direct, 'secondBianchi', 'Direct proof'],
+  [study, 'defect', 'Drop commutation'],
+  [study, 'probe', 'Isolate one direction'],
+]
+const tours = readings
+  .map(([report, key, label], i) => {
+    const t = target(report, key)
+    const steps = report.proof.filter((node) => t.dependencies.includes(node.name))
+    const premise = steps.some((p) => p.assumptions.includes('Commutes'))
+    return (
+      '<details class="tour" ' +
+      (i === 0 ? 'open' : '') +
+      '><summary>' +
+      label +
+      ' · peak ' +
+      t.peakTerms +
+      ' · total ' +
+      t.totalTerms +
+      '</summary><p>' +
+      (premise ? 'Assumes commuting derivatives.' : 'No commutation assumption.') +
+      ' ' +
+      t.applications +
+      ' lemma applications.</p>' +
+      steps
+        .map(
+          (p) =>
+            '<div class="meter"><code>' +
+            esc(p.name) +
+            '</code><meter value="' +
+            p.terms +
+            '" min="0" max="42"></meter><b>' +
+            p.terms +
+            '</b><small>' +
+            esc(p.uses.map((u) => u.name).join(' + ') || 'normalize') +
+            '</small></div>',
+        )
+        .join('') +
+      '</details>'
+    )
+  })
+  .join('')
 export const front = `<div class="hero opening">
 <div><div class="eyebrow">A language for tensor mathematics</div><h1>TensorScript</h1>
 <p class="lead">Write tensor contractions in index notation, check symbolic identities and export selected claims to Lean 4.</p>
@@ -82,6 +129,11 @@ export const front = `<div class="hero opening">
 <ol class="path">${steps}</ol>
 <p class="result">The target needs budget 2. Seven swaps suffice, and each swap can change the inversion count by only one. The count must rise from 1 to 8.</p></div>
 <div class="links"><a href="reference/wiki/proof-paths/">Replay the certificate →</a><a href="https://github.com/nemonesciat/TensorScript/blob/main/lean/ProofPath.lean">Read the Lean proof ↗</a></div></section>
+<section class="study"><div class="eyebrow">Theorem language · Second Bianchi identity</div>
+<h2>Can a longer proof have smaller steps?</h2>
+<p>Compare two Lean-checked derivations of the same curvature identity. Each bar counts signed terms before cancellation in one step. Open a proof to see which lemmas it uses, then see what survives without commuting derivatives.</p>
+${tours}
+<div class="links"><a class="cta" href="reference/wiki/second-bianchi/">Follow the proof →</a><a href="reference/wiki/theorem-language/">Write a lemma</a><a href="examples/second-bianchi.thm/">Source program</a></div></section>
 <section class="study"><div class="eyebrow">Examples and evidence</div><h2>What did the program establish?</h2>
 <div class="trio"><div><b>01 / Exact computation</b><h3>Does multiplication distribute?</h3><p>Evaluate both sides of (A + B)x = Ax + Bx on integer matrices. Then compare the calculation with a theorem over arbitrary inputs.</p><a href="reference/docs/lean/">Compare the proofs →</a></div>
 <div><b>02 / Symbolic geometry</b><h3>Why does curvature cancel?</h3><p>Follow twelve curvature terms into six cancelling pairs. Lean checks the first Bianchi identity from torsion freedom and shows why symmetry at one point falls short.</p><a href="reference/wiki/first-bianchi/">Explore the proof →</a></div>

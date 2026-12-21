@@ -626,6 +626,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`surgeryTrace(run)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/surgery.ts#L20) · function
 - [`surgeryLean(run)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/surgery.ts#L77) · function
 
+## proofs/theorem-lean.ts
+
+- [`prelude`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorem-lean.ts#L1) · value
+
+## proofs/theorems.ts
+
+- [`theoremProgram(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorems.ts#L135) · function
+
 ## recurrent.ts
 
 - [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function

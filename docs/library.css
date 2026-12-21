@@ -36,3 +36,11 @@
 .trio h3{font-size:1.3rem}
 @media(max-width:900px){.trio,.opening{grid-template-columns:1fr;gap:20px}.sample{margin-top:24px}.path{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:460px){.path{grid-template-columns:repeat(2,1fr)}}
+
+.tour{border-top:1px solid var(--line);padding:12px 0}
+.tour:last-of-type{margin-bottom:20px}
+.tour summary{cursor:pointer;font-weight:650;color:var(--accent)}
+.meter{display:grid;grid-template-columns:9rem 1fr 2rem 42%;gap:12px;align-items:center;margin:8px 0}
+.meter meter{width:100%;height:1.4rem}
+.meter small{color:var(--muted)}
+@media(max-width:760px){.meter{grid-template-columns:8rem 1fr 2rem;gap:4px}.meter small{grid-column:1/-1}}

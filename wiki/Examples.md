@@ -109,6 +109,8 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [ricci-flow.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci-flow.tsr) | `geometry` | 20 numerical nodes |
 | [ricci.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/ricci.tsr) | `run` | pass |
 | [sculpt.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/sculpt.tsr) | `geometry` | 8 numerical nodes |
+| [second-bianchi-direct.thm](https://github.com/nemonesciat/TensorScript/blob/main/examples/second-bianchi-direct.thm) | `theorem` | Symbolically checked equations · secondBianchi |
+| [second-bianchi.thm](https://github.com/nemonesciat/TensorScript/blob/main/examples/second-bianchi.thm) | `theorem` | Symbolically checked equations · defect, secondBianchi, probe |
 | [shared.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/shared.tsr) | `geometry` | 15 numerical nodes |
 | [spacetime-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-1.tsr) | `spacetime` | Vacuum identity |
 | [spacetime-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/spacetime-2.tsr) | `spacetime` | Vacuum identity |

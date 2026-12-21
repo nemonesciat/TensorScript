@@ -1,0 +1,37 @@
+{
+  "format": "tensorscript/equations/1",
+  "source": "# Second Bianchi for a connection in commuting coordinate directions\ndef br(x:R,y:R) = x*y - y*x\ndef F(j:I,k:I,y:R,z:R) = D(j,z) - D(k,y) + br(y,z)\ndef cov(i:I,x:R,t:R) = D(i,t) + br(x,t)\ndef row(i:I,j:I,k:I,x:R,y:R,z:R) = cov(i,x,F(j,k,y,z))\n\ntheorem secondBianchi(i:I,j:I,k:I,x:R,y:R,z:R) : row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = 0\n  assume commuting\n  normalize\n",
+  "proof": [
+    {
+      "kind": "theorem",
+      "name": "secondBianchi",
+      "line": 7,
+      "rule": "normalize",
+      "terms": 42,
+      "assumptions": [
+        "Ring",
+        "Calculus",
+        "Commutes"
+      ],
+      "uses": [],
+      "goal": "row(i,j,k,x,y,z) + row(j,k,i,y,z,x) + row(k,i,j,z,x,y) = 0"
+    }
+  ],
+  "targets": [
+    {
+      "name": "secondBianchi",
+      "dependencies": [
+        "secondBianchi"
+      ],
+      "totalTerms": 42,
+      "peakTerms": 42,
+      "applications": 0
+    }
+  ],
+  "evidence": "symbolic",
+  "cost": {
+    "totalTerms": 42,
+    "peakTerms": 42,
+    "applications": 0
+  }
+}

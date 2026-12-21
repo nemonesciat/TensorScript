@@ -1,0 +1,312 @@
+import { prelude } from './theorem-lean.ts'
+// First-order equations in a possibly noncommutative differential ring.
+// Keep direction variables distinct from scalar expressions. No raw Lean input.
+type Sort = 'I' | 'R'
+type Param = { name: string; sort: Sort }
+type Expr = { op: string; args: Expr[]; sort: Sort }
+type Def = { params: Param[]; body: Expr }
+type Claim = { params: Param[]; lhs: Expr; rhs: Expr; commuting: boolean; differential: boolean }
+type Use = { name: string; args: Expr[]; reverse: boolean }
+const binary = (op: string) => ['+', '-', '*'].includes(op)
+const quote = (e: Expr): string =>
+  binary(e.op)
+    ? '(' + quote(e.args[0]) + e.op + quote(e.args[1]) + ')'
+    : e.op + (e.args.length ? '(' + e.args.map(quote).join(',') + ')' : '')
+const paramsOf = (s: string) => {
+  const seen = new Set<string>()
+  return s.split(',').map((p) => {
+    const m = /^([a-zA-Z]\w*)\s*:\s*([IR])$/.exec(p.trim())
+    if (!m || seen.has(m[1]) || m[1] === 'D')
+      throw Error('Expected distinct binders of type I or R.')
+    seen.add(m[1])
+    return { name: m[1], sort: m[2] as Sort }
+  })
+}
+function parse(s: string, params: Param[], defs: Map<string, Def>, claims?: Map<string, Claim>) {
+  const tokens = s.match(/[A-Za-z]\w*|[^\s]/g) ?? []
+  if (tokens.length > 400) throw Error('Expression too long.')
+  let n = 0
+  function take(w: string) {
+    if (tokens[n++] !== w) throw Error('Expected ' + w)
+  }
+  function read(min = 0): Expr {
+    const op = tokens[n++]
+    let e: Expr
+    if (op === '(') {
+      e = read()
+      take(')')
+    } else if (tokens[n] === '(') {
+      const target = claims && n === 1 ? claims.get(op) : defs.get(op)
+      const signature =
+        op === 'D' && !(claims && n === 1) ? [{ sort: 'I' }, { sort: 'R' }] : target?.params
+      if (!signature) throw Error('Unknown or forward reference ' + op)
+      take('(')
+      const args = signature.map(({ sort }, i) => {
+        if (i) take(',')
+        const a = read()
+        if (a.sort !== sort) throw Error(op + ' argument ' + (i + 1) + ' expects ' + sort)
+        return a
+      })
+      take(')')
+      e = { op, args, sort: 'R' }
+    } else {
+      const sort = op === '0' ? 'R' : params.find((p) => p.name === op)?.sort
+      if (!sort) throw Error('Unbound variable ' + op)
+      e = { op, args: [], sort }
+    }
+    while (binary(tokens[n])) {
+      const prec = tokens[n] === '*' ? 2 : 1
+      if (prec < min) break
+      const op = tokens[n++],
+        b = read(prec + 1)
+      if (e.sort !== 'R' || b.sort !== 'R') throw Error('Ring operation requires R.')
+      e = { op, args: [e, b], sort: 'R' }
+    }
+    return e
+  }
+  const expr = read()
+  if (
+    n !== tokens.length ||
+    expr.sort !== 'R' ||
+    (claims && (!claims.has(expr.op) || tokens[0] !== expr.op || !expr.args.length))
+  )
+    throw Error('Invalid expression or lemma application.')
+  return expr
+}
+function replace(e: Expr, params: Param[], args: Expr[]): Expr {
+  const i = params.findIndex((p) => p.name === e.op)
+  if (i >= 0 && !e.args.length) return args[i]
+  return { ...e, args: e.args.map((x) => replace(x, params, args)) }
+}
+type Term = { sign: number; word: string[][] }
+const neg = (p: Term[]) => p.map((t) => ({ ...t, sign: -t.sign }))
+function check(claim: Claim, uses: Use[], defs: Map<string, Def>, claims: Map<string, Claim>) {
+  let fuel = 50000
+  const bound = (size: number) => {
+    if (size > 4096 || (fuel -= size + 1) < 0) throw Error('Proof expansion limit exceeded.')
+  }
+  function poly(e: Expr, depth = 0): Term[] {
+    if (depth > 128) throw Error('Expansion depth exceeded.')
+    bound(1)
+    if (e.op === '0') return []
+    const rec = (t: Expr) => poly(t, depth + 1)
+    const [a, b] = e.args
+    if (binary(e.op) && (e.op !== '*' || !uses.length)) {
+      const p = rec(a),
+        q = rec(b)
+      bound(e.op === '*' ? p.length * q.length : p.length + q.length)
+      if (e.op === '*')
+        return p.flatMap((x) =>
+          q.map((y) => ({ sign: x.sign * y.sign, word: [...x.word, ...y.word] })),
+        )
+      return [...p, ...(e.op === '+' ? q : neg(q))]
+    }
+    if (!uses.length && e.op === 'D') {
+      const p = rec(b)
+      bound(p.reduce((sum, t) => sum + t.word.length, 0))
+      return p.flatMap(({ sign, word }) =>
+        word.map((atom, i) => {
+          const dirs = [a.op, ...atom.slice(1)]
+          if (claim.commuting) dirs.sort()
+          return { sign, word: word.map((v, k) => (i === k ? [atom[0], ...dirs] : v)) }
+        }),
+      )
+    }
+    const def = defs.get(e.op)
+    if (!uses.length && def && e.args.length) return rec(replace(def.body, def.params, e.args))
+    return [{ sign: 1, word: [[quote(e)]] }]
+  }
+  const terms = [...poly(claim.lhs), ...neg(poly(claim.rhs))]
+  for (const use of uses) {
+    const c = claims.get(use.name)!
+    const inst = (e: Expr) => poly(replace(e, c.params, use.args))
+    const delta = [...inst(c.lhs), ...neg(inst(c.rhs))]
+    terms.push(...(use.reverse ? delta : neg(delta)))
+  }
+  const counts = new Map<string, number>()
+  for (const { word, sign } of terms) {
+    const key = JSON.stringify(word)
+    counts.set(key, (counts.get(key) ?? 0) + sign)
+  }
+  for (const [key, n] of counts) if (n) throw Error('Uncancelled term ' + n + ' × ' + key)
+  return terms.length
+}
+
+export function theoremProgram(source: string) {
+  if (source.length > 32768) throw Error('Theorem file too long.')
+  source = source.replaceAll('\r\n', '\n')
+  const lines = source
+    .split(/\r?\n/)
+    .map((s, i) => ({ s: s.split('#')[0].trim(), line: i + 1 }))
+    .filter((t) => t.s)
+  const defs = new Map<string, Def>(),
+    claims = new Map<string, Claim>(),
+    calculus = new Set<string>()
+  const proof = [] as {
+    name: string
+    kind: string
+    line: number
+    rule: string
+    terms: number
+    assumptions: string[]
+    uses: Use[]
+    goal: string
+  }[]
+  const lean = [prelude]
+  let final = false
+  for (let n = 0; n < lines.length; n++) {
+    const { s, line } = lines[n]
+    try {
+      const header = /^(def|lemma|theorem)\s+([A-Za-z]\w*)\(([^()]+)\)\s*([:=])\s*(.+)$/.exec(s)
+      if (!header) throw Error('Expected a declaration.')
+      const [, kind, name, binders, sep, body] = header
+      if (name === 'D' || claims.has(name) || defs.has(name))
+        throw Error('Duplicate or reserved name ' + name)
+      const params = paramsOf(binders)
+      if (params.some((p) => defs.has(p.name) || claims.has(p.name) || p.name === name))
+        throw Error('Binder shadows a declaration.')
+      const read = (expr: string) => parse(expr, params, defs)
+      const needs = (e: Expr): boolean => e.op === 'D' || calculus.has(e.op) || e.args.some(needs)
+      function render(e: Expr): string {
+        const args = e.args.map(render)
+        if (binary(e.op)) return '(' + args.join(' ' + e.op + ' ') + ')'
+        if (e.op === '0') return '(0 : R)'
+        if (!args.length) return 'v_' + e.op
+        return (
+          '(' +
+          (e.op === 'D' ? 'C.d' : 'ts_' + e.op + (calculus.has(e.op) ? ' C' : '')) +
+          ' ' +
+          args.join(' ') +
+          ')'
+        )
+      }
+      const signature = (diff: boolean) =>
+        'ts_' +
+        name +
+        (diff ? ' (C : Calculus I R)' : '') +
+        params.map((p) => ' (v_' + p.name + ' : ' + p.sort + ')').join('')
+      if (kind === 'def') {
+        if (sep !== '=') throw Error('Expected definition.')
+        const value = read(body)
+        if (needs(value)) calculus.add(name)
+        lean.push('def ' + signature(needs(value)) + ' : R := ' + render(value))
+        defs.set(name, { params, body: value })
+        continue
+      }
+      const sides = body.split('=')
+      if (sep !== ':' || sides.length !== 2) throw Error('Expected one equation.')
+      const [lhs, rhs] = sides.map(read)
+      const commuting = lines[n + 1]?.s === 'assume commuting'
+      if (commuting) n++
+      const uses: Use[] = []
+      while (lines[n + 1]?.s.startsWith('use ')) {
+        const call = lines[++n].s.slice(4).trim()
+        const e = parse(call.replace(/^-\s*/, ''), params, defs, claims)
+        if (claims.get(e.op)!.commuting && !commuting)
+          throw Error(e.op + ' requires assume commuting.')
+        uses.push({ name: e.op, args: e.args, reverse: call.startsWith('-') })
+      }
+      const rule = uses.length ? 'sum' : 'normalize'
+      if (lines[++n]?.s !== rule) throw Error('Expected ' + rule + '.')
+      const differential =
+        commuting ||
+        needs(lhs) ||
+        needs(rhs) ||
+        uses.some((u) => claims.get(u.name)!.differential || u.args.some(needs))
+      const claim = { params, lhs, rhs, differential, commuting }
+      const terms = check(claim, uses, defs, claims)
+      const assumptions = [
+        'Ring',
+        ...(differential ? ['Calculus'] : []),
+        ...(commuting ? ['Commutes'] : []),
+      ]
+      proof.push({ kind, name, line, rule, terms, assumptions, uses, goal: body })
+      const head =
+        'theorem ' +
+        signature(differential) +
+        (commuting ? ' (h : Commutes C)' : '') +
+        ' :\n    ' +
+        render(lhs) +
+        ' = ' +
+        render(rhs) +
+        ' := by'
+      const steps = uses.map((u, i) => {
+        const c = claims.get(u.name)!
+        const call =
+          'ts_' +
+          u.name +
+          (c.differential ? ' C' : '') +
+          ' ' +
+          u.args.map(render).join(' ') +
+          (c.commuting ? ' h' : '')
+        return '  have step' + i + ' := (' + call + ')' + (u.reverse ? '.symm' : '')
+      })
+      if (!uses.length) {
+        const used = new Set<string>()
+        function visit(e: Expr) {
+          const def = defs.get(e.op)
+          if (def && !used.has(e.op)) {
+            used.add(e.op)
+            visit(def.body)
+          }
+          e.args.forEach(visit)
+        }
+        visit(lhs)
+        visit(rhs)
+        const simp = [...used].map((k) => 'ts_' + k)
+        if (differential) simp.push('C.add', 'C.sub', 'C.mul', 'C.zero')
+        if (commuting) {
+          steps.push('  unfold Commutes at h')
+          simp.push('h')
+        }
+        if (simp.length) steps.push('  try simp only [' + simp.join(', ') + ']')
+      }
+      steps.push('  all_goals grind')
+      lean.push([head, ...steps].join('\n'))
+      if (kind === 'theorem') {
+        final = true
+        lean.push('#print axioms ts_' + name)
+      }
+      claims.set(name, claim)
+    } catch (error) {
+      throw Error('Line ' + line + ' (' + s.split('(')[0] + '): ' + (error as Error).message)
+    }
+  }
+  if (!final) throw Error('Include at least one theorem.')
+  lean.push('end TensorScript.Equations\n')
+  const byName = new Map(proof.map((p) => [p.name, p]))
+  const targets = proof
+    .filter((p) => p.kind === 'theorem')
+    .map((p) => {
+      const seen = new Set<string>()
+      function visit(name: string) {
+        if (seen.has(name)) return
+        seen.add(name)
+        for (const u of byName.get(name)!.uses) visit(u.name)
+      }
+      visit(p.name)
+      const nodes = proof.filter((node) => seen.has(node.name))
+      return {
+        name: p.name,
+        dependencies: nodes.map((t) => t.name),
+        totalTerms: nodes.reduce((a, t) => a + t.terms, 0),
+        peakTerms: Math.max(...nodes.map((t) => t.terms)),
+        applications: nodes.reduce((a, t) => a + t.uses.length, 0),
+      }
+    })
+  return {
+    lean: lean.join('\n\n'),
+    report: {
+      format: 'tensorscript/equations/1',
+      source,
+      proof,
+      targets,
+      evidence: 'symbolic',
+      cost: {
+        totalTerms: proof.reduce((a, t) => a + t.terms, 0),
+        peakTerms: Math.max(...proof.map((t) => t.terms)),
+        applications: proof.reduce((a, t) => a + t.uses.length, 0),
+      },
+    },
+  }
+}
