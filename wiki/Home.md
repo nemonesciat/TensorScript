@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Diagrammatic proof laboratory](Diagram-Proof.md)
+
 [Diagram translator and equivalence](Diagram-Translator.md)
 
 [Additive maps and rank–nullity](Rank-Nullity.md)

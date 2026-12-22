@@ -66,6 +66,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [det](Exact.md#det) · Exact
 - [det](Frames.md#det) · Frames
 - [diagram](Commands.md#diagram) · Commands
+- [diagram-proof](Commands.md#diagram-proof) · Commands
 - [dim](Exact.md#dim) · Exact
 - [discover](Commands.md#discover) · Commands
 - [discover](Discovery.md) · Discovery

@@ -4,7 +4,7 @@ Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example be
 
 ## In this chapter
 
-[proof-path](#proof-path) · [diagram](#diagram) · [map-law](#map-law) · [replay-law](#replay-law) · [map-law-lean](#map-law-lean) · [linear-certificate](#linear-certificate) · [replay-linear](#replay-linear) · [rank-lean](#rank-lean) · [linear-lean](#linear-lean) · [linear](#linear) · [conform](#conform) · [polynomial-lean](#polynomial-lean) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
+[proof-path](#proof-path) · [diagram](#diagram) · [map-law](#map-law) · [replay-law](#replay-law) · [map-law-lean](#map-law-lean) · [linear-certificate](#linear-certificate) · [replay-linear](#replay-linear) · [rank-lean](#rank-lean) · [linear-lean](#linear-lean) · [linear](#linear) · [conform](#conform) · [polynomial-lean](#polynomial-lean) · [evidence](#evidence) · [replay-evidence](#replay-evidence) · [proof-replay](#proof-replay) · [run](#run) · [check](#check) · [debug](#debug) · [ir](#ir) · [metric](#metric) · [wires](#wires) · [world](#world) · [disk-curvature](#disk-curvature) · [views](#views) · [ports](#ports) · [link-disks](#link-disks) · [glue-fields](#glue-fields) · [geodesic-atlas](#geodesic-atlas) · [neighborhood](#neighborhood) · [covariant-taylor](#covariant-taylor) · [inspect](#inspect) · [local](#local) · [topology](#topology) · [spacetime](#spacetime) · [theorem](#theorem) · [theorem-lean](#theorem-lean) · [diagram-proof](#diagram-proof) · [bianchi](#bianchi) · [bianchi-lean](#bianchi-lean) · [abstract-lean](#abstract-lean) · [abstract](#abstract) · [algebra](#algebra) · [derive](#derive) · [json](#json) · [source](#source) · [library](#library) · [proof](#proof) · [proof-lean](#proof-lean) · [discover](#discover) · [compare](#compare) · [live](#live) · [flow-proof](#flow-proof) · [flow-lean](#flow-lean) · [flow](#flow) · [import-lean](#import-lean) · [geometry](#geometry) · [sample](#sample) · [sweep](#sweep) · [workbench](#workbench) · [lean](#lean) · [bounds](#bounds) · [bounds-lean](#bounds-lean)
 
 ## proof-path
 
@@ -221,6 +221,12 @@ Check typed equations and report proof dependencies and costs. See [Theorem lang
 `theorem-lean examples/second-bianchi.thm`
 
 Emit standalone Lean for the typed equations. See [Second Bianchi](Second-Bianchi.md).
+
+## diagram-proof
+
+`diagram-proof moves.json [source or lean]`
+
+Replay signed cancellations and export the resulting theorem. See [Diagrammatic proof laboratory](Diagram-Proof.md).
 
 ## bianchi
 

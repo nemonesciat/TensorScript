@@ -98,8 +98,17 @@ export function bianchiProof(source: string) {
   }
 }
 
-export function bianchiLean(source: string, core: string) {
+export function bianchiLean(source: string, core: string, order?: number[]) {
   const p = bianchiProof(source)
+  if (order) {
+    if (
+      order.length !== p.pairs.length ||
+      new Set(order).size !== order.length ||
+      order.some((i) => !Number.isInteger(i) || !p.pairs[i])
+    )
+      throw Error('Expected each cancellation once.')
+    p.pairs = order.map((i) => p.pairs[i])
+  }
   const quote = (s: string) => JSON.stringify(s)
   const terms = p.terms.map(({ slots, lemma }, i) => {
     const [u, v, w, z] = slots.map((k) => '(ρ ' + quote(k) + ')')

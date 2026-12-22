@@ -626,7 +626,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 ## proofs/bianchi.ts
 
 - [`bianchiProof(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bianchi.ts#L5) · function
-- [`bianchiLean(source, core)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bianchi.ts#L101) · function
+- [`bianchiLean(source, core, order?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/bianchi.ts#L101) · function
 
 ## proofs/bounds.ts
 
@@ -654,6 +654,15 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`polynomialProgram(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/conformance.ts#L7) · function
 - [`conform(source, sample)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/conformance.ts#L19) · function
+
+## proofs/diagram-proof.ts
+
+- [`Identity`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/diagram-proof.ts#L4) · type
+- [`Session`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/diagram-proof.ts#L5) · type
+- [`Tile`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/diagram-proof.ts#L11) · type
+- [`begin(identity)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/diagram-proof.ts#L71) · function
+- [`replay(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/diagram-proof.ts#L87) · function
+- [`exportProof(s, core)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/diagram-proof.ts#L133) · function
 
 ## proofs/examples.ts
 
