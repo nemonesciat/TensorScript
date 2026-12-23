@@ -1,0 +1,28 @@
+# R is a possibly noncommutative ring. g is one fixed two-index field.
+theory SymmetricForm
+  object g : [I I]
+  axiom swap(i:I,j:I) : g[i,j] = g[j,i]
+  def skew(i:I,j:I) = g[i,j] - g[j,i]
+  lemma antisymmetricPart(i:I,j:I) : g[i,j] - g[j,i] = 0
+    use swap(i,j)
+    sum
+end
+
+theory ParallelForm extends SymmetricForm
+  axiom constant(i:I,j:I,k:I) : D(k,g[i,j]) = 0
+  axiom diagonal(i:I) : g[i,i] = 0
+
+  theorem cyclic(i:I,j:I,k:I) : g[i,j] - g[j,i] + g[j,k] - g[k,j] + g[k,i] - g[i,k] = 0
+    use antisymmetricPart(i,j)
+    use antisymmetricPart(j,k)
+    use antisymmetricPart(k,i)
+    sum
+
+  theorem transported(i:I,j:I,k:I) : D(k,g[i,j]) - D(k,g[j,i]) = 0
+    use constant(i,j,k)
+    use -constant(j,i,k)
+    sum
+
+  theorem telescope(i:I,j:I) : skew(i,j) + skew(j,i) = 0
+    normalize
+end

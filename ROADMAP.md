@@ -5,6 +5,19 @@
 **Implemented experiments** · [Operation metadata and prover review](PROVER.md) covers the six numerical wire operations in L1. [Proof paths](wiki/Proof-Paths.md) gives a finite rewrite search, independent replay and one Lean optimality proof. The general roadmap remains open.
 
 
+## Axiomatic development
+
+This track runs alongside the seven language stages and preserves the existing contracts. See [the theory reference](wiki/Axioms.md) and [visual editor design and acceptance tests](docs/AXIOMATICS.md).
+
+1. **A1 · Theories and declarations.** Implemented for typed equations, fixed objects and named local axioms.
+2. **A2 · Inheritance and dependency audits.** Implemented for the same fragment, including premise withdrawal impact and conditional Lean exports.
+3. **A3 · Axiom Explorer.** Planned interactive dependency graphs, source inspection and reversible experiments.
+4. **A4 · General diagrammatic rewriting.** Planned typed matching, context proofs, rule application and replay. Current Bianchi puzzles remain guided.
+5. **A5 · Countermodels and independence.** Separate failure of a script from refutation in a model.
+6. **A6 · Independent certificate checking.** Minimize trusted replay code.
+7. **A7 · Lean correspondence.** Formalize translation correctness for each mathematical theory.
+8. **A8 · Proof geometry and arithmetic cost.** Study witnesses, path transformations and resource bounds.
+
 ## Seven stages for a general mathematical language
 
 These milestones organize the detailed contracts below. Track support per operation and domain. A passing example establishes only the stated scope.

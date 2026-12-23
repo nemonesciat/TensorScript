@@ -1,5 +1,7 @@
 # TensorScript exact and symbolic language
 
+[Theories and named axioms](wiki/Axioms.md) extend the typed equation language in .theory files. Use theory-deps to inspect one proof and theory-impact to trace the effect of withdrawing a premise.
+
 [Additive maps and rank–nullity](wiki/Rank-Nullity.md) extends .law files with signed map expressions and the checked form `prove rank(A) + nullity(A) = dim(V)`.
 
 [Unsized map laws and proof certificates](wiki/Linear-Certificates.md) covers the .law fragment, directional inverse premises and independent replay of rational rank and solve witnesses.

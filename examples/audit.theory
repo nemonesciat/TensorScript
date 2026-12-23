@@ -1,0 +1,20 @@
+theory Audit
+  object g : [I I]
+  axiom swap(i:I,j:I) : g[i,j] = g[j,i]
+  lemma bridge(i:I,j:I) : g[i,j] = g[j,i]
+    use swap(i,j)
+    sum
+  theorem echo(p:I,q:I) : g[q,p] = g[p,q]
+    use -bridge(p,q)
+    sum
+
+  theorem cancel(i:I,j:I) : g[i,j] - g[i,j] = 0
+    use swap(i,j)
+    use -swap(i,j)
+    sum
+  theorem identical(i:I,j:I) : g[i,j] = g[i,j]
+    normalize
+  def twice(x:R) = x+x
+  theorem expanded(x:R) : twice(x) = x+x
+    unfold
+end

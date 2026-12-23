@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>audit.theory · TensorScript</title><meta name="description" content="Use theory · Scoped assumptions · Audit"><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/audit.theory/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"audit.theory","url":"https://nemonesciat.github.io/TensorScript/examples/audit.theory/","description":"Use theory · Scoped assumptions · Audit","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/audit.theory"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / theory</div><h1>audit.theory</h1>
+ <p class="lead">Use theory · Scoped assumptions · Audit</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
+ <pre><code>node src/cli.mjs theory examples/audit.theory</code></pre><p>Expected in the example atlas · Scoped assumptions · Audit</p>
+ <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
+ <h2>Program</h2><pre><code>theory Audit
+  object g : [I I]
+  axiom swap(i:I,j:I) : g[i,j] = g[j,i]
+  lemma bridge(i:I,j:I) : g[i,j] = g[j,i]
+    use swap(i,j)
+    sum
+  theorem echo(p:I,q:I) : g[q,p] = g[p,q]
+    use -bridge(p,q)
+    sum
+
+  theorem cancel(i:I,j:I) : g[i,j] - g[i,j] = 0
+    use swap(i,j)
+    use -swap(i,j)
+    sum
+  theorem identical(i:I,j:I) : g[i,j] = g[i,j]
+    normalize
+  def twice(x:R) = x+x
+  theorem expanded(x:R) : twice(x) = x+x
+    unfold
+end
+</code></pre>
+ <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#theory">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/audit.theory">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

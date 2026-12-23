@@ -721,7 +721,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## proofs/theorems.ts
 
-- [`theoremProgram(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorems.ts#L167) · function
+- [`theoremProgram(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorems.ts#L207) · function
+- [`checkEquations(source, theory)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theorems.ts#L213) · function
+
+## proofs/theories.ts
+
+- [`theoryProgram(text, selected?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theories.ts#L43) · function
+- [`theoryImpact(text, premise)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theories.ts#L125) · function
+- [`theoryDependencies(text, target)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theories.ts#L140) · function
 
 ## recurrent.ts
 

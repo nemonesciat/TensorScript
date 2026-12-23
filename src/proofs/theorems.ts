@@ -83,7 +83,7 @@ function parse(s: string, params: Param[], defs: Map<string, Def>, claims?: Map<
   if (
     n !== tokens.length ||
     expr.sort !== 'R' ||
-    (claims && (!claims.has(expr.op) || tokens[0] !== expr.op || !expr.args.length))
+    (claims && (!claims.has(expr.op) || tokens[0] !== expr.op || tokens[1] !== '('))
   )
     throw Error('Invalid expression or lemma application.')
   return expr
@@ -164,7 +164,70 @@ function check(claim: Claim, uses: Use[], defs: Map<string, Def>, claims: Map<st
   return terms.length
 }
 
+// Diagnostics never supply proof steps. Test the statement again without
+// cited equations, preserving ordered products and the ambient calculus.
+function auditEquation(
+  c: Claim,
+  defs: Map<string, Def>,
+  claims: Map<string, Claim>,
+  deps: string[],
+) {
+  const restates = deps.filter((name) => {
+    const p = claims.get(name)!
+    if (p.params.length !== c.params.length || p.params.some((v, i) => v.sort !== c.params[i].sort))
+      return false
+    const args = c.params.map((v) => ({ op: v.name, sort: v.sort, args: [] }))
+    const x = quote(replace(p.lhs, p.params, args)),
+      y = quote(replace(p.rhs, p.params, args))
+    return (x === quote(c.lhs) && y === quote(c.rhs)) || (x === quote(c.rhs) && y === quote(c.lhs))
+  })
+  if (quote(c.lhs) === quote(c.rhs)) return { withoutCitations: 'reflexive', restates }
+  for (const [lhs, rhs] of [
+    [c.lhs, c.rhs],
+    [c.rhs, c.lhs],
+  ]) {
+    const d = defs.get(lhs.op)
+    if (d && lhs.args.length && quote(replace(d.body, d.params, lhs.args)) === quote(rhs))
+      return { withoutCitations: 'unfold', restates }
+  }
+  for (const commuting of c.commuting ? [false, true] : [false]) {
+    try {
+      check({ ...c, commuting }, [], defs, claims)
+      return { withoutCitations: commuting ? 'commuting' : 'normalize', restates }
+    } catch (e) {
+      const message = (e as Error).message
+      if (message.includes('limit exceeded') || message.includes('depth exceeded'))
+        return { withoutCitations: 'limit', restates }
+      if (!message.startsWith('Uncancelled term')) throw e
+    }
+  }
+  return { withoutCitations: 'unresolved', restates }
+}
+
 export function theoremProgram(source: string) {
+  return checkEquations(source, false)
+}
+
+// Theory mode makes every named postulate a local hypothesis of exactly the
+// declarations that cite it, including through another lemma.
+export function checkEquations(source: string, theory: boolean) {
+  const objects: Param[] = []
+  const captures = new Map<string, Param[]>()
+  const predicates = new Map<string, string>()
+  const requirements = new Map<string, string[]>()
+  const supplied = (key: string) => (captures.get(key) ?? []).map((p) => ' v_' + p.name).join('')
+  const bindersFor = (ps: Param[]) =>
+    ps
+      .map(
+        (p) =>
+          ' (v_' +
+          p.name +
+          ' : ' +
+          (p.sort.startsWith('T') ? 'I → '.repeat(Number(p.sort[1])) + 'R' : p.sort) +
+          ')',
+      )
+      .join('')
+
   if (source.length > 32768) throw Error('Theorem file too long.')
   source = source.replaceAll('\r\n', '\n')
   const lines = source
@@ -183,21 +246,68 @@ export function theoremProgram(source: string) {
     assumptions: string[]
     uses: Use[]
     goal: string
+    audit?: ReturnType<typeof auditEquation>
   }[]
   const lean = [prelude]
   let final = false
   for (let n = 0; n < lines.length; n++) {
     const { s, line } = lines[n]
     try {
-      const header = /^(def|lemma|theorem)\s+([A-Za-z]\w*)\(([^()]+)\)\s*([:=])\s*(.+)$/.exec(s)
-      if (!header) throw Error('Expected a declaration.')
+      if (theory && s.startsWith('object ')) {
+        const ps = paramsOf(s.slice(7))
+        if (
+          ps.length !== 1 ||
+          objects.some((p) => p.name === ps[0].name) ||
+          defs.has(ps[0].name) ||
+          claims.has(ps[0].name)
+        )
+          throw Error('Expected one fresh object.')
+        objects.push(ps[0])
+        continue
+      }
+      const header = /^(axiom|def|lemma|theorem)\s+([A-Za-z]\w*)\(([^()]*)\)\s*([:=])\s*(.+)$/.exec(
+        s,
+      )
+      if (!header || (!theory && header[1] === 'axiom')) throw Error('Expected a declaration.')
       const [, kind, name, binders, sep, body] = header
-      if (name === 'D' || claims.has(name) || defs.has(name))
+      if (
+        objects.some((p) => p.name === name) ||
+        name === 'D' ||
+        claims.has(name) ||
+        defs.has(name)
+      )
         throw Error('Duplicate or reserved name ' + name)
-      const params = paramsOf(binders)
-      if (params.some((p) => defs.has(p.name) || claims.has(p.name) || p.name === name))
+      const params = theory && kind !== 'def' && !binders.trim() ? [] : paramsOf(binders)
+      if (
+        params.some(
+          (p) =>
+            objects.some((o) => o.name === p.name) ||
+            defs.has(p.name) ||
+            claims.has(p.name) ||
+            p.name === name,
+        )
+      )
         throw Error('Binder shadows a declaration.')
-      const read = (expr: string) => parse(expr, params, defs)
+      const scope = [...objects, ...params]
+      const read = (expr: string) => parse(expr, scope, defs)
+      const capture = (exprs: Expr[], uses: Use[] = []) => {
+        const ids = new Set<string>()
+        function visit(e: Expr) {
+          ids.add(e.op.replace(/^@/, ''))
+          e.args.forEach(visit)
+        }
+        exprs.forEach(visit)
+        for (const u of uses) {
+          ids.add(u.name)
+          if (u.through) ids.add(u.through)
+          u.args.forEach(visit)
+        }
+        for (const id of ids) for (const p of captures.get(id) ?? []) ids.add(p.name)
+        captures.set(
+          name,
+          objects.filter((p) => ids.has(p.name)),
+        )
+      }
       const needs = (e: Expr): boolean => e.op === 'D' || calculus.has(e.op) || e.args.some(needs)
       function render(e: Expr): string {
         const args = e.args.map(render)
@@ -207,7 +317,9 @@ export function theoremProgram(source: string) {
         if (e.op.startsWith('@')) return '(v_' + e.op.slice(1) + ' ' + args.join(' ') + ')'
         return (
           '(' +
-          (e.op === 'D' ? 'C.d' : 'ts_' + e.op + (calculus.has(e.op) ? ' C' : '')) +
+          (e.op === 'D'
+            ? 'C.d'
+            : 'ts_' + e.op + (calculus.has(e.op) ? ' C' : '') + supplied(e.op)) +
           ' ' +
           args.join(' ') +
           ')'
@@ -217,19 +329,12 @@ export function theoremProgram(source: string) {
         'ts_' +
         name +
         (diff ? ' (C : Calculus I R)' : '') +
-        params
-          .map(
-            (p) =>
-              ' (v_' +
-              p.name +
-              ' : ' +
-              (p.sort.startsWith('T') ? 'I → '.repeat(Number(p.sort[1])) + 'R' : p.sort) +
-              ')',
-          )
-          .join('')
+        bindersFor(captures.get(name) ?? []) +
+        bindersFor(params)
       if (kind === 'def') {
         if (sep !== '=') throw Error('Expected definition.')
         const value = read(body)
+        capture([value])
         if (needs(value)) calculus.add(name)
         lean.push('def ' + signature(needs(value)) + ' : R := ' + render(value))
         defs.set(name, { params, body: value })
@@ -238,6 +343,40 @@ export function theoremProgram(source: string) {
       const sides = body.split('=')
       if (sep !== ':' || sides.length !== 2) throw Error('Expected one equation.')
       const [lhs, rhs] = sides.map(read)
+      if (kind === 'axiom') {
+        capture([lhs, rhs])
+        const differential = needs(lhs) || needs(rhs)
+        predicates.set(
+          name,
+          '(h_' +
+            name +
+            ' : ' +
+            (params.length ? '∀' + bindersFor(params) + ', ' : '') +
+            render(lhs) +
+            ' = ' +
+            render(rhs) +
+            ')',
+        )
+        requirements.set(name, [name])
+        claims.set(name, { params, lhs, rhs, differential, commuting: false })
+        proof.push({
+          kind,
+          name,
+          line,
+          rule: 'premise',
+          audit: auditEquation(
+            { params, lhs, rhs, differential, commuting: false },
+            defs,
+            claims,
+            [],
+          ),
+          terms: 0,
+          assumptions: differential ? ['Ring', 'Calculus'] : ['Ring'],
+          uses: [],
+          goal: body,
+        })
+        continue
+      }
       const commuting = lines[n + 1]?.s === 'assume commuting'
       if (commuting) n++
       const uses: Use[] = []
@@ -252,7 +391,7 @@ export function theoremProgram(source: string) {
           if (parts.length !== 2 || !f || f.params.length !== 1 || f.params[0].sort !== 'R')
             throw Error('Transport needs one unary R definition.')
         }
-        const e = parse(call.replace(/^-\s*/, ''), params, defs, claims)
+        const e = parse(call.replace(/^-\s*/, ''), scope, defs, claims)
         if (claims.get(e.op)!.commuting && !commuting)
           throw Error(e.op + ' requires assume commuting.')
         uses.push({
@@ -274,6 +413,9 @@ export function theoremProgram(source: string) {
             u.args.some(needs) ||
             !!(u.through && calculus.has(u.through)),
         )
+      capture([lhs, rhs], uses)
+      const deps = [...new Set(uses.flatMap((u) => requirements.get(u.name) ?? []))]
+      requirements.set(name, deps)
       const claim = { params, lhs, rhs, differential, commuting }
       const terms = rule === 'unfold' ? unfoldOnce(claim, defs) : check(claim, uses, defs, claims)
       const assumptions = [
@@ -281,10 +423,21 @@ export function theoremProgram(source: string) {
         ...(differential ? ['Calculus'] : []),
         ...(commuting ? ['Commutes'] : []),
       ]
-      proof.push({ kind, name, line, rule, terms, assumptions, uses, goal: body })
+      proof.push({
+        kind,
+        name,
+        line,
+        rule,
+        terms,
+        assumptions,
+        uses,
+        goal: body,
+        ...(theory ? { audit: auditEquation(claim, defs, claims, deps) } : {}),
+      })
       const head =
         'theorem ' +
         signature(differential) +
+        deps.map((id) => ' ' + predicates.get(id)).join('') +
         (commuting ? ' (h : Commutes C)' : '') +
         ' :\n    ' +
         render(lhs) +
@@ -294,14 +447,22 @@ export function theoremProgram(source: string) {
       const steps = uses.map((u, i) => {
         const c = claims.get(u.name)!
         const call =
-          'ts_' +
-          u.name +
-          (c.differential ? ' C' : '') +
+          (predicates.has(u.name)
+            ? 'h_' + u.name
+            : 'ts_' + u.name + (c.differential ? ' C' : '') + supplied(u.name)) +
           ' ' +
           u.args.map(render).join(' ') +
+          (predicates.has(u.name)
+            ? ''
+            : requirements
+                .get(u.name)!
+                .map((id) => ' h_' + id)
+                .join('')) +
           (c.commuting ? ' h' : '')
         const proof = '(' + call + ')' + (u.reverse ? '.symm' : '')
-        const map = u.through ? 'ts_' + u.through + (calculus.has(u.through) ? ' C' : '') : ''
+        const map = u.through
+          ? 'ts_' + u.through + (calculus.has(u.through) ? ' C' : '') + supplied(u.through)
+          : ''
         return '  have step' + i + ' := ' + (map ? 'congrArg (' + map + ') (' + proof + ')' : proof)
       })
       if (rule === 'normalize') {
@@ -335,7 +496,7 @@ export function theoremProgram(source: string) {
       throw Error('Line ' + line + ' (' + s.split('(')[0] + '): ' + (error as Error).message)
     }
   }
-  if (!final) throw Error('Include at least one theorem.')
+  if (!final && !theory) throw Error('Include at least one theorem.')
   lean.push('end TensorScript.Equations\n')
   const byName = new Map(proof.map((p) => [p.name, p]))
   const targets = proof

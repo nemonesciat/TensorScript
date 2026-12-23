@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Theories, axioms and proof dependencies](Axioms.md)
+
 [Diagrammatic proof laboratory](Diagram-Proof.md)
 
 [Diagram translator and equivalence](Diagram-Translator.md)

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>metric.theory · TensorScript</title><meta name="description" content="R is a possibly noncommutative ring. g is one fixed two-index field."><link rel="canonical" href="https://nemonesciat.github.io/TensorScript/examples/metric.theory/"><link rel="stylesheet" href="https://nemonesciat.github.io/TensorScript/library.css"><link rel="alternate" type="application/json" href="https://nemonesciat.github.io/TensorScript/data/catalogue.json"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"metric.theory","url":"https://nemonesciat.github.io/TensorScript/examples/metric.theory/","description":"R is a possibly noncommutative ring. g is one fixed two-index field.","isPartOf":{"@type":"WebSite","name":"TensorScript","url":"https://nemonesciat.github.io/TensorScript/"},"about":"Example","isBasedOn":"https://github.com/nemonesciat/TensorScript/blob/main/examples/metric.theory"}</script></head><body class="script"><header><a class="brand" href="https://nemonesciat.github.io/TensorScript/"><b>◈</b>TensorScript</a><nav><a href="https://nemonesciat.github.io/TensorScript/">Reference</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Tensor Space</a><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Research</a><a href="https://github.com/nemonesciat/TensorScript">GitHub</a></nav></header><main><article><div class="eyebrow">Worked source / theory</div><h1>metric.theory</h1>
+ <p class="lead">R is a possibly noncommutative ring. g is one fixed two-index field.</p><h2>Try the example</h2><p>From the <a href="https://github.com/nemonesciat/TensorScript">TensorScript checkout</a>, use Node 24 and run <code>npm ci</code> first.</p>
+ <pre><code>node src/cli.mjs theory examples/metric.theory</code></pre><p>Expected in the example atlas · Scoped assumptions · SymmetricForm, ParallelForm</p>
+ <p>Check the assumptions before using a result. A successful run alone establishes no general theorem.</p>
+ <h2>Program</h2><pre><code># R is a possibly noncommutative ring. g is one fixed two-index field.
+theory SymmetricForm
+  object g : [I I]
+  axiom swap(i:I,j:I) : g[i,j] = g[j,i]
+  def skew(i:I,j:I) = g[i,j] - g[j,i]
+  lemma antisymmetricPart(i:I,j:I) : g[i,j] - g[j,i] = 0
+    use swap(i,j)
+    sum
+end
+
+theory ParallelForm extends SymmetricForm
+  axiom constant(i:I,j:I,k:I) : D(k,g[i,j]) = 0
+  axiom diagonal(i:I) : g[i,i] = 0
+
+  theorem cyclic(i:I,j:I,k:I) : g[i,j] - g[j,i] + g[j,k] - g[k,j] + g[k,i] - g[i,k] = 0
+    use antisymmetricPart(i,j)
+    use antisymmetricPart(j,k)
+    use antisymmetricPart(k,i)
+    sum
+
+  theorem transported(i:I,j:I,k:I) : D(k,g[i,j]) - D(k,g[j,i]) = 0
+    use constant(i,j,k)
+    use -constant(j,i,k)
+    sum
+
+  theorem telescope(i:I,j:I) : skew(i,j) + skew(j,i) = 0
+    normalize
+end
+</code></pre>
+ <a href="https://nemonesciat.github.io/TensorScript/reference/wiki/commands/#theory">Command reference</a><hr><div class="links"><a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/metric.theory">View source</a><a href="https://nemonesciat.github.io/TensorScript/#catalogue">All entries</a><a href="https://nemonesciat.github.io/Tensor-Space/explore/">Run a visual experiment</a></div></article></main><footer><a href="https://nemonesciat.github.io/TensorScript/data/catalogue.json">JSON catalogue</a><a href="https://nemonesciat.github.io/TensorScript/data/benchmark.json">Search benchmark</a><a href="https://github.com/nemonesciat/TensorScript/wiki">Project wiki</a><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki">Research wiki</a><a href="https://nemonesciat.github.io/TensorScript/llms.txt">Agent guide</a></footer></body></html>

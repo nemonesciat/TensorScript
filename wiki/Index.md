@@ -249,6 +249,10 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [tensor](Frames.md#tensor) · Frames
 - [theorem](Commands.md#theorem) · Commands
 - [theorem-lean](Commands.md#theorem-lean) · Commands
+- [theory](Commands.md#theory) · Commands
+- [theory-deps](Commands.md#theory-deps) · Commands
+- [theory-impact](Commands.md#theory-impact) · Commands
+- [theory-lean](Commands.md#theory-lean) · Commands
 - [topology](Commands.md#topology) · Commands
 - [torsionFree](Definitions.md#torsionfree) · Definitions
 - [trace](Exact.md#trace) · Exact

@@ -11,6 +11,7 @@ import { linearReport } from './linear.ts'
 import { conform } from './proofs/conformance.ts'
 import { polynomialLean } from './proofs/polynomial-lean.ts'
 import { finiteEvidence, replayFiniteEvidence } from './proofs/finite.ts'
+import { theoryProgram, theoryImpact, theoryDependencies } from './proofs/theories.ts'
 import { theoremProgram } from './proofs/theorems.ts'
 import { bianchiProof, bianchiLean } from './proofs/bianchi.ts'
 import { searchPath } from './proofs/path-search.ts'
@@ -54,7 +55,7 @@ import { worldResults } from './fields/world.ts'
 import { diskCurvature } from './fields/disk-curvature.ts'
 import { tensorViews } from './fields/views.ts'
 const usage =
-  'tsr diagram-proof <moves.json> [source|lean]\ntsr diagram <left.tsr> [right.tsr]\ntsr map-law <file.law> [inputs.tsr]\ntsr map-law-lean <file.law> [trace.json]\ntsr replay-law <file.law> <trace.json>\ntsr linear-certificate <file.tsr> <map> [rhs]\ntsr replay-linear <file.tsr> <certificate.json>\ntsr rank-lean <file.tsr> <certificate.json>\ntsr linear-lean <file.tsr> <certificate.json>\ntsr linear <file.tsr> <map> [rhs]\ntsr conform <law.tsr> <inputs.tsr>\ntsr polynomial-lean <law.tsr>\ntsr evidence <file.tsr>\ntsr replay-evidence <file.tsr> <report.json>\ntsr theorem <file.thm>\ntsr theorem-lean <file.thm>\ntsr bianchi <file.tsr>\ntsr bianchi-lean <file.tsr>\ntsr proof-path <problem.json>\ntsr proof-replay <certificate.json> [problem.json]\ntsr wires <wires.json>\ntsr world <world.json>\ntsr disk-curvature <file.tsr>\ntsr views <file.tsr>\ntsr ports <file.tsr>\ntsr link-disks <provider.tsr> <receiver.tsr>\ntsr glue-fields <file.tsr>\ntsr geodesic-atlas <file.tsr>\ntsr neighborhood <file.tsr>\ntsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
+  'tsr theory <file.theory> [scope]\ntsr theory-lean <file.theory> [scope]\ntsr theory-deps <file.theory> <Scope.theorem>\ntsr theory-impact <file.theory> <Scope.axiom>\ntsr diagram-proof <moves.json> [source|lean]\ntsr diagram <left.tsr> [right.tsr]\ntsr map-law <file.law> [inputs.tsr]\ntsr map-law-lean <file.law> [trace.json]\ntsr replay-law <file.law> <trace.json>\ntsr linear-certificate <file.tsr> <map> [rhs]\ntsr replay-linear <file.tsr> <certificate.json>\ntsr rank-lean <file.tsr> <certificate.json>\ntsr linear-lean <file.tsr> <certificate.json>\ntsr linear <file.tsr> <map> [rhs]\ntsr conform <law.tsr> <inputs.tsr>\ntsr polynomial-lean <law.tsr>\ntsr evidence <file.tsr>\ntsr replay-evidence <file.tsr> <report.json>\ntsr theorem <file.thm>\ntsr theorem-lean <file.thm>\ntsr bianchi <file.tsr>\ntsr bianchi-lean <file.tsr>\ntsr proof-path <problem.json>\ntsr proof-replay <certificate.json> [problem.json]\ntsr wires <wires.json>\ntsr world <world.json>\ntsr disk-curvature <file.tsr>\ntsr views <file.tsr>\ntsr ports <file.tsr>\ntsr link-disks <provider.tsr> <receiver.tsr>\ntsr glue-fields <file.tsr>\ntsr geodesic-atlas <file.tsr>\ntsr neighborhood <file.tsr>\ntsr covariant-taylor <file.tsr>\ntsr inspect <file.tsr>\ntsr local <file.tsr>\ntsr topology <file.tsr>\ntsr spacetime <file.tsr>\ntsr metric <file.tsr>\ntsr abstract-lean <file.tsr>\ntsr abstract <file.tsr>\ntsr algebra <file.tsr>\ntsr ir <file.tsr|file.live>\ntsr discover <scan.json|->\ntsr compare <notebook.json|->\ntsr live <file.live|-> [t]\ntsr <proof|proof-lean> <file.proof|->\ntsr <flow-proof|flow-lean> <file.tsr|->\ntsr flow <file.tsr|->\ntsr import-lean <file.lean|->\ntsr geometry <file.tsr|->\ntsr sample <file.tsr|-> <field> <x,y[,z]> [step]\ntsr <bounds|bounds-lean> <file.bounds|-> [omit1,omit2]\ntsr library [module.name]\ntsr sweep <file.tsr|-> <space> <object>\ntsr <derive|run|check|debug|json|source|lean|workbench> <file.tsr|file.json|-> [name for debug]'
 function main([command, path, focus, ...rest]) {
   if (command === 'library') {
     if (!path) return console.log(library.map((e) => e.id + ' · ' + e.title).join('\n'))
@@ -97,6 +98,10 @@ function main([command, path, focus, ...rest]) {
             : rest.length ||
               (focus &&
                 ![
+                  'theory',
+                  'theory-lean',
+                  'theory-deps',
+                  'theory-impact',
                   'diagram-proof',
                   'diagram',
                   'map-law-lean',
@@ -112,6 +117,19 @@ function main([command, path, focus, ...rest]) {
   if (path !== '-' && statSync(path).size > 131072) throw Error('Input exceeds 128 KiB.')
   let raw = readFileSync(path === '-' ? 0 : path, 'utf8').replace(/^\uFEFF/, '')
   if (Buffer.byteLength(raw) > 131072) throw Error('Input exceeds 128 KiB.')
+  if (command === 'theory-deps') {
+    if (!focus) throw Error(usage)
+    return console.log(JSON.stringify(theoryDependencies(raw, focus), null, 2))
+  }
+  if (command === 'theory-impact') {
+    if (!focus) throw Error(usage)
+    return console.log(JSON.stringify(theoryImpact(raw, focus), null, 2))
+  }
+  if (command === 'theory' || command === 'theory-lean') {
+    const t = theoryProgram(raw, focus)
+    if (command === 'theory-lean') return process.stdout.write(t.lean)
+    return console.log(JSON.stringify(t.report, null, 2))
+  }
   if (command === 'diagram-proof') {
     const session = JSON.parse(raw)
     const { goal, pairs, left } = replay(session)

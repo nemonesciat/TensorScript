@@ -12,6 +12,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [arithmetic.valuation.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.valuation.tsr) | `run` | pass |
 | [atlas-network.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/atlas-network.tsr) | `geometry` | 8 numerical nodes |
 | [atlas.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/atlas.tsr) | `geometry` | 14 numerical nodes |
+| [audit.theory](https://github.com/nemonesciat/TensorScript/blob/main/examples/audit.theory) | `theory` | Scoped assumptions · Audit |
 | [bianchi-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/bianchi-1.tsr) | `abstract` | Closed under assumptions |
 | [bianchi-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/bianchi-2.tsr) | `abstract` | Closed under assumptions |
 | [bianchi-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/bianchi-3.tsr) | `abstract` | Closed under assumptions |
@@ -84,6 +85,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [metric-relief.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-relief.tsr) | `geometry` | 7 numerical nodes |
 | [metric-round.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-round.tsr) | `geometry` | 8 numerical nodes |
 | [metric-schwarzschild.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-schwarzschild.tsr) | `geometry` | 9 numerical nodes |
+| [metric.theory](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric.theory) | `theory` | Scoped assumptions · SymmetricForm, ParallelForm |
 | [metric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric.tsr) | `run` | pass |
 | [mobius.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/mobius.tsr) | `geometry` | 11 numerical nodes |
 | [neck.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/neck.tsr) | `flow` | 103 frames |
