@@ -195,6 +195,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [prove](Definitions.md#prove) · Definitions
 - [pull](Exact.md#pull) · Exact
 - [pullback](Frames.md#pullback) · Frames
+- [qed](Commands.md#qed) · Commands
 - [raise](Frames.md#raise) · Frames
 - [raiseLab](Live-Labs.md) · Live-Labs
 - [rank](Exact.md#rank) · Exact

@@ -86,6 +86,24 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`ProjectionStep`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L81) · type
 - [`compareRoutes(sizes, components, a, b)`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L85) · function
 
+## feynman-atlas.ts
+
+- [`atlas`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman-atlas.ts#L70) · value
+
+## feynman.ts
+
+- [`particles`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L2) · value
+- [`Particle`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L3) · type
+- [`Point`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L4) · type
+- [`Edge`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L5) · type
+- [`Graph`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L6) · type
+- [`readGraph(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L7) · function
+- [`graphSource(g)`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L33) · function
+- [`momentum(flow)`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L47) · function
+- [`analyze(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L139) · function
+- [`gammaTrace(labels)`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L237) · function
+- [`vacuumShift(ratio, n?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/feynman.ts#L260) · function
+
 ## fields/atlas.ts
 
 - [`Stamp`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/atlas.ts#L6) · type

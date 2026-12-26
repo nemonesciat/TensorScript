@@ -197,6 +197,7 @@ topology|topology examples/eversion.tsr|Compute the immersion, differential, Gra
 spacetime|spacetime examples/spacetime-1.tsr|Derive static spherical curvature and optionally trace an equatorial geodesic.
 theorem|theorem examples/second-bianchi.thm|Check typed equations and report proof dependencies and costs. See [Theorem language](Theorem-Language.md).
 theorem-lean|theorem-lean examples/second-bianchi.thm|Emit standalone Lean for the typed equations. See [Second Bianchi](Second-Bianchi.md).
+qed|qed examples/polarization.qed|Check a QED diagram and assemble its momentum routing, topology and formal integrand. See [Feynman diagrams](Feynman.md).
 theory|theory examples/metric.theory|Check theory scopes and trace premises. See [Axioms](Axioms.md).
 theory-deps|theory-deps examples/metric.theory ParallelForm.cyclic|Trace the premises and steps of one checked proof.
 theory-impact|theory-impact examples/metric.theory SymmetricForm.swap|List derivations affected by withdrawing a named axiom.

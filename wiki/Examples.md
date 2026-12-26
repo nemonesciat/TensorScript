@@ -98,6 +98,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [neighborhood-7.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/neighborhood-7.tsr) | `neighborhood` | 32 geodesic rays |
 | [nested-jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/nested-jacobi.tsr) | `run` | pass |
 | [path.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/path.tsr) | `geometry` | 9 numerical nodes |
+| [polarization.qed](https://github.com/nemonesciat/TensorScript/blob/main/examples/polarization.qed) | `qed` | QED · 1 independent loops |
 | [probe.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/probe.tsr) | `run` | pass |
 | [projection-order.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/projection-order.tsr) | `run` | pass |
 | [pullback.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/pullback.tsr) | `run` | pass |

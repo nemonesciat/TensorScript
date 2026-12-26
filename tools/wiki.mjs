@@ -1,3 +1,4 @@
+import {analyze as analyzeQED,readGraph} from '../src/feynman.ts'
 import { theoryProgram } from '../src/proofs/theories.ts'
 import { theoremProgram } from '../src/proofs/theorems.ts'
 import { bianchiProof } from '../src/proofs/bianchi.ts'
@@ -210,12 +211,12 @@ add('continueFlow', 'Ricci-Flow')
 const examples = []
 for (const f of fs
   .readdirSync('examples')
-  .filter((f) => /\.(tsr|bounds|proof|live|thm|theory)$/.test(f))
+  .filter((f) => /\.(tsr|bounds|proof|live|thm|theory|qed)$/.test(f))
   .sort()) {
   const src = example(f),
     first = src.replace(/#[^\n]*/g, '').trim()
   let mode, caption
-  if (f.endsWith('.theory')) {
+  if(f.endsWith('.qed')){mode='qed';const result=analyzeQED(readGraph(src));if(!result.qed)throw Error('Invalid QED example');caption='QED · '+result.loops+' independent loops'}else if (f.endsWith('.theory')) {
     mode = 'theory'
     caption = 'Scoped assumptions · ' + theoryProgram(src).report.theories.map(t=>t.name).join(', ')
   } else if (f.endsWith('.thm')) {

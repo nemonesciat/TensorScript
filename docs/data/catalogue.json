@@ -68,7 +68,7 @@
     "summary": "Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Commands.md",
     "group": "Wiki",
-    "keys": "command-line in-this-chapter proof-path diagram map-law replay-law map-law-lean linear-certificate replay-linear rank-lean linear-lean linear conform polynomial-lean evidence replay-evidence proof-replay run check debug ir metric wires world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime theorem theorem-lean theory theory-deps theory-impact theory-lean diagram-proof bianchi bianchi-lean abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
+    "keys": "command-line in-this-chapter proof-path diagram map-law replay-law map-law-lean linear-certificate replay-linear rank-lean linear-lean linear conform polynomial-lean evidence replay-evidence proof-replay run check debug ir metric wires world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime theorem theorem-lean qed theory theory-deps theory-impact theory-lean diagram-proof bianchi bianchi-lean abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/commands/"
   },
   {
@@ -171,6 +171,15 @@
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/execution/"
   },
   {
+    "id": "wiki/Feynman.md",
+    "title": "Feynman diagrams",
+    "summary": "Open the QED atlas or run tsr qed examples/polarization.qed. The JSON report gives indices into points and edges starting at zero. File endpoints and displayed names start at…",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Feynman.md",
+    "group": "Wiki",
+    "keys": "feynman-diagrams reading-the-result calculations",
+    "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/feynman/"
+  },
+  {
     "id": "wiki/Film.md",
     "title": "The soap film experiment",
     "summary": "A circular wire bounds a flat disk. Push the middle upward, then downward. Which measurements follow the film and which follow the…",
@@ -248,7 +257,7 @@
     "summary": "These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Implementation.md",
     "group": "Wiki",
-    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests diagramts discoveryts dissectionts fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelinearts languagelocalts languageminorsts languageparserts languageproductsts languageruntimets languagescalarsts languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants linearts livets metric-examplests neighborhood-examplests notebookts proofsadditive-lawsts proofsbianchits proofsboundsts proofscanvas-examplests proofscanvasts proofsconformancets proofsdiagram-proofts proofsexamplests proofsfinitets proofslean-inputts proofslinear-certificatets proofsmap-lawsts proofspath-replayts proofspath-searchts proofsperturbationsts proofspolynomial-leants proofssurgeryts proofstheorem-leants proofstheoremsts proofstheoriests recurrentts spacetime-examplests sweepts symbolicts",
+    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests diagramts discoveryts dissectionts feynman-atlasts feynmants fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelinearts languagelocalts languageminorsts languageparserts languageproductsts languageruntimets languagescalarsts languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants linearts livets metric-examplests neighborhood-examplests notebookts proofsadditive-lawsts proofsbianchits proofsboundsts proofscanvas-examplests proofscanvasts proofsconformancets proofsdiagram-proofts proofsexamplests proofsfinitets proofslean-inputts proofslinear-certificatets proofsmap-lawsts proofspath-replayts proofspath-searchts proofsperturbationsts proofspolynomial-leants proofssurgeryts proofstheorem-leants proofstheoremsts proofstheoriests recurrentts spacetime-examplests sweepts symbolicts",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/"
   },
   {
@@ -2080,6 +2089,18 @@
     "command": "node src/cli.mjs geometry examples/path.tsr",
     "expected": "9 numerical nodes",
     "url": "https://nemonesciat.github.io/TensorScript/examples/path.tsr/"
+  },
+  {
+    "id": "examples/polarization.qed",
+    "title": "polarization.qed",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/examples/polarization.qed",
+    "summary": "Use qed · QED · 1 independent loops",
+    "group": "Example",
+    "keys": "qed QED · 1 independent loops",
+    "code": true,
+    "command": "node src/cli.mjs qed examples/polarization.qed",
+    "expected": "QED · 1 independent loops",
+    "url": "https://nemonesciat.github.io/TensorScript/examples/polarization.qed/"
   },
   {
     "id": "examples/probe.tsr",

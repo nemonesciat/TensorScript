@@ -1,0 +1,9 @@
+qed 1
+vertex 245 205 0
+vertex 555 205 0
+leg 65 205 0
+leg 735 205 0
+fermion 1 2 -102
+fermion 2 1 -102
+photon 3 1 0
+photon 2 4 0
