@@ -679,6 +679,12 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`MetricRun`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L102) · type
 - [`metricCsv(runs)`](https://github.com/nemonesciat/TensorScript/blob/main/src/notebook.ts#L103) · function
 
+## observation.ts
+
+- [`TensorObservation`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L2) · type
+- [`observeTensor(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L31) · function
+- [`observationLean(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L110) · function
+
 ## proofs/additive-laws.ts
 
 - [`DimensionClaim`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/additive-laws.ts#L3) · type

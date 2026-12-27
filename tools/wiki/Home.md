@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Linked objects and observation costs](Linked-Objects.md)
+
 [Sheaves, local systems and descent](Descent.md)
 
 [Cover refinement and higher gluing](Cover-Refinement.md)

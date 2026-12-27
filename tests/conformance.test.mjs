@@ -545,3 +545,16 @@ test(
     lean(wrong, false)
   },
 )
+
+test(
+  'Lean checks both routes to the sample area and rejects a changed numerator',
+  { skip: !process.env.LEAN_BIN },
+  async () => {
+    const { observationLean } = await import('../src/observation.ts')
+    const proof = observationLean(JSON.parse(readFileSync('examples/area.observation.json')))
+    lean(proof, true)
+    const wrong = proof.replace(' = 16 :=', ' = 15 :=')
+    assert.notEqual(proof, wrong)
+    lean(wrong, false)
+  },
+)

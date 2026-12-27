@@ -241,3 +241,7 @@ Extend the type system first with lists of named upper and lower slots, alternat
 ## Geodesic neighborhoods
 
 [Neighborhood programs](wiki/Geodesic-Neighborhoods.md) reconstruct angular separation and normal-coordinate metric coefficients from a metric jet at one center. Compare through degree seven with independently traced geodesics.
+
+### Observation and evidence
+
+The finite observation API records evaluated components, row choices and two explicit arithmetic circuits. Next distinguish a fixed observer from an adaptive transcript, introduce shared subexpressions and count installation, fresh evaluation and update work separately. Require typed input promises and cost models before comparing strategies. Keep replayable upper bounds distinct from lower-bound arguments.

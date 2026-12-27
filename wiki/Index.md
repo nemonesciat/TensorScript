@@ -183,6 +183,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [norm2](Frames.md#norm2) · Frames
 - [nullity](Exact.md#nullity) · Exact
 - [observe](Discovery.md) · Discovery
+- [observe-lean](Commands.md#observe-lean) · Commands
+- [observe-tensor](Commands.md#observe-tensor) · Commands
 - [ord](Exact.md#ord) · Exact
 - [outer](Exact.md#outer) · Exact
 - [painted](Frames.md#painted) · Frames
