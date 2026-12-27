@@ -530,3 +530,18 @@ test(
     lean(wrong, false)
   },
 )
+
+test(
+  'Lean verifies nonconstant sheaf frames and rejects a changed square',
+  { skip: !process.env.LEAN_BIN },
+  async () => {
+    const { descent } = await import('../src/descent.ts')
+    const proof = cohomologyLean(
+      descent(readFileSync('examples/frames.sheaf', 'utf8')).complexSource,
+    )
+    lean(proof, true)
+    const wrong = proof.replace(/(theorem C0_degree0_square_0_0 .* = )\(0\)/, '$1(1)')
+    assert.notEqual(proof, wrong)
+    lean(wrong, false)
+  },
+)

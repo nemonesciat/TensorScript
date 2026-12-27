@@ -1,3 +1,4 @@
+import {descent} from '../src/descent.ts'
 import {covers} from '../src/covers.ts'
 import {sections as sectionReport} from '../src/sections.ts'
 import {cohomology} from '../src/cohomology.ts'
@@ -135,6 +136,7 @@ for (const [name, page] of pages) {
   for (const block of page.matchAll(/```live\n([\s\S]*?)\n```/g)) live(block[1], 0)
   if (writers.has(name)) continue // Example files are checked by domain below.
   for (const block of page.matchAll(/```text\n([\s\S]*?)\n```/g)) {
+    if (block[1].startsWith('patch ')) {descent(block[1]);continue}
     if (block[1].startsWith('coarse = ')) {covers(block[1]);continue}
     if (name === 'First-Bianchi') {
       bianchiProof(block[1])
@@ -215,12 +217,12 @@ add('continueFlow', 'Ricci-Flow')
 const examples = []
 for (const f of fs
   .readdirSync('examples')
-  .filter((f) => /\.(tsr|bounds|proof|live|thm|theory|qed|complex|sections|cover)$/.test(f))
+  .filter((f) => /\.(tsr|bounds|proof|live|thm|theory|qed|complex|sections|cover|sheaf)$/.test(f))
   .sort()) {
   const src = example(f),
     first = src.replace(/#[^\n]*/g, '').trim()
   let mode, caption
-  if(f.endsWith('.cover')){mode='covers';caption='Fine overlap data · '+covers(src).probe.status}else if(f.endsWith('.sections')){mode='sections';caption='Joint section space · dimension '+sectionReport(src).survivors}else if(f.endsWith('.complex')){mode='cohomology';caption='Rational complexes · '+cohomology(src).complexes.map(c=>c.name).join(', ')}else if(f.endsWith('.qed')){mode='qed';const result=analyzeQED(readGraph(src));if(!result.qed)throw Error('Invalid QED example');caption='QED · '+result.loops+' independent loops'}else if (f.endsWith('.theory')) {
+  if(f.endsWith('.sheaf')){mode='descent';caption='Global section dimension · '+descent(src).basis.length}else if(f.endsWith('.cover')){mode='covers';caption='Fine overlap data · '+covers(src).probe.status}else if(f.endsWith('.sections')){mode='sections';caption='Joint section space · dimension '+sectionReport(src).survivors}else if(f.endsWith('.complex')){mode='cohomology';caption='Rational complexes · '+cohomology(src).complexes.map(c=>c.name).join(', ')}else if(f.endsWith('.qed')){mode='qed';const result=analyzeQED(readGraph(src));if(!result.qed)throw Error('Invalid QED example');caption='QED · '+result.loops+' independent loops'}else if (f.endsWith('.theory')) {
     mode = 'theory'
     caption = 'Scoped assumptions · ' + theoryProgram(src).report.theories.map(t=>t.name).join(', ')
   } else if (f.endsWith('.thm')) {

@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Sheaves, local systems and descent](Descent.md)
+
 [Cover refinement and higher gluing](Cover-Refinement.md)
 
 [Synthetic geometry and sections](Synthetic-Geometry.md)

@@ -45,6 +45,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [field-hessian.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-hessian.tsr) | `run` | 7 polynomial fields |
 | [field-metric.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/field-metric.tsr) | `run` | 7 polynomial fields |
 | [film.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/film.tsr) | `run` | 3 polynomial fields and numerical integration |
+| [frames.sheaf](https://github.com/nemonesciat/TensorScript/blob/main/examples/frames.sheaf) | `descent` | Global section dimension · 1 |
 | [functions.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/functions.tsr) | `run` | pass |
 | [geodesic-atlas-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geodesic-atlas-1.tsr) | `geodesicAtlas` | Compatible at the probe |
 | [geodesic-atlas-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/geodesic-atlas-2.tsr) | `geodesicAtlas` | Compatible at the probe |

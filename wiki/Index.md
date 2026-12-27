@@ -67,6 +67,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [delayScalar](Live-Labs.md) · Live-Labs
 - [delayVector](Live-Labs.md) · Live-Labs
 - [derive](Commands.md#derive) · Commands
+- [descent](Commands.md#descent) · Commands
 - [det](Exact.md#det) · Exact
 - [det](Frames.md#det) · Frames
 - [diagram](Commands.md#diagram) · Commands

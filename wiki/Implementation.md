@@ -85,6 +85,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`covers(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/covers.ts#L61) · function
 - [`coversLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/covers.ts#L147) · function
 
+## descent-examples.ts
+
+- [`descentExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/descent-examples.ts#L1) · value
+
+## descent.ts
+
+- [`descent(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/descent.ts#L40) · function
+
 ## diagram.ts
 
 - [`Factor`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L5) · type
