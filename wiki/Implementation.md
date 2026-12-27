@@ -682,6 +682,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 ## observation.ts
 
 - [`TensorObservation`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L2) · type
+- [`dyadic(x)`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L10) · function
+- [`fraction(n, d)`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L24) · function
 - [`observeTensor(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L31) · function
 - [`observationLean(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/observation.ts#L110) · function
 
@@ -797,6 +799,12 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`theoryProgram(text, selected?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theories.ts#L43) · function
 - [`theoryImpact(text, premise)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theories.ts#L125) · function
 - [`theoryDependencies(text, target)`](https://github.com/nemonesciat/TensorScript/blob/main/src/proofs/theories.ts#L140) · function
+
+## reconstruct.ts
+
+- [`quantities`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L3) · value
+- [`Experiment`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L4) · type
+- [`reconstruct(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L25) · function
 
 ## recurrent.ts
 

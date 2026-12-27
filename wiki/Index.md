@@ -212,6 +212,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [rank-lean](Commands.md#rank-lean) · Commands
 - [readNotebook](Notebook.md) · Notebook
 - [rebase](Exact.md#rebase) · Exact
+- [reconstruct](Commands.md#reconstruct) · Commands
 - [refineScan](Discovery.md) · Discovery
 - [reframe](Frames.md#reframe) · Frames
 - [reliefLab](Live-Labs.md) · Live-Labs

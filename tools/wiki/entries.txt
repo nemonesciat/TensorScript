@@ -240,3 +240,4 @@ workbench|workbench examples/distribute.tsr|Project supported exact operations i
 lean|lean examples/distribute.tsr|Emit Lean source for supported exact constructions. Check the resulting file with Lean separately. Export alone cannot certify it.
 bounds|bounds examples/replication.bounds backward|Check a conditional map with optional comma-separated premise names disabled. This example breaks one route and demonstrates the countermodel.
 bounds-lean|bounds-lean examples/replication.bounds|Emit a conditional theorem. Order laws and used premises remain hypotheses. External citations have no computational force.
+reconstruct|reconstruct examples/symmetry.observer.json|Inspect the cost of detecting a symmetry violation. See [Observation Laboratory](Observation-Laboratory.md).

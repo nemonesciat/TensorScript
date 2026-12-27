@@ -7,7 +7,7 @@ export type TensorObservation = {
   rows?: number[]
 }
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
-function dyadic(x: number) {
+export function dyadic(x: number) {
   const bits = new DataView(new ArrayBuffer(8))
   bits.setFloat64(0, x)
   const u = bits.getBigUint64(0)
@@ -21,7 +21,7 @@ function dyadic(x: number) {
   }
   return { m: x < 0 ? -m : m, power }
 }
-function fraction(n: bigint, d: bigint) {
+export function fraction(n: bigint, d: bigint) {
   while (d > 1n && n % 2n === 0n) {
     n /= 2n
     d /= 2n

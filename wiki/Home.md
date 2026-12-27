@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Observation Laboratory](Observation-Laboratory.md)
+
 [Linked objects and observation costs](Linked-Objects.md)
 
 [Sheaves, local systems and descent](Descent.md)
