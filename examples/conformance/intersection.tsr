@@ -1,0 +1,13 @@
+domain Int
+space V = 2
+symbol A : End(V)
+symbol x : V
+U : V -> V = matrix(1,0,-1,1)
+Vchange : V -> V = matrix(1,-2,0,1)
+left = compose(U,compose(A,Vchange))
+da = det(A)
+dl = det(left)
+via = apply(U,apply(A,apply(Vchange,x)))
+direct = apply(left,x)
+prove via = direct
+prove dl = da

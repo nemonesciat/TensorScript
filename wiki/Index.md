@@ -129,6 +129,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [import-lean](Commands.md#import-lean) · Commands
 - [inner](Frames.md#inner) · Frames
 - [inspect](Commands.md#inspect) · Commands
+- [integral-cohomology](Commands.md#integral-cohomology) · Commands
 - [inverse](Exact.md#inverse) · Exact
 - [inverse](Frames.md#inverse) · Frames
 - [invertible](Exact.md#invertible) · Exact
@@ -169,6 +170,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [metricLab](Live-Labs.md) · Live-Labs
 - [metricStep](Frames.md#metricstep) · Frames
 - [minor](Exact.md#minor) · Exact
+- [module](Commands.md#module) · Commands
+- [module-lean](Commands.md#module-lean) · Commands
 - [mul](Exact.md#mul) · Exact
 - [neckpinch](Ricci-Flow.md) · Ricci-Flow
 - [neighborhood](Commands.md#neighborhood) · Commands

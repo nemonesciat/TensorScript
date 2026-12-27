@@ -50,3 +50,7 @@ Use [matching scalar domains](Scalar-Domains.md), typed literals and polynomial 
 ## Cochain identities
 
 [The cohomology lab](Cohomology.md) checks d² = 0 and invariance of the triangle sum under adding a boundary using conformance/cohomology.tsr and cohomology-input.tsr. Concrete frame checks use cohomology-lean.
+
+## Arithmetic modules
+
+[Integer normal forms](Arithmetic-Modules.md) use conformance/intersection.tsr for determinant preservation and map application under the example basis changes. The Lean job checks concrete Smith and Hermite transformations and a rejected edit.

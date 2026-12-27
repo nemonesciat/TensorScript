@@ -1,3 +1,4 @@
+import { moduleLean } from '../src/arithmetic-lean.ts'
 import { cohomologyLean } from '../src/cohomology-lean.ts'
 import { cohomologyExamples } from '../src/cohomology-examples.ts'
 import { mapLaw, mapLawLean, replayMapLaw, specializeLaw } from '../src/proofs/map-laws.ts'
@@ -29,6 +30,7 @@ const pairs = [
   'linear',
   'kernel',
   'cohomology',
+  'intersection',
 ].map((name) => ({
   name,
   source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
@@ -56,6 +58,7 @@ for (const { name, source, sample } of pairs) {
         linear: 67,
         kernel: 35,
         cohomology: 27,
+        intersection: 32,
       }[name],
     )
     assert.ok(r.claims.every((c) => c.closed && c.holds))
@@ -481,5 +484,20 @@ test(
     const r = run(proof)
     assert.equal(r.status, 0, r.stdout + r.stderr)
     assert.equal(run(proof.replace('= (1) := by decide', '= (2) := by decide')).status, 1)
+  },
+)
+
+test(
+  'Lean checks both normal form witnesses and rejects a false diagonal',
+  { skip: !process.env.LEAN_BIN },
+  () => {
+    const proof = moduleLean([
+      ['1', '2'],
+      ['1', '14'],
+    ])
+    lean(proof, true)
+    const wrong = proof.replace(/(theorem smith_1_1 .* = )\(12\)/, '$1(13)')
+    assert.notEqual(proof, wrong)
+    lean(wrong, false)
   },
 )

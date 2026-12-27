@@ -1,0 +1,5 @@
+# Evaluation at 2 and 14. Is b an integral pair of values?
+space Coeff = 2
+space Values = 2
+A : Coeff -> Values = matrix(1,2,1,14)
+b : Values = vector(0,1)

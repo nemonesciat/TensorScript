@@ -20,6 +20,17 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`algebra(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L83) · function
 - [`algebraAt(program, variables?, visit?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/algebra.ts#L88) · function
 
+## arithmetic-lean.ts
+
+- [`moduleLean(rows)`](https://github.com/nemonesciat/TensorScript/blob/main/src/arithmetic-lean.ts#L3) · function
+
+## arithmetic.ts
+
+- [`integralModule(rows)`](https://github.com/nemonesciat/TensorScript/blob/main/src/arithmetic.ts#L142) · function
+- [`localModule(global, p, k, target?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/arithmetic.ts#L173) · function
+- [`arithmetic(rows, p, k, target?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/arithmetic.ts#L258) · function
+- [`integralDegree(n, incoming, outgoing, p, k)`](https://github.com/nemonesciat/TensorScript/blob/main/src/arithmetic.ts#L270) · function
+
 ## atlas-examples.ts
 
 - [`atlasExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/atlas-examples.ts#L1) · value
@@ -632,6 +643,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 ## metric-examples.ts
 
 - [`metricExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/metric-examples.ts#L1) · value
+
+## module-input.ts
+
+- [`integerInput(source, name, target?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/module-input.ts#L2) · function
 
 ## neighborhood-examples.ts
 

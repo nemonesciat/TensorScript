@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Arithmetic modules and intersections](Arithmetic-Modules.md)
+
 [Cohomology and synthetic spaces](Cohomology.md)
 
 [Feynman diagrams and QED](Feynman.md)

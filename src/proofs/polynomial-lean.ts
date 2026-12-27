@@ -132,7 +132,10 @@ export function polynomialLean(source: string) {
         v +
         ' = ' +
         (right ? right[i] : '(0 : ' + domain + ')') +
-        ' := by grind'
+        // Remove zero and unit factors in sparse integer matrix products before ring search.
+        (domain === 'Int' && v.includes('(0 : Int)')
+          ? ' := by first | (simp <;> grind) | grind'
+          : ' := by grind')
       charge(statement.length)
       lines.push(statement)
     })

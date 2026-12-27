@@ -1,0 +1,4 @@
+domain Int
+space V = 2
+A : V -> V = matrix(1,2,1,14)
+x : V = vector(3,-2)

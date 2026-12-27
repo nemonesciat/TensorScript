@@ -58,6 +58,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [gram.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/gram.tsr) | `geometry` | 10 numerical nodes |
 | [inspect-mixed.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/inspect-mixed.tsr) | `inspection` | 2 Taylor probes |
 | [inspect-wave.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/inspect-wave.tsr) | `inspection` | 3 Taylor probes |
+| [intersection.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/intersection.tsr) | `run` | Exact calculation |
 | [jacobi.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/jacobi.tsr) | `run` | pass |
 | [lattice-cost.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/lattice-cost.tsr) | `run` | pass, pass, pass, pass |
 | [liveCaps.live](https://github.com/nemonesciat/TensorScript/blob/main/examples/liveCaps.live) | `live` | 7 live nodes |
