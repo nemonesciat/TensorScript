@@ -1,3 +1,5 @@
+import { cohomologyLean } from '../src/cohomology-lean.ts'
+import { cohomologyExamples } from '../src/cohomology-examples.ts'
 import { mapLaw, mapLawLean, replayMapLaw, specializeLaw } from '../src/proofs/map-laws.ts'
 import {
   rankLeanInstance,
@@ -460,5 +462,24 @@ test(
       0,
       log.slice(Math.max(0, log.indexOf('error') - 100), Math.max(0, log.indexOf('error')) + 2000),
     )
+  },
+)
+
+test(
+  'Lean checks exact frame entries and rejects a changed target',
+  { skip: !process.env.LEAN_BIN },
+  () => {
+    const [triangle, , , , joint] = cohomologyExamples.map((e) => e.source)
+    const proof = cohomologyLean(triangle + '\n' + joint.split('\n').slice(1).join('\n'))
+    const run = (code) =>
+      spawnSync(process.env.LEAN_BIN, ['--stdin'], {
+        input: code,
+        encoding: 'utf8',
+        windowsHide: true,
+        timeout: 60000,
+      })
+    const r = run(proof)
+    assert.equal(r.status, 0, r.stdout + r.stderr)
+    assert.equal(run(proof.replace('= (1) := by decide', '= (2) := by decide')).status, 1)
   },
 )

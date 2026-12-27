@@ -1,8 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
 import { cohomology } from '../src/cohomology.ts'
-import { cohomologyLean } from '../src/cohomology-lean.ts'
 import { cohomologyExamples } from '../src/cohomology-examples.ts'
 const [triangle, diagonal, pair, interval, joint] = cohomologyExamples.map((e) => e.source)
 test('filling changes cohomology and detects the identical obstruction as nonclosure', () => {
@@ -64,15 +62,3 @@ test('exact fractions, empty cohomology and malformed declarations', () => {
   ])
     assert.throws(() => cohomology(bad))
 })
-test(
-  'Lean checks exact frame entries and rejects a changed target',
-  { skip: !process.env.LEAN_BIN },
-  () => {
-    const proof = cohomologyLean(triangle + '\n' + joint.split('\n').slice(1).join('\n'))
-    const run = (code) =>
-      spawnSync(process.env.LEAN_BIN, ['--stdin'], { input: code, encoding: 'utf8' })
-    const r = run(proof)
-    assert.equal(r.status, 0, r.stdout + r.stderr)
-    assert.equal(run(proof.replace('= (1) := by decide', '= (2) := by decide')).status, 1)
-  },
-)
