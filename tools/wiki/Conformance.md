@@ -54,3 +54,7 @@ Use [matching scalar domains](Scalar-Domains.md), typed literals and polynomial 
 ## Arithmetic modules
 
 [Integer normal forms](Arithmetic-Modules.md) use conformance/intersection.tsr for determinant preservation and map application under the example basis changes. The Lean job checks concrete Smith and Hermite transformations and a rejected edit.
+
+## Synthetic sections
+
+[The section laboratory](Synthetic-Geometry.md) tests agreement of values and slopes under translation in conformance/sections.tsr. The Lean job checks a triangle frame and a rejected mutation.

@@ -780,6 +780,19 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function
 - [`replay(source, links, ticks)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L38) · function
 
+## section-examples.ts
+
+- [`sectionExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/section-examples.ts#L1) · value
+
+## sections.ts
+
+- [`SectionSpace`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L4) · type
+- [`Seam`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L5) · type
+- [`SectionSystem`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L13) · type
+- [`sectionSource(g)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L22) · function
+- [`readSections(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L42) · function
+- [`sections(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L130) · function
+
 ## spacetime-examples.ts
 
 - [`spacetimeExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/spacetime-examples.ts#L1) · value

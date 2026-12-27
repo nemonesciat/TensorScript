@@ -1,0 +1,3 @@
+domain Rat
+space Jet = 2
+p : Jet = vector(1/3,2)

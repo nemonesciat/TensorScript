@@ -1,3 +1,4 @@
+import { sections } from '../src/sections.ts'
 import { moduleLean } from '../src/arithmetic-lean.ts'
 import { cohomologyLean } from '../src/cohomology-lean.ts'
 import { cohomologyExamples } from '../src/cohomology-examples.ts'
@@ -31,6 +32,7 @@ const pairs = [
   'kernel',
   'cohomology',
   'intersection',
+  'sections',
 ].map((name) => ({
   name,
   source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
@@ -59,6 +61,7 @@ for (const { name, source, sample } of pairs) {
         kernel: 35,
         cohomology: 27,
         intersection: 32,
+        sections: 18,
       }[name],
     )
     assert.ok(r.claims.every((c) => c.closed && c.holds))
@@ -497,6 +500,19 @@ test(
     ])
     lean(proof, true)
     const wrong = proof.replace(/(theorem smith_1_1 .* = )\(12\)/, '$1(13)')
+    assert.notEqual(proof, wrong)
+    lean(wrong, false)
+  },
+)
+
+test(
+  'Lean checks the section frame and rejects a changed kernel entry',
+  { skip: !process.env.LEAN_BIN },
+  () => {
+    const source = readFileSync('examples/triangle.sections', 'utf8')
+    const proof = cohomologyLean(sections(source).complexSource)
+    lean(proof, true)
+    const wrong = proof.replace(/(theorem C0_degree0_normal_0_0 .* = )\(0\)/, '$1(1)')
     assert.notEqual(proof, wrong)
     lean(wrong, false)
   },

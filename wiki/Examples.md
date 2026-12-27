@@ -135,6 +135,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [trace-free.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/trace-free.tsr) | `run` | pass, pass |
 | [trace.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/trace.tsr) | `run` | pass, pass, pass, pass |
 | [triangle.complex](https://github.com/nemonesciat/TensorScript/blob/main/examples/triangle.complex) | `cohomology` | Rational complexes · Rim, Disk |
+| [triangle.sections](https://github.com/nemonesciat/TensorScript/blob/main/examples/triangle.sections) | `sections` | Joint section space · dimension 2 |
 | [triangle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/triangle.tsr) | `run` | pass |
 | [typed-slots.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/typed-slots.tsr) | `geometry` | 10 numerical nodes |
 | [volume.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/volume.tsr) | `run` | pass |

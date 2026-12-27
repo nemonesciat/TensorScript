@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Synthetic geometry and sections](Synthetic-Geometry.md)
+
 [Arithmetic modules and intersections](Arithmetic-Modules.md)
 
 [Cohomology and synthetic spaces](Cohomology.md)

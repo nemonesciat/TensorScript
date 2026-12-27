@@ -86,6 +86,7 @@ Write tensor contractions in index notation, check symbolic identities and expor
 - [Shared geometry and typed ports](https://nemonesciat.github.io/TensorScript/reference/wiki/shared-geometry/) — tsr ports examples/geodesic-atlas-1.tsr
 - [Spacetime · light cones and geodesics](https://nemonesciat.github.io/TensorScript/reference/wiki/spacetime/) — launch = light(12,150)
 - [Studio views and tensor types](https://nemonesciat.github.io/TensorScript/reference/wiki/studio-views/) — Run tsr views examples/typed-slots.tsr. Each geometry program result reports its original ordered slots, coordinate names, orientation, units, shape and available component plane. The geometry field is…
+- [Synthetic geometry and sections](https://nemonesciat.github.io/TensorScript/reference/wiki/synthetic-geometry/) — Run tsr sections examples/triangle.sections to get a tensorscript/sections/1 report. This dedicated input describes a finite diagram of rational vector spaces. It needs no embedding, mesh or…
 - [Tensor gluing on overlapping regions](https://nemonesciat.github.io/TensorScript/reference/wiki/tensor-gluing/) — fieldA = I:1 R:0,1 P:1
 - [The TensorScript theorem language](https://nemonesciat.github.io/TensorScript/reference/wiki/theorem-language/) — Write typed equations in a .thm file. Give a calculation a name, instantiate it on new expressions and combine the results. The checker handles equations in associative rings, including matrix products…
 - [Four calculations and the evidence they give](https://nemonesciat.github.io/TensorScript/reference/wiki/theory/) — Let V and W be finite free modules over the integers. The dual of V consists of linear maps from V to the integers. Given A from V to W and a functional f on W, define the pulled functional by composing f…
@@ -244,6 +245,7 @@ Write tensor contractions in index notation, check symbolic identities and expor
 - [trace-free.tsr](https://nemonesciat.github.io/TensorScript/examples/trace-free.tsr/) — Remove the trace without division over the integers.
 - [trace.tsr](https://nemonesciat.github.io/TensorScript/examples/trace.tsr/) — Use run · pass, pass, pass, pass
 - [triangle.complex](https://nemonesciat.github.io/TensorScript/examples/triangle.complex/) — Use cohomology · Rational complexes · Rim, Disk
+- [triangle.sections](https://nemonesciat.github.io/TensorScript/examples/triangle.sections/) — Use sections · Joint section space · dimension 2
 - [triangle.tsr](https://nemonesciat.github.io/TensorScript/examples/triangle.tsr/) — Use run · pass
 - [typed-slots.tsr](https://nemonesciat.github.io/TensorScript/examples/typed-slots.tsr/) — Use geometry · 10 numerical nodes
 - [volume.tsr](https://nemonesciat.github.io/TensorScript/examples/volume.tsr/) — Use run · pass

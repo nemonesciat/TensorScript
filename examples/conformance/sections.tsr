@@ -1,0 +1,15 @@
+domain Rat
+space Jet = 2
+space Value = 1
+symbol p : Jet
+T : Jet -> Jet = matrix(1,1,0,1)
+R : Jet -> Value = matrix(1,1)
+L : Jet -> Value = matrix(1,0)
+D : Jet -> Value = matrix(0,1)
+q = apply(T,p)
+a = apply(R,p)
+b = apply(L,q)
+c = apply(D,p)
+d = apply(D,q)
+prove a = b
+prove c = d

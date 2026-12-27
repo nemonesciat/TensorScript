@@ -1,0 +1,8 @@
+glue Triangle
+space A = 2
+space B = 2
+space C = 2
+seam AB A B = 1,0;0,1 | 1,0;0,1
+seam BC B C = 1,0;0,1 | 1,0;0,1
+off CA C A = 1,0;0,1 | 1,0;0,-1
+probe = 0,1,0,1,0,1
