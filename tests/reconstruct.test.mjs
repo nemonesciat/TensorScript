@@ -23,6 +23,7 @@ test('observation separates a fixed observer from a local certificate', () => {
 test('exact coordinates and visible-only decisions', () => {
   const levels = [0.5, 1, 1, 1, -2, 1, 1, 1, 1]
   const opts = { levels, values: levels }
+  assert.equal(run('trace', [4, 8], { costs: [8, 1, 1, 1, 1, 1, 1, 1, 1] }).next, 0)
   assert.equal(run('trace', [0, 4, 8], opts).answer, '-1/2')
   assert.equal(run('area2', [0, 1, 2, 3, 4, 5], opts).answer, '53/4')
   assert.equal(run('trace', [], { costs: [9, 1, 1, 1, 2, 1, 1, 1, 1] }).next, 8)

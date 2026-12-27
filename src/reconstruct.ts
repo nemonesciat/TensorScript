@@ -100,6 +100,8 @@ export function reconstruct(input: Experiment) {
     score = -1
   if (second !== undefined)
     for (const j of indices(511 ^ seen)) {
+      // Cheap but irrelevant entries may also separate pairs by accident.
+      if (!remaining.some((m) => answers[m] !== answers[m ^ (1 << j)])) continue
       const left = new Map<string, number>()
       for (const m of remaining)
         if (!(m & (1 << j))) left.set(answers[m], (left.get(answers[m]) ?? 0) + 1)

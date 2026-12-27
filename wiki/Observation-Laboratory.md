@@ -16,7 +16,7 @@ Enumerate all 512 possibilities. Filter by visible entries. A single surviving a
 
 The additional field gives a cheapest completion certificate for this specific input. Every alternative yielding another answer must differ in a read position. Exhaustive subset search minimizes the added price. This hindsight computation has access to the full sample.
 
-The next field uses only surviving candidates and public data. It greedily maximizes the number of differently answered pairs separated per unit price, breaking ties by offset. No adaptive optimality claim is made. The spent field prices the currently visible mask. Computation, acquisition of levels, hidden oracle access for analysis, memory and verification are excluded. See the [instrument cost note](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/instrument-cost.md).
+The next field uses only surviving candidates and public data. It first discards entries whose single flip cannot change any surviving answer. Among the rest it greedily maximizes the number of differently answered pairs separated per unit price, breaking ties by offset. No adaptive optimality claim is made. The spent field prices the currently visible mask. Computation, acquisition of levels, hidden oracle access for analysis, memory and verification are excluded. See the [instrument cost note](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/instrument-cost.md).
 
 ---
 
