@@ -70,6 +70,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [local-crossing.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/local-crossing.tsr) | `local` | Jacobian rank 2 |
 | [local-fold.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/local-fold.tsr) | `local` | Jacobian rank 1 |
 | [logic.swap.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/logic.swap.tsr) | `run` | pass |
+| [loop.cover](https://github.com/nemonesciat/TensorScript/blob/main/examples/loop.cover) | `covers` | Fine overlap data · survives |
 | [memory-angle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/memory-angle.tsr) | `run` | pass, pass, pass |
 | [metric-calculus.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-calculus.tsr) | `geometry` | 13 numerical nodes |
 | [metric-chart-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-chart-1.tsr) | `metric` | Zero divergence on metric domain |

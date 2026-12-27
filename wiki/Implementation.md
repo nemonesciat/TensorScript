@@ -76,6 +76,15 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`covariantExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/covariant-examples.ts#L1) · value
 
+## cover-examples.ts
+
+- [`coverExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/cover-examples.ts#L1) · value
+
+## covers.ts
+
+- [`covers(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/covers.ts#L61) · function
+- [`coversLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/covers.ts#L147) · function
+
 ## diagram.ts
 
 - [`Factor`](https://github.com/nemonesciat/TensorScript/blob/main/src/diagram.ts#L5) · type

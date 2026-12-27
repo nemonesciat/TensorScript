@@ -53,6 +53,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [covariant](Frames.md#covariant) · Frames
 - [covariant-taylor](Commands.md#covariant-taylor) · Commands
 - [covector](Exact.md#covector) · Exact
+- [covers](Commands.md#covers) · Commands
+- [covers-lean](Commands.md#covers-lean) · Commands
 - [crossEdge](Frames.md#crossedge) · Frames
 - [curl](Charts.md#curl) · Charts
 - [curvature](Definitions.md#curvature) · Definitions

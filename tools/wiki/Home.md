@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Cover refinement and higher gluing](Cover-Refinement.md)
+
 [Synthetic geometry and sections](Synthetic-Geometry.md)
 
 [Arithmetic modules and intersections](Arithmetic-Modules.md)

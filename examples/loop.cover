@@ -1,0 +1,5 @@
+coarse = ABC
+fine = AB AC BC
+parents = A:A B:B C:C
+degree = 1
+data = 1,0,0

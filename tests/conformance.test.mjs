@@ -517,3 +517,16 @@ test(
     lean(wrong, false)
   },
 )
+
+test(
+  'Lean accepts the overlap witness and rejects a false pairing',
+  { skip: !process.env.LEAN_BIN },
+  async () => {
+    const { coversLean } = await import('../src/covers.ts')
+    const proof = coversLean(readFileSync('examples/loop.cover', 'utf8'))
+    lean(proof, true)
+    const wrong = proof.replace(/(theorem obstruction .* = )\(1\)/, '$1(0)')
+    assert.notEqual(proof, wrong)
+    lean(wrong, false)
+  },
+)
