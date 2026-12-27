@@ -1,5 +1,17 @@
 # TensorScript development contract
 
+## C1–C7 · Geometry from sections and maps
+
+Build the algebra first. Give each stage a TensorScript interface, synchronized Tensor Space views, a wiki guide and exact, symbolic and Lean checks wherever available. Preserve witnesses and state each comparison's scope.
+
+1. **C1 · Cohomological algebra.** First release handles finite rational cochains, kernels, images, quotient representatives, exactness, direct sums, induced maps and supplied homotopies. Extend to arbitrary grading, composition, chain conventions and adapters for manifold overlaps, exterior derivatives and Feynman cycles.
+2. **C2 · Arithmetic modules.** Smith and Hermite forms with unimodular witnesses, integral lattices, torsion, valuation, localization and base change. Compare evaluation at 2 and 14 across primes.
+3. **C3 · Synthetic spaces.** Named section systems, restrictions, refinements, tensor quotients and joint seam kernels. Check compatibility and compare with explicit chart examples.
+4. **C4 · Filtered and measured objects.** Filtrations, weighted lengths, normalized growth, scale changes and tensor-compatible measurements. Separate finite samples from proved limiting hypotheses.
+5. **C5 · Derived constructions.** Mapping cones, long exact sequences, quasi-isomorphism witnesses, spectral sequences, derived tensor products and Lean comparison theorems.
+6. **C6 · Synthetic arithmetic Riemann–Roch.** Explore adjusted widths, seam energies, forest determinants, Euler predictions and finite spectral models. Flag cycles outside theorem hypotheses and distinguish supplied zeros from recovered data.
+7. **C7 · Independent reproduction.** Test comparisons with ATG, audit assumptions, replay proofs, publish reproducible examples and identify unresolved steps.
+
 **Finite evidence** · [Replay integer assertions](wiki/Finite-Evidence.md) with ordered slots, exact values and one-based coordinates. The first common corpus now checks agreement across these methods.
 
 **Implemented experiments** · [Operation metadata and prover review](PROVER.md) covers the six numerical wire operations in L1. [Proof paths](wiki/Proof-Paths.md) gives a finite rewrite search, independent replay and one Lean optimality proof. The general roadmap remains open.

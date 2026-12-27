@@ -47,6 +47,10 @@ LEAN_BIN=lean node --test tests/conformance.test.mjs
 
 Use [matching scalar domains](Scalar-Domains.md), typed literals and polynomial operations or guarded rational divisions with unquantified equality claims. Supply one row-major literal per symbol with matching name, space, dimension and variance. The Lean exporter limits expansion to 100 symbolic components and a bounded expression budget. Floating point, valuations, arbitrary dimensions and manifold identities require separate methods. The [roadmap](https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md) lists the next checks.
 
+## Cochain identities
+
+[The cohomology lab](Cohomology.md) checks d² = 0 and invariance of the triangle sum under adding a boundary using conformance/cohomology.tsr and cohomology-input.tsr. Concrete frame checks use cohomology-lean.
+
 ---
 
 [Home](Home.md) · [Language index](Index.md) · [Imports](Library.md) · [Examples](Examples.md) · [CLI](Commands.md)

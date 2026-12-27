@@ -35,6 +35,18 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`workbench(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L41) · function
 - [`functionExample`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L117) · value
 
+## cohomology-examples.ts
+
+- [`cohomologyExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/cohomology-examples.ts#L1) · value
+
+## cohomology-lean.ts
+
+- [`cohomologyLean(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/cohomology-lean.ts#L4) · function
+
+## cohomology.ts
+
+- [`cohomology(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/cohomology.ts#L160) · function
+
 ## connection-examples.ts
 
 - [`connectionExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/connection-examples.ts#L1) · value

@@ -133,6 +133,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [symbolic-leibniz.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/symbolic-leibniz.tsr) | `derive` | 1 formal requests |
 | [trace-free.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/trace-free.tsr) | `run` | pass, pass |
 | [trace.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/trace.tsr) | `run` | pass, pass, pass, pass |
+| [triangle.complex](https://github.com/nemonesciat/TensorScript/blob/main/examples/triangle.complex) | `cohomology` | Rational complexes · Rim, Disk |
 | [triangle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/triangle.tsr) | `run` | pass |
 | [typed-slots.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/typed-slots.tsr) | `geometry` | 10 numerical nodes |
 | [volume.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/volume.tsr) | `run` | pass |

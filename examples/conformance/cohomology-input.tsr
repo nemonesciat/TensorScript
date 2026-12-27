@@ -1,0 +1,6 @@
+domain Rat
+space V = 3
+space E = 3
+space F = 1
+x : V = vector(1/2,2,-5)
+y : E = vector(2,3,-4)

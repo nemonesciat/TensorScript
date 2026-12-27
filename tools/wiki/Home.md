@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Cohomology and synthetic spaces](Cohomology.md)
+
 [Feynman diagrams and QED](Feynman.md)
 
 [Theories, axioms and proof dependencies](Axioms.md)

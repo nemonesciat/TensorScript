@@ -26,6 +26,7 @@ const pairs = [
   'cofactors',
   'linear',
   'kernel',
+  'cohomology',
 ].map((name) => ({
   name,
   source: file(name === 'swap' ? 'algebra-1' : 'conformance/' + name),
@@ -52,6 +53,7 @@ for (const { name, source, sample } of pairs) {
         cofactors: 48,
         linear: 67,
         kernel: 35,
+        cohomology: 27,
       }[name],
     )
     assert.ok(r.claims.every((c) => c.closed && c.holds))

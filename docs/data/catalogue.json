@@ -63,12 +63,21 @@
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/charts/"
   },
   {
+    "id": "wiki/Cohomology.md",
+    "title": "Cohomology from sections and maps",
+    "summary": "Use tsr cohomology examples/triangle.complex for JSON. A .complex file is a dedicated TensorScript input to this command. It starts with domain Rat. Dimensions list the spaces from degree zero upwards.…",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Cohomology.md",
+    "group": "Wiki",
+    "keys": "cohomology-from-sections-and-maps reading-the-decomposition comparisons geometry-without-an-embedding evidence c1c7-geometry-from-sections-and-maps",
+    "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/cohomology/"
+  },
+  {
     "id": "wiki/Commands.md",
     "title": "Command line",
     "summary": "Use Node 24 in a TensorScript checkout. Run npm ci first. Prefix each example below with node src/cli.mjs or npm run tsr --. The command selects the evaluator for geometry and bounds. A leading chart…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Commands.md",
     "group": "Wiki",
-    "keys": "command-line in-this-chapter proof-path diagram map-law replay-law map-law-lean linear-certificate replay-linear rank-lean linear-lean linear conform polynomial-lean evidence replay-evidence proof-replay run check debug ir metric wires world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime theorem theorem-lean qed theory theory-deps theory-impact theory-lean diagram-proof bianchi bianchi-lean abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
+    "keys": "command-line in-this-chapter proof-path diagram map-law replay-law map-law-lean linear-certificate replay-linear rank-lean linear-lean linear conform polynomial-lean evidence replay-evidence proof-replay run check debug ir metric wires world disk-curvature views ports link-disks glue-fields geodesic-atlas neighborhood covariant-taylor inspect local topology spacetime theorem theorem-lean cohomology cohomology-lean qed theory theory-deps theory-impact theory-lean diagram-proof bianchi bianchi-lean abstract-lean abstract algebra derive json source library proof proof-lean discover compare live flow-proof flow-lean flow import-lean geometry sample sweep workbench lean bounds bounds-lean worked-program",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/commands/"
   },
   {
@@ -77,7 +86,7 @@
     "summary": "Start with a law and a separate file of examples. TensorScript checks that each supplied tensor belongs to the declared spaces and satisfies the stated symmetries. It evaluates the example in exact integer…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Conformance.md",
     "group": "Wiki",
-    "keys": "mathematical-conformance try-duality-in-unequal-dimensions what-lean-checks scope",
+    "keys": "mathematical-conformance try-duality-in-unequal-dimensions what-lean-checks scope cochain-identities",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/conformance/"
   },
   {
@@ -257,7 +266,7 @@
     "summary": "These are TypeScript exports, including internal helpers. For names accepted in .tsr source, use the language index. Follow a symbol to its declaration. The execution guide explains the public…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/wiki/Implementation.md",
     "group": "Wiki",
-    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets connection-examplests corets covariant-examplests diagramts discoveryts dissectionts feynman-atlasts feynmants fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelinearts languagelocalts languageminorsts languageparserts languageproductsts languageruntimets languagescalarsts languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants linearts livets metric-examplests neighborhood-examplests notebookts proofsadditive-lawsts proofsbianchits proofsboundsts proofscanvas-examplests proofscanvasts proofsconformancets proofsdiagram-proofts proofsexamplests proofsfinitets proofslean-inputts proofslinear-certificatets proofsmap-lawsts proofspath-replayts proofspath-searchts proofsperturbationsts proofspolynomial-leants proofssurgeryts proofstheorem-leants proofstheoremsts proofstheoriests recurrentts spacetime-examplests sweepts symbolicts",
+    "keys": "implementation-directory abstract-leants abstractts algebra-examplests algebrats atlas-examplests bianchits bridgets cohomology-examplests cohomology-leants cohomologyts connection-examplests corets covariant-examplests diagramts discoveryts dissectionts feynman-atlasts feynmants fieldsatlasts fieldscalculusts fieldschartsts fieldscovariant-taylorts fieldsdelayts fieldsdiagramts fieldsdifferentialts fieldsdirectionts fieldsdisk-curvaturets fieldsdynamicsts fieldseversionts fieldsexteriorts fieldsfeedbackts fieldsflowts fieldsgeodesic-atlasts fieldsgeometryts fieldsgluingts fieldsholonomyts fieldsinspectorts fieldsintersectionsts fieldsjetsts fieldslivets fieldslocalts fieldsmanifoldts fieldsmeasurets fieldsmetric-chartts fieldsneighborhoodts fieldsnormal-jetsts fieldspathsts fieldspolynomialts fieldsportsts fieldsradialts fieldsreliefts fieldsroutedts fieldssculptts fieldsslotsts fieldsspacetimets fieldssquarets fieldsstokests fieldssurfacets fieldstaylorts fieldstidests fieldsviewsts fieldswirests fieldsworldts gluing-examplests irts languageabstractts languagecatalogts languageconnectionts languagedomainsts languageexpressionsts languagefunctionsts languagegenericsts languageimportsts languageindicests languagelinearts languagelocalts languageminorsts languageparserts languageproductsts languageruntimets languagescalarsts languagesyntaxts languagetypests languagewirets lean-componentsts lean-namedts leants linearts livets metric-examplests neighborhood-examplests notebookts proofsadditive-lawsts proofsbianchits proofsboundsts proofscanvas-examplests proofscanvasts proofsconformancets proofsdiagram-proofts proofsexamplests proofsfinitets proofslean-inputts proofslinear-certificatets proofsmap-lawsts proofspath-replayts proofspath-searchts proofsperturbationsts proofspolynomial-leants proofssurgeryts proofstheorem-leants proofstheoremsts proofstheoriests recurrentts spacetime-examplests sweepts symbolicts",
     "url": "https://nemonesciat.github.io/TensorScript/reference/wiki/implementation/"
   },
   {
@@ -947,10 +956,10 @@
   {
     "id": "ROADMAP.md",
     "title": "TensorScript development contract",
-    "summary": "This track runs alongside the seven language stages and preserves the existing contracts. See the theory reference and visual editor design and acceptance…",
+    "summary": "Build the algebra first. Give each stage a TensorScript interface, synchronized Tensor Space views, a wiki guide and exact, symbolic and Lean checks wherever available. Preserve witnesses and state each…",
     "source": "https://github.com/nemonesciat/TensorScript/blob/main/ROADMAP.md",
     "group": "Guide",
-    "keys": "tensorscript-development-contract axiomatic-development seven-stages-for-a-general-mathematical-language guided-roadmap-mathematical-objects-constructions-and-evidence l1-a-shared-type-contract-for-studio-objects l2-preserve-the-construction-before-simplification l3-atg-proof-path-benchmark l4-small-checker-and-formal-bridge l5-expressive-mathematics-and-independent-use l6-release-contract historical-plans-and-implementation-notes standalone-mathematical-language-delivery-order mathematical-studio-roadmap implementation-priorities-after-017-dev original-milestones design-commitments development-plan from-components-to-fields static-spherical-spacetimes sphere-eversion intersections-and-local-maps local-geometry-inspector covariant-taylor-comparisons geodesic-neighborhoods",
+    "keys": "tensorscript-development-contract c1c7-geometry-from-sections-and-maps axiomatic-development seven-stages-for-a-general-mathematical-language guided-roadmap-mathematical-objects-constructions-and-evidence l1-a-shared-type-contract-for-studio-objects l2-preserve-the-construction-before-simplification l3-atg-proof-path-benchmark l4-small-checker-and-formal-bridge l5-expressive-mathematics-and-independent-use l6-release-contract historical-plans-and-implementation-notes standalone-mathematical-language-delivery-order mathematical-studio-roadmap implementation-priorities-after-017-dev original-milestones design-commitments development-plan from-components-to-fields static-spherical-spacetimes sphere-eversion intersections-and-local-maps local-geometry-inspector covariant-taylor-comparisons geodesic-neighborhoods",
     "url": "https://nemonesciat.github.io/TensorScript/reference/roadmap/"
   },
   {
@@ -2509,6 +2518,18 @@
     "command": "node src/cli.mjs run examples/trace.tsr",
     "expected": "pass, pass, pass, pass",
     "url": "https://nemonesciat.github.io/TensorScript/examples/trace.tsr/"
+  },
+  {
+    "id": "examples/triangle.complex",
+    "title": "triangle.complex",
+    "source": "https://github.com/nemonesciat/TensorScript/blob/main/examples/triangle.complex",
+    "summary": "Use cohomology · Rational complexes · Rim, Disk",
+    "group": "Example",
+    "keys": "cohomology Rational complexes · Rim, Disk",
+    "code": true,
+    "command": "node src/cli.mjs cohomology examples/triangle.complex",
+    "expected": "Rational complexes · Rim, Disk",
+    "url": "https://nemonesciat.github.io/TensorScript/examples/triangle.complex/"
   },
   {
     "id": "examples/triangle.tsr",

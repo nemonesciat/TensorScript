@@ -35,6 +35,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [check](Commands.md#check) · Commands
 - [checkScan](Discovery.md) · Discovery
 - [cloudLab](Live-Labs.md) · Live-Labs
+- [cohomology](Commands.md#cohomology) · Commands
+- [cohomology-lean](Commands.md#cohomology-lean) · Commands
 - [commuting](Definitions.md#commuting) · Definitions
 - [compare](Commands.md#compare) · Commands
 - [compareMetrics](Notebook.md) · Notebook
