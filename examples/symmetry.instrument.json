@@ -1,0 +1,61 @@
+{
+  "quantity": "symmetric",
+  "values": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "gates": [
+    {
+      "cell": 1,
+      "zero": 1,
+      "nonzero": 2
+    },
+    {
+      "cell": 3,
+      "zero": 3,
+      "nonzero": "stop"
+    },
+    {
+      "cell": 3,
+      "zero": "stop",
+      "nonzero": 3
+    },
+    {
+      "cell": 2,
+      "zero": 4,
+      "nonzero": 5
+    },
+    {
+      "cell": 6,
+      "zero": 6,
+      "nonzero": "stop"
+    },
+    {
+      "cell": 6,
+      "zero": "stop",
+      "nonzero": 6
+    },
+    {
+      "cell": 5,
+      "zero": 7,
+      "nonzero": 8
+    },
+    {
+      "cell": 7,
+      "zero": "stop",
+      "nonzero": "stop"
+    },
+    {
+      "cell": 7,
+      "zero": "stop",
+      "nonzero": "stop"
+    }
+  ]
+}

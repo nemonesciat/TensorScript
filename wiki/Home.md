@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Adaptive Observer and Instrument Laboratory](Adaptive-Instruments.md)
+
 [Observation Laboratory](Observation-Laboratory.md)
 
 [Linked objects and observation costs](Linked-Objects.md)

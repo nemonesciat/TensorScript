@@ -498,6 +498,14 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`gluingExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/gluing-examples.ts#L1) · value
 
+## instrument.ts
+
+- [`Target`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L3) · type
+- [`Gate`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L4) · type
+- [`Instrument`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L5) · type
+- [`symmetryGates()`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L6) · function
+- [`compareInstruments(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L24) · function
+
 ## ir.ts
 
 - [`tensorIR(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/ir.ts#L42) · function
@@ -804,7 +812,8 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`quantities`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L3) · value
 - [`Experiment`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L4) · type
-- [`reconstruct(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L25) · function
+- [`observationFamily(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L25) · function
+- [`reconstruct(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/reconstruct.ts#L81) · function
 
 ## recurrent.ts
 

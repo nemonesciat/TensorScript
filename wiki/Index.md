@@ -132,6 +132,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [import-lean](Commands.md#import-lean) · Commands
 - [inner](Frames.md#inner) · Frames
 - [inspect](Commands.md#inspect) · Commands
+- [instrument](Commands.md#instrument) · Commands
 - [integral-cohomology](Commands.md#integral-cohomology) · Commands
 - [inverse](Exact.md#inverse) · Exact
 - [inverse](Frames.md#inverse) · Frames

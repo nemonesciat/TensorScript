@@ -22,7 +22,7 @@ function bestMask(bad: Uint8Array, available: number, cost: (mask: number) => nu
   return { cells: indices(best), cost: cost(best) }
 }
 
-export function reconstruct(input: Experiment) {
+export function observationFamily(input: Experiment) {
   const {
     values,
     quantity,
@@ -76,6 +76,10 @@ export function reconstruct(input: Experiment) {
   const answers = masks.map(evaluate)
   const seen = visible.reduce((m, j) => m | (1 << j), 0)
   const actual = values.reduce((m, x, j) => (x ? m | (1 << j) : m), 0)
+  return { answers, seen, actual, levels, costs }
+}
+export function reconstruct(input: Experiment) {
+  const { answers, seen, actual, levels, costs } = observationFamily(input)
   const remaining = masks.filter((m) => !((m ^ actual) & seen))
   const distinct = new Set(remaining.map((m) => answers[m]))
   const local = new Uint8Array(512),

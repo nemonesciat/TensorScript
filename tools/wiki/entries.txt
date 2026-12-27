@@ -241,3 +241,4 @@ lean|lean examples/distribute.tsr|Emit Lean source for supported exact construct
 bounds|bounds examples/replication.bounds backward|Check a conditional map with optional comma-separated premise names disabled. This example breaks one route and demonstrates the countermodel.
 bounds-lean|bounds-lean examples/replication.bounds|Emit a conditional theorem. Order laws and used premises remain hypotheses. External citations have no computational force.
 reconstruct|reconstruct examples/symmetry.observer.json|Inspect the cost of detecting a symmetry violation. See [Observation Laboratory](Observation-Laboratory.md).
+instrument|instrument examples/symmetry.instrument.json|Wire weighted component tests and certify all paths. See [Adaptive instruments](Adaptive-Instruments.md).
