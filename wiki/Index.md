@@ -110,6 +110,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [gaussian](Frames.md#gaussian) · Frames
 - [generic](Definitions.md#generic) · Definitions
 - [geodesic-atlas](Commands.md#geodesic-atlas) · Commands
+- [geometric-observer](Commands.md#geometric-observer) · Commands
 - [geometry](Commands.md#geometry) · Commands
 - [geometry.christoffel](Library-geometry-christoffel.md) · Library
 - [geometry.covariant](Library-geometry-covariant.md) · Library

@@ -1,0 +1,13 @@
+{
+ "goal":"detect",
+ "seams":[
+ {"edge":"AB","sign":1,"cost":1},
+ {"edge":"BC","sign":1,"cost":1},
+ {"edge":"AC","sign":-1,"cost":1},
+ {"edge":"CD","sign":-1,"cost":9},
+ {"edge":"DE","sign":1,"cost":2},
+ {"edge":"EF","sign":1,"cost":2},
+ {"edge":"DF","sign":1,"cost":2}
+ ],
+ "visible":[]
+}

@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Geometric Observer and Reconstruction](Geometric-Observer.md)
+
 [Adaptive Observer and Instrument Laboratory](Adaptive-Instruments.md)
 
 [Observation Laboratory](Observation-Laboratory.md)

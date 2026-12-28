@@ -39,6 +39,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`bianchiExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/bianchi.ts#L1) · value
 
+## binary-policy.ts
+
+- [`binaryPolicy(answers, costs)`](https://github.com/nemonesciat/TensorScript/blob/main/src/binary-policy.ts#L3) · function
+
 ## bridge.ts
 
 - [`example`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L4) · value
@@ -494,16 +498,21 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`WorldInputs`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/world.ts#L45) · type
 - [`worldResults(batch)`](https://github.com/nemonesciat/TensorScript/blob/main/src/fields/world.ts#L50) · function
 
+## geometric-observer.ts
+
+- [`SeamExperiment`](https://github.com/nemonesciat/TensorScript/blob/main/src/geometric-observer.ts#L3) · type
+- [`geometricObserver(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/geometric-observer.ts#L9) · function
+
 ## gluing-examples.ts
 
 - [`gluingExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/gluing-examples.ts#L1) · value
 
 ## instrument.ts
 
-- [`Target`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L3) · type
-- [`Gate`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L4) · type
-- [`Instrument`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L5) · type
-- [`symmetryGates()`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L6) · function
+- [`Target`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L4) · type
+- [`Gate`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L5) · type
+- [`Instrument`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L6) · type
+- [`symmetryGates()`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L7) · function
 - [`compareInstruments(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/instrument.ts#L24) · function
 
 ## ir.ts
