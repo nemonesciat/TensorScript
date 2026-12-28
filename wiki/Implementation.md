@@ -829,6 +829,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function
 - [`replay(source, links, ticks)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L38) · function
 
+## rewrite.ts
+
+- [`Law`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L3) · type
+- [`table(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L43) · function
+- [`prove({ source, target })`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L47) · function
+- [`specialize(law, x, y)`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L62) · function
+- [`Library`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L74) · value
+- [`grammar`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L103) · value
+- [`search(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L106) · function
+
 ## section-examples.ts
 
 - [`sectionExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/section-examples.ts#L1) · value

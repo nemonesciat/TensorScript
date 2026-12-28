@@ -1,5 +1,7 @@
 # TensorScript · A working mathematical reference
 
+[Verified rewrites and the Qwen experiment](Verified-Rewrites.md)
+
 Use TensorScript to express a law, reconstruct it from finite observations and check the consequences by replay. Keep supplied assumptions, computed certificates and model predictions separate.
 
 [Seed compiler, mathematical knowledge and verification](Seed-Compiler.md)
