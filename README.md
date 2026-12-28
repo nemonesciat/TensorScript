@@ -1,5 +1,9 @@
 # TensorScript
 
+TensorScript turns mathematical descriptions into executable tensor programs with explicit assumptions and checks. Its research tools also work backwards, asking which laws follow from observations and which alternatives still fit. The [Seed Compiler](wiki/Seed-Compiler.md) reconstructs small multiplication tables, emits tensor contractions and tests whether a proposed law agrees with independent evidence.
+
+[Research methods and results](wiki/Seed-Compiler.md) · [Proof and verification archive](tools/seed/README.md) · [Run the example](examples/latin.seed.json)
+
 [TensorScript home and interactive proof](https://nemonesciat.github.io/TensorScript/) · [Search the reference](https://nemonesciat.github.io/TensorScript/#catalogue) · [First example](https://nemonesciat.github.io/TensorScript/examples/distribute.tsr/) · [JSON catalogue](https://nemonesciat.github.io/TensorScript/data/catalogue.json) · [Tensor Space experiments](https://nemonesciat.github.io/Tensor-Space/explore/) · [ATG questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/)
 
 [Gradient update order and Lean certificate](wiki/Schedule-Order.md) · [Reconstruct laws from perturbations](wiki/Reconstruction.md) · [Compare measurement designs](https://nemonesciat.github.io/TensorScript/#mask-study)

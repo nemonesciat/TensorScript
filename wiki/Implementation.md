@@ -842,6 +842,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`readSections(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L42) · function
 - [`sections(source)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sections.ts#L130) · function
 
+## seed.ts
+
+- [`compileSeed(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/seed.ts#L112) · function
+
 ## spacetime-examples.ts
 
 - [`spacetimeExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/spacetime-examples.ts#L1) · value

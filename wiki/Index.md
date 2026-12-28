@@ -239,6 +239,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [secondForm](Frames.md#secondform) · Frames
 - [sections](Commands.md#sections) · Commands
 - [sections-lean](Commands.md#sections-lean) · Commands
+- [seed](Commands.md#seed) · Commands
 - [shapeOperator](Frames.md#shapeoperator) · Frames
 - [sharedStep](Frames.md#sharedstep) · Frames
 - [sharp](Exact.md#sharp) · Exact
