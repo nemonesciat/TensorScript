@@ -1,5 +1,7 @@
 # TensorScript
 
+[Do local corrections interfere?](tools/overlap/README.md) · [Replay the overlap score](tools/overlap/score.mjs)
+
 [Local corrections](wiki/Local-Corrections.md) · [Frozen Qwen comparison and replay](tools/local-patch/README.md)
 
 [Verified rewrites and the Qwen experiment](wiki/Verified-Rewrites.md)

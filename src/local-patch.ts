@@ -106,11 +106,50 @@ function glue(weights: unknown, edges: unknown, pins: unknown) {
   }
 }
 
+// One two-vertex graph per layer. A vertex difference is constant on parallel edges.
+function overlap(layers: unknown) {
+  if (!Array.isArray(layers) || !layers.length || layers.length > 1024)
+    throw Error('Expected 1 to 1024 layers')
+  let raw = 0,
+    residual = 0,
+    count = 0
+  const components = layers.map((values, i) => {
+    if (
+      !Array.isArray(values) ||
+      !values.length ||
+      (count += values.length) > 65536 ||
+      values.some((x) => typeof x !== 'number' || !Number.isFinite(x))
+    )
+      throw Error('Expected nonempty finite edge lists, 65536 entries in total at most')
+    let lo = 0,
+      hi = 0,
+      mean = 0
+    for (const [j, v] of values.entries()) {
+      if (v < values[lo]) lo = j
+      if (v > values[hi]) hi = j
+      mean += (v - mean) / (j + 1)
+      raw = Math.hypot(raw, v)
+    }
+    let norm = 0
+    for (const v of values) norm = Math.hypot(norm, v - mean)
+    residual = Math.hypot(residual, norm)
+    const gap = values[hi] - values[lo]
+    if (![raw, residual, gap].every(Number.isFinite)) throw Error('Overlap overflow')
+    return { layer: i, mean, norm, cycle: [hi, lo], gap }
+  })
+  return { raw, residual, components }
+}
+
 // Numeric block restrictions and exact affine gluing are separate operations.
 export function localPatch(input: unknown) {
   if (!input || typeof input !== 'object' || Array.isArray(input))
     throw Error('Expected a patch object')
   const spec = input as Record<string, unknown>
+  if (spec.mode === 'overlap') {
+    if (Object.keys(spec).some((k) => k !== 'mode' && k !== 'layers'))
+      throw Error('Unrecognized patch field')
+    return overlap(spec.layers)
+  }
   const { mode, weights, edges, protected: pins, energy, charts } = spec
   const keys =
     mode === 'offsets'

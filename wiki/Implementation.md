@@ -676,7 +676,7 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 ## local-patch.ts
 
-- [`localPatch(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/local-patch.ts#L110) · function
+- [`localPatch(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/local-patch.ts#L144) · function
 
 ## metric-examples.ts
 

@@ -20,6 +20,12 @@ For `{"mode":"blocks","energy":[1,2,2,3],"charts":[[1,2],[2,3]],"protected":[]}`
 
 A protected block stays fixed at the edit boundary. Later computation can still read other blocks and change the answer. The [Qwen experiment](https://github.com/nemonesciat/TensorScript/tree/main/tools/local-patch) measures this separately.
 
+## Measuring disagreement before generation
+
+Use `{"mode":"overlap","layers":[[1,2,3],[9,9]]}`. Each layer has two vertices joined by parallel comparison edges. Only one offset between vertices is allowed per layer. The output gives the raw norm, the residual after subtracting each layer mean and the largest signed cycle gap per layer, with zero-based edge indices. In the example the second layer can be reconciled exactly. The first leaves squared residual two. Adding the same constant to every edge in a layer leaves the residual unchanged.
+
+This numeric score uses equal weights and floating point. A single edge has no cycle. Use offsets mode for rational feasibility certificates. The [prospective Qwen study](https://github.com/nemonesciat/TensorScript/tree/main/tools/overlap) tests whether obstruction size ranks behavioral failures. A score alone never certifies an answer.
+
 ## Further reading
 
 [Hansen and Ghrist](https://arxiv.org/abs/1808.01513) develop cellular sheaf cohomology. [Bosca and Ghrist](https://arxiv.org/abs/2603.14831) study restrictions in feedforward ReLU networks. The exact solver here covers scalar differences on a graph. Extending it to independently proposed changes in overlapping transformer subspaces requires specifying restriction maps and measuring their residuals.
