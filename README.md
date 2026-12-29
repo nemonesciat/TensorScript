@@ -1,5 +1,7 @@
 # TensorScript
 
+[Recursive discovery](tools/discoveryGeometry/) · Invent second-generation rules and measure how they change shortest proofs.
+
 [Proof planning laboratory](tools/lemmas/) · Mine, verify and reuse matrix lemmas under a search budget.
 
 [Discovering relationships between operations](tools/relations/README.md) · Infer a binary rule, compose it, and test what small matrices hide.

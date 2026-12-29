@@ -61,14 +61,15 @@ export function prove(
   start: number,
   goal: number,
   cap: number,
-  lemma = '',
+  lemma: string | string[] = '',
   both = true,
   hint?: Hint,
 ) {
   state(start)
   state(goal)
   if (!Number.isInteger(cap) || cap < 0) throw Error('invalid cap')
-  const ops = (lemma ? [lemma, 'L', 'R'] : ['L', 'R']).map((w) => ({ w, M: matrix(w) }))
+  const extra = typeof lemma === 'string' ? (lemma ? [lemma] : []) : lemma
+  const ops = [...extra, 'L', 'R'].map((w) => ({ w, M: matrix(w) }))
   const paths = [new Map<number, string[]>([[start, []]]), new Map<number, string[]>([[goal, []]])]
   const q = [[start], [goal]]
   let cost = 0,
