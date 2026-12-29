@@ -1,5 +1,7 @@
 # TensorScript
 
+[Improving the discovery procedure](tools/discovery/README.md) · Check candidate savings, specialize search and emit reusable Lean laws.
+
 [Inventing definitions from earlier definitions](tools/recursive/README.md) · Run recursive vocabulary synthesis and replay the resulting TensorScript.
 
 [Evolving a three-rule vocabulary](tools/vocabulary/README.md) · Synthesize pointwise transformations and replay their integer witnesses.

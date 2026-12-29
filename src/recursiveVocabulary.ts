@@ -37,7 +37,7 @@ export function parse(w: string, bank: Rule[]) {
   for (let i = 0; i < w.length; i += names[path[i]].length) tokens.push(path[i])
   return { tokens, d }
 }
-function scores(rows: number[][]) {
+export function scores(rows: number[][]) {
   const sums: number[] = []
   for (let i = 0; i < rows.length; i += 8) {
     const chunk = rows.slice(i, i + 8),
@@ -54,7 +54,14 @@ function scores(rows: number[][]) {
   }
   return sums
 }
-export function invent(history: string[], flat = false) {
+export type GainContext = {
+  w: string
+  bank: Rule[]
+  candidate: Rule
+  names: string[]
+  plan: ReturnType<typeof parse>
+}
+export function invent(history: string[], flat = false, measure?: (ctx: GainContext) => number) {
   if (!history.length || history.length > 8) throw Error('use 1 to 8 historical programs')
   history.forEach(validate)
   const bank: Rule[] = [],
@@ -62,7 +69,8 @@ export function invent(history: string[], flat = false) {
   let cells = 0
   while (bank.length < 4) {
     const names = expand(bank),
-      plans = history.map((w) => parse(w, bank).tokens)
+      parsed = history.map((w) => parse(w, bank)),
+      plans = parsed.map((p) => p.tokens)
     const choices = new Map<string, Rule>()
     for (const plan of plans)
       for (let i = 1; i < plan.length; i++) {
@@ -73,7 +81,11 @@ export function invent(history: string[], flat = false) {
       }
     const candidates = [...choices.values()]
     const rows = candidates.map((c) =>
-      history.map((w, i) => plans[i].length - parse(w, [...bank, c]).tokens.length),
+      history.map((w, i) =>
+        measure
+          ? measure({ w, bank, candidate: c, names, plan: parsed[i] })
+          : plans[i].length - parse(w, [...bank, c]).tokens.length,
+      ),
     )
     cells += history.length * rows.length
     const gains = scores(rows),
