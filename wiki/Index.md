@@ -154,6 +154,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [link-disks](Commands.md#link-disks) · Commands
 - [live](Commands.md#live) · Commands
 - [local](Commands.md#local) · Commands
+- [local-patch](Commands.md#local-patch) · Commands
 - [logic.swap](Library-logic-swap.md) · Library
 - [loopAngle](Frames.md#loopangle) · Frames
 - [loopK](Frames.md#loopk) · Frames

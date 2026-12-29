@@ -674,6 +674,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`live(source, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/live.ts#L33) · function
 
+## local-patch.ts
+
+- [`localPatch(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/local-patch.ts#L110) · function
+
 ## metric-examples.ts
 
 - [`metricExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/metric-examples.ts#L1) · value

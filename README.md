@@ -1,5 +1,7 @@
 # TensorScript
 
+[Local corrections](wiki/Local-Corrections.md) · [Frozen Qwen comparison and replay](tools/local-patch/README.md)
+
 [Verified rewrites and the Qwen experiment](wiki/Verified-Rewrites.md)
 
 TensorScript turns mathematical descriptions into executable tensor programs with explicit assumptions and checks. Its research tools also work backwards, asking which laws follow from observations and which alternatives still fit. The [Seed Compiler](wiki/Seed-Compiler.md) reconstructs small multiplication tables, emits tensor contractions and tests whether a proposed law agrees with independent evidence.
