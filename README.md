@@ -1,5 +1,7 @@
 # TensorScript
 
+[Discovering relationships between operations](tools/relations/README.md) · Infer a binary rule, compose it, and test what small matrices hide.
+
 [Improving the discovery procedure](tools/discovery/README.md) · Check candidate savings, specialize search and emit reusable Lean laws.
 
 [Inventing definitions from earlier definitions](tools/recursive/README.md) · Run recursive vocabulary synthesis and replay the resulting TensorScript.
