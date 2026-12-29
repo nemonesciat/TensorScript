@@ -1,5 +1,7 @@
 # TensorScript
 
+[Inventing definitions from earlier definitions](tools/recursive/README.md) · Run recursive vocabulary synthesis and replay the resulting TensorScript.
+
 [Evolving a three-rule vocabulary](tools/vocabulary/README.md) · Synthesize pointwise transformations and replay their integer witnesses.
 
 [Do local corrections interfere?](tools/overlap/README.md) · [Replay the overlap score](tools/overlap/score.mjs)
