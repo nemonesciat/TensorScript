@@ -1,5 +1,7 @@
 # TensorScript
 
+[Proof planning laboratory](tools/lemmas/) · Mine, verify and reuse matrix lemmas under a search budget.
+
 [Discovering relationships between operations](tools/relations/README.md) · Infer a binary rule, compose it, and test what small matrices hide.
 
 [Improving the discovery procedure](tools/discovery/README.md) · Check candidate savings, specialize search and emit reusable Lean laws.
