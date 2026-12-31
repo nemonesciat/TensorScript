@@ -1,0 +1,8 @@
+space V = 2
+space W = 2
+A : V -> W = matrix(1,0,0,4)
+b : W = vector(0,2)
+u : V = vector(0,1)
+v = apply(A,u)
+twice = add(b,b)
+assert v = twice

@@ -2,7 +2,7 @@
 
 TensorScript is a language for writing tensor calculations and stating equalities between them. A program names the spaces its tensors belong to, specifies how their indices interact and records which results should agree. The compiler checks the types and builds a graph of the calculation. You can evaluate that graph on concrete data or reason about its entries as symbols.
 
-The [TensorScript reference manual](MANUAL.md) develops the notation, semantics and theory of computation of the exact language.
+The TensorScript reference manual begins with [Volume I, the exact tensor language](MANUAL.md). [Volume II, mathematical extensions](MANUAL-II.md), follows a single metric through rational solving, modular arithmetic, geometry and proof, and compares exact derivatives with numerical estimates.
 
 ## One map, two ways to measure a vector
 

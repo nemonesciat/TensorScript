@@ -74,6 +74,9 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [loop.cover](https://github.com/nemonesciat/TensorScript/blob/main/examples/loop.cover) | `covers` | Fine overlap data · survives |
 | [manual-composition-symbolic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/manual-composition-symbolic.tsr) | `algebra` | 2 polynomial checks |
 | [manual-composition.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/manual-composition.tsr) | `run` | pass, pass, pass |
+| [manual-lattice.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/manual-lattice.tsr) | `run` | pass |
+| [manual-polar.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/manual-polar.tsr) | `metric` | Zero divergence on metric domain |
+| [manual-rational.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/manual-rational.tsr) | `run` | pass, pass |
 | [memory-angle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/memory-angle.tsr) | `run` | pass, pass, pass |
 | [metric-calculus.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-calculus.tsr) | `geometry` | 13 numerical nodes |
 | [metric-chart-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-chart-1.tsr) | `metric` | Zero divergence on metric domain |

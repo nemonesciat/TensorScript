@@ -4,6 +4,8 @@
 
 First edition · TensorScript 0.54 development series
 
+Continue with [Volume II · Numerical, arithmetic, geometric and proof extensions](https://github.com/nemonesciat/TensorScript/blob/main/MANUAL-II.md).
+
 A TensorScript program gives two descriptions of a calculation. Its types and expressions describe a mathematical object. Its bindings describe a way to compute that object. These descriptions answer different questions. Two programs can define the same function while using different intermediate tensors, different numbers of operations and different amounts of storage.
 
 This volume specifies the named, fixed-dimensional integer core. It defines a mathematical semantics independent of resource limits and then relates it to the bounded implementation. The rational extension, proof systems and numerical evaluators have separate contracts in [Chapter 9](#9-boundaries-of-the-model). None of the results about polynomial computation below assumes those extensions.

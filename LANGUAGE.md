@@ -4,7 +4,7 @@ A TensorScript program declares mathematical objects, defines new objects from t
 
 ## Scope
 
-The [reference manual](MANUAL.md) defines the named integer language and develops its computational model. For a shorter account of the rules, see the [exact core](wiki/Exact-Core.md). This reference describes the additional forms accepted by the implementation. The [operation index](wiki/Index.md) is organized by evaluator.
+[Volume I](MANUAL.md) defines the named integer language and develops its computational model. [Volume II](MANUAL-II.md) specifies the domains and evidence for the mathematical extensions. For a shorter account of the rules, see the [exact core](wiki/Exact-Core.md). This reference describes the additional forms accepted by the implementation. The [operation index](wiki/Index.md) is organized by evaluator.
 
 | Question | Source form | Interpretation |
 | --- | --- | --- |

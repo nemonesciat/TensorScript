@@ -2,7 +2,7 @@
 
 TensorScript expresses a tensor calculation as a sequence of typed definitions. It gives names to the spaces in a calculation, records which indices are summed and lets the author state equations that a reader can check.
 
-The [reference manual](Reference-Manual.md) follows one program from source notation to a computation graph, proves its three expressions equivalent and counts their arithmetic costs.
+[Volume II](Reference-Manual-II.md) studies how the answers change when a calculation moves between scalar domains. [Volume I](Reference-Manual.md) follows one program from source notation to a computation graph, proves its three expressions equivalent and counts their arithmetic costs.
 
 ## The role of a type
 
