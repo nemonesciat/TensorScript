@@ -1,24 +1,23 @@
-# TensorScript exact and symbolic language
+# TensorScript language reference
 
-[Theories and named axioms](wiki/Axioms.md) extend the typed equation language in .theory files. Use theory-deps to inspect one proof and theory-impact to trace the effect of withdrawing a premise.
+A TensorScript program declares mathematical objects, defines new objects from them and records claims about the results. A type specifies the ordered spaces and variances of an object. A definition specifies its computation. An assertion specifies an equality to check. These three roles remain separate in the compiled program.
 
-[Additive maps and rank–nullity](wiki/Rank-Nullity.md) extends .law files with signed map expressions and the checked form `prove rank(A) + nullity(A) = dim(V)`.
+## Scope
 
-[Unsized map laws and proof certificates](wiki/Linear-Certificates.md) covers the .law fragment, directional inverse premises and independent replay of rational rank and solve witnesses.
+The [exact core](wiki/Exact-Core.md) gives a grammar and compositional semantics for named integer tensors. This reference describes the additional forms accepted by the implementation. The [operation index](wiki/Index.md) is organized by evaluator.
 
-[Linear algebra, basis conventions and exact row reduction](wiki/Linear-Algebra.md) covers the new top-level operators with explicit Int and Rat domains.
+| Question | Source form | Interpretation |
+| --- | --- | --- |
+| What are the components? | Typed literals and definitions | Exact arithmetic over the declared scalar domain |
+| Is an equation an identity at these dimensions? | Symbolic inputs and polynomial operations | Componentwise polynomial comparison |
+| Does an equation follow from stated premises? | [Map laws](wiki/Linear-Certificates.md) and [theories](wiki/Axioms.md) | Derivation relative to the rules and premises of the selected system |
+| What happens at a point in a field? | [Coordinate charts](wiki/Charts.md) and [frames](wiki/Frames.md) | Symbolic differentiation or numerical evaluation, according to the operator |
 
-[Metric chart grammar, operations and exact evidence](wiki/Metric-Charts.md)
+The file extension alone does not specify the mathematical interpretation. In particular, several source forms use `.tsr`. The [command reference](wiki/Commands.md) names the evaluator and the input form for each command.
 
-[Connection syntax and derivative rules](wiki/Connections.md)
+## Program structure
 
-[Abstract indices, signed permutations and cyclic relations](wiki/Bianchi.md)
-
-[Component algebra, signed assumptions and graph replay](wiki/Algebra.md)
-
-See the [wiki](wiki/Home.md) for the other evaluators, [notation](wiki/Notation.md), [operations](wiki/Index.md) and [evidence conventions](wiki/Provenance.md).
-
-An exact program starts with an optional scalar domain declaration, followed by optional named spaces, immutable definitions and equality checks. Use one statement per line. Blank lines and comments beginning with # are allowed. Names are case sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word assert is reserved. A definition may refer only to earlier definitions. Arguments can be names, projected fields or nested calls except in literal constructors, which take signed integers or, in domain Rat, signed fractions with at most 12 digits per part.
+An exact program starts with an optional scalar domain, followed by space declarations, optional reusable definitions and a sequence of bindings and checks. Write one statement per line. The character `#` begins a comment. A binding may refer only to earlier definitions. Ordinary names are case-sensitive and match `[A-Za-z][A-Za-z0-9_]{0,31}`. The word `assert` is reserved.
 
 ```text
 space V = 2
@@ -29,6 +28,10 @@ y = apply(A,x)
 expected : W = vector(4,1,1)
 assert y = expected
 ```
+
+The compiler infers `y : W` from the types of A and x. The expected value is declared independently. Changing one of its entries can make the assertion false. Changing its type can make the assertion invalid before evaluation.
+
+A binding introduces a node in a directed acyclic graph. Literal components supply data, references supply edges, and each operation determines its output slots. The [execution guide](wiki/Execution.md) describes the graph formats. The [formal core](wiki/Exact-Core.md#5-evaluation-and-equality) defines what the graph denotes.
 
 ## Types
 
@@ -45,7 +48,7 @@ The default coefficient ring is ℤ. An explicit first statement selects domain 
 | add(a,b), sub(a,b) | | Matching types | Same type, componentwise |
 | assert a = b | | Matching types | Componentwise equality |
 
-A caret denotes an upper slot and an underscore a lower slot. Each index is one ASCII letter. Supported products have exactly the displayed slot order up to renaming indices. A contracted letter occurs once up and once down in the same space. Two distinct free letters form the displayed outer product. Split longer products into named steps. There is no unrestricted Einstein parser. Read the [pullback walkthrough](docs/SPACES.md).
+A caret denotes an upper slot and an underscore a lower slot. Short index forms use one ASCII letter per index. In a contraction with an explicit output, index names match `[A-Za-z][A-Za-z0-9_]{0,15}`. Supported products have exactly the displayed slot order up to renaming indices. A contracted letter occurs once up and once down in the same space. Two distinct free letters form the displayed outer product. Split longer products into named steps. For a general contraction use the explicit output syntax in [Ordered tensor slots](#ordered-tensor-slots). Read the [pullback walkthrough](docs/SPACES.md).
 
 ## Library imports
 

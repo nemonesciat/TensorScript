@@ -124,6 +124,23 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`discover(input, evaluate?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L194) · function
 - [`scanCsv(rows)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discovery.ts#L232) · function
 
+## discoveryGeometry.ts
+
+- [`lengthOf(p, dict)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGeometry.ts#L5) · function
+- [`proposals(alphabet, depth)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGeometry.ts#L14) · function
+- [`discover(history, policy)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGeometry.ts#L23) · function
+- [`geometry(lib, distances?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGeometry.ts#L70) · function
+
+## discoveryGuard.ts
+
+- [`methods`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGuard.ts#L10) · value
+- [`Policy`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGuard.ts#L12) · type
+- [`uniform(m)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGuard.ts#L13) · function
+- [`bound(c, m)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGuard.ts#L18) · function
+- [`discover(history, policy, calibrate?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGuard.ts#L58) · function
+- [`specialize(samples)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGuard.ts#L92) · function
+- [`leanBank(bank)`](https://github.com/nemonesciat/TensorScript/blob/main/src/discoveryGuard.ts#L100) · function
+
 ## dissection.ts
 
 - [`dissectionSource(sizes, components, slot, direction)`](https://github.com/nemonesciat/TensorScript/blob/main/src/dissection.ts#L41) · function
@@ -666,6 +683,18 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`emitLean(program)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lean.ts#L42) · function
 
+## lemmaPlanning.ts
+
+- [`Matrix`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L4) · type
+- [`Hint`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L5) · type
+- [`matrix(w)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L7) · function
+- [`move(i, M, back?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L27) · function
+- [`replay(x, words, goal)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L34) · function
+- [`verifyLemma(w)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L48) · function
+- [`prove(start, goal, cap, lemma?, both?, hint?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L60) · function
+- [`mine(proofs)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L114) · function
+- [`guidance(K, anchors, mode)`](https://github.com/nemonesciat/TensorScript/blob/main/src/lemmaPlanning.ts#L135) · function
+
 ## linear.ts
 
 - [`linearReport(source, name, rhs?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/linear.ts#L6) · function
@@ -833,6 +862,27 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`advance(source, links)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L5) · function
 - [`replay(source, links, ticks)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recurrent.ts#L38) · function
 
+## recursiveVocabulary.ts
+
+- [`Rule`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L3) · type
+- [`expand(bank)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L9) · function
+- [`parse(w, bank)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L22) · function
+- [`scores(rows)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L40) · function
+- [`GainContext`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L57) · type
+- [`invent(history, flat?, measure?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L64) · function
+- [`definitions(bank)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L101) · function
+- [`reference(w)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L109) · function
+- [`emit(w, bank)`](https://github.com/nemonesciat/TensorScript/blob/main/src/recursiveVocabulary.ts#L125) · function
+
+## relationDiscovery.ts
+
+- [`orders(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/relationDiscovery.ts#L8) · function
+- [`reduce(rows, width)`](https://github.com/nemonesciat/TensorScript/blob/main/src/relationDiscovery.ts#L12) · function
+- [`deletions(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/relationDiscovery.ts#L47) · function
+- [`Term`](https://github.com/nemonesciat/TensorScript/blob/main/src/relationDiscovery.ts#L53) · type
+- [`discoverRelations(s)`](https://github.com/nemonesciat/TensorScript/blob/main/src/relationDiscovery.ts#L67) · function
+- [`replay(t, sign, inputs)`](https://github.com/nemonesciat/TensorScript/blob/main/src/relationDiscovery.ts#L107) · function
+
 ## rewrite.ts
 
 - [`Law`](https://github.com/nemonesciat/TensorScript/blob/main/src/rewrite.ts#L3) · type
@@ -875,6 +925,16 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`symbolic(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L15) · function
 - [`derive(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L36) · function
 - [`normalText(d)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L96) · function
+
+## vocabulary.ts
+
+- [`Pair`](https://github.com/nemonesciat/TensorScript/blob/main/src/vocabulary.ts#L2) · type
+- [`applyWord(w, t)`](https://github.com/nemonesciat/TensorScript/blob/main/src/vocabulary.ts#L14) · function
+- [`signature(w)`](https://github.com/nemonesciat/TensorScript/blob/main/src/vocabulary.ts#L22) · function
+- [`synthesize()`](https://github.com/nemonesciat/TensorScript/blob/main/src/vocabulary.ts#L25) · function
+- [`solve(bank, p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/vocabulary.ts#L43) · function
+- [`evolve(pairs, pool?, greedy?)`](https://github.com/nemonesciat/TensorScript/blob/main/src/vocabulary.ts#L55) · function
+- [`certificate(w, p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/vocabulary.ts#L88) · function
 
 ---
 

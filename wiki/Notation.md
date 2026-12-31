@@ -1,5 +1,7 @@
 # Reading TensorScript
 
+The [exact core](Exact-Core.md) defines the grammar and typing rules. This page compares the spellings used in different parts of the language.
+
 ## Notation at a glance
 
 | Sign | Interpretation | Example |
@@ -31,7 +33,7 @@ Read the letters as summation and output instructions. The names of spaces estab
 | `y[^i] g[_j]` | `outer(y,g)` | V → W |
 | `T[^i,_i]` | `trace(T)` | Int |
 
-These short forms use one trace or two factors in the indicated order. General wiring uses an explicit output. Each repeated letter occurs twice with opposite variance on one space. Every free letter occurs once in the output, with unchanged variance. A single ASCII letter identifies each index.
+These short forms use one trace or two factors in the indicated order. General wiring uses an explicit output. Each repeated letter occurs twice with opposite variance on one space. Every free letter occurs once in the output, with unchanged variance. Short forms use single ASCII letters. With an explicit output the index may be a name of up to 16 characters, starting with an ASCII letter and continuing with letters, digits or underscores.
 
 ```text
 space V = 2

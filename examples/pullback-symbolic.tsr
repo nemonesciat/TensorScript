@@ -1,0 +1,10 @@
+space V = 2
+space W = 3
+symbol A : V -> W
+symbol x : V
+symbol f : W*
+y = A[^i,_j] x[^j]
+g = f[_i] A[^i,_j]
+left = pair(f,y)
+right = pair(g,x)
+assert left = right
