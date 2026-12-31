@@ -1,0 +1,13 @@
+space U = 2
+space V = 3
+space W = 2
+symbol A : U -> V
+symbol B : V -> W
+symbol x : U
+y = apply(A,x)
+z = apply(B,y)
+C = compose(B,A)
+w = apply(C,x)
+direct = B[^i,_j] A[^j,_k] x[^k] -> ^i
+assert z = w
+assert w = direct

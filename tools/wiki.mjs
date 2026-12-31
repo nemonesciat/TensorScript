@@ -40,6 +40,7 @@ const pages = new Map(),
   index = [],
   sets = new Map()
 const code = (s) => '\n\n```text\n' + s.trim() + '\n```\n'
+pages.set('Reference-Manual', read('MANUAL.md'))
 const writers = new Map()
 for (const f of fs.readdirSync('tools/wiki').filter((f) => f.endsWith('.md')))
   pages.set(f.slice(0, -3), read('tools/wiki/' + f))
@@ -287,7 +288,8 @@ for (const f of fs
     const p = compile(src)
     if (usesAlgebra(p)) {
       mode = 'algebra'
-      caption = algebra(p).checks.length + ' polynomial checks'
+      const count = algebra(p).checks.length
+      caption = count + (count === 1 ? ' polynomial check' : ' polynomial checks')
     } else if (symbolic(p)) {
       mode = 'derive'
       caption = derive(p).length + ' formal requests'

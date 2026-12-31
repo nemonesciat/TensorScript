@@ -4,9 +4,9 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 
 | Source | Command | What to expect |
 | --- | --- | --- |
-| [algebra-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-1.tsr) | `algebra` | 1 polynomial checks |
-| [algebra-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-2.tsr) | `algebra` | 1 polynomial checks |
-| [algebra-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-3.tsr) | `algebra` | 1 polynomial checks |
+| [algebra-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-1.tsr) | `algebra` | 1 polynomial check |
+| [algebra-2.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-2.tsr) | `algebra` | 1 polynomial check |
+| [algebra-3.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/algebra-3.tsr) | `algebra` | 1 polynomial check |
 | [arithmetic.localPart.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.localPart.tsr) | `run` | pass |
 | [arithmetic.replication.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.replication.tsr) | `run` | pass |
 | [arithmetic.valuation.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/arithmetic.valuation.tsr) | `run` | pass |
@@ -72,6 +72,8 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [local-fold.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/local-fold.tsr) | `local` | Jacobian rank 1 |
 | [logic.swap.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/logic.swap.tsr) | `run` | pass |
 | [loop.cover](https://github.com/nemonesciat/TensorScript/blob/main/examples/loop.cover) | `covers` | Fine overlap data · survives |
+| [manual-composition-symbolic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/manual-composition-symbolic.tsr) | `algebra` | 2 polynomial checks |
+| [manual-composition.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/manual-composition.tsr) | `run` | pass, pass, pass |
 | [memory-angle.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/memory-angle.tsr) | `run` | pass, pass, pass |
 | [metric-calculus.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-calculus.tsr) | `geometry` | 13 numerical nodes |
 | [metric-chart-1.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/metric-chart-1.tsr) | `metric` | Zero divergence on metric domain |
@@ -104,7 +106,7 @@ Use Node 24 from the repository root. Replace the command and file in `node src/
 | [polarization.qed](https://github.com/nemonesciat/TensorScript/blob/main/examples/polarization.qed) | `qed` | QED · 1 independent loops |
 | [probe.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/probe.tsr) | `run` | pass |
 | [projection-order.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/projection-order.tsr) | `run` | pass |
-| [pullback-symbolic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/pullback-symbolic.tsr) | `algebra` | 1 polynomial checks |
+| [pullback-symbolic.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/pullback-symbolic.tsr) | `algebra` | 1 polynomial check |
 | [pullback.tsr](https://github.com/nemonesciat/TensorScript/blob/main/examples/pullback.tsr) | `run` | pass |
 | [rank.bounds](https://github.com/nemonesciat/TensorScript/blob/main/examples/rank.bounds) | `bounds` | Conditional goal follows |
 | [realization.thm](https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm) | `theorem` | Symbolically checked equations · vanish, duplicate, orthogonal, leakage, constantSecond, decodedScore, errorChannel, telescope, errorFactor, errorDifference, fixedReference, neutralBias, wireNeutral, wireWrite, wireSwap, dyadicSize, dyadicReturn, balancedReset, overlapRow, overlapLast, recoverParity, updateParity, undoShear, evenReturn, oddReturn, portBalance, scaleSquare, quietPair, residualPair, endpointPrice, splitCharge, boostCurvature, orderedRest, probeContrast, probeBaseline, recoverPair, scaleBudget, writableBalance, ratioClear, frameStep, carrierGap, pointerCross, missingResidual, hubSquare, contrastFlip, reuseResidual, splitArc |

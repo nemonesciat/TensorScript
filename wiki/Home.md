@@ -2,6 +2,8 @@
 
 TensorScript expresses a tensor calculation as a sequence of typed definitions. It gives names to the spaces in a calculation, records which indices are summed and lets the author state equations that a reader can check.
 
+The [reference manual](Reference-Manual.md) follows one program from source notation to a computation graph, proves its three expressions equivalent and counts their arithmetic costs.
+
 ## The role of a type
 
 Consider a linear map `A : V -> W`. A matrix stores its entries, but its type says something that the dimensions alone cannot tell us. A takes a vector in V and returns a vector in W. A measurement on W has type `W*`. It can measure the result of A, even when it cannot measure the original vector directly.

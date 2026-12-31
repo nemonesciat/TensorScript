@@ -2,6 +2,8 @@
 
 This chapter specifies a fragment of TensorScript in which every expression denotes an integer tensor or a tensor of integer polynomials. It covers named spaces, ordered slots, literal and symbolic inputs, contraction, selected primitive calls and equality. The grammar below defines a canonical spelling of that fragment. The compiler also accepts other forms, including imports, functions and rational arithmetic. See [Notation](Notation.md) for those extensions.
 
+The [reference manual](Reference-Manual.md) develops the corresponding theory of computation, including the expressive power of the ideal core and the cost of evaluation.
+
 ## 1. Spaces and types
 
 A space environment D assigns each declared space name V a dimension d(V) and an ordered basis. The interpretation of V is a copy of the free module of rank d(V) over the integers. The interpretation of V* is its dual. Names are significant. Two spaces of rank two can be connected by a map, but equality of ranks alone supplies no such map.

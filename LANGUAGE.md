@@ -4,7 +4,7 @@ A TensorScript program declares mathematical objects, defines new objects from t
 
 ## Scope
 
-The [exact core](wiki/Exact-Core.md) gives a grammar and compositional semantics for named integer tensors. This reference describes the additional forms accepted by the implementation. The [operation index](wiki/Index.md) is organized by evaluator.
+The [reference manual](MANUAL.md) defines the named integer language and develops its computational model. For a shorter account of the rules, see the [exact core](wiki/Exact-Core.md). This reference describes the additional forms accepted by the implementation. The [operation index](wiki/Index.md) is organized by evaluator.
 
 | Question | Source form | Interpretation |
 | --- | --- | --- |

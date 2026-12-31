@@ -2,6 +2,8 @@
 
 TensorScript is a language for writing tensor calculations and stating equalities between them. A program names the spaces its tensors belong to, specifies how their indices interact and records which results should agree. The compiler checks the types and builds a graph of the calculation. You can evaluate that graph on concrete data or reason about its entries as symbols.
 
+The [TensorScript reference manual](MANUAL.md) develops the notation, semantics and theory of computation of the exact language.
+
 ## One map, two ways to measure a vector
 
 Let $A:V\to W$ be a linear map, $x$ a vector in $V$, and $f$ a linear measurement on $W$. Suppose we want the number $f(Ax)$. We can send the vector through $A$ and measure the result. We can also pull the measurement back along $A$ and apply it directly to $x$.
@@ -58,7 +60,7 @@ Both sides expand to the same six monomials. Their difference is the zero polyno
 
 The [intermediate language](wiki/Exact-Core.md#6-the-intermediate-language) records the inputs, dependencies and output slots of both calculations. Use `node src/cli.mjs ir examples/pullback.tsr` to inspect it.
 
-The [language reference](LANGUAGE.md) describes the source forms and their limits. The [formal core](wiki/Exact-Core.md) gives a grammar, typing rules and evaluation semantics for the fragment used above. The [wiki](https://github.com/nemonesciat/TensorScript/wiki) includes worked programs and the wider mathematical library.
+The [language reference](LANGUAGE.md) describes the additional source forms and their limits. The [wiki](https://github.com/nemonesciat/TensorScript/wiki) includes worked programs and the wider mathematical library.
 
 TensorScript is experimental. Its exact tensor language, proof systems and numerical geometry tools have different standards of evidence. The [mathematical integrity guide](MATHEMATICAL_INTEGRITY.md) explains how to interpret their results.
 
