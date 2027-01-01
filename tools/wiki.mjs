@@ -42,6 +42,7 @@ const pages = new Map(),
 const code = (s) => '\n\n```text\n' + s.trim() + '\n```\n'
 pages.set('Reference-Manual', read('MANUAL.md'))
 pages.set('Reference-Manual-II', read('MANUAL-II.md'))
+pages.set('Reference-Manual-III', read('MANUAL-III.md'))
 const writers = new Map()
 for (const f of fs.readdirSync('tools/wiki').filter((f) => f.endsWith('.md')))
   pages.set(f.slice(0, -3), read('tools/wiki/' + f))

@@ -4,6 +4,8 @@ TensorScript is a language for writing tensor calculations and stating equalitie
 
 The TensorScript reference manual begins with [Volume I, the exact tensor language](MANUAL.md). [Volume II, mathematical extensions](MANUAL-II.md), follows a single metric through rational solving, modular arithmetic, geometry and proof, and compares exact derivatives with numerical estimates.
 
+[Volume III](MANUAL-III.md) studies the cost of moving information. It uses traces to decide which question to ask and how much of the answer must travel.
+
 ## One map, two ways to measure a vector
 
 Let $A:V\to W$ be a linear map, $x$ a vector in $V$, and $f$ a linear measurement on $W$. Suppose we want the number $f(Ax)$. We can send the vector through $A$ and measure the result. We can also pull the measurement back along $A$ and apply it directly to $x$.

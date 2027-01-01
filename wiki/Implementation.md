@@ -914,6 +914,13 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 
 - [`spacetimeExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/spacetime-examples.ts#L1) · value
 
+## spectral-inquiry.ts
+
+- [`SpectralInput`](https://github.com/nemonesciat/TensorScript/blob/main/src/spectral-inquiry.ts#L2) · type
+- [`permutationSpectrum(c)`](https://github.com/nemonesciat/TensorScript/blob/main/src/spectral-inquiry.ts#L32) · function
+- [`tensorCycles(left, right)`](https://github.com/nemonesciat/TensorScript/blob/main/src/spectral-inquiry.ts#L62) · function
+- [`spectralInquiry(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/spectral-inquiry.ts#L86) · function
+
 ## sweep.ts
 
 - [`sweep(source, space, target)`](https://github.com/nemonesciat/TensorScript/blob/main/src/sweep.ts#L5) · function
@@ -925,6 +932,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`symbolic(p)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L15) · function
 - [`derive(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L36) · function
 - [`normalText(d)`](https://github.com/nemonesciat/TensorScript/blob/main/src/symbolic.ts#L96) · function
+
+## tensor-price.ts
+
+- [`tensorPrice(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/tensor-price.ts#L10) · function
 
 ## vocabulary.ts
 

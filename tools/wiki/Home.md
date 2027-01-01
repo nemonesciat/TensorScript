@@ -4,6 +4,8 @@ TensorScript expresses a tensor calculation as a sequence of typed definitions. 
 
 [Volume II](Reference-Manual-II.md) studies how the answers change when a calculation moves between scalar domains. [Volume I](Reference-Manual.md) follows one program from source notation to a computation graph, proves its three expressions equivalent and counts their arithmetic costs.
 
+[Volume III](Reference-Manual-III.md) derives geometric prices and minimum-cost trace policies.
+
 ## The role of a type
 
 Consider a linear map `A : V -> W`. A matrix stores its entries, but its type says something that the dimensions alone cannot tell us. A takes a vector in V and returns a vector in W. A measurement on W has type `W*`. It can measure the result of A, even when it cannot measure the original vector directly.

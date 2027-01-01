@@ -252,6 +252,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [source](Commands.md#source) · Commands
 - [space](Exact.md#space) · Exact
 - [spacetime](Commands.md#spacetime) · Commands
+- [spectral-inquiry](Commands.md#spectral-inquiry) · Commands
 - [star](Charts.md#star) · Charts
 - [stitch](Frames.md#stitch) · Frames
 - [stokes](Charts.md#stokes) · Charts
@@ -265,6 +266,8 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [tangentArea](Frames.md#tangentarea) · Frames
 - [tensor](Exact.md#tensor) · Exact
 - [tensor](Frames.md#tensor) · Frames
+- [tensor-cycles](Commands.md#tensor-cycles) · Commands
+- [tensor-price](Commands.md#tensor-price) · Commands
 - [theorem](Commands.md#theorem) · Commands
 - [theorem-lean](Commands.md#theorem-lean) · Commands
 - [theory](Commands.md#theory) · Commands
