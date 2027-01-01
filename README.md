@@ -6,6 +6,8 @@ The TensorScript reference manual begins with [Volume I, the exact tensor langua
 
 [Volume III](MANUAL-III.md) studies the cost of moving information. It uses traces to decide which question to ask and how much of the answer must travel.
 
+For a CPU input and GPU output, try `node src/cli.mjs chain-placement examples/chain.json`. [Chapter 4](MANUAL-III.md#4-where-should-a-tensor-calculation-cross-a-device-boundary) compares upload size with execution time.
+
 ## One map, two ways to measure a vector
 
 Let $A:V\to W$ be a linear map, $x$ a vector in $V$, and $f$ a linear measurement on $W$. Suppose we want the number $f(Ax)$. We can send the vector through $A$ and measure the result. We can also pull the measurement back along $A$ and apply it directly to $x$.

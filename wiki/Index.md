@@ -31,6 +31,7 @@ Choose the section matching your source. Names are case-sensitive. Some entries 
 - [bounds-lean](Commands.md#bounds-lean) · Commands
 - [category.square](Library-category-square.md) · Library
 - [category.tensorSquare](Library-category-tensorSquare.md) · Library
+- [chain-placement](Commands.md#chain-placement) · Commands
 - [chart](Charts.md#chart) · Charts
 - [check](Commands.md#check) · Commands
 - [checkScan](Discovery.md) · Discovery

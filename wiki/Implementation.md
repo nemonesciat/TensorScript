@@ -50,6 +50,10 @@ These are TypeScript exports, including internal helpers. For names accepted in 
 - [`workbench(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L41) · function
 - [`functionExample`](https://github.com/nemonesciat/TensorScript/blob/main/src/bridge.ts#L117) · value
 
+## chain-placement.ts
+
+- [`chainPlacement(input)`](https://github.com/nemonesciat/TensorScript/blob/main/src/chain-placement.ts#L14) · function
+
 ## cohomology-examples.ts
 
 - [`cohomologyExamples`](https://github.com/nemonesciat/TensorScript/blob/main/src/cohomology-examples.ts#L1) · value

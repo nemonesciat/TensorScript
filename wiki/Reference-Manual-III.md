@@ -4,7 +4,7 @@
 
 A sensor can count the points returned to their starting positions after four steps of a permutation. Its answer might be 0 or 8. A receiver interested only in the sign of the permutation may need just one bit. Can the sensor discard the rest without risking a wrong answer? How many times must the receiver ask before it pays to teach the sensor the rule?
 
-[Volume I](https://github.com/nemonesciat/TensorScript/blob/main/MANUAL.md) counted scalar operations. [Volume II](https://github.com/nemonesciat/TensorScript/blob/main/MANUAL-II.md) specified when a result survives translation. Here we give a cost to the location and representation of an answer. The three commands in these chapters accept JSON files with Node 24. They extend the CLI and TypeScript library. They introduce no additional syntax in `.tsr` files.
+[Volume I](https://github.com/nemonesciat/TensorScript/blob/main/MANUAL.md) counted scalar operations. [Volume II](https://github.com/nemonesciat/TensorScript/blob/main/MANUAL-II.md) specified when a result survives translation. Here we give a cost to the location and representation of an answer. The four commands in these chapters accept JSON files with Node 24. They extend the CLI and TypeScript library. They introduce no additional syntax in `.tsr` files.
 
 ## 1. Placing a tensor calculation
 
@@ -117,6 +117,76 @@ For positive distance and $b>1$, this is $t>a/(b-1)$. The rule assumes a stable 
 Use 1–32 candidates of common dimension 1–64, 1–8 distinct powers in 1–64, and one distance from 0 to 1000 per power. Optional primes run through 997 with exponent 1–5, default 1. The JSON report includes candidate spectra for auditing. An agent choosing a query has access to the candidate set and previous answers, never the identity of the hidden row.
 
 Run `node --test tests/spectral.test.mjs` for the [executable checks](https://github.com/nemonesciat/TensorScript/blob/main/tests/spectral.test.mjs). [Experiment XXI](https://github.com/nemonesciat/TensorScript/wiki/Tensor-Experiment-XXI) compares Qwen with exact planning and tests the installation rule on a second panel set.
+
+## 4. Where should a tensor calculation cross a device boundary?
+
+An input matrix $X$ has $b$ columns and starts in host memory. The result $Y=U(VX)$ must be ready on the GPU. The matrices $V$ and $U$ are available on both devices. A single upload is permitted. Which object should cross the boundary?
+
+| Cut | CPU evaluates | Upload | GPU evaluates |
+| --- | --- | --- | --- |
+| 0 (A) | Nothing | $X$ | Both products |
+| 1 (B) | $H=VX$ | $H$ | $UH$ |
+| 2 (C) | Both products | $Y$ | Nothing |
+
+### Semantics of a cut
+
+For a chain of $s$ maps, let $Z_0=X$ and $Z_i=A_i Z_{i-1}$ with $Z_i$ of shape $w_i\times b$. A cut $j$ delegates the first $j$ maps to the host, transports $Z_j$ in the same component order and executes the remaining maps on the device. Since transport is the identity on entries, induction on the remaining maps gives the same result at every cut in exact arithmetic. This argument does not permit reassociation, lossy conversion or dropping columns.
+
+Hardware implementations can round the same expression differently. In Experiment XXII we used inputs and weights in $\{-1,0,1\}$. Absolute partial sums in the first product are bounded by $w_0$ and in the second by $w_0w_1$. These bounds are below $2^{24}$ in the experiment. We also compare the full outputs with an integer calculation. This is a check on particular inputs and implementations. Arbitrary floating-point weights need their own error analysis.
+
+### What the price measures
+
+Treat the upload of one column as an identity channel on a space of dimension $w_j$. Its rank is $w_j$. At unit distance its Chapter 1 price is $\log w_j$. This is the rank of the interface. A particular intermediate matrix might have much lower rank. We transmit the entire dense buffer and make no assumption about compressibility.
+
+With $e$ bytes per entry and fixed $b$, the payload is
+
+$$
+B_j=e b w_j.
+$$
+
+The logarithm and multiplication by a positive constant preserve order. Therefore minimizing price minimizes payload exactly for this family. This equivalence is built into the model. A comparison with a plain minimum-width rule must tie. A hardware experiment can test whether that ordering also predicts time or energy.
+
+### A calibrated cost and a decision rule
+
+For a serial chain let $c_i$ and $g_i$ be separately measured CPU and GPU durations for stage $i$ and $u_j$ the duration of the upload at cut $j$. A simple estimate is
+
+$$
+T_j=\sum_{i=1}^{j}c_i+u_j+\sum_{i=j+1}^{s}g_i.
+$$
+
+Moving the boundary right by one stage changes the estimate by
+
+$$
+T_{j+1}-T_j=c_{j+1}-g_{j+1}+u_{j+1}-u_j.
+$$
+
+A smaller intermediate helps time only when the upload saving exceeds the extra stage cost. Consecutive differences need not be monotone. Inspect all cuts. Independent microbenchmarks can count synchronization twice or miss cache reuse, so a predicted winner still needs an end-to-end check.
+
+A budget $L$ permits only cuts with $B_j\le L$. Among permitted cuts discard one only if another is no worse on both payload and predicted time and strictly better on at least one. This leaves a Pareto frontier. The supplied budget concerns the upload. It does not bound total device memory.
+
+### Running the planner
+
+Run `node src/cli.mjs chain-placement examples/chain.json`. The example uses illustrative timings in integer nanoseconds. A width list gives the input width followed by one output width per map. Each timing array follows execution order. The upload array has one entry per cut.
+
+~~~json
+{"widths":[128,8,64],"columns":32,"timing":{"cpu":[40000,20000],"gpu":[3000,2000],"upload":[9000,1000,5000]}}
+~~~
+
+| Cut | Uploaded bytes | Predicted ns | Decision |
+| ---: | ---: | ---: | --- |
+| 0 | 16,384 | 14,000 | Fastest estimate |
+| 1 | 1,024 | 43,000 | Minimum price |
+| 2 | 8,192 | 65,000 | Dominated by cut 1 |
+
+Adding `"limitBytes":1024` leaves only cut 1. A budget of 1023 yields `infeasible`. The output lists zero-based indices and retains ties. Without `timing` the time fields are null and `predicted` is empty. Durations are optional inputs to the planner. The command does not execute a GPU workload.
+
+Use 2–33 widths and 1–1,000,000 rows per width and columns per batch. `bytesPerEntry` defaults to four and ranges from one to sixteen. Each duration is an integer from zero through $10^{12}$ ns. A different batch size, memory layout, device pair or concurrency pattern may invalidate a calibration.
+
+### Energy is a separate observation
+
+For $N$ completed calls over a measured interval, the average GPU energy per call is $(E_1-E_0)/N$ from a cumulative device counter. GPU work can fall while CPU work rises. If the GPU waits for the CPU it still draws power. Inferring system energy requires a wider measurement boundary. A host-to-device upload also omits internal reads, cache traffic and writes to the output.
+
+[Experiment XXII](https://github.com/nemonesciat/TensorScript/wiki/Tensor-Experiment-XXII) tests all three cuts. Its [measurement and replay code](https://github.com/nemonesciat/TensorScript/tree/main/tools/placement) keeps direct observations separate from planner inputs.
 
 ---
 

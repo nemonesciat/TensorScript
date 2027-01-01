@@ -245,6 +245,7 @@ instrument|instrument examples/symmetry.instrument.json|Wire weighted component 
 geometric-observer|geometric-observer examples/seams.observer.json|Detect sign obstructions and reconstruct sections. See [Geometric observer](Geometric-Observer.md).
 local-patch|local-patch examples/local.patch.json|Solve protected differences or select blocks of a shared displacement. See [Local corrections](Local-Corrections.md).
 spectral-inquiry|spectral-inquiry examples/pulse.json|Find a parity policy or a trace collision. See [Volume III](Reference-Manual-III.md).
+chain-placement|chain-placement examples/chain.json|Compare serial CPU and GPU placements with a transfer budget and optional timings. See [Volume III](Reference-Manual-III.md).
 tensor-price|tensor-price examples/hub.json|Minimize distance times log rank for a shared hub. See [Volume III](Reference-Manual-III.md).
 tensor-cycles|tensor-cycles examples/cycles.json|Transport permutation cycles through a tensor product. See [Volume III](Reference-Manual-III.md).
 seed|seed examples/latin.seed.json|Compile a finite operation from trusted clues. See [Seed compiler](Seed-Compiler.md).
